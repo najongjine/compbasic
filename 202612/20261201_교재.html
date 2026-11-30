@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>컴퓨터 기초 2일차 교재 · AI 그림·대화세션·폴더·메모장·타자 (3시간)</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --paper: #ffffff;
+      --ink: #1b2822;
+      --muted: #52635b;
+      --line: #dbe4dc;
+      --p1: #1b6b52;        /* 1교시 숲초록 */
+      --p1-soft: #e8f5ef;
+      --p2: #2457a7;        /* 2교시 신뢰파랑 */
+      --p2-soft: #eaf1fc;
+      --p3: #c25e00;        /* 3교시 활기오렌지 */
+      --p3-soft: #fff3e4;
+      --good: #0f7b4f;
+      --good-bg: #e7f8ef;
+      --bad: #c53030;
+      --bad-bg: #fdecec;
+      --tip: #7c3aed;
+      --tip-bg: #f3ecff;
+      --yellow: #f6c445;
+      --shadow: 0 10px 28px rgba(20, 42, 31, 0.07);
+      --radius: 20px;
+      --fs: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--fs);
+    }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    /* 상단 고정 내비게이션 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--line);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--p1);
+      text-decoration: none;
+    }
+    .brand-badge {
+      background: var(--p1);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f0f4f1;
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover { background: var(--p1); color: #fff; }
+    .nav-links a.n1:hover { background: var(--p1); }
+    .nav-links a.n2:hover { background: var(--p2); }
+    .nav-links a.n3:hover { background: var(--p3); }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool-btn {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tool-btn:hover { background: #eef3ef; border-color: var(--p1); }
+    .tool-btn.active { background: var(--p1); color: #fff; border-color: var(--p1); }
+
+    /* 진행률 바 */
+    .progress-strip {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #e5ece6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--p1), #34a87a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* 메인 컨테이너 */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 18px 80px;
+    }
+
+    /* 표지 (히어로) */
+    .hero {
+      background: linear-gradient(135deg, #164f3d 0%, #1f7359 55%, #2b8a6b 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 36px 34px;
+      box-shadow: 0 16px 36px rgba(22, 79, 61, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 760px;
+    }
+    .hero-goals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .hero-goal {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+    .hero-goal strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #ffe899;
+    }
+
+    /* 시간표 카드 */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .sched-card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      position: relative;
+      border-top-width: 7px;
+    }
+    .sched-card.c1 { border-top-color: var(--p1); }
+    .sched-card.c2 { border-top-color: var(--p2); }
+    .sched-card.c3 { border-top-color: var(--p3); }
+    .sched-time {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .c1 .sched-time { background: var(--p1-soft); color: var(--p1); }
+    .c2 .sched-time { background: var(--p2-soft); color: var(--p2); }
+    .c3 .sched-time { background: var(--p3-soft); color: var(--p3); }
+    .sched-card h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .sched-card ul { margin: 0; padding-left: 20px; font-size: 0.93rem; color: var(--muted); }
+    .sched-card li { margin-bottom: 5px; }
+
+    /* 교시 배너 */
+    .period-banner {
+      margin: 44px 0 22px;
+      padding: 22px 26px;
+      border-radius: 22px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .period-banner.p1 { background: linear-gradient(120deg, #165944, #258767); }
+    .period-banner.p2 { background: linear-gradient(120deg, #1b4487, #326cc7); }
+    .period-banner.p3 { background: linear-gradient(120deg, #a64d00, #df7412); }
+    .period-banner .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .period-banner h2 { margin: 0; font-size: 1.55rem; }
+    .period-banner .time-box {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* 콘텐츠 카드 */
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--line);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #fff;
+      background: var(--p1);
+    }
+    .step-badge.b2 { background: var(--p2); }
+    .step-badge.b3 { background: var(--p3); }
+    .card-header h3 {
+      margin: 0;
+      font-size: 1.32rem;
+      flex: 1;
+    }
+    .min-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f0f4f1;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* 쉬운 비유 박스 */
+    .analogy {
+      background: #fffbeb;
+      border: 2px solid #f5d061;
+      border-left: 8px solid #e6a817;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .analogy-title {
+      font-weight: 800;
+      color: #925800;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* 팁 / 주의 박스 */
+    .tip-box {
+      background: var(--tip-bg);
+      border: 1.5px solid #d6c2ff;
+      border-left: 7px solid var(--tip);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--bad-bg);
+      border: 1.5px solid #f6b8b8;
+      border-left: 7px solid var(--bad);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    /* 사이트 링크 카드 */
+    .site-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+    .site-card {
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      background: #fbfdfb;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .site-card.gpt { border-color: #9ed8c4; background: #f3fbf7; }
+    .site-card.gem { border-color: #a8c7fa; background: #f3f7ff; }
+    .site-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .url-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      word-break: break-all;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--p1); color: #fff; }
+    .btn-blue { background: var(--p2); color: #fff; }
+    .btn-orange { background: var(--p3); color: #fff; }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; }
+    .btn-ghost:hover { background: #f1f5f9; }
+
+    /* 2열 / 3열 레이아웃 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+
+    /* 흐름도 스텝 */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .flow-step {
+      background: #f8faf8;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      position: relative;
+      text-align: center;
+    }
+    .flow-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--p1);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .flow-num.n2 { background: var(--p2); }
+    .flow-num.n3 { background: var(--p3); }
+    .flow-step strong { display: block; margin-bottom: 5px; font-size: 0.98rem; }
+    .flow-step p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* 시각 모형 래퍼 */
+    .visual-box {
+      background: #f8fafc;
+      border: 2px solid #dce5ef;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+    .visual-caption {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    /* O / X 비교 카드 */
+    .compare-box {
+      border-radius: 18px;
+      padding: 20px;
+      border: 2px solid;
+    }
+    .compare-box.good {
+      background: var(--good-bg);
+      border-color: #84d8b1;
+    }
+    .compare-box.bad {
+      background: var(--bad-bg);
+      border-color: #f4a5a5;
+    }
+    .compare-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .compare-box.good .compare-head { color: var(--good); }
+    .compare-box.bad .compare-head { color: var(--bad); }
+    .bubble-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .speech {
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    /* 인터랙티브 퀴즈 */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .quiz-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .quiz-q { font-weight: 800; margin-bottom: 10px; font-size: 0.95rem; }
+    .quiz-btns { display: flex; gap: 8px; }
+    .quiz-btns button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .quiz-btns button:hover { background: #e2e8f0; }
+    .quiz-res {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: none;
+    }
+    .quiz-res.ok { display: block; background: var(--good-bg); color: var(--good); }
+    .quiz-res.no { display: block; background: var(--bad-bg); color: var(--bad); }
+
+    /* 프롬프트 실습 카드 */
+    .prompt-card {
+      background: #ffffff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .prompt-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .prompt-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      background: var(--p1-soft);
+      flex-shrink: 0;
+    }
+    .prompt-icon.gem { background: var(--p2-soft); }
+    .prompt-text {
+      background: #f4f7f5;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1f332a;
+      border-left: 4px solid var(--p1);
+    }
+    .prompt-text.gem {
+      background: #f2f6fe;
+      border-left-color: var(--p2);
+    }
+
+    /* 실습 미션 박스 */
+    .practice-box {
+      background: linear-gradient(180deg, #f4fbf7 0%, #ffffff 100%);
+      border: 2.5px solid #86cfa9;
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-top: 20px;
+    }
+    .practice-box.blue {
+      background: linear-gradient(180deg, #f3f7ff 0%, #ffffff 100%);
+      border-color: #93b8f7;
+    }
+    .practice-box.orange {
+      background: linear-gradient(180deg, #fff8ef 0%, #ffffff 100%);
+      border-color: #f3b567;
+    }
+    .practice-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--p1);
+      margin-bottom: 12px;
+    }
+    .practice-box.blue .practice-title { color: var(--p2); }
+    .practice-box.orange .practice-title { color: var(--p3); }
+
+    /* 체크리스트 */
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .checklist li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .checklist li label:hover { border-color: var(--p1); background: #f9fdfb; }
+    .checklist input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--p1);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist li.done label {
+      background: #eef8f2;
+      border-color: #7cc9a1;
+      color: #3f5d4e;
+      text-decoration: line-through;
+    }
+
+    /* 키캡 스타일 */
+    kbd {
+      display: inline-block;
+      padding: 3px 9px;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-size: 0.9em;
+      font-weight: 800;
+      color: #1e293b;
+      background: linear-gradient(180deg, #ffffff 0%, #e9eef4 100%);
+      border: 1.5px solid #94a3b8;
+      border-bottom-width: 4px;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .path-pill {
+      display: inline-block;
+      background: #1e293b;
+      color: #fde047;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* 쉬는 시간 배너 */
+    .break-banner {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      border: 2px dashed #d97706;
+      border-radius: 20px;
+      padding: 18px 24px;
+      margin: 34px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #78350f;
+      font-weight: 800;
+    }
+
+    /* 윈도우 모형 UI */
+    .win-mock {
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+    }
+    .win-titlebar {
+      background: #e2e8f0;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #1e293b;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .win-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .win-btn {
+      width: 28px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.85rem;
+    }
+    .win-btn.close { background: #ef4444; color: #fff; border-color: #dc2626; }
+    .win-addr {
+      background: #f8fafc;
+      padding: 8px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .crumb {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      padding: 2px 10px;
+      border-radius: 7px;
+    }
+    .crumb.active {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      color: #1d4ed8;
+    }
+
+    /* 인터랙티브 단축키 연습장 */
+    .sandbox-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .sandbox-box {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .sandbox-head {
+      background: #fff3e4;
+      color: #9a4a00;
+      padding: 8px 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      border-bottom: 1.5px solid #f3d2a4;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sandbox-area {
+      width: 100%;
+      min-height: 155px;
+      border: none;
+      padding: 14px;
+      font-family: "Malgun Gothic", sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      resize: vertical;
+      outline: none;
+    }
+    .sandbox-area:focus { background: #fffdf8; }
+    .shortcut-toast {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+      font-weight: 800;
+      font-size: 0.92rem;
+    }
+
+    /* 표 스타일 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1.5px solid var(--line);
+      padding: 11px 14px;
+      text-align: left;
+    }
+    th {
+      background: #eef4f0;
+      font-weight: 800;
+    }
+
+    /* 복사 완료 토스트 */
+    #toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1b2822;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 인쇄 최적화 */
+    @media print {
+      .topbar, .tools, .btn-row button, .quiz-btns { display: none !important; }
+      body { background: #fff; }
+      .card, .hero, .period-banner { box-shadow: none; break-inside: avoid; }
+    }
+
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 1.55rem; }
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">컴퓨터 기초</span>
+        <span>2026년 12월 1일 수업 교재 (3시간)</span>
+      </a>
+      <nav class="nav-links" aria-label="교재 목차">
+        <a href="#schedule">시간표</a>
+        <a href="#period1" class="n1">1교시 AI·그림</a>
+        <a href="#period2" class="n2">2교시 세션·폴더</a>
+        <a href="#period3" class="n3">3교시 메모장·타자</a>
+        <a href="#summary">마무리</a>
+      </nav>
+      <div class="tools" aria-label="화면 도구">
+        <button class="tool-btn" onclick="setFontSize(16)" id="fs16">작게</button>
+        <button class="tool-btn active" onclick="setFontSize(18)" id="fs18">보통</button>
+        <button class="tool-btn" onclick="setFontSize(21)" id="fs21">크게</button>
+        <button class="tool-btn" onclick="window.print()">🖨️ 인쇄</button>
+      </div>
+    </div>
+    <div class="progress-strip">
+      <span>🎯 오늘의 실습 진행률</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 / 0 완료</span>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- 표지 -->
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-pill">📅 2026년 12월 1일 (화)</span>
+        <span class="hero-pill">⏰ 총 3시간 (50분 수업 × 3교시)</span>
+        <span class="hero-pill">💡 이론은 쉽게 · 연습은 넉넉하게</span>
+      </div>
+      <h1>AI 그림 마법사부터<br>폴더·메모장·타자까지 한 번에!</h1>
+      <p>
+        어려운 영어와 컴퓨터 용어는 쏙 뺐습니다. 그림과 화면을 보며 천천히 따라 하다 보면
+        오늘 3시간 뒤에 <strong>ChatGPT·Gemini로 멋진 그림</strong>을 만들고,
+        <strong>내 컴퓨터 폴더와 메모장</strong>까지 내 마음대로 다루게 됩니다.
+      </p>
+      <div class="hero-goals">
+        <div class="hero-goal">
+          <strong>🎨 1교시 · AI와 그림 그리기</strong>
+          GPT·Gemini에 질문하고, 동물 그림과 내 얼굴 변신 사진 만들기
+        </div>
+        <div class="hero-goal">
+          <strong>📁 2교시 · 대화세션 &amp; 폴더</strong>
+          AI 대화방 나눠 쓰는 법과 D드라이브 폴더·메모장 만들기 연습
+        </div>
+        <div class="hero-goal">
+          <strong>⌨️ 3교시 · 메모장 &amp; 타자연습</strong>
+          창 조절, 글쓰기·지우기, Ctrl+C/V/X 단축키와 신나는 타자연습
+        </div>
+      </div>
+    </section>
+
+    <!-- 3시간 수업 시간표 -->
+    <section class="card" id="schedule">
+      <div class="card-header">
+        <span class="step-badge">전체 흐름</span>
+        <h3>오늘 3시간 수업 시간표 (한눈에 보기)</h3>
+        <span class="min-tag">총 180분</span>
+      </div>
+      <div class="schedule-grid">
+        <div class="sched-card c1">
+          <span class="sched-time">1교시 · 50분</span>
+          <h3>🤖 AI 소개 &amp; 그림 그리기</h3>
+          <ul>
+            <li><strong>10분:</strong> GPT·Gemini란? 로그인 &amp; 좋은 질문 vs 나쁜 질문</li>
+            <li><strong>25분:</strong> ChatGPT로 그림 5종 그리기 실습</li>
+            <li><strong>15분:</strong> Gemini로 그림 5종 그리기 &amp; 비교</li>
+          </ul>
+        </div>
+        <div class="sched-card c2">
+          <span class="sched-time">2교시 · 50분</span>
+          <h3>💬 대화 세션 &amp; 폴더·파일</h3>
+          <ul>
+            <li><strong>15분:</strong> 대화 세션이 길어질 때 문제점 &amp; 나눠 쓰기</li>
+            <li><strong>10분:</strong> 폴더와 파일 쉬운 개념 이해</li>
+            <li><strong>25분:</strong> <code>D:\컴퓨터기초\2612</code> 폴더·메모장 만들기/변경/삭제</li>
+          </ul>
+        </div>
+        <div class="sched-card c3">
+          <span class="sched-time">3교시 · 50분</span>
+          <h3>📝 메모장 · 단축키 · 타자</h3>
+          <ul>
+            <li><strong>20분:</strong> 작업표시줄, 창 늘이고 줄이기, 글쓰기·화살표·삭제</li>
+            <li><strong>15분:</strong> Ctrl+C / V / X 연습 &amp; 메모장 1개·2개 다루기</li>
+            <li><strong>15분:</strong> 한컴타자 &amp; 타닥연습장 타자연습</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box" style="margin-bottom:0;">
+        💡 <strong>수업 참여 꿀팁:</strong> 각 단계마다 나오는 <strong>✅ 실습 체크리스트</strong>를 하나씩 눌러보세요!
+        위쪽 초록색 진행률 바가 쭉쭉 차오릅니다. 천천히 해도 괜찮으니 끝까지 직접 손으로 눌러보아요.
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 1교시 -->
+    <!-- ===================================================== -->
+    <div class="period-banner p1" id="period1">
+      <div>
+        <span class="tag">1교시 · 50분</span>
+        <h2>🤖 ChatGPT &amp; Gemini 만나고 그림 그리기</h2>
+      </div>
+      <div class="time-box">이론 10분 + 실습 40분</div>
+    </div>
+
+    <!-- 1-1. GPT, Gemini 소개 및 사이트 주소 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-1</span>
+        <h3>ChatGPT와 Gemini는 누구인가요?</h3>
+        <span class="min-tag">약 5분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">📚 가장 쉬운 비유</div>
+        <strong>ChatGPT(챗지피티)</strong>와 <strong>Gemini(제미나이)</strong>는
+        <strong>“세상의 모든 객관적 데이터(백과사전, 책, 논문, 뉴스, 레시피)를 미리 다 공부한 똑똑한 AI 비서”</strong>입니다.<br>
+        모르는 걸 사람에게 물어보듯 편하게 말로 물어보면 몇 초 만에 친절하게 알려주고, 심지어 그림도 그려줍니다!
+      </div>
+
+      <!-- 시각 다이어그램: AI 원리 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 210" width="100%" style="max-height:220px; display:block; margin:0 auto;" role="img" aria-label="세상의 객관적 데이터를 배운 AI 개념도">
+          <defs>
+            <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b6b52"/>
+            </marker>
+          </defs>
+          <!-- 왼쪽: 객관적 데이터 -->
+          <rect x="16" y="22" width="235" height="166" rx="18" fill="#eef6f2" stroke="#89c9b1" stroke-width="2.5"/>
+          <text x="133" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#165944">🌍 세상의 객관적 데이터</text>
+          <rect x="34" y="70" width="92" height="32" rx="10" fill="#fff" stroke="#b9dfd0"/>
+          <text x="80" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2822">➕ 수학</text>
+          <rect x="138" y="70" width="95" height="32" rx="10" fill="#fff" stroke="#b9dfd0"/>
+          <text x="185" y="91" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2822">🔬 과학</text>
+          <rect x="34" y="112" width="92" height="32" rx="10" fill="#fff" stroke="#b9dfd0"/>
+          <text x="80" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2822">🏥 의학</text>
+          <rect x="138" y="112" width="95" height="32" rx="10" fill="#fff" stroke="#b9dfd0"/>
+          <text x="185" y="133" text-anchor="middle" font-size="13" font-weight="700" fill="#1b2822">⚖️ 법률</text>
+          <text x="133" y="172" text-anchor="middle" font-size="12.5" font-weight="700" fill="#52635b">책 · 사전 · 지식 모두 학습!</text>
+
+          <!-- 화살표 1 -->
+          <line x1="258" y1="105" x2="314" y2="105" stroke="#1b6b52" stroke-width="4" marker-end="url(#arrG)"/>
+          <text x="285" y="90" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1b6b52">학습</text>
+
+          <!-- 가운데: AI 두뇌 -->
+          <rect x="326" y="22" width="230" height="166" rx="22" fill="#1b6b52"/>
+          <text x="441" y="56" text-anchor="middle" font-size="16" font-weight="800" fill="#ffe899">🤖 똑똑한 AI 비서</text>
+          <rect x="348" y="74" width="186" height="42" rx="12" fill="#ffffff"/>
+          <text x="441" y="100" text-anchor="middle" font-size="15" font-weight="800" fill="#10a37f">ChatGPT (OpenAI)</text>
+          <rect x="348" y="128" width="186" height="42" rx="12" fill="#ffffff"/>
+          <text x="441" y="154" text-anchor="middle" font-size="15" font-weight="800" fill="#2563eb">Gemini (Google)</text>
+
+          <!-- 화살표 2 -->
+          <line x1="564" y1="105" x2="620" y2="105" stroke="#1b6b52" stroke-width="4" marker-end="url(#arrG)"/>
+          <text x="592" y="90" text-anchor="middle" font-size="12.5" font-weight="800" fill="#1b6b52">질문!</text>
+
+          <!-- 오른쪽: 결과 -->
+          <rect x="632" y="22" width="232" height="166" rx="18" fill="#fffbeb" stroke="#f0c850" stroke-width="2.5"/>
+          <text x="748" y="54" text-anchor="middle" font-size="16" font-weight="800" fill="#925800">✨ 나에게 돌아오는 도움</text>
+          <text x="652" y="90" font-size="14" font-weight="700" fill="#1b2822">💬 쉬운 설명과 정리</text>
+          <text x="652" y="122" font-size="14" font-weight="700" fill="#1b2822">🎨 원하는 그림 뚝딱 제작</text>
+          <text x="652" y="154" font-size="14" font-weight="700" fill="#1b2822">📸 내 사진 캐릭터 변신</text>
+        </svg>
+        <div class="visual-caption">[그림 1] ChatGPT와 Gemini는 세상의 객관적 지식을 배워서 우리를 도와주는 AI입니다.</div>
+      </div>
+
+      <!-- 사이트 주소 카드 -->
+      <div class="site-grid">
+        <div class="site-card gpt">
+          <div class="site-name">🟢 ChatGPT (챗지피티)</div>
+          <div style="font-size:0.9rem; color:var(--muted);">가장 유명한 AI! 글쓰기·질문·그림 그리기가 모두 뛰어납니다.</div>
+          <div class="url-bar">🌐 https://chatgpt.com</div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="https://chatgpt.com" target="_blank" rel="noopener">바로 열기 ↗</a>
+            <button class="btn btn-ghost" onclick="copyText('https://chatgpt.com', 'ChatGPT 주소를 복사했습니다!')">주소 복사</button>
+          </div>
+        </div>
+
+        <div class="site-card gem">
+          <div class="site-name">🔵 Gemini (제미나이)</div>
+          <div style="font-size:0.9rem; color:var(--muted);">구글(Google)이 만든 AI! 구글 계정만 있으면 바로 쓸 수 있어요.</div>
+          <div class="url-bar">🌐 https://gemini.google.com</div>
+          <div class="btn-row">
+            <a class="btn btn-blue" href="https://gemini.google.com" target="_blank" rel="noopener">바로 열기 ↗</a>
+            <button class="btn btn-ghost" onclick="copyText('https://gemini.google.com', 'Gemini 주소를 복사했습니다!')">주소 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1-2. GPT 사용법 (구글 로그인 -> GPT -> 질문 입력) -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-2</span>
+        <h3>ChatGPT 들어가서 질문하는 법</h3>
+        <span class="min-tag">약 5분</span>
+      </div>
+
+      <p>복잡하게 새로 회원가입할 필요 없이, <strong>어제 만든 구글 계정으로 바로 로그인</strong>하면 끝입니다!</p>
+
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <strong>구글 로그인 확인</strong>
+          <p>크롬(Chrome)을 켜고 내 구글 계정에 로그인되어 있는지 확인합니다.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <strong>chatgpt.com 접속</strong>
+          <p>주소창에 <code>chatgpt.com</code>을 치고 <kbd>Enter</kbd>를 누릅니다.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <strong>Google로 계속하기</strong>
+          <p>오른쪽 위 [로그인] → <strong>[Google로 계속하기]</strong> → 내 계정 클릭!</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <strong>질문 입력 &amp; 전송</strong>
+          <p>아래 입력창에 궁금한 걸 적고 <kbd>Enter</kbd> 또는 위쪽 화살표(⬆) 클릭!</p>
+        </div>
+      </div>
+
+      <!-- ChatGPT 화면 UI 모형 -->
+      <div class="visual-box">
+        <div class="win-mock">
+          <div class="win-titlebar">
+            <span>🌐 Chrome — chatgpt.com</span>
+            <div class="win-btns"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn close">✕</span></div>
+          </div>
+          <div style="display:grid; grid-template-columns: 200px 1fr; min-height:240px;">
+            <!-- 왼쪽 사이드바 -->
+            <div style="background:#f3f6f4; border-right:1.5px solid #dce5df; padding:14px;">
+              <div style="background:#1b6b52; color:#fff; padding:8px 12px; border-radius:10px; font-weight:800; font-size:0.85rem; margin-bottom:12px;">
+                ✏️ 새 채팅 ①
+              </div>
+              <div style="font-size:0.78rem; color:#64748b; font-weight:700; margin-bottom:6px;">지난 대화 목록</div>
+              <div style="background:#fff; padding:7px 9px; border-radius:8px; font-size:0.8rem; margin-bottom:6px; border:1px solid #e2e8f0;">🦉 부엉이 그림</div>
+              <div style="background:#fff; padding:7px 9px; border-radius:8px; font-size:0.8rem; border:1px solid #e2e8f0;">🩺 혈압 관리 질문</div>
+            </div>
+            <!-- 오른쪽 메인 채팅창 -->
+            <div style="padding:18px; display:flex; flex-direction:column; justify-content:space-between; background:#fff;">
+              <div style="text-align:center; padding-top:16px;">
+                <div style="font-size:1.15rem; font-weight:800; color:#1b2822; margin-bottom:6px;">무엇을 도와드릴까요? ②</div>
+                <div style="font-size:0.85rem; color:#64748b;">여기에 AI의 대답과 내가 요청한 그림이 나타납니다.</div>
+              </div>
+              <!-- 입력창 모형 -->
+              <div style="border:2.5px solid #1b6b52; border-radius:26px; padding:10px 14px; display:flex; align-items:center; gap:10px; background:#f8fcf9; margin-top:24px;">
+                <span style="width:32px; height:32px; border-radius:50%; background:#e6f4ee; color:#1b6b52; font-weight:900; font-size:1.2rem; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;" title="사진 올리기">+</span>
+                <span style="flex:1; color:#475569; font-size:0.9rem; font-weight:700;">③ 질문 입력창: “귀여운 부엉이 그려줘” 입력하기...</span>
+                <span style="width:34px; height:34px; border-radius:50%; background:#1b6b52; color:#fff; font-weight:900; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0;">⬆</span>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:10px; font-size:0.82rem; font-weight:700; color:#1b6b52;">
+                <span>[ + 버튼 ] 내 사진 올릴 때 클릭!</span>
+                <span>[ 입력창 ] 궁금한 말 입력!</span>
+                <span>[ ⬆ 버튼 ] 보내기(Enter와 같음)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="visual-caption">[그림 2] ChatGPT 화면에서 꼭 알아야 할 4군데! (Gemini 화면도 거의 똑같이 생겼어요)</div>
+      </div>
+    </section>
+
+    <!-- 1-3. 좋은 질문 vs 나쁜 질문 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-3</span>
+        <h3>AI에게 물어볼 때: 좋은 질문 vs 나쁜 질문</h3>
+        <span class="min-tag">중요 이론</span>
+      </div>
+
+      <p>
+        AI는 <strong>객관적인 사실과 지식</strong>은 누구보다 잘 알려주지만,
+        <strong>사람의 마음과 인생의 중요한 선택</strong>을 대신 책임져 주지는 못합니다.
+      </p>
+
+      <div class="grid-2">
+        <div class="compare-box good">
+          <div class="compare-head">⭕ 좋은 질문 (객관적 질문)</div>
+          <p style="margin-top:0; font-size:0.92rem;"><strong>수학 · 과학 · 의학 · 법률 · 요리 · 여행 · 역사</strong>처럼 답과 근거가 뚜렷한 질문!</p>
+          <div class="bubble-list">
+            <div class="speech"><strong>➕ 수학:</strong> “분수 나눗셈을 초등학생도 이해하게 쉽게 설명해줘.”</div>
+            <div class="speech"><strong>🔬 과학:</strong> “겨울에 정전기가 자주 생기는 이유와 예방법 알려줘.”</div>
+            <div class="speech"><strong>🏥 의학:</strong> “고혈압 정상 수치 기준과 혈압 낮추는 식습관 정리해줘.”</div>
+            <div class="speech"><strong>⚖️ 법률:</strong> “전세 계약할 때 꼭 확인해야 할 법률 체크리스트 알려줘.”</div>
+          </div>
+        </div>
+
+        <div class="compare-box bad">
+          <div class="compare-head">❌ 나쁜 질문 (심리상담 · 직업상담)</div>
+          <p style="margin-top:0; font-size:0.92rem;"><strong>내 마음 고민 · 인간관계 · 진로·직업 선택</strong>처럼 정답이 없고 내 인생이 걸린 질문!</p>
+          <div class="bubble-list">
+            <div class="speech"><strong>😥 심리상담:</strong> “요즘 너무 우울하고 가족이랑 싸웠는데 나 어떻게 살아야 해?”</div>
+            <div class="speech"><strong>💼 직업상담:</strong> “내가 지금 퇴사하고 카페 차리면 성공할까? 어떤 직업이 맞아?”</div>
+          </div>
+          <div style="margin-top:12px; font-size:0.88rem; color:#8b1e1e; font-weight:700; background:rgba(255,255,255,0.7); padding:10px 12px; border-radius:10px;">
+            ⚠️ <strong>왜 안 좋을까요?</strong><br>
+            AI는 내 진짜 성격·가정형편·감정을 모릅니다. 그저 듣기 좋은 맞장구만 치거나 뻔한 교과서 답변만 해주기 때문에, 마음 고민이나 인생 결정은 꼭 <strong>가족·친구·전문 상담사</strong>와 상의하세요!
+          </div>
+        </div>
+      </div>
+
+      <!-- 미니 퀴즈 -->
+      <div style="margin-top:20px; background:#f8faf8; border:2px solid var(--line); border-radius:16px; padding:18px;">
+        <strong style="font-size:1.05rem;">🧠 잠깐 퀴즈! 아래 질문은 AI에게 좋은 질문(⭕)일까요, 나쁜 질문(❌)일까요?</strong>
+        <div class="quiz-grid">
+          <div class="quiz-card">
+            <div class="quiz-q">Q1. “당뇨병에 좋은 아침 식단 5가지 알려줘”</div>
+            <div class="quiz-btns">
+              <button onclick="checkQuiz(this, true, '정답! 의학·영양 정보는 객관적 데이터라 AI가 아주 잘 알려줘요.')">⭕ 좋은 질문</button>
+              <button onclick="checkQuiz(this, false, '다시 생각해보세요! 의학·식단 정보는 객관적 질문이라 좋은 질문이에요.')">❌ 나쁜 질문</button>
+            </div>
+            <div class="quiz-res"></div>
+          </div>
+          <div class="quiz-card">
+            <div class="quiz-q">Q2. “남편과 크게 다퉜는데 이혼하는 게 맞을까?”</div>
+            <div class="quiz-btns">
+              <button onclick="checkQuiz(this, false, '아쉬워요! 인생과 심리 고민은 AI가 책임질 수 없는 나쁜 질문이에요.')">⭕ 좋은 질문</button>
+              <button onclick="checkQuiz(this, true, '정답! 심리상담·인생 결정은 AI가 아닌 사람·전문가와 상의해야 합니다.')">❌ 나쁜 질문</button>
+            </div>
+            <div class="quiz-res"></div>
+          </div>
+          <div class="quiz-card">
+            <div class="quiz-q">Q3. “임대차 보호법에서 확정일자 받는 법 알려줘”</div>
+            <div class="quiz-btns">
+              <button onclick="checkQuiz(this, true, '정답! 법률 절차와 제도는 객관적 정보라 AI에게 물어보기 아주 좋아요.')">⭕ 좋은 질문</button>
+              <button onclick="checkQuiz(this, false, '법률 절차 안내는 객관적 정보이므로 좋은 질문입니다!')">❌ 나쁜 질문</button>
+            </div>
+            <div class="quiz-res"></div>
+          </div>
+          <div class="quiz-card">
+            <div class="quiz-q">Q4. “내가 60대에 새 직업을 구한다면 뭘 해야 행복할까?”</div>
+            <div class="quiz-btns">
+              <button onclick="checkQuiz(this, false, '직업상담·행복 결정은 내 상황을 모르는 AI에게 맡기기엔 위험해요!')">⭕ 좋은 질문</button>
+              <button onclick="checkQuiz(this, true, '정답! 직업상담은 나쁜 질문이에요. 대신 자격증 종류나 시험 일정 같은 객관적 정보를 물어보세요!')">❌ 나쁜 질문</button>
+            </div>
+            <div class="quiz-res"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1-4. GPT로 이미지 그리기 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-4</span>
+        <h3>🎨 ChatGPT로 이미지 그리기 (5종 세트 실습)</h3>
+        <span class="min-tag">약 25분</span>
+      </div>
+
+      <p>
+        이제 직접 그림을 그려볼 시간입니다! 입력창에 말로 주문만 넣으면 ChatGPT가 화가처럼 뚝딱 그려줍니다.
+        아래 <strong>[문장 복사]</strong> 버튼을 눌러 붙여넣어도 되고, 직접 천천히 타자로 쳐보셔도 좋습니다!
+      </p>
+
+      <div class="grid-3">
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-top">
+              <div class="prompt-icon">🦉</div>
+              <strong>미션 1. 부엉이 그리기</strong>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin:8px 0;">동화책처럼 따뜻한 느낌으로 요청해 보세요.</p>
+            <div class="prompt-text">달빛 아래 나뭇가지에 앉아있는 귀엽고 지혜로운 부엉이를 따뜻한 수채화 그림으로 그려줘</div>
+          </div>
+          <button class="btn btn-ghost" onclick="copyText('달빛 아래 나뭇가지에 앉아있는 귀엽고 지혜로운 부엉이를 따뜻한 수채화 그림으로 그려줘', '부엉이 문장을 복사했습니다!')">📋 문장 복사</button>
+        </div>
+
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-top">
+              <div class="prompt-icon">🐶</div>
+              <strong>미션 2. 개 그리기</strong>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin:8px 0;">장소와 표정을 함께 적으면 더 멋져요!</p>
+            <div class="prompt-text">햇살 좋은 공원 잔디밭에서 활짝 웃으며 뛰어노는 귀여운 골든 리트리버 강아지 그려줘</div>
+          </div>
+          <button class="btn btn-ghost" onclick="copyText('햇살 좋은 공원 잔디밭에서 활짝 웃으며 뛰어노는 귀여운 골든 리트리버 강아지 그려줘', '강아지 문장을 복사했습니다!')">📋 문장 복사</button>
+        </div>
+
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-top">
+              <div class="prompt-icon">🐱</div>
+              <strong>미션 3. 고양이 그리기</strong>
+            </div>
+            <p style="font-size:0.86rem; color:var(--muted); margin:8px 0;">고양이의 행동을 상상해서 적어보세요.</p>
+            <div class="prompt-text">창가에서 따뜻한 햇볕을 쬐며 커피잔 옆에 웅크리고 자는 치즈 고양이 그림 그려줘</div>
+          </div>
+          <button class="btn btn-ghost" onclick="copyText('창가에서 따뜻한 햇볕을 쬐며 커피잔 옆에 웅크리고 자는 치즈 고양이 그림 그려줘', '고양이 문장을 복사했습니다!')">📋 문장 복사</button>
+        </div>
+      </div>
+
+      <!-- 사진 올리는 법 시각 안내 -->
+      <div class="analogy" style="margin-top:20px;">
+        <div class="analogy-title">📸 내 사진 올려서 변신시키는 3단계 방법</div>
+        <div class="flow-steps" style="margin:10px 0 0;">
+          <div class="flow-step">
+            <div class="flow-num">1</div>
+            <strong>입력창 왼쪽 [ + ] 클릭</strong>
+            <p>채팅 입력창 왼쪽의 <strong>+ (또는 클립 📎)</strong> 버튼을 누릅니다.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">2</div>
+            <strong>내 사진 선택 후 [열기]</strong>
+            <p>‘사진 및 파일 추가’ → 내 얼굴 사진 클릭 → [열기] 클릭!</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">3</div>
+            <strong>주문 적고 전송(⬆)</strong>
+            <p>사진이 올라오면 아래 변신 주문을 적고 <kbd>Enter</kbd>!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-top">
+              <div class="prompt-icon">🧑‍🎨</div>
+              <strong>미션 4. 내 사진 캐릭터로 묘사하기</strong>
+            </div>
+            <div class="prompt-text" style="margin-top:10px;">이 사진 속 인물의 얼굴 특징과 웃는 표정을 살려서 귀엽고 따뜻한 디즈니 애니메이션 3D 캐릭터로 그려줘</div>
+          </div>
+          <button class="btn btn-primary" onclick="copyText('이 사진 속 인물의 얼굴 특징과 웃는 표정을 살려서 귀엽고 따뜻한 디즈니 애니메이션 3D 캐릭터로 그려줘', '캐릭터 변환 문장을 복사했습니다!')">📋 문장 복사</button>
+        </div>
+
+        <div class="prompt-card">
+          <div>
+            <div class="prompt-top">
+              <div class="prompt-icon">✨</div>
+              <strong>미션 5. 내 사진 10년 젊게 만들기</strong>
+            </div>
+            <div class="prompt-text" style="margin-top:10px;">이 사진 속 인물의 자연스러운 얼굴 특징은 그대로 유지하면서, 피부에 생기를 넣고 10년 더 젊어 보이는 밝고 자연스러운 프로필 사진으로 만들어줘</div>
+          </div>
+          <button class="btn btn-primary" onclick="copyText('이 사진 속 인물의 자연스러운 얼굴 특징은 그대로 유지하면서, 피부에 생기를 넣고 10년 더 젊어 보이는 밝고 자연스러운 프로필 사진으로 만들어줘', '10년 젊게 문장을 복사했습니다!')">📋 문장 복사</button>
+        </div>
+      </div>
+
+      <div class="practice-box">
+        <div class="practice-title">✅ 1교시 실습 체크 (ChatGPT 그림 그리기)</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p1-1"><span>ChatGPT(chatgpt.com)에 구글 계정으로 로그인했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p1-2"><span>객관적 질문(수학·과학·의학·법률 중 1가지)을 직접 물어보고 답변을 읽었다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p1-3"><span>ChatGPT로 🦉 부엉이, 🐶 개, 🐱 고양이 그림을 모두 그려보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p1-4"><span>내 사진을 올리고 <strong>캐릭터 변신</strong> &amp; <strong>10년 젊게 만들기</strong>를 완성했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 1-5. Gemini로 이미지 그리기 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">1-5</span>
+        <h3>🎨 Gemini로 똑같이 그려보고 비교하기!</h3>
+        <span class="min-tag">약 15분</span>
+      </div>
+
+      <p>
+        이번엔 구글의 AI <strong>Gemini(gemini.google.com)</strong>에서도 똑같은 5가지 그림을 그려봅시다!
+        같은 주문을 넣어도 <strong>ChatGPT와 Gemini가 그림체가 다르게</strong> 나오는 걸 구경하면 정말 재밌습니다.
+      </p>
+
+      <div class="btn-row" style="margin-bottom:14px;">
+        <a class="btn btn-blue" href="https://gemini.google.com" target="_blank" rel="noopener">🔵 Gemini 사이트 바로 열기 ↗</a>
+      </div>
+
+      <div class="grid-3">
+        <div class="prompt-card">
+          <div class="prompt-top"><div class="prompt-icon gem">🦉</div><strong>Gemini 부엉이</strong></div>
+          <div class="prompt-text gem">귀여운 부엉이가 밤하늘 나뭇가지에 앉아있는 그림 그려줘</div>
+          <button class="btn btn-ghost" onclick="copyText('귀여운 부엉이가 밤하늘 나뭇가지에 앉아있는 그림 그려줘', 'Gemini 부엉이 문장을 복사했습니다!')">📋 문장 복사</button>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top"><div class="prompt-icon gem">🐶</div><strong>Gemini 개</strong></div>
+          <div class="prompt-text gem">공원에서 신나게 뛰어노는 귀여운 강아지 그려줘</div>
+          <button class="btn btn-ghost" onclick="copyText('공원에서 신나게 뛰어노는 귀여운 강아지 그려줘', 'Gemini 강아지 문장을 복사했습니다!')">📋 문장 복사</button>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top"><div class="prompt-icon gem">🐱</div><strong>Gemini 고양이</strong></div>
+          <div class="prompt-text gem">햇살 아래 낮잠 자는 귀여운 고양이 그림 그려줘</div>
+          <button class="btn btn-ghost" onclick="copyText('햇살 아래 낮잠 자는 귀여운 고양이 그림 그려줘', 'Gemini 고양이 문장을 복사했습니다!')">📋 문장 복사</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="prompt-card">
+          <div class="prompt-top"><div class="prompt-icon gem">🧑‍🎨</div><strong>Gemini 내 사진 → 캐릭터 묘사</strong></div>
+          <div class="prompt-text gem">올린 내 사진을 보고 귀엽고 친근한 만화 캐릭터로 그려줘</div>
+          <button class="btn btn-blue" onclick="copyText('올린 내 사진을 보고 귀엽고 친근한 만화 캐릭터로 그려줘', 'Gemini 캐릭터 문장을 복사했습니다!')">📋 문장 복사</button>
+        </div>
+        <div class="prompt-card">
+          <div class="prompt-top"><div class="prompt-icon gem">✨</div><strong>Gemini 내 사진 → 10년 젊게</strong></div>
+          <div class="prompt-text gem">올린 내 사진의 얼굴을 자연스럽게 10년 더 젊어 보이게 만들어줘</div>
+          <button class="btn btn-blue" onclick="copyText('올린 내 사진의 얼굴을 자연스럽게 10년 더 젊어 보이게 만들어줘', 'Gemini 10년 젊게 문장을 복사했습니다!')">📋 문장 복사</button>
+        </div>
+      </div>
+
+      <div class="practice-box blue">
+        <div class="practice-title">✅ 1교시 마무리 실습 체크 (Gemini 그림 &amp; 비교)</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p1-5"><span>Gemini(gemini.google.com)에서 🦉 부엉이, 🐶 개, 🐱 고양이를 그려보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p1-6"><span>Gemini에서도 내 사진을 올려 <strong>캐릭터 변신</strong> &amp; <strong>10년 젊게 만들기</strong>를 해보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p1-7"><span>ChatGPT 그림과 Gemini 그림 중 어느 쪽이 내 취향인지 옆 짝꿍과 이야기해 보았다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 쉬는 시간 1 -->
+    <div class="break-banner">
+      <span>☕ 10분 쉬는 시간! (눈 깜빡이기 · 물 한 잔 마시기 · 내 캐릭터 그림 자랑하기)</span>
+      <span>잠시 후 2교시 시작 →</span>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 2교시 -->
+    <!-- ===================================================== -->
+    <div class="period-banner p2" id="period2">
+      <div>
+        <span class="tag">2교시 · 50분</span>
+        <h2>💬 대화 세션의 비밀 &amp; 폴더·파일 정복하기</h2>
+      </div>
+      <div class="time-box">대화세션 15분 + 폴더·메모장 35분</div>
+    </div>
+
+    <!-- 2-1. 대화 세션 설명 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-1</span>
+        <h3>대화 세션이란? 왜 나눠서 써야 할까요?</h3>
+        <span class="min-tag">약 15분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">📓 가장 쉬운 비유: 대화 세션 = ‘주제별 공책 한 권’</div>
+        ChatGPT나 Gemini 왼쪽 목록에 생기는 대화방 하나하나를 <strong>‘대화 세션’</strong>이라고 합니다.<br>
+        요리 레시피는 <strong>[요리 공책]</strong>에, 병원 질문은 <strong>[건강 공책]</strong>에, 그림 그리기는 <strong>[그림 공책]</strong>에 따로 적듯
+        AI 대화방도 <strong>주제가 바뀔 때마다 [✏️ 새 채팅]을 눌러 새 공책을 펼쳐야</strong> 합니다!
+      </div>
+
+      <!-- SVG 비교 그림: 한 방에 다 섞기 vs 주제별 나누기 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 265" width="100%" style="max-height:275px; display:block; margin:0 auto;" role="img" aria-label="대화 세션이 길어질 때 문제점과 나눠 쓰는 이유 비교 그림">
+          <!-- 왼쪽 나쁜 예 -->
+          <rect x="14" y="14" width="410" height="238" rx="20" fill="#fdecec" stroke="#f2a2a2" stroke-width="2.5"/>
+          <text x="219" y="45" text-anchor="middle" font-size="16" font-weight="800" fill="#c53030">❌ 한 세션(공책 1권)에 계속 길게 말할 때</text>
+
+          <rect x="38" y="62" width="362" height="106" rx="14" fill="#fff" stroke="#f2b8b8"/>
+          <text x="54" y="88" font-size="13.5" font-weight="700" fill="#334155">1. 부엉이 그려줘 🦉</text>
+          <text x="54" y="112" font-size="13.5" font-weight="700" fill="#334155">2. 고혈압 약 먹을 때 주의점 알려줘 💊</text>
+          <text x="54" y="136" font-size="13.5" font-weight="700" fill="#334155">3. 김치찌개 레시피 알려줘 🍲 ... (100번째 대화)</text>
+          <text x="54" y="159" font-size="12.5" font-weight="800" fill="#c53030">🤖 AI: “부엉이 넣은 고혈압 김치찌개를 만들까요? 😵‍💫”</text>
+
+          <text x="42" y="194" font-size="13" font-weight="800" fill="#9b1c1c">⚠️ 생기는 문제 3가지</text>
+          <text x="42" y="216" font-size="12.5" font-weight="700" fill="#522222">① 앞뒤 주제가 섞여서 AI가 엉뚱한 대답을 함</text>
+          <text x="42" y="236" font-size="12.5" font-weight="700" fill="#522222">② 옛날 대화 내용을 까먹고, 속도도 느려지고, 찾기도 어려움</text>
+
+          <!-- 오른쪽 좋은 예 -->
+          <rect x="456" y="14" width="410" height="238" rx="20" fill="#e8f7ef" stroke="#7dd1a6" stroke-width="2.5"/>
+          <text x="661" y="45" text-anchor="middle" font-size="16" font-weight="800" fill="#0f7b4f">⭕ 주제마다 [✏️ 새 채팅]으로 나눠 쓸 때</text>
+
+          <rect x="478" y="64" width="114" height="104" rx="14" fill="#fff" stroke="#7dd1a6" stroke-width="2"/>
+          <text x="535" y="96" text-anchor="middle" font-size="24">🎨</text>
+          <text x="535" y="122" text-anchor="middle" font-size="13.5" font-weight="800" fill="#165944">그림 공책</text>
+          <text x="535" y="144" text-anchor="middle" font-size="11.5" fill="#52635b">부엉이·강아지</text>
+
+          <rect x="604" y="64" width="114" height="104" rx="14" fill="#fff" stroke="#7dd1a6" stroke-width="2"/>
+          <text x="661" y="96" text-anchor="middle" font-size="24">🩺</text>
+          <text x="661" y="122" text-anchor="middle" font-size="13.5" font-weight="800" fill="#165944">건강 공책</text>
+          <text x="661" y="144" text-anchor="middle" font-size="11.5" fill="#52635b">혈압·식단질문</text>
+
+          <rect x="730" y="64" width="114" height="104" rx="14" fill="#fff" stroke="#7dd1a6" stroke-width="2"/>
+          <text x="787" y="96" text-anchor="middle" font-size="24">🍲</text>
+          <text x="787" y="122" text-anchor="middle" font-size="13.5" font-weight="800" fill="#165944">요리 공책</text>
+          <text x="787" y="144" text-anchor="middle" font-size="11.5" fill="#52635b">찌개·반찬법</text>
+
+          <text x="480" y="194" font-size="13" font-weight="800" fill="#0f7b4f">✨ 나눠 쓰면 좋은 점 3가지</text>
+          <text x="480" y="216" font-size="12.5" font-weight="700" fill="#1b4332">① AI 머리가 맑아져서 훨씬 정확하고 똑똑하게 대답함</text>
+          <text x="480" y="236" font-size="12.5" font-weight="700" fill="#1b4332">② 나중에 왼쪽 목록에서 옛날 답변을 1초 만에 다시 찾음!</text>
+        </svg>
+        <div class="visual-caption">[그림 3] 주제가 바뀌면 무조건 왼쪽 위의 [✏️ 새 채팅] 버튼을 누르는 습관을 들이세요!</div>
+      </div>
+
+      <div class="practice-box blue">
+        <div class="practice-title">✅ 대화 세션 나누기 연습 (5분)</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p2-1"><span>ChatGPT 왼쪽 위 <strong>[✏️ 새 채팅]</strong> 버튼을 눌러 <strong>“건강”</strong> 질문을 하나 해봤다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p2-2"><span>다시 <strong>[✏️ 새 채팅]</strong>을 눌러 <strong>“오늘 저녁 반찬 추천”</strong>을 물어봤다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p2-3"><span>왼쪽 대화 목록에 주제별로 방이 따로 생긴 걸 확인하고, 아까 그림 방을 다시 클릭해 열어봤다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2-2. 폴더와 파일 기본 설명 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-2</span>
+        <h3>📁 폴더와 📄 파일 — 3분 만에 완벽 이해!</h3>
+        <span class="min-tag">약 10분</span>
+      </div>
+
+      <div class="grid-2">
+        <div style="background:#fffbeb; border:2px solid #f4cd5c; border-radius:16px; padding:18px;">
+          <div style="font-size:1.3rem; font-weight:800; color:#925800; margin-bottom:6px;">📁 폴더 (Folder) = 서류함 · 상자</div>
+          <p style="margin:0; font-size:0.95rem;">
+            노란색 서류봉투 모양! <strong>여러 물건(파일)을 깔끔하게 정리해 담아두는 그릇</strong>입니다.<br>
+            큰 상자(폴더) 안에 작은 상자(폴더)를 또 넣을 수도 있어요!
+          </p>
+        </div>
+        <div style="background:#eff6ff; border:2px solid #93c5fd; border-radius:16px; padding:18px;">
+          <div style="font-size:1.3rem; font-weight:800; color:#1d4ed8; margin-bottom:6px;">📄 파일 (File) = 진짜 내용물</div>
+          <p style="margin:0; font-size:0.95rem;">
+            폴더 안에 들어있는 <strong>실제 알맹이</strong>입니다.<br>
+            예) <code>오늘공부.txt</code>(메모장 글), <code>부엉이.png</code>(그림), <code>노래.mp3</code>(음악)
+          </p>
+        </div>
+      </div>
+
+      <!-- 경로 시각화 SVG: D:\컴퓨터기초\2612 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 205" width="100%" style="max-height:215px; display:block; margin:0 auto;" role="img" aria-label="D드라이브 컴퓨터기초 2612 폴더 구조도">
+          <defs>
+            <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2457a7"/>
+            </marker>
+          </defs>
+          <!-- D: -->
+          <rect x="20" y="34" width="175" height="130" rx="16" fill="#e2e8f0" stroke="#64748b" stroke-width="2.5"/>
+          <text x="107" y="76" text-anchor="middle" font-size="30">💾</text>
+          <text x="107" y="110" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">D: 드라이브</text>
+          <text x="107" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#475569">(큰 창고 건물)</text>
+
+          <line x1="202" y1="99" x2="246" y2="99" stroke="#2457a7" stroke-width="4" marker-end="url(#arrB)"/>
+
+          <!-- 컴퓨터기초 -->
+          <rect x="256" y="34" width="175" height="130" rx="16" fill="#fef3c7" stroke="#eab308" stroke-width="2.5"/>
+          <text x="343" y="76" text-anchor="middle" font-size="30">📁</text>
+          <text x="343" y="110" text-anchor="middle" font-size="16" font-weight="800" fill="#854d0e">컴퓨터기초</text>
+          <text x="343" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a16207">(큰 서랍장)</text>
+
+          <line x1="438" y1="99" x2="482" y2="99" stroke="#2457a7" stroke-width="4" marker-end="url(#arrB)"/>
+
+          <!-- 2612 -->
+          <rect x="492" y="34" width="160" height="130" rx="16" fill="#fde68a" stroke="#d97706" stroke-width="3"/>
+          <text x="572" y="76" text-anchor="middle" font-size="30">📂</text>
+          <text x="572" y="110" text-anchor="middle" font-size="17" font-weight="800" fill="#78350f">2612</text>
+          <text x="572" y="135" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">(오늘 내 폴더!)</text>
+
+          <line x1="658" y1="99" x2="698" y2="99" stroke="#2457a7" stroke-width="4" marker-end="url(#arrB)"/>
+
+          <!-- 안의 파일들 -->
+          <rect x="708" y="20" width="156" height="162" rx="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="786" y="48" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d4ed8">안에 담길 파일들</text>
+          <rect x="722" y="62" width="128" height="32" rx="8" fill="#fff" stroke="#bfdbfe"/>
+          <text x="786" y="83" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">📝 오늘공부.txt</text>
+          <rect x="722" y="102" width="128" height="32" rx="8" fill="#fff" stroke="#bfdbfe"/>
+          <text x="786" y="123" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">📝 연습장.txt</text>
+          <rect x="722" y="142" width="128" height="30" rx="8" fill="#fef9c3" stroke="#fde047"/>
+          <text x="786" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">📁 내작품 폴더</text>
+        </svg>
+        <div class="visual-caption">[그림 4] 오늘 우리가 만들 주소 <span class="path-pill">D:\컴퓨터기초\2612</span> 는 이렇게 생겼습니다!</div>
+      </div>
+    </section>
+
+    <!-- 2-3. D:\컴퓨터기초\2612 폴더 & 메모장 만들기/변경/삭제 집중 연습 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-3</span>
+        <h3>🛠️ 실전 연습: 폴더와 메모장 만들고·바꾸고·삭제하기</h3>
+        <span class="min-tag">약 25분</span>
+      </div>
+
+      <p>작업표시줄의 노란 폴더 아이콘(<strong>파일 탐색기</strong>, 단축키 <kbd>Win</kbd>+<kbd>E</kbd>)을 열어 아래 주소로 들어갑니다.</p>
+
+      <!-- 파일 탐색기 UI 모형 -->
+      <div class="visual-box">
+        <div class="win-mock">
+          <div class="win-titlebar">
+            <span>📁 파일 탐색기 — 2612</span>
+            <div class="win-btns"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn close">✕</span></div>
+          </div>
+          <div class="win-addr">
+            <span>💻 내 PC</span><span>›</span>
+            <span class="crumb">로컬 디스크 (D:)</span><span>›</span>
+            <span class="crumb">컴퓨터기초</span><span>›</span>
+            <span class="crumb active">2612</span>
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 250px; gap:14px; padding:16px; background:#fff;">
+            <div>
+              <div style="font-size:0.85rem; color:#64748b; font-weight:700; margin-bottom:10px;">▼ 빈 흰색 바탕에서 <strong>마우스 오른쪽 버튼 클릭!</strong></div>
+              <div style="display:flex; flex-wrap:wrap; gap:14px;">
+                <div style="text-align:center; width:96px; padding:10px; border-radius:12px; background:#fffbeb; border:1.5px solid #fde047;">
+                  <div style="font-size:2rem;">📁</div>
+                  <div style="font-size:0.82rem; font-weight:800;">내작품</div>
+                </div>
+                <div style="text-align:center; width:96px; padding:10px; border-radius:12px; background:#eff6ff; border:1.5px solid #bfdbfe;">
+                  <div style="font-size:2rem;">📝</div>
+                  <div style="font-size:0.82rem; font-weight:800;">오늘공부.txt</div>
+                </div>
+              </div>
+            </div>
+            <!-- 우클릭 메뉴 모형 -->
+            <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:12px; padding:10px; font-size:0.84rem; box-shadow:0 4px 12px rgba(0,0,0,0.08);">
+              <div style="font-weight:800; color:#2457a7; margin-bottom:6px;">🖱️ 우클릭 메뉴 핵심 3가지</div>
+              <div style="padding:5px 8px; background:#dbeafe; border-radius:6px; font-weight:800; margin-bottom:4px;">➕ 새로 만들기 ▶ 폴더 / 텍스트 문서</div>
+              <div style="padding:5px 8px; background:#fff; border-radius:6px; margin-bottom:4px; border:1px solid #e2e8f0;">✏️ 이름 바꾸기 (단축키 <kbd>F2</kbd>)</div>
+              <div style="padding:5px 8px; background:#fee2e2; color:#b91c1c; border-radius:6px; font-weight:800;">🗑️ 삭제 (단축키 <kbd>Delete</kbd>)</div>
+            </div>
+          </div>
+        </div>
+        <div class="visual-caption">[그림 5] 빈 공간에서 우클릭하면 [새로 만들기], 폴더나 파일 위에서 우클릭하면 [이름 바꾸기 / 삭제]!</div>
+      </div>
+
+      <!-- 3가지 핵심 동작 요약표 -->
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">하고 싶은 일</th>
+            <th style="width:48%;">마우스로 하는 법 (가장 쉬워요!)</th>
+            <th style="width:34%;">단축키 (알아두면 편해요)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 만들기</strong></td>
+            <td><strong>빈 흰 공간</strong> 우클릭 → [새로 만들기] → [폴더] 또는 [텍스트 문서]</td>
+            <td>새 폴더: <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td>
+          </tr>
+          <tr>
+            <td><strong>② 이름 변경</strong></td>
+            <td>바꿀 <strong>폴더·파일 위에서</strong> 우클릭 → [이름 바꾸기] → 새 이름 쓰고 <kbd>Enter</kbd></td>
+            <td>클릭 후 <kbd>F2</kbd></td>
+          </tr>
+          <tr>
+            <td><strong>③ 삭제하기</strong></td>
+            <td>지울 <strong>폴더·파일 위에서</strong> 우클릭 → [삭제] (휴지통으로 이동!)</td>
+            <td>클릭 후 <kbd>Delete</kbd></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="practice-box blue">
+        <div class="practice-title">✅ 2교시 집중 실습 미션 — 순서대로 천천히 따라 해보세요!</div>
+        <p style="margin-top:0; font-weight:800; color:#1e40af;">[연습 A] 폴더 만들고, 이름 바꾸고, 삭제하기</p>
+        <ul class="checklist" style="margin-bottom:18px;">
+          <li><label><input type="checkbox" data-id="p2-4"><span><strong>1단계:</strong> 내 PC → <strong>D: 드라이브</strong>로 들어가서 <code>컴퓨터기초</code> 폴더를 만든다. (이미 있으면 더블클릭해서 들어가기!)</span></label></li>
+          <li><label><input type="checkbox" data-id="p2-5"><span><strong>2단계:</strong> <code>컴퓨터기초</code> 폴더 안으로 들어가서 <code>2612</code> 폴더를 만들고, 더블클릭해서 안으로 들어간다. → 주소창이 <code>D:\컴퓨터기초\2612</code>인지 확인!</span></label></li>
+          <li><label><input type="checkbox" data-id="p2-6"><span><strong>3단계 (만들기):</strong> <code>2612</code> 안에 폴더 2개를 만든다: <code>연습폴더</code>, <code>지울폴더</code></span></label></li>
+          <li><label><input type="checkbox" data-id="p2-7"><span><strong>4단계 (이름 변경):</strong> <code>연습폴더</code>를 우클릭 → [이름 바꾸기]로 <strong><code>내작품</code></strong>으로 바꾼다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p2-8"><span><strong>5단계 (삭제하기):</strong> <code>지울폴더</code>를 우클릭 → [삭제]해서 지운다!</span></label></li>
+        </ul>
+
+        <p style="margin-top:0; font-weight:800; color:#1e40af;">[연습 B] <code>D:\컴퓨터기초\2612</code> 안에 메모장 만들고, 이름 바꾸고, 삭제하기</p>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p2-9"><span><strong>1단계 (메모장 만들기):</strong> <code>2612</code> 빈 공간 우클릭 → [새로 만들기] → <strong>[텍스트 문서]</strong> 클릭! 이름을 <code>메모1</code>로 적고 <kbd>Enter</kbd></span></label></li>
+          <li><label><input type="checkbox" data-id="p2-10"><span><strong>2단계 (하나 더 만들기):</strong> 같은 방법으로 <code>임시메모</code> 텍스트 문서를 하나 더 만든다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p2-11"><span><strong>3단계 (이름 변경):</strong> <code>메모1</code>의 이름을 <strong><code>오늘공부</code></strong>로 바꾼다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p2-12"><span><strong>4단계 (삭제하기):</strong> <code>임시메모</code>를 삭제한다! (최종적으로 <code>2612</code> 안에 <code>내작품</code> 폴더와 <code>오늘공부</code> 메모장이 남아있으면 대성공!)</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 쉬는 시간 2 -->
+    <div class="break-banner">
+      <span>☕ 10분 쉬는 시간! (손목 털기 · 어깨 돌리기 · 화장실 다녀오기)</span>
+      <span>마지막 3교시 시작 →</span>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 3교시 -->
+    <!-- ===================================================== -->
+    <div class="period-banner p3" id="period3">
+      <div>
+        <span class="tag">3교시 · 50분</span>
+        <h2>📝 메모장 마스터 · 복사/붙여넣기 · 타자연습</h2>
+      </div>
+      <div class="time-box">메모장 20분 + 단축키 15분 + 타자 15분</div>
+    </div>
+
+    <!-- 3-1. 메모장 작업표시줄 & 늘이고 줄이기 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-1</span>
+        <h3>🪟 메모장 창 자유자재로 다루기 (작업표시줄 · 크기 조절)</h3>
+        <span class="min-tag">약 10분</span>
+      </div>
+
+      <p>아까 만든 <code>오늘공부</code> 메모장을 <strong>더블클릭</strong>해서 열어봅시다! 창이 사라져도 당황하지 마세요 — 화면 맨 아래 <strong>작업표시줄</strong>에 항상 대기하고 있습니다.</p>
+
+      <!-- SVG: 메모장 창 크기 조절 + 오른쪽 위 3버튼 + 작업표시줄 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 310" width="100%" style="max-height:320px; display:block; margin:0 auto;" role="img" aria-label="메모장 창 조절과 작업표시줄 확인 그림">
+          <!-- 바탕화면 배경 -->
+          <rect x="10" y="10" width="860" height="290" rx="18" fill="#e6f0f8" stroke="#94a3b8" stroke-width="2"/>
+
+          <!-- 메모장 창 -->
+          <rect x="160" y="34" width="520" height="195" rx="10" fill="#fff" stroke="#334155" stroke-width="2.5"/>
+          <rect x="160" y="34" width="520" height="36" rx="10" fill="#e2e8f0"/>
+          <text x="180" y="57" font-size="14" font-weight="800" fill="#0f172a">📝 오늘공부 - Windows 메모장</text>
+
+          <!-- 오른쪽 위 3버튼 강조 -->
+          <rect x="572" y="40" width="30" height="24" rx="5" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+          <text x="587" y="57" text-anchor="middle" font-size="15" font-weight="900">─</text>
+          <rect x="608" y="40" width="30" height="24" rx="5" fill="#bfdbfe" stroke="#2563eb" stroke-width="2"/>
+          <text x="623" y="56" text-anchor="middle" font-size="14" font-weight="900">□</text>
+          <rect x="644" y="40" width="30" height="24" rx="5" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>
+          <text x="659" y="57" text-anchor="middle" font-size="14" font-weight="900" fill="#fff">✕</text>
+
+          <!-- 3버튼 말풍선 설명 -->
+          <rect x="698" y="24" width="158" height="96" rx="12" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="708" y="47" font-size="12.5" font-weight="800" fill="#a16207">─ 최소화 (아래로 숨김)</text>
+          <text x="708" y="72" font-size="12.5" font-weight="800" fill="#1d4ed8">□ 최대화 (화면 가득)</text>
+          <text x="708" y="97" font-size="12.5" font-weight="800" fill="#dc2626">✕ 닫기 (프로그램 종료)</text>
+
+          <!-- 창 테두리 늘이고 줄이기 화살표 -->
+          <circle cx="160" cy="130" r="16" fill="#c25e00"/>
+          <text x="160" y="135" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">↔</text>
+          <rect x="20" y="102" width="122" height="58" rx="10" fill="#fff3e4" stroke="#c25e00" stroke-width="2"/>
+          <text x="81" y="126" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9a4a00">테두리 ↔ ↕</text>
+          <text x="81" y="146" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a4a00">끌어서 늘이고 줄이기</text>
+
+          <circle cx="680" cy="228" r="16" fill="#c25e00"/>
+          <text x="680" y="233" text-anchor="middle" font-size="16" font-weight="900" fill="#fff">↘</text>
+          <rect x="704" y="182" width="152" height="54" rx="10" fill="#fff3e4" stroke="#c25e00" stroke-width="2"/>
+          <text x="780" y="205" text-anchor="middle" font-size="12.5" font-weight="800" fill="#9a4a00">모서리 ↘ 드래그!</text>
+          <text x="780" y="224" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a4a00">가로·세로 동시에 조절</text>
+
+          <!-- 메모장 안 글씨 -->
+          <text x="184" y="104" font-size="15" font-weight="700" fill="#1e293b">안녕하세요! 오늘은 12월 1일입니다.|</text>
+          <text x="184" y="132" font-size="14" fill="#64748b">제목 표시줄을 잡고 끌면 창 위치가 움직여요.</text>
+
+          <!-- 맨 아래 작업표시줄 -->
+          <rect x="10" y="254" width="860" height="46" rx="0" fill="#1e293b"/>
+          <text x="32" y="283" font-size="14" font-weight="800" fill="#fff">⊞ 시작</text>
+          <rect x="112" y="262" width="44" height="30" rx="6" fill="#334155"/>
+          <text x="134" y="283" text-anchor="middle" font-size="16">📁</text>
+          <rect x="168" y="262" width="44" height="30" rx="6" fill="#334155"/>
+          <text x="190" y="283" text-anchor="middle" font-size="16">🌐</text>
+          <!-- 강조된 메모장 아이콘 -->
+          <rect x="224" y="260" width="132" height="34" rx="8" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
+          <text x="290" y="282" text-anchor="middle" font-size="13.5" font-weight="900" fill="#1e293b">📝 메모장 열림!</text>
+          <text x="580" y="282" font-size="13" font-weight="700" fill="#fde047">◀ 여기가 작업표시줄! 클릭하면 내리고 올려요</text>
+        </svg>
+        <div class="visual-caption">[그림 6] 창이 안 보이면 맨 아래 ‘작업표시줄’의 📝 메모장 아이콘을 클릭하세요!</div>
+      </div>
+
+      <div class="practice-box orange">
+        <div class="practice-title">✅ 창 다루기 연습 (5분)</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p3-1"><span><code>오늘공부</code> 메모장을 열고, 화면 맨 아래 <strong>작업표시줄</strong>에 📝 아이콘이 생긴 걸 확인했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3-2"><span>오른쪽 위 <strong>[─ 최소화]</strong>를 눌러 숨겼다가, 작업표시줄의 📝 아이콘을 클릭해서 다시 꺼내보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3-3"><span>오른쪽 위 <strong>[□ 최대화]</strong>로 화면 가득 키웠다가, 한 번 더 눌러 원래 크기로 줄여보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3-4"><span>메모장 <strong>오른쪽 아래 모서리</strong>에 마우스를 대고 <strong>↘ 화살표</strong>가 나올 때 끌어서 창을 작게·크게 조절해 보았다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3-2. 메모장 글씨 입력, 다음줄, 화살표 이동, 글자 삭제 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-2</span>
+        <h3>⌨️ 메모장 글씨 입력 · 다음 줄 · 화살표 이동 · 글자 삭제</h3>
+        <span class="min-tag">약 10분</span>
+      </div>
+
+      <!-- 커서 기준 삭제 시각 도해 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 205" width="100%" style="max-height:215px; display:block; margin:0 auto;" role="img" aria-label="Backspace와 Delete 글자 삭제 차이 그림">
+          <text x="440" y="30" text-anchor="middle" font-size="16" font-weight="800" fill="#1e293b">깜빡이는 막대기(커서 |) 기준으로 앞·뒤 지우기!</text>
+
+          <!-- 글자 박스들 -->
+          <rect x="230" y="54" width="66" height="66" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="2.5"/>
+          <text x="263" y="96" text-anchor="middle" font-size="28" font-weight="800" fill="#991b1b">컴</text>
+
+          <rect x="308" y="54" width="66" height="66" rx="12" fill="#fee2e2" stroke="#ef4444" stroke-width="3"/>
+          <text x="341" y="96" text-anchor="middle" font-size="28" font-weight="800" fill="#991b1b">퓨</text>
+
+          <!-- 커서 -->
+          <rect x="387" y="44" width="8" height="86" rx="4" fill="#2563eb"/>
+          <text x="391" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#2563eb">커서 (|)</text>
+
+          <rect x="408" y="54" width="66" height="66" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+          <text x="441" y="96" text-anchor="middle" font-size="28" font-weight="800" fill="#1e40af">터</text>
+
+          <rect x="486" y="54" width="66" height="66" rx="12" fill="#dbeafe" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="519" y="96" text-anchor="middle" font-size="28" font-weight="800" fill="#1e40af">기</text>
+
+          <rect x="564" y="54" width="66" height="66" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+          <text x="597" y="96" text-anchor="middle" font-size="28" font-weight="800" fill="#334155">초</text>
+
+          <!-- 왼쪽 설명 Backspace -->
+          <rect x="26" y="158" width="380" height="38" rx="10" fill="#fef2f2" stroke="#f87171" stroke-width="2"/>
+          <text x="216" y="182" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b91c1c">⬅ Backspace : 커서 왼쪽 글자(‘퓨’) 삭제!</text>
+
+          <!-- 오른쪽 설명 Delete -->
+          <rect x="466" y="158" width="388" height="38" rx="10" fill="#eff6ff" stroke="#60a5fa" stroke-width="2"/>
+          <text x="660" y="182" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d4ed8">Delete ➡ : 커서 오른쪽 글자(‘터’) 삭제!</text>
+        </svg>
+        <div class="visual-caption">[그림 7] 헷갈리기 쉬운 Backspace(← 앞 글자 삭제)와 Delete(→ 뒤 글자 삭제)의 차이!</div>
+      </div>
+
+      <div class="grid-3">
+        <div style="background:#f8fafc; border:1.5px solid var(--line); border-radius:14px; padding:14px;">
+          <strong>🔤 한글·영어 바꾸기</strong><br>
+          <kbd>한/영</kbd> 키를 한 번 톡!<br>
+          <span style="font-size:0.86rem; color:var(--muted);">오른쪽 아래 ‘가’ = 한글, ‘A’ = 영어</span>
+        </div>
+        <div style="background:#f8fafc; border:1.5px solid var(--line); border-radius:14px; padding:14px;">
+          <strong>↵ 다음 줄로 내리기</strong><br>
+          <kbd>Enter</kbd> 키를 톡!<br>
+          <span style="font-size:0.86rem; color:var(--muted);">한 줄 더 띄우고 싶으면 한 번 더!</span>
+        </div>
+        <div style="background:#f8fafc; border:1.5px solid var(--line); border-radius:14px; padding:14px;">
+          <strong>🧭 글자 사이 이동하기</strong><br>
+          <kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> 화살표 키!<br>
+          <span style="font-size:0.86rem; color:var(--muted);">마우스 없이 커서를 콕콕 옮겨요</span>
+        </div>
+      </div>
+
+      <div class="practice-box orange">
+        <div class="practice-title">✅ 메모장 입력 · 이동 · 삭제 실습 (따라 써보세요!)</div>
+        <div style="background:#fff; border:2px dashed #e2a458; border-radius:12px; padding:14px 18px; margin-bottom:14px; font-size:1rem; line-height:1.9;">
+          안녕하세요. 제 이름은 <strong>(내 이름)</strong>입니다.<br>
+          오늘은 2026년 12월 1일 컴퓨터기초 수업날입니다.<br>
+          오늘 배운 AI는 ChatGPT와 Gemini입니다.<br>
+          컴퓨터가 점점 재밌어집니다!
+        </div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p3-5"><span>위 4줄 문장을 <kbd>Enter</kbd>로 줄을 바꿔가며 <code>오늘공부</code> 메모장에 입력했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3-6"><span>키보드 <strong>화살표 키(<kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>)</strong>만 써서 첫째 줄 ‘안녕하세요’ 뒤로 커서를 옮겨보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3-7"><span><kbd>Backspace</kbd>로 앞 글자 지우기, <kbd>Delete</kbd>로 뒤 글자 지우기를 각각 3번씩 연습하고 다시 고쳐 썼다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3-8"><span>저장하기: <kbd>Ctrl</kbd> + <kbd>S</kbd>를 눌러 작성한 내용을 안전하게 저장했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3-3. Ctrl+C, Ctrl+V, Ctrl+X 집중 연습 + 내장 연습장 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-3</span>
+        <h3>✂️ 평생 써먹는 단축키 삼총사: Ctrl+C · Ctrl+V · Ctrl+X</h3>
+        <span class="min-tag">약 10분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">🖐️ 누르는 요령 (가장 중요!)</div>
+        왼손 새끼손가락(또는 검지)으로 <kbd>Ctrl</kbd> 키를 <strong>먼저 꾹 누른 상태를 유지</strong>하면서,
+        다른 손가락으로 <kbd>C</kbd>, <kbd>V</kbd>, <kbd>X</kbd>를 <strong>톡!</strong> 하고 한 번 누르고 둘 다 뗍니다.<br>
+        먼저 <strong>마우스로 글씨를 쭉 긁어서(파란색 선택)</strong> 눌러야 작동합니다!
+      </div>
+
+      <div class="grid-3">
+        <div style="background:#e8f7ef; border:2px solid #75cfa0; border-radius:18px; padding:18px; text-align:center;">
+          <div style="font-size:2.2rem;">📠</div>
+          <div style="margin:8px 0;"><kbd>Ctrl</kbd> + <kbd>C</kbd></div>
+          <strong style="font-size:1.1rem; color:#0f7b4f;">복사하기 (Copy)</strong>
+          <p style="font-size:0.88rem; color:#334155; margin:6px 0 0;">복사기처럼 똑같이 베끼기!<br><strong>원래 글씨는 그대로 남아요.</strong></p>
+        </div>
+        <div style="background:#eff6ff; border:2px solid #93c5fd; border-radius:18px; padding:18px; text-align:center;">
+          <div style="font-size:2.2rem;">🩹</div>
+          <div style="margin:8px 0;"><kbd>Ctrl</kbd> + <kbd>V</kbd></div>
+          <strong style="font-size:1.1rem; color:#1d4ed8;">붙여넣기 (Paste)</strong>
+          <p style="font-size:0.88rem; color:#334155; margin:6px 0 0;">풀로 찰싹 붙이기!<br><strong>원하는 곳에 여러 번 붙일 수 있어요.</strong></p>
+        </div>
+        <div style="background:#fff3e4; border:2px solid #f4b266; border-radius:18px; padding:18px; text-align:center;">
+          <div style="font-size:2.2rem;">✂️</div>
+          <div style="margin:8px 0;"><kbd>Ctrl</kbd> + <kbd>X</kbd></div>
+          <strong style="font-size:1.1rem; color:#c25e00;">잘라내기 (Cut)</strong>
+          <p style="font-size:0.88rem; color:#334155; margin:6px 0 0;">가위로 오려서 이사하기!<br><strong>원래 글씨는 사라지고 옮겨져요.</strong></p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        🛟 <strong>실수했을 때 구세주 단축키:</strong> <kbd>Ctrl</kbd> + <kbd>Z</kbd> (방금 한 행동 되돌리기! 잘못 지웠을 때 당황하지 말고 <kbd>Ctrl</kbd>+<kbd>Z</kbd>!)
+      </div>
+
+      <!-- 인터랙티브 단축키 미니 연습장 -->
+      <div style="background:#fffaf2; border:2px solid #f2c27e; border-radius:18px; padding:18px; margin-top:16px;">
+        <strong style="font-size:1.05rem; color:#9a4a00;">🎮 화면에서 바로 해보는 단축키 연습장!</strong>
+        <p style="margin:6px 0 10px; font-size:0.9rem; color:var(--muted);">
+          왼쪽 상자에서 문장을 마우스로 드래그(파랗게 선택)한 뒤, <kbd>Ctrl</kbd>+<kbd>C</kbd>(복사) 또는 <kbd>Ctrl</kbd>+<kbd>X</kbd>(잘라내기)를 누르고 오른쪽 상자를 클릭해서 <kbd>Ctrl</kbd>+<kbd>V</kbd>(붙여넣기)를 눌러보세요!
+        </p>
+        <div class="sandbox-wrap">
+          <div class="sandbox-box">
+            <div class="sandbox-head">
+              <span>① 원본 연습 상자</span>
+              <button class="tool-btn" onclick="resetSandbox()">↺ 초기화</button>
+            </div>
+            <textarea id="boxLeft" class="sandbox-area">1. 나는 오늘 ChatGPT로 부엉이를 그렸다.
+2. 복사는 Ctrl+C, 붙여넣기는 Ctrl+V!
+3. 이 문장은 Ctrl+X로 잘라내서 오른쪽으로 이사시켜 보세요!</textarea>
+          </div>
+          <div class="sandbox-box">
+            <div class="sandbox-head"><span>② 붙여넣기 연습 상자 (여기를 클릭하고 Ctrl+V!)</span></div>
+            <textarea id="boxRight" class="sandbox-area" placeholder="여기를 클릭한 뒤 Ctrl+V 를 눌러보세요!"></textarea>
+          </div>
+        </div>
+        <div id="shortcutMsg" class="shortcut-toast">✨ 여기에 방금 누른 단축키가 표시됩니다! 한번 눌러보세요.</div>
+      </div>
+
+      <div class="practice-box orange">
+        <div class="practice-title">✅ 실제 Windows 메모장에서 단축키 연습</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p3-9"><span><strong>복사+붙여넣기:</strong> 메모장 첫 줄을 드래그 → <kbd>Ctrl</kbd>+<kbd>C</kbd> → 맨 아래줄에 <kbd>Ctrl</kbd>+<kbd>V</kbd>를 3번 연속 눌러 똑같은 줄 3개 만들기!</span></label></li>
+          <li><label><input type="checkbox" data-id="p3-10"><span><strong>잘라내기+붙여넣기:</strong> 맨 마지막 줄을 드래그 → <kbd>Ctrl</kbd>+<kbd>X</kbd> → 맨 첫 줄 위로 올려서 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 이사시키기!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3-4. 메모장 하나만 띄우기, 2개 띄우기, 다른 메모장 닫고 하나만 띄우기 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-4</span>
+        <h3>🪟🪟 메모장 1개 → 2개 띄우고, 1개 닫기 연습</h3>
+        <span class="min-tag">약 5분</span>
+      </div>
+
+      <p>컴퓨터를 쓰다 보면 메모장을 <strong>2개 동시에 띄워서 왼쪽 걸 보면서 오른쪽에 옮겨 적을 일</strong>이 아주 많습니다!</p>
+
+      <!-- 3단계 바탕화면 미니 SVG -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 185" width="100%" style="max-height:195px; display:block; margin:0 auto;" role="img" aria-label="메모장 1개 띄우기, 2개 띄우기, 1개 닫기 3단계 그림">
+          <!-- 1단계 -->
+          <rect x="12" y="14" width="265" height="156" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+          <text x="144" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1d4ed8">① 메모장 1개만 띄우기</text>
+          <rect x="66" y="52" width="156" height="96" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <rect x="66" y="52" width="156" height="22" rx="8" fill="#cbd5e1"/>
+          <text x="76" y="67" font-size="11" font-weight="800">📝 메모장 1</text>
+          <text x="80" y="96" font-size="12" fill="#475569">하나만 깔끔하게!</text>
+
+          <text x="292" y="100" text-anchor="middle" font-size="22" font-weight="900" fill="#c25e00">➜</text>
+
+          <!-- 2단계 -->
+          <rect x="308" y="14" width="265" height="156" rx="16" fill="#fff3e4" stroke="#f3b567" stroke-width="2"/>
+          <text x="440" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#c25e00">② 메모장 2개 나란히 띄우기</text>
+          <rect x="322" y="54" width="114" height="94" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <rect x="322" y="54" width="114" height="20" rx="8" fill="#fde68a"/>
+          <text x="330" y="68" font-size="10.5" font-weight="800">📝 메모장 1</text>
+          <text x="332" y="96" font-size="11" fill="#475569">복사 (Ctrl+C)</text>
+
+          <rect x="446" y="54" width="114" height="94" rx="8" fill="#fff" stroke="#334155" stroke-width="2"/>
+          <rect x="446" y="54" width="114" height="20" rx="8" fill="#bfdbfe"/>
+          <text x="454" y="68" font-size="10.5" font-weight="800">📝 메모장 2</text>
+          <text x="456" y="96" font-size="11" fill="#475569">붙이기 (Ctrl+V)</text>
+
+          <text x="588" y="100" text-anchor="middle" font-size="22" font-weight="900" fill="#c25e00">➜</text>
+
+          <!-- 3단계 -->
+          <rect x="604" y="14" width="264" height="156" rx="16" fill="#e8f7ef" stroke="#7dd1a6" stroke-width="2"/>
+          <text x="736" y="38" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0f7b4f">③ 다른 창 ✕ 닫고 1개만 남기기</text>
+          <rect x="622" y="54" width="114" height="94" rx="8" fill="#fff" stroke="#0f7b4f" stroke-width="2.5"/>
+          <rect x="622" y="54" width="114" height="20" rx="8" fill="#bbf7d0"/>
+          <text x="630" y="68" font-size="10.5" font-weight="800">📝 메모장 1 유지</text>
+
+          <rect x="748" y="54" width="104" height="94" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="800" y="108" text-anchor="middle" font-size="24" font-weight="900" fill="#dc2626">✕ 닫음</text>
+        </svg>
+        <div class="visual-caption">[그림 8] 메모장 2개를 열려면: 시작 메뉴에서 ‘메모장’을 한 번 더 실행하거나, 작업표시줄 메모장 아이콘을 우클릭 → [메모장] 클릭!</div>
+      </div>
+
+      <div class="practice-box orange">
+        <div class="practice-title">✅ 메모장 1개 · 2개 다루기 실습</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p3-11"><span><strong>1개 띄우기:</strong> <code>오늘공부</code> 메모장 하나만 화면에 띄워 놓는다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3-12"><span><strong>2개 띄우기:</strong> 시작 메뉴에서 ‘메모장’을 하나 더 열어서(또는 새 창 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>), 두 창을 왼쪽·오른쪽에 나란히 배치해 보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3-13"><span><strong>응용 미션:</strong> 왼쪽 메모장 글씨를 <kbd>Ctrl</kbd>+<kbd>C</kbd>해서 오른쪽 새 메모장에 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 옮겨 보았다!</span></label></li>
+          <li><label><input type="checkbox" data-id="p3-14"><span><strong>1개 닫기:</strong> 오른쪽 메모장의 빨간 <strong>[✕]</strong> 버튼을 눌러 닫고, 원래 메모장 하나만 깔끔하게 남겨 보았다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3-5. 타자연습 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-5</span>
+        <h3>🎹 신나는 타자연습 (한컴타자 &amp; 우리 반 타닥연습장)</h3>
+        <span class="min-tag">약 15분</span>
+      </div>
+
+      <p>
+        타자는 <strong>속도보다 ‘정확하게, 천천히’</strong> 치는 것이 비결입니다!
+        매일 10분씩만 연습해도 한 달 뒤에는 눈을 감고도 톡톡 치실 수 있어요.
+      </p>
+
+      <!-- 손가락 기본 자리(홈 포지션) SVG -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 175" width="100%" style="max-height:185px; display:block; margin:0 auto;" role="img" aria-label="한글 키보드 기본 손가락 자리 안내 그림">
+          <text x="440" y="26" text-anchor="middle" font-size="15.5" font-weight="800" fill="#1e293b">🖐️ 기본 손가락 자리 (검지 손가락을 ‘ㄹ’과 ‘ㅓ’의 돌기에 딱 올려놓아요!)</text>
+
+          <!-- 왼손 4개 -->
+          <rect x="96" y="48" width="66" height="62" rx="10" fill="#fde68a" stroke="#ca8a04" stroke-width="2.5"/>
+          <text x="129" y="85" text-anchor="middle" font-size="22" font-weight="900">ㅁ</text>
+          <text x="129" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">왼 새끼</text>
+
+          <rect x="172" y="48" width="66" height="62" rx="10" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
+          <text x="205" y="85" text-anchor="middle" font-size="22" font-weight="900">ㄴ</text>
+          <text x="205" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">왼 약지</text>
+
+          <rect x="248" y="48" width="66" height="62" rx="10" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="281" y="85" text-anchor="middle" font-size="22" font-weight="900">ㅇ</text>
+          <text x="281" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">왼 중지</text>
+
+          <rect x="324" y="48" width="66" height="62" rx="10" fill="#bfdbfe" stroke="#2563eb" stroke-width="3.5"/>
+          <text x="357" y="82" text-anchor="middle" font-size="22" font-weight="900" fill="#1e40af">ㄹ</text>
+          <rect x="345" y="96" width="24" height="4" rx="2" fill="#2563eb"/>
+          <text x="357" y="132" text-anchor="middle" font-size="12.5" font-weight="900" fill="#1d4ed8">왼 검지(돌기!)</text>
+
+          <!-- 가운데 빈칸 표시 -->
+          <rect x="406" y="54" width="68" height="50" rx="8" fill="#f1f5f9" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+          <text x="440" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#64748b">ㅎ · ㅗ</text>
+
+          <!-- 오른손 4개 -->
+          <rect x="490" y="48" width="66" height="62" rx="10" fill="#bfdbfe" stroke="#2563eb" stroke-width="3.5"/>
+          <text x="523" y="82" text-anchor="middle" font-size="22" font-weight="900" fill="#1e40af">ㅓ</text>
+          <rect x="511" y="96" width="24" height="4" rx="2" fill="#2563eb"/>
+          <text x="523" y="132" text-anchor="middle" font-size="12.5" font-weight="900" fill="#1d4ed8">오른 검지(돌기!)</text>
+
+          <rect x="566" y="48" width="66" height="62" rx="10" fill="#bbf7d0" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="599" y="85" text-anchor="middle" font-size="22" font-weight="900">ㅏ</text>
+          <text x="599" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#166534">오른 중지</text>
+
+          <rect x="642" y="48" width="66" height="62" rx="10" fill="#fed7aa" stroke="#ea580c" stroke-width="2.5"/>
+          <text x="675" y="85" text-anchor="middle" font-size="22" font-weight="900">ㅣ</text>
+          <text x="675" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">오른 약지</text>
+
+          <rect x="718" y="48" width="66" height="62" rx="10" fill="#fde68a" stroke="#ca8a04" stroke-width="2.5"/>
+          <text x="751" y="85" text-anchor="middle" font-size="22" font-weight="900">;</text>
+          <text x="751" y="132" text-anchor="middle" font-size="12" font-weight="800" fill="#92400e">오른 새끼</text>
+
+          <text x="440" y="164" text-anchor="middle" font-size="12.5" font-weight="700" fill="#52635b">👍 양손 엄지손가락은 맨 아래 긴 막대기 [Space 띄어쓰기] 위에 편안히 올려두세요!</text>
+        </svg>
+        <div class="visual-caption">[그림 9] 왼손은 [ㅁ ㄴ ㅇ ㄹ], 오른손은 [ㅓ ㅏ ㅣ ;] 에 손가락을 올리고 시작합니다!</div>
+      </div>
+
+      <div class="site-grid">
+        <div class="site-card" style="border-color:#f3b567; background:#fff9f0;">
+          <div class="site-name">🟠 1. 한컴타자 (웹 타자연습)</div>
+          <div style="font-size:0.9rem; color:var(--muted);">
+            자리연습 → 낱말연습 → 짧은 글 연습 순서대로! 게임처럼 재밌게 연습할 수 있어요.
+          </div>
+          <div class="url-bar">🌐 https://www.hancomtaja.com</div>
+          <div class="btn-row">
+            <a class="btn btn-orange" href="https://www.hancomtaja.com" target="_blank" rel="noopener">한컴타자 열기 ↗</a>
+            <button class="btn btn-ghost" onclick="copyText('https://www.hancomtaja.com', '한컴타자 주소를 복사했습니다!')">주소 복사</button>
+          </div>
+        </div>
+
+        <div class="site-card" style="border-color:#84d8b1; background:#f2fbf6;">
+          <div class="site-name">🟢 2. 우리 반 타닥연습장 (직접 제작!)</div>
+          <div style="font-size:0.9rem; color:var(--muted);">
+            로그인 없이 바로 연습할 수 있는 우리 수업 전용 한글 타자연습 사이트입니다!
+          </div>
+          <div class="url-bar" style="font-size:0.8rem;">🌐 github.com/najongjine/compbasic/.../타자연습/index.html</div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="../타자연습/index.html" target="_blank">컴퓨터에서 바로 열기 ↗</a>
+            <a class="btn btn-ghost" href="https://github.com/najongjine/compbasic/blob/main/%ED%83%80%EC%9E%90%EC%97%B0%EC%8A%B5/index.html" target="_blank" rel="noopener">GitHub 보기 ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-box orange">
+        <div class="practice-title">✅ 타자연습 미션 (15분)</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p3-15"><span>자리연습(기본 자리 ㅁㄴㅇㄹ / ㅓㅏㅣ;)을 1회 완료했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3-16"><span>낱말연습 또는 짧은 글 연습을 정확도 90% 이상 목표로 10분간 연습했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 마무리 정리 -->
+    <section class="card" id="summary" style="border:2.5px solid var(--p1); background:linear-gradient(180deg, #f2fbf6 0%, #ffffff 100%);">
+      <div class="card-header">
+        <span class="step-badge">오늘의 정리</span>
+        <h3>🎉 수고하셨습니다! 오늘 내가 해낸 것들</h3>
+        <button class="tool-btn" onclick="resetChecks()">↺ 체크 초기화</button>
+      </div>
+      <div class="grid-3">
+        <div style="background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:16px;">
+          <strong style="color:var(--p1);">1교시 핵심</strong>
+          <p style="font-size:0.9rem; margin:6px 0 0;">AI는 객관적 질문(수학·과학·의학·법률)에 강해요! GPT &amp; Gemini로 그림 5종 완성!</p>
+        </div>
+        <div style="background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:16px;">
+          <strong style="color:var(--p2);">2교시 핵심</strong>
+          <p style="font-size:0.9rem; margin:6px 0 0;">주제가 바뀌면 [새 채팅]! <code>D:\컴퓨터기초\2612</code> 폴더와 메모장 만들기·변경·삭제 성공!</p>
+        </div>
+        <div style="background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:16px;">
+          <strong style="color:var(--p3);">3교시 핵심</strong>
+          <p style="font-size:0.9rem; margin:6px 0 0;">작업표시줄·창 크기 조절, <kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd>/<kbd>X</kbd>, 메모장 2개 다루기, 타자연습 완료!</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:18px; font-weight:800; color:var(--p1); font-size:1.05rem;">
+        👏 오늘 하루도 정말 잘하셨습니다! 집에 가서도 타자연습 10분 &amp; AI로 재밌는 그림 1장 그려보세요!
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" role="status" aria-live="polite">복사되었습니다!</div>
+
+  <script>
+    // 글자 크기 조절
+    function setFontSize(px) {
+      document.documentElement.style.setProperty('--fs', px + 'px');
+      ['fs16', 'fs18', 'fs21'].forEach(id => {
+        document.getElementById(id).classList.toggle('active', id === 'fs' + px);
+      });
+      try { localStorage.setItem('compbasic_261201_fs', px); } catch (e) {}
+    }
+
+    // 복사 버튼 + 토스트 알림
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('✅ ' + msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('✅ ' + msg); } catch (e) { showToast('복사에 실패했습니다. 직접 드래그해 주세요.'); }
+      document.body.removeChild(ta);
+    }
+
+    // 좋은 질문 / 나쁜 질문 퀴즈
+    function checkQuiz(btn, isCorrect, feedback) {
+      const card = btn.closest('.quiz-card');
+      const res = card.querySelector('.quiz-res');
+      res.textContent = (isCorrect ? '🎉 ' : '💡 ') + feedback;
+      res.className = 'quiz-res ' + (isCorrect ? 'ok' : 'no');
+    }
+
+    // 실습 체크리스트 & 진행률 저장
+    const checkboxes = Array.from(document.querySelectorAll('.checklist input[type="checkbox"]'));
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = checkboxes.filter(cb => cb.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${done} / ${total} 완료 (${pct}%)`;
+
+      const state = {};
+      checkboxes.forEach(cb => {
+        const li = cb.closest('li');
+        li.classList.toggle('done', cb.checked);
+        state[cb.dataset.id] = cb.checked;
+      });
+      try { localStorage.setItem('compbasic_261201_checks', JSON.stringify(state)); } catch (e) {}
+    }
+
+    function resetChecks() {
+      if (!confirm('모든 실습 체크 표시를 초기화할까요?')) return;
+      checkboxes.forEach(cb => cb.checked = false);
+      updateProgress();
+      showToast('체크리스트가 초기화되었습니다.');
+    }
+
+    // 단축키 연습장 피드백
+    const defaultLeftText = document.getElementById('boxLeft').value;
+    function resetSandbox() {
+      document.getElementById('boxLeft').value = defaultLeftText;
+      document.getElementById('boxRight').value = '';
+      document.getElementById('shortcutMsg').textContent = '↺ 연습장이 초기화되었습니다! 다시 연습해 보세요.';
+    }
+
+    ['boxLeft', 'boxRight'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('copy', () => {
+        document.getElementById('shortcutMsg').textContent = '📠 Ctrl + C (복사) 성공! 이제 오른쪽 상자를 클릭하고 Ctrl + V를 눌러보세요!';
+      });
+      el.addEventListener('cut', () => {
+        document.getElementById('shortcutMsg').textContent = '✂️ Ctrl + X (잘라내기) 성공! 원래 글씨가 사라졌죠? 이제 Ctrl + V로 붙여넣어 보세요!';
+      });
+      el.addEventListener('paste', () => {
+        document.getElementById('shortcutMsg').textContent = '🩹 Ctrl + V (붙여넣기) 대성공! 정말 잘하셨습니다! 👏';
+      });
+    });
+
+    // 초기 상태 복원
+    (function init() {
+      try {
+        const savedFs = localStorage.getItem('compbasic_261201_fs');
+        if (savedFs) setFontSize(Number(savedFs));
+        const savedChecks = JSON.parse(localStorage.getItem('compbasic_261201_checks') || '{}');
+        checkboxes.forEach(cb => {
+          if (savedChecks[cb.dataset.id]) cb.checked = true;
+          cb.addEventListener('change', updateProgress);
+        });
+      } catch (e) {
+        checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+      }
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2090 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8faf5">
+  <title>타닥연습장 · 한글 타자연습</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      color: #1e322a;
+      background: #f8faf5;
+      --muted: #52665a;
+      --line: #dce5dc;
+      --green: #285b43;
+      --green-dark: #1d4834;
+      --paper: #fff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; word-break: keep-all; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid #327c56;
+      outline-offset: 3px;
+    }
+    button:disabled { cursor: default; }
+    [hidden] { display: none !important; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .icon { width: 19px; height: 19px; flex: none; }
+    .wrap { width: min(1056px, calc(100% - 64px)); margin-inline: auto; }
+
+    .site-header { background: var(--paper); border-bottom: 1px solid #e5ebe3; }
+    .header-inner { min-height: 68px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-size: 1.125rem; font-weight: 850; letter-spacing: -.035em; }
+    .brand-mark {
+      width: 37px;
+      height: 37px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--green-dark);
+      color: #f9e58f;
+    }
+    .brand-mark .icon { width: 23px; height: 23px; }
+    .reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 12px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: .875rem;
+      font-weight: 700;
+    }
+    .reset:hover { background: #f1f6ef; color: var(--green-dark); }
+    .reset .icon { width: 16px; height: 16px; }
+
+    main { padding-block: 31px 36px; }
+    .page-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 17px 24px;
+      margin-bottom: 20px;
+    }
+    h1, h2, p, figure { margin: 0; }
+    h1 {
+      font-size: clamp(2rem, 4.9vw, 3.25rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -.075em;
+    }
+    .description { margin-top: 12px; font-size: 1rem; line-height: 1.55; color: var(--muted); }
+    .levels {
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: #eff3ed;
+    }
+    .level {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 43px;
+      padding: 6px 15px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #405649;
+      font-size: .9375rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .level:not(:disabled):hover { background: #e1ebdf; }
+    .level[aria-pressed="true"], .level[aria-pressed="true"]:hover {
+      background: var(--green-dark);
+      color: #fff;
+      box-shadow: 0 2px 4px #132e202b;
+    }
+    .level .icon { width: 16px; height: 16px; }
+
+    .characters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+    .character {
+      min-width: 0;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 12px;
+      background: var(--paper);
+      color: #405649;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      text-align: left;
+      line-height: 1.35;
+      font-size: .9375rem;
+      font-weight: 750;
+      overflow-wrap: anywhere;
+    }
+    .character:hover { background: #f2f8f0; }
+    .character[aria-pressed="true"] { border-color: #477d5e; color: #1d4834; background: #ecf5ea; box-shadow: inset 0 0 0 1px #477d5e; }
+    .character-icon { width: 42px; height: 42px; flex: none; border-radius: 50%; background: #e7f2e6; }
+    .character[data-character="collie"] .character-icon { background: #f8ebca; }
+
+    .scene {
+      --scene-fill: #e1f0e1;
+      --scene-border: #cddfce;
+      --scene-pattern: #8bb596;
+      --scene-plant: #7fb08d;
+      position: relative;
+      isolation: isolate;
+      display: grid;
+      grid-template-columns: 44% 1fr;
+      align-items: center;
+      min-height: 179px;
+      overflow: hidden;
+      border: 1px solid var(--scene-border);
+      border-radius: 23px;
+      background: var(--scene-fill);
+    }
+    .scene[data-character="collie"] {
+      --scene-fill: #f8eed4;
+      --scene-border: #ebdfbf;
+      --scene-pattern: #c8a66a;
+      --scene-plant: #ba9c58;
+    }
+    .scene::before {
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-image: radial-gradient(var(--scene-pattern) 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: .32;
+      content: "";
+    }
+    .scene-plant { position: absolute; bottom: -2px; right: -3px; width: 155px; color: var(--scene-plant); opacity: .48; z-index: -1; }
+    .mascot { width: min(100%, 300px); max-height: 177px; justify-self: center; align-self: end; display: block; }
+    .scene-copy { min-width: 0; align-self: center; padding: 24px 24px 28px 1px; }
+    .speaker { display: block; margin: 0 0 10px 4px; color: #405849; font-size: .875rem; font-weight: 850; }
+    .scene[data-character="collie"] .speaker { color: #634e33; }
+    .bubble {
+      position: relative;
+      display: inline-block;
+      max-width: 100%;
+      padding: 18px 23px;
+      border: 1px solid #fff;
+      border-radius: 17px;
+      background: #fff;
+      box-shadow: 0 4px 0 #314e3712;
+      color: #24382c;
+      font-size: clamp(1.15rem, 3.2vw, 2.05rem);
+      font-weight: 900;
+      letter-spacing: -.055em;
+      line-height: 1.3;
+      overflow-wrap: anywhere;
+    }
+    .bubble::before {
+      position: absolute;
+      top: 50%;
+      left: -7px;
+      width: 13px;
+      height: 13px;
+      border-radius: 3px;
+      background: #fff;
+      transform: translateY(-50%) rotate(45deg);
+      content: "";
+    }
+    body[data-level="intermediate"] .scene { grid-template-columns: 34% minmax(0, 1fr); }
+    body[data-level="intermediate"] .bubble {
+      font-size: clamp(1.15rem, 2.85vw, 1.85rem);
+      white-space: pre-wrap;
+    }
+
+    .defense {
+      border: 1px solid #d3e1d5;
+      border-radius: 19px;
+      background: #fff;
+      overflow: hidden;
+    }
+    .defense-hud { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 16px; }
+    .defense-score { display: flex; gap: clamp(13px, 5vw, 54px); margin: 0; }
+    .defense-stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; }
+    .defense-stat dt { color: var(--muted); font-size: .875rem; font-weight: 700; }
+    .defense-stat dd { margin: 0; color: #284436; font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .defense-stat strong { color: #1d3d2d; font-size: 1.25rem; font-weight: 900; }
+    .pause-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 5px 10px;
+      border: 1px solid #cbdacf;
+      border-radius: 8px;
+      background: #f1f7f0;
+      color: var(--green-dark);
+      font-size: .875rem;
+      font-weight: 750;
+      white-space: nowrap;
+    }
+    .pause-button:not(:disabled):hover { background: #ddeee1; }
+    .pause-button:disabled { opacity: .48; }
+    .pause-button .icon { width: 14px; height: 14px; }
+    .arena {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) clamp(92px, 21%, 175px);
+      min-height: 228px;
+      isolation: isolate;
+      background: #243f38;
+      color: #fff;
+    }
+    .mouse-lanes { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); overflow: hidden; }
+    .mouse-lane {
+      position: relative;
+      background-color: #29483f;
+      background-image: radial-gradient(#eff9eb24 1px, transparent 1px);
+      background-size: 21px 21px;
+    }
+    .mouse-lane + .mouse-lane { border-top: 1px dashed #a0c7ae51; }
+    .mouse-lane:nth-child(2) { background-color: #2e4e43; }
+    .cheese-goal {
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 4px;
+      border-left: 2px dashed #f3cc7496;
+      background: repeating-linear-gradient(135deg, #405340 0 13px, #3a4e3d 13px 26px);
+      color: #ffe5a5;
+      font-size: .875rem;
+      font-weight: 800;
+    }
+    .goal-cheese { width: clamp(62px, 11vw, 124px); height: auto; filter: drop-shadow(0 5px 4px #1c2a2390); }
+    .cheese-goal[data-lives="1"] .goal-cheese { opacity: .65; }
+    .cheese-goal[data-lives="0"] .goal-cheese { opacity: .25; }
+    .mouse {
+      position: absolute;
+      top: 50%;
+      left: calc(32px + (100% - 32px) * var(--travel, 0));
+      width: clamp(53px, 9vw, 91px);
+      transform: translate(-50%, -50%);
+    }
+    .mouse > svg { position: relative; display: block; width: 100%; height: auto; }
+    .mouse-target {
+      position: absolute;
+      z-index: 1;
+      top: -.7rem;
+      left: 49%;
+      transform: translateX(-36%);
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: #d2f5cd;
+      color: #173f2a;
+      font-size: .6875rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+    .mouse.is-target { z-index: 1; }
+    .mouse.is-target > svg { filter: drop-shadow(0 0 4px #cff4c2a6); }
+    .mouse:not(.is-target) .mouse-target, .mouse-cross-eye, .mouse.is-defeated .mouse-eye { display: none; }
+    .mouse.is-defeated .mouse-cross-eye { display: initial; }
+    .mouse.is-defeated { animation: mouse-defeated .53s ease-out both; }
+    .mouse.is-escaped { animation: mouse-escaped .3s ease-out both; }
+    @keyframes mouse-defeated {
+      38% { transform: translate(-50%, -73%) rotate(68deg); opacity: 1; }
+      to { transform: translate(-50%, -28%) rotate(105deg) scale(.68); opacity: 0; }
+    }
+    @keyframes mouse-escaped { to { transform: translate(15%, -50%) scale(.8); opacity: 0; } }
+    .arena-overlay {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 12px;
+      background: #172d267d;
+    }
+    .arena-dialog {
+      display: grid;
+      justify-items: center;
+      gap: 8px;
+      width: min(100%, 380px);
+      padding: 15px 17px;
+      border: 1px solid #e8efd9;
+      border-radius: 14px;
+      background: #fafff6;
+      color: #254334;
+      box-shadow: 0 6px 17px #12251fc7;
+      text-align: center;
+    }
+    .arena-dialog h2 { font-size: clamp(1.2rem, 3.5vw, 1.6rem); font-weight: 900; letter-spacing: -.04em; }
+    .arena-dialog p { color: #485c50; font-size: .925rem; line-height: 1.45; }
+    .arena-dialog .primary { min-height: 38px; margin-top: 3px; }
+    .arena-message {
+      position: absolute;
+      z-index: 1;
+      left: 45%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: #f5faef;
+      color: #304a39;
+      text-align: center;
+      font-size: .875rem;
+      font-weight: 750;
+    }
+    .arena-message:empty { display: none; }
+    body[data-level="advanced"] .practice { grid-template-columns: minmax(0, 1fr); grid-template-areas: "exercise" "keyboard"; }
+    body[data-level="advanced"] .exercise { padding-block: 12px; }
+
+    .practice {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 234px;
+      grid-template-areas: "exercise stats" "keyboard keyboard";
+      margin-top: 15px;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      background: var(--paper);
+      box-shadow: 0 4px 10px #28473609;
+    }
+    .exercise { grid-area: exercise; min-width: 0; padding: 17px 22px 19px; }
+    .exercise-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 31px; }
+    body[data-level="intro"] .exercise-heading { flex-wrap: wrap; }
+    .section-title { display: flex; align-items: center; gap: 8px; font-size: .9375rem; font-weight: 850; letter-spacing: -.015em; }
+    .section-title .icon { color: var(--green); }
+    .languages { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid #e1e9df; border-radius: 9px; background: #f3f6f2; }
+    .language { padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); font-size: .875rem; font-weight: 750; white-space: nowrap; }
+    .language:hover { color: var(--green-dark); background: #e5eee3; }
+    .language[aria-pressed="true"] { background: var(--green-dark); color: #fff; }
+    .target {
+      display: block;
+      min-height: 67px;
+      margin-top: 9px;
+      padding: 8px 17px;
+      border: 1px solid #e3ebe2;
+      border-radius: 12px;
+      background: #f3f7f1;
+      color: #243b2d;
+      font-size: clamp(1.9rem, 4.3vw, 2.65rem);
+      font-weight: 850;
+      letter-spacing: -.045em;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+    body[data-level="advanced"] .target { font-size: clamp(1.45rem, 3.3vw, 2.05rem); padding-block: 13px; }
+    body[data-level="intro"] .target { font-size: clamp(1.55rem, 4.3vw, 2.65rem); letter-spacing: normal; }
+    body[data-level="intro"] :is(.target, .type-input):lang(en) { font-family: Consolas, monospace; }
+    :is(.target, .bubble) .matched { color: #2a7650; }
+    :is(.target, .bubble) .mismatch { color: #a13d33; text-decoration: underline; text-underline-offset: .17em; }
+    .type-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 9px; margin-top: 10px; }
+    body[data-level="intro"] .type-row { grid-template-columns: minmax(0, 1fr); }
+    .type-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #b6c8bc;
+      border-radius: 9px;
+      background: #fff;
+      color: #1e322a;
+    }
+    .type-input::placeholder { color: #617368; opacity: 1; }
+    .type-input[aria-invalid="true"] { border-color: #ad5148; }
+    .type-input:disabled { background: #f2f6f1; }
+    .primary {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 90px;
+      min-height: 44px;
+      padding: 9px 16px;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      background: var(--green);
+      color: #fff;
+      font-size: .9375rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .primary:not(:disabled):hover { background: var(--green-dark); }
+    .primary:disabled { opacity: .65; }
+    .helper { min-height: 23px; margin-top: 10px; color: var(--muted); font-size: .875rem; line-height: 1.55; }
+    .helper kbd { padding: 2px 5px; border: 1px solid #dbe4db; border-radius: 4px; background: #f3f6f2; color: #3b5344; font: inherit; font-weight: 700; }
+    .notice:empty { display: none; }
+    .notice[data-kind="error"] { color: #9b382f; }
+    .notice[data-kind="success"] { color: #226343; }
+
+    .stats { grid-area: stats; padding: 21px 22px 17px; border-left: 1px solid #e8eee7; border-radius: 0 18px 0 0; background: #fcfdfa; }
+    .stats dl { display: grid; margin: 13px 0 0; gap: 7px; }
+    .stats dt { color: var(--muted); font-size: .875rem; font-weight: 650; }
+    .stats dd { margin: 0; }
+    .progress-count { display: flex; align-items: baseline; gap: 6px; color: #4e6356; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+    .progress-count strong { color: #213e2d; font-size: 1.75rem; line-height: 1; }
+    .progress { display: block; width: 100%; height: 9px; margin-top: 12px; border: 0; border-radius: 20px; overflow: hidden; background: #e6eee4; accent-color: #42805c; }
+    .progress::-webkit-progress-bar { background: #e6eee4; border-radius: 20px; }
+    .progress::-webkit-progress-value { background: #42805c; border-radius: 20px; transition: width .2s ease; }
+    .progress[value="0"]::-webkit-progress-value { transition: none; }
+    .progress::-moz-progress-bar { background: #42805c; border-radius: 20px; }
+    .accuracy-row { margin-top: 8px; padding-top: 13px; border-top: 1px solid #e5ece4; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .accuracy { color: #244632; font-size: .9375rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .pool-total { margin-top: 12px; color: var(--muted); font-size: .875rem; }
+
+    .keyboard-guide { grid-area: keyboard; padding: 14px 22px 16px; border-top: 1px solid #e4ece3; border-radius: 0 0 18px 18px; background: #f0f5ef; }
+    .keyboard-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px 12px; flex-wrap: wrap; max-width: 760px; margin: 0 auto 10px; }
+    .keyboard-next { display: inline-flex; align-items: center; gap: 7px; color: #43574b; font-size: .875rem; }
+    .keyboard-next kbd { padding: 3px 7px; border-radius: 6px; background: #cfe8d1; color: #204b35; font: inherit; font-weight: 800; }
+    .keyboard-next[data-kind="error"] kbd { background: #f9e7d2; color: #783c1e; }
+    .keyboard-message { flex-basis: 100%; color: #783c1e; font-size: .875rem; }
+    .keyboard-message:empty { display: none; }
+    .keyboard { display: grid; gap: 4px; max-width: 760px; margin-inline: auto; }
+    .key-row { display: flex; gap: 4px; }
+    .key-row:last-child { justify-content: center; }
+    .key {
+      display: flex;
+      flex: var(--units, 1) 1 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 0;
+      height: 32px;
+      border: 1px solid #ccd9ce;
+      border-radius: 6px;
+      background: #fff;
+      box-shadow: 0 2px 0 #dbe5db;
+      color: #344a3e;
+      font-size: .875rem;
+      font-weight: 750;
+      line-height: 1;
+    }
+    .key-main { white-space: nowrap; }
+    .key-secondary { color: #52665a; font-size: .625rem; line-height: 1.1; }
+    .keyboard[data-language="en"] .key-hangul { display: none; }
+    .key[data-key="Space"] { flex-grow: 0; flex-basis: 44%; }
+    .key.is-next { border-color: #205437; background: #285b43; color: #fff; box-shadow: 0 2px 0 #17482e; }
+    .key.is-next .key-secondary { color: #e1f4e1; }
+    .key.is-next[data-key="Backspace"] { border-color: #ac683b; background: #f4d2ac; color: #6a321c; box-shadow: 0 2px 0 #dfb58a; }
+
+    .completion { min-height: 219px; display: grid; justify-items: start; align-content: center; gap: 11px; }
+    .completion h2 { font-size: 1.8rem; letter-spacing: -.05em; }
+    .completion p { color: var(--muted); line-height: 1.55; }
+    .completion .primary { margin-top: 3px; }
+
+    @media (min-width: 1000px) {
+      body[data-level="advanced"] .practice {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+        grid-template-areas: "exercise keyboard";
+      }
+      body[data-level="advanced"] .target { font-size: 1.8125rem; }
+      body[data-level="advanced"] .keyboard-guide {
+        padding-inline: 14px;
+        border-top: 0;
+        border-left: 1px solid #e4ece3;
+        border-radius: 0 18px 18px 0;
+      }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 36px); }
+      main { padding-block: 29px 32px; }
+      .page-heading { margin-bottom: 17px; }
+      .scene { min-height: 161px; }
+      .scene-plant { width: 95px; }
+      .mascot { align-self: center; }
+      .practice { grid-template-columns: minmax(0, 1fr) 178px; }
+      .exercise, .stats { padding: 18px; }
+    }
+    @media (max-width: 510px) {
+      .wrap { width: calc(100% - 28px); }
+      .header-inner { min-height: 60px; }
+      .levels { width: 100%; }
+      .level { flex: 1; padding-inline: 5px; gap: 5px; }
+      .characters { gap: 6px; margin-bottom: 12px; }
+      .character { justify-content: center; min-height: 50px; gap: 6px; padding: 5px 7px; font-size: .875rem; }
+      .character-icon { width: 35px; height: 35px; }
+      .scene { grid-template-columns: 43% 1fr; min-height: 151px; border-radius: 17px; }
+      body[data-level="intermediate"] .scene { grid-template-columns: 37% minmax(0, 1fr); }
+      .mascot { width: 120%; max-width: none; }
+      .scene-copy { padding: 15px 11px 17px 3px; }
+      .bubble { padding: 11px 12px; border-radius: 12px; }
+      .speaker { margin-bottom: 6px; }
+      .scene-plant { width: 61px; }
+      .practice { grid-template-columns: minmax(0, 1fr); grid-template-areas: "exercise" "keyboard" "stats"; margin-top: 12px; border-radius: 15px; }
+      .exercise, .stats { padding: 15px; }
+      .stats { border-top: 1px solid #e8eee7; border-left: 0; border-radius: 0 0 14px 14px; }
+      .stats dl { grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: 16px; margin-top: 12px; }
+      .accuracy-row { margin-top: 0; padding-top: 0; padding-left: 15px; border-top: 0; border-left: 1px solid #e5ece4; }
+      .target { min-height: 67px; padding: 12px 14px; }
+      .primary { min-width: 0; padding-inline: 11px; }
+      .type-input { padding-inline: 9px; }
+      .keyboard-guide { padding: 11px 7px 12px; border-radius: 0; }
+      .keyboard-heading { margin: 0 6px 8px; }
+      .keyboard, .key-row { gap: 2px; }
+      .key { height: 29px; border-radius: 4px; font-size: .6875rem; }
+      .key-secondary { font-size: .5625rem; }
+      .key[data-key="CapsLock"] .key-main { font-size: .5625rem; }
+      .defense-hud { gap: 8px; padding: 8px 9px; }
+      .defense-score { gap: 7px 14px; }
+      .defense-stat { display: grid; gap: 1px; }
+      .defense-stat strong { font-size: 1rem; }
+      .pause-button { padding-inline: 6px; }
+      .pause-button .icon { display: none; }
+      .arena { min-height: 172px; }
+      .arena-overlay { padding-inline: 10px; }
+      .arena-dialog { padding: 12px; }
+      body[data-level="advanced"] .keyboard-guide { border-radius: 0 0 14px 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .progress::-webkit-progress-value { transition: none; }
+      .mouse.is-defeated, .mouse.is-escaped { animation-duration: .05s; }
+    }
+  </style>
+</head>
+<body data-level="intro">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <symbol id="keyboard-icon" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2.5" y="5.5" width="19" height="13" rx="2.5"/><path d="M6.5 10h.01m3.65 0h.01m3.65 0h.01m3.65 0h.01M6.5 14h.01m3.65 0h3.7m3.65 0h.01"/>
+        </g>
+      </symbol>
+      <symbol id="leaf-icon" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19.8 4.3c.7 5.2-.6 11.4-6.7 12.5C8.7 17.6 5 15 5 11.3c0-4.9 5.7-7.4 14.8-7ZM4 20l9.6-9.6"/>
+        </g>
+      </symbol>
+      <symbol id="levels-icon" viewBox="0 0 24 24">
+        <path d="M4.5 19v-4m7.5 4v-8m7.5 8V5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="shield-icon" viewBox="0 0 24 24">
+        <path d="m12 3 7 3v5c0 4.4-2.9 7.7-7 10-4.1-2.3-7-5.6-7-10V6l7-3Zm-2.7 9 1.9 2 3.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="pause-icon" viewBox="0 0 24 24">
+        <path d="M9 5v14m6-14v14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="reset-icon" viewBox="0 0 24 24">
+        <path d="M4 11a8 8 0 1 1 2.3 6.7M4 5v6h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="park-backdrop" viewBox="0 0 360 232">
+        <circle cx="178" cy="116" r="87" fill="#fff" opacity=".53"/>
+        <ellipse cx="177" cy="217" rx="110" ry="8" fill="#233a31" opacity=".09"/>
+        <path d="M91 83v19m-9-9.5h18M269 73v17m-8.5-8.5h17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+        <circle cx="103" cy="142" r="3" fill="currentColor"/><circle cx="253" cy="121" r="2.5" fill="currentColor"/>
+      </symbol>
+      <symbol id="mouse-art" viewBox="0 0 99 57">
+        <ellipse cx="60" cy="49" rx="31" ry="4" fill="#162b25" opacity=".6"/>
+        <g stroke="#273c35" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M37 36C26 29 20 45 9 40c-5-2-5-8 0-13" fill="none" stroke="#eba8a1" stroke-width="3.3"/>
+          <path d="M47 43c-7 1-11 5-7 7 4 1 13-1 16-5m13-2c-4 3-5 6 0 7 4 0 10-3 12-6" fill="#efa8a0" stroke-width="1.7"/>
+          <path d="M85 26c-4-7-12-11-22-11-16 0-30 10-31 20-1 9 11 12 25 12 13 0 20-4 28-7 7-3 12-7 8-10-2-2-5-3-8-4Z" fill="#c2ceca" stroke-width="2.1"/>
+          <path d="M39 39c8 6 28 5 40-2-5 6-12 10-23 10-8 0-15-2-17-8Z" fill="#a2b2ae" stroke="none"/>
+          <path d="M73 24c-8-1-14-10-10-16 4-7 16-6 19 2 2 5-2 11-5 14Z" fill="#d6ded9" stroke-width="1.9"/>
+          <path d="M72 20c-4-1-7-7-5-10 3-3 8-3 9 1 1 3-1 7-4 9Z" fill="#e7a6a1" stroke="none"/>
+          <ellipse cx="92" cy="32" rx="3.5" ry="2.7" fill="#dd8d88" stroke-width="1.3"/>
+          <path d="m87 37 9 1m-10 1 8 3" fill="none" stroke="#51645d" stroke-width="1.1"/>
+        </g>
+      </symbol>
+      <symbol id="cheese-art" viewBox="0 0 125 97">
+        <ellipse cx="63" cy="83" rx="54" ry="8" fill="#253a2b" opacity=".6"/>
+        <g stroke="#61401f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 51 83 18c12 1 24 8 30 17l-3 30-72 18-27-12Z" fill="#f7b84b"/>
+          <path d="m38 63 75-28-3 30-72 18Z" fill="#f0a53b"/>
+          <path d="M11 51 83 18c12 1 24 8 30 17L38 63Z" fill="#ffe184"/>
+          <path d="m13 52 25 11v20" fill="none"/>
+          <ellipse cx="71" cy="38" rx="10" ry="4.7" transform="rotate(-14 71 38)" fill="#f4bb56" stroke="none"/>
+          <ellipse cx="44" cy="48" rx="6" ry="3.1" transform="rotate(-14 44 48)" fill="#f4bb56" stroke="none"/>
+          <ellipse cx="68" cy="68" rx="5.5" ry="4.2" transform="rotate(-19 68 68)" fill="#d78630" stroke="none"/>
+          <ellipse cx="92" cy="56" rx="7" ry="5.2" transform="rotate(-19 92 56)" fill="#d78630" stroke="none"/>
+          <path d="m49 62 8-3m41-15 7-3M19 57l8 4" fill="none" stroke="#ffdc78" stroke-width="2"/>
+        </g>
+      </symbol>
+      <symbol id="parrot-art" viewBox="0 0 360 232">
+        <use href="#park-backdrop" color="#72a482"/>
+        <g stroke="#254637" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M132 156c-12 9-32 31-32 41 6 4 17 0 26-8-3 5-3 9-1 11 8 0 20-10 26-20l12-21Z" fill="#3c8b77"/>
+          <path d="M143 110c1-30 25-53 53-52 29 1 47 19 48 44 1 36-19 65-54 72-36 7-66-9-65-30 1-11 7-22 18-34Z" fill="#71b888"/>
+          <path d="M142 115c18-14 39-13 49 1 10 14-7 35-28 43-21 8-37 2-38-7-2-11 6-27 17-37Z" fill="#4b9b74"/>
+          <path d="M137 147c12-1 27-8 36-17m-34 23c11 0 25-4 35-10" fill="none" stroke="#2e6d52" stroke-width="2"/>
+          <path d="M149 92c4-19 17-28 30-31-3-7-10-10-14-12 13-7 26-2 33 6 2-5 8-9 15-10-2 4-4 9-2 13 20 4 33 20 33 38 0 16-13 26-31 29-25 4-33-15-47-17-11-2-14-7-17-16Z" fill="#efcd63"/>
+          <path d="M225 91c14-4 25 4 27 13 1 4 0 9-2 12-4-5-9-8-18-7-5 1-9-3-9-8 0-3 0-7 2-10Z" fill="#e4825a"/>
+          <path d="M230 109c5 7 13 8 17 3" fill="none"/>
+          <path d="M177 170l-4 13m25-11-3 12" fill="none" stroke="#805d36" stroke-width="3.4"/>
+          <path d="M103 188c37-4 101-5 149-1 5 0 8 3 7 7-1 4-5 6-10 5-42-4-105-4-145 0-6 1-10-2-10-5 0-4 4-6 9-6Z" fill="#ab7e56"/>
+          <path d="M210 188c14 0 28 0 41 2m-146 4 18-1" fill="none" stroke="#805a40" stroke-width="1.8"/>
+          <path d="M167 188c-1-7 6-11 10-7 3 0 4 4 3 7m8 0c0-7 5-10 9-6 3 0 4 3 3 6" fill="#e9af6b" stroke="#62482f" stroke-width="2.2"/>
+        </g>
+        <path d="M179 71c6-5 12-7 17-7" fill="none" stroke="#f9e29b" stroke-width="3.7" stroke-linecap="round"/>
+        <ellipse cx="207" cy="86" rx="9" ry="10" fill="#fff7d9"/>
+        <ellipse cx="210" cy="86" rx="5.1" ry="6.2" fill="#24362b"/>
+        <circle cx="211.5" cy="84" r="1.5" fill="#fff"/>
+        <ellipse cx="202" cy="107" rx="9" ry="5.5" fill="#e88961"/>
+      </symbol>
+      <symbol id="collie-art" viewBox="0 0 360 232">
+        <use href="#park-backdrop" color="#b19053"/>
+        <g stroke="#283631" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M126 189c-25-10-44-3-41 5 1 4 10 10 26 12 12 2 23-1 31-5" fill="#3b4644"/>
+          <path d="M102 184c-11-1-18 4-17 10 1 4 10 10 26 12-4-5-2-10-9-11 2-3 1-7 0-11Z" fill="#f7f5ec"/>
+          <path d="M143 138c-14 10-25 28-25 51 0 17 19 23 35 20l51-1c21 2 35-8 32-23-2-11-8-28-21-45Z" fill="#3d4946"/>
+          <path d="M153 144c1 20 7 29 14 36-4 5-7 11-6 16-6 1-10 5-9 10 1 5 10 6 20 5l13-1 12 1c10 1 17-2 17-7 0-4-4-8-9-8 2-13-2-24-8-36l7-17Z" fill="#faf7ed"/>
+          <path d="M185 186v20m-20-2v4m36-4v4" fill="none" stroke="#8d9689" stroke-width="2"/>
+          <path d="M145 89c-18-4-25-28-20-47 4-13 28 7 37 24m47 3c9-17 30-36 36-27 9 15 1 40-16 48" fill="#37423f"/>
+          <path d="M136 54c7 4 12 12 14 20-8-5-12-13-14-20Zm99 0c-7 6-11 12-12 19 8-4 12-13 12-19Z" fill="#c38d86" stroke="none"/>
+          <path d="M143 88c9-18 25-27 43-27 21 0 35 10 45 27 7 12 13 28 3 39-11 12-32 21-49 21-20 0-42-8-51-22-7-10 2-28 9-38Z" fill="#3b4744"/>
+          <path d="M185 61c7 5 9 15 9 29 0 11 9 13 17 16 13 5 20 13 17 25-10 10-25 17-43 17-17 0-34-5-44-15-2-10 5-20 18-25 14-5 19-11 19-20 0-11 3-20 7-27Z" fill="#faf7ed" stroke="none"/>
+          <path d="M177 115c2-4 16-4 18 0 1 3-3 8-9 8-5 0-10-5-9-8Z" fill="#293531"/>
+          <path d="M186 123v3c-2 5-8 7-12 3m12-3c2 5 9 6 12 2" fill="none" stroke-width="2"/>
+          <path d="M167 146c12 4 25 4 37 0l-1 7c-11 4-24 4-34 0Z" fill="#e49b55" stroke-width="2"/>
+          <circle cx="186" cy="157" r="6" fill="#efcd63" stroke-width="2"/>
+        </g>
+        <ellipse cx="160" cy="98" rx="5.9" ry="7.2" fill="#fff7e7"/>
+        <ellipse cx="213" cy="98" rx="5.9" ry="7.2" fill="#fff7e7"/>
+        <ellipse cx="162" cy="98" rx="3.3" ry="4.5" fill="#22302a"/>
+        <ellipse cx="214.5" cy="98" rx="3.3" ry="4.5" fill="#22302a"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand"><span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#keyboard-icon"/></svg></span>타닥연습장</div>
+      <button class="reset" id="reset" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#reset-icon"/></svg>다시 시작
+      </button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-heading">
+      <div>
+        <h1 id="page-title">타자연습</h1>
+        <p class="description" id="description">한글 자모, 영문, 특수문자를 한 글자씩 입력해 보세요.</p>
+      </div>
+      <div class="levels" role="group" aria-label="연습 단계">
+        <button class="level" type="button" data-level="intro" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#keyboard-icon"/></svg>입문
+        </button>
+        <button class="level" type="button" data-level="beginner" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#leaf-icon"/></svg>초급
+        </button>
+        <button class="level" type="button" data-level="intermediate" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#levels-icon"/></svg>중급
+        </button>
+        <button class="level" type="button" data-level="advanced" aria-pressed="false">
+          <svg class="icon" aria-hidden="true"><use href="#shield-icon"/></svg>고급
+        </button>
+      </div>
+    </div>
+
+    <div class="characters" id="characters" role="group" aria-label="중급 캐릭터" hidden>
+      <button class="character" type="button" data-character="collie" aria-pressed="true">
+        <svg class="character-icon" viewBox="114 29 132 132" aria-hidden="true"><use href="#collie-art" width="360" height="232"/></svg>보더콜리
+      </button>
+      <button class="character" type="button" data-character="parrot" aria-pressed="false">
+        <svg class="character-icon" viewBox="132 30 132 132" aria-hidden="true"><use href="#parrot-art" width="360" height="232"/></svg>앵무새
+      </button>
+    </div>
+
+    <figure class="scene" id="scene" data-character="parrot">
+      <svg class="mascot" viewBox="0 0 360 232" aria-hidden="true"><use id="mascot" href="#parrot-art"/></svg>
+      <figcaption class="scene-copy">
+        <span class="speaker" id="speaker">앵무새</span>
+        <p class="bubble" id="bubble">날 따라 해봐라 인간</p>
+      </figcaption>
+      <svg class="scene-plant" viewBox="0 0 160 151" aria-hidden="true">
+        <path d="M123 150c-11-32-15-65-14-103m20 103c7-25 20-38 31-44m-40 43c-15-17-29-24-49-30" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M109 89c-20-4-38-22-39-47 25 8 40 23 39 47Zm0-31c-6-25 6-44 24-52 3 22-4 41-24 52Zm6 62c-18-3-34-13-36-36 19 4 34 15 36 36Zm1-16c1-24 14-41 37-47-4 23-17 39-37 47Zm26 25c0-16 8-28 18-33v22c-6 6-12 10-18 11Zm-52 0c-12 4-27 0-36-14 17-4 31 1 36 14Z" fill="currentColor"/>
+      </svg>
+    </figure>
+
+    <section class="defense" id="defense" aria-label="치즈 디펜스 게임" hidden>
+      <div class="defense-hud">
+        <dl class="defense-score">
+          <div class="defense-stat"><dt>웨이브</dt><dd><strong id="defense-wave">1</strong> / 3</dd></div>
+          <div class="defense-stat"><dt>남은 치즈</dt><dd><strong id="defense-cheese">3</strong> / 3</dd></div>
+          <div class="defense-stat"><dt>막은 쥐</dt><dd><strong id="defense-blocked">0</strong></dd></div>
+        </dl>
+        <button class="pause-button" id="defense-pause" type="button" aria-keyshortcuts="Escape" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#pause-icon"/></svg>일시 정지
+        </button>
+      </div>
+      <div class="arena">
+        <div class="mouse-lanes" aria-hidden="true">
+          <div class="mouse-lane"></div>
+          <div class="mouse-lane"></div>
+          <div class="mouse-lane"></div>
+        </div>
+        <div class="cheese-goal" id="cheese-goal" aria-hidden="true">
+          <svg class="goal-cheese" viewBox="0 0 125 97"><use href="#cheese-art"/></svg>
+          치즈
+        </div>
+        <p class="arena-message" id="arena-message" role="status"></p>
+        <div class="arena-overlay" id="arena-overlay">
+          <div class="arena-dialog">
+            <h2 id="defense-title" tabindex="-1">쥐가 오고 있어요!</h2>
+            <p id="defense-summary">쥐가 치즈에 닿기 전에 문장을 치고 Enter를 누르세요.</p>
+            <button class="primary" id="defense-action" type="button">게임 시작</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <template id="mouse-template">
+      <div class="mouse">
+        <span class="mouse-target">입력 대상</span>
+        <svg viewBox="0 0 99 57">
+          <use href="#mouse-art"/>
+          <circle class="mouse-eye" cx="83" cy="29" r="2" fill="#24372f"/>
+          <path class="mouse-cross-eye" d="m81 27 4 4m0-4-4 4" fill="none" stroke="#24372f" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </template>
+
+    <div class="practice" id="practice">
+      <section class="exercise">
+        <div class="exercise-heading" id="exercise-heading">
+          <h2 class="section-title"><svg class="icon" aria-hidden="true"><use href="#keyboard-icon"/></svg><span id="exercise-label">따라 칠 글자</span></h2>
+          <div class="languages" id="intro-types" role="group" aria-label="입문 연습 종류">
+            <button class="language" type="button" data-intro-type="jamo" aria-pressed="true">한글 자모</button>
+            <button class="language" type="button" data-intro-type="alphabet" aria-pressed="false">영문</button>
+            <button class="language" type="button" data-intro-type="symbols" aria-pressed="false">특수문자</button>
+          </div>
+          <div class="languages" id="languages" role="group" aria-label="연습 언어" hidden>
+            <button class="language" type="button" data-language="ko" aria-pressed="true">한국어</button>
+            <button class="language" type="button" data-language="en" aria-pressed="false">영어</button>
+          </div>
+        </div>
+        <div id="round">
+          <p class="target" id="target" aria-hidden="true"></p>
+          <p class="sr-only" id="prompt" aria-live="polite"></p>
+          <form id="typing-form">
+            <div class="type-row">
+              <label class="sr-only" for="typing-input">따라 치기</label>
+              <input class="type-input" id="typing-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-describedby="prompt guidance notice" placeholder="여기에 입력하세요">
+              <button class="primary" id="typing-submit" type="submit">확인</button>
+            </div>
+            <div class="helper">
+              <p id="guidance">
+                <span id="intro-guidance">맞는 글자를 입력하면 바로 다음 글자로 넘어가요.</span>
+                <span id="submit-guidance" hidden>입력한 뒤 <kbd>Enter</kbd>를 눌러 확인하세요.</span>
+              </p>
+              <p class="notice" id="notice" role="status"></p>
+            </div>
+          </form>
+        </div>
+        <div class="completion" id="completion" hidden>
+          <h2 id="completion-title" tabindex="-1">연습 완료!</h2>
+          <p id="completion-summary"></p>
+          <button class="primary" id="repeat" type="button">한 번 더 연습하기</button>
+        </div>
+      </section>
+
+      <section class="keyboard-guide" id="keyboard-guide" aria-labelledby="keyboard-title">
+        <div class="keyboard-heading">
+          <h2 class="section-title" id="keyboard-title">두벌식 키보드</h2>
+          <p class="keyboard-next" id="keyboard-next">다음 키 <kbd id="keyboard-hint"></kbd></p>
+          <p class="keyboard-message" id="keyboard-message"></p>
+        </div>
+        <div class="keyboard" id="keyboard" data-language="ko" aria-hidden="true"></div>
+      </section>
+
+      <aside class="stats" id="practice-stats" aria-labelledby="stats-title">
+        <h2 class="section-title" id="stats-title"><svg class="icon" aria-hidden="true"><use href="#levels-icon"/></svg>연습 기록</h2>
+        <dl>
+          <div>
+            <dt id="progress-label">진행률</dt>
+            <dd>
+              <span class="progress-count"><strong id="completed-count">0</strong><span aria-hidden="true">/</span><span class="sr-only">전체</span><span id="total-count">100</span></span>
+              <progress class="progress" id="progress" max="100" value="0" aria-labelledby="progress-label"></progress>
+            </dd>
+          </div>
+          <div class="accuracy-row">
+            <dt>정답률</dt>
+            <dd class="accuracy" id="accuracy">—</dd>
+          </div>
+        </dl>
+        <p class="pool-total" id="pool-total"></p>
+      </aside>
+    </div>
+  </main>
+
+  <script>
+    const wordLists = {
+      ko: `
+        바나나 사과 포도 딸기 수박 복숭아 자두 배 귤 참외
+        감자 당근 양파 오이 호박 고구마 무 배추 양배추 옥수수
+        김밥 비빔밥 잡채 라면 만두 칼국수 볶음밥 된장국 김치찌개 떡볶이
+        두부 달걀 멸치 참깨 소금 설탕 밀가루 버터 치즈 꿀
+        과자 사탕 젤리 초콜릿 쿠키 케이크 붕어빵 호떡 약과 식빵
+        물 우유 주스 녹차 보리차 커피 코코아 레모네이드 식혜 두유
+        잔디 이끼 풀잎 민들레 장미 진달래 해바라기 수국 들꽃 무궁화
+        소나무 대나무 단풍나무 참나무 은행나무 자작나무 버드나무 동백나무 솔방울 도토리
+        앵무새 참새 까치 제비 까마귀 비둘기 독수리 올빼미 펭귄 타조
+        호랑이 사자 표범 치타 코끼리 기린 판다 여우 늑대 북극곰
+        강아지 고양이 토끼 햄스터 오리 거위 염소 양 소 돼지
+        고래 돌고래 물개 상어 문어 오징어 조개 새우 해파리 불가사리
+        나비 벌 나방 개미 잠자리 반딧불이 무당벌레 메뚜기 귀뚜라미 장수풍뎅이
+        햇살 햇빛 바람 소나기 장마 무지개 안개 서리 눈보라 번개
+        산 강 바다 호수 연못 시냇물 폭포 들판 모래사장 골짜기
+        하늘 구름 별 달 태양 지구 혜성 은하수 달빛 초승달
+        현관 거실 부엌 침실 마당 창문 커튼 베개 이불 책상
+        냄비 프라이팬 주전자 도마 접시 숟가락 젓가락 포크 국자 종이컵
+        모자 양말 셔츠 바지 치마 외투 목도리 장갑 운동화 잠옷
+        연필 지우개 공책 색연필 크레파스 가위 풀 자 필통 종이
+        학교 교실 운동장 도서관 급식실 칠판 숙제 시간표 교과서 사물함
+        시장 공원 박물관 미술관 극장 우체국 빵집 꽃집 정류장 신호등
+        버스 지하철 기차 전철 자전거 비행기 자동차 택시 열차 썰매
+        키보드 마우스 화면 스마트폰 컴퓨터 이어폰 충전기 비밀번호 사진 검색
+        피아노 바이올린 기타 첼로 트럼펫 하모니카 반주 합창 멜로디 박자
+        주사위 퍼즐 숨바꼭질 딱지치기 보물찾기 종이비행기 비눗방울 블록 윷놀이 연날리기
+        축구 농구 야구 배구 수영 줄넘기 달리기 테니스 탁구 양궁
+        눈 코 입 귀 머리 목 어깨 팔 손가락 발목
+        기쁨 설렘 슬픔 웃음 감동 행복 걱정 호기심 용기 마음
+        아침 점심 저녁 새벽 오늘 내일 어제 주말 봄 가을
+        엄마 아빠 할머니 할아버지 형 언니 동생 친구 이웃 가족
+        선생님 의사 간호사 소방관 경찰관 요리사 정원사 작가 화가 연구원
+        빨강 주황 노랑 초록 파랑 보라 분홍 하양 검정 회색
+        동그라미 세모 네모 직사각형 타원 반달 직선 곡선 모서리 점
+        크다 작다 가볍다 무겁다 따뜻하다 시원하다 밝다 어둡다 조용하다 빠르다
+        걷다 뛰다 웃다 읽다 쓰다 듣다 말하다 보다 그리다 접다
+        열다 닫다 잡다 던지다 널다 깎다 끓이다 옮기다 찾다 돌다
+        여행 지도 여권 공항 터미널 표지판 등대 항구 캠핑장 나침반
+        솔숲 꽃밭 숲길 산책길 구름다리 돌담길 조약돌 나뭇잎 물방울 눈송이
+        산책 그림책 뜨개질 낚시 독서 글쓰기 바느질 정리 음악 영화
+      `.trim().split(/\s+/),
+      en: `
+        apple banana grape peach pear plum lemon lime melon cherry
+        carrot potato onion pepper pumpkin tomato cabbage celery radish spinach
+        bread rice pasta noodles soup salad pizza sandwich pancake omelet
+        flour sugar salt honey butter cheese yogurt egg sauce oil
+        cookie cake candy muffin brownie pudding chocolate cracker waffle popcorn
+        water milk juice tea coffee cocoa lemonade smoothie soda espresso
+        grass moss leaf rose daisy tulip lily orchid fern sunflower
+        oak pine maple birch willow bamboo cedar spruce palm acorn
+        parrot sparrow robin eagle owl swan duck goose penguin flamingo
+        tiger lion leopard cheetah elephant giraffe panda fox wolf bear
+        dog cat rabbit hamster sheep goat cow horse donkey pig
+        whale dolphin shark octopus squid shrimp seal lobster jellyfish turtle
+        butterfly bee moth ant beetle dragonfly firefly cricket ladybug mosquito
+        sunshine rain snow wind storm thunder lightning rainbow fog cloud
+        mountain hill valley forest river lake ocean beach island waterfall
+        sky sun moon star planet comet galaxy orbit eclipse horizon
+        house room roof wall door window curtain pillow blanket carpet
+        kitchen pan pot kettle plate bowl cup spoon fork knife
+        hat shirt pants skirt coat jacket scarf socks gloves boots
+        pencil pen eraser notebook marker ruler scissors glue paper folder
+        school classroom lesson homework teacher student library desk chair chalk
+        city park market bank museum theater bakery hospital station bridge
+        bus train tram bicycle scooter truck car taxi airplane ferry
+        keyboard mouse screen phone computer camera charger speaker laptop tablet
+        piano guitar violin cello trumpet flute drum melody chorus rhythm
+        dice puzzle marble chess block kite balloon cards domino toy
+        soccer baseball volleyball swim run tennis sprint karate archery rugby
+        eye ear nose mouth face head neck shoulder arm finger
+        joy hope smile laugh surprise courage trust calm fear pride
+        morning noon evening night today tomorrow yesterday weekend spring summer
+        mother father sister brother cousin uncle aunt friend neighbor family
+        doctor nurse artist writer farmer pilot baker cook tailor mechanic
+        red orange yellow green blue purple pink white black gray
+        circle triangle square rectangle oval curve line corner dot spiral
+        big small light heavy warm cool bright dark quiet quick
+        walk jump read write draw paint sing dance watch listen
+        open close push pull catch throw cut fold build carry
+        travel map ticket airport hotel camp trail passport compass luggage
+        meadow stream pebble snowflake seashell footprint branch seed feather shade
+        book garden knitting fishing hiking sewing picnic music movie hobby
+      `.trim().split(/\s+/)
+    };
+
+    function readSentences(text) {
+      return text.split("\n").map(line => line.trim()).filter(Boolean);
+    }
+
+    const commonSentences = readSentences(`
+        아침 안개가 걷히자 강 건너 마을이 보였다.
+        오후에는 바람이 세진다니까 겉옷을 챙기자.
+        우산 끝에서 빗물이 한 방울씩 떨어졌다.
+        햇빛이 드는 쪽에 빨래를 널었다.
+        비가 그치면 무지개를 볼 수 있을까?
+        새벽에 내린 눈이 골목을 하얗게 덮었다.
+        먹구름이 밀려와 한낮인데도 어두웠다.
+        내일은 기온이 떨어진대, 목도리를 챙겨.
+        밤새 비가 내려서 작은 연못이 가득 찼다.
+        교실 문을 여니 시원한 바람이 들어왔다.
+
+        감자는 껍질을 벗기고 한입 크기로 썰었다.
+        다진 마늘을 넣었더니 국물 맛이 달라졌다.
+        프라이팬이 달궈지면 달걀을 깨뜨려 넣어.
+        냉장고에 남은 사과로 잼을 만들어 볼까?
+        국수가 익는 동안 오이를 채 썰었다.
+        밥이 다 되면 5분만 더 뜸을 들이자.
+        접시에 딸기를 담고 요구르트를 곁들였다.
+        고소한 참기름 냄새가 부엌에 퍼졌다.
+        반죽이 손에 붙어서 밀가루를 조금 뿌렸다.
+        전이 노릇해지면 뒤집어 주세요.
+
+        이번 정류장에서 내려 반대편 버스를 타자.
+        첫차를 놓쳐서 다음 열차를 기다리고 있다.
+        환승 통로 끝에 가까운 출구가 있어요.
+        배가 항구에 닿기 전에 방송이 나왔다.
+        자전거 바퀴에 바람을 넣고 출발했다.
+        앞자리 의자 밑에 내 장갑이 떨어져 있었다.
+        역 앞 정류장까지 걸어서 얼마나 걸려요?
+        돌아갈 때는 지하철 2호선을 타면 돼.
+        버스가 정류장에 서면 뒷문으로 내려.
+        기차가 터널을 지나자 창밖이 다시 밝아졌다.
+
+        모둠별로 발표 순서를 정하고 연습했다.
+        칠판에 적힌 날짜를 공책에 옮겨 썼다.
+        비 때문에 오늘 체육 수업은 실내에서 한다.
+        다 읽은 책을 내일까지 반납해야 해요.
+        분실물 상자에서 이름이 적힌 필통을 찾았다.
+        화이트보드에 쓴 글씨가 멀리서도 잘 보였다.
+        친구와 실험 결과를 비교해 보고 차이를 적었다.
+        색종이를 반으로 접어서 삼각형을 만들었다.
+        새 학기에는 어느 동아리에 들어갈 거야?
+        가장 인상 깊었던 장면을 한 문장으로 써 봐.
+
+        아끼는 머그잔은 싱크대 위 선반에 있어.
+        겨울 이불을 꺼내고 얇은 이불은 접어 두었다.
+        방문을 살짝 열어 놓으니 복도 불빛이 들어왔다.
+        세탁이 끝나면 빨래를 바로 꺼내 주세요.
+        서랍 안에서 오래전에 잃어버린 단추를 발견했다.
+        액자는 소파 위에 걸고 작은 화분은 옆에 뒀다.
+        문이 자꾸 닫혀서 아래에 문고정대를 끼웠다.
+        수건은 접어서 맨 위 칸에 넣어 줘.
+        책상 위에 있던 종이를 파일 하나에 모았다.
+        현관등을 켜고 택배 상자를 안으로 들여놓았다.
+
+        그 책은 창가에 있는 낮은 책장에 꽂혀 있다.
+        같은 작가가 쓴 다른 책도 빌려 보기로 했다.
+        책갈피를 놓고 와서 쪽수를 메모했다.
+        주인공이 마지막에 남긴 편지가 오래 기억에 남았다.
+        도서관에 도착하니 아직 문을 열기 전이었다.
+        낭독 모임에서 각자 좋아하는 구절을 읽었다.
+        새로 들어온 책은 입구 바로 옆에 있어요.
+        조용한 자리를 찾아 3층 열람실로 올라갔다.
+        끝까지 읽고 나서 제목의 뜻을 알게 됐다.
+        네가 추천한 소설, 다음 주에 빌려 볼게.
+
+        연못 옆 벤치에 앉아서 잠깐 쉬었다.
+        분수가 켜지자 아이들이 손뼉을 쳤다.
+        공원 입구에서 자전거를 빌릴 수 있어.
+        잔디밭 바깥쪽 길에는 작은 돌이 깔려 있다.
+        은행나무 아래로 노란 잎이 천천히 떨어졌다.
+        돗자리가 날아가지 않도록 모서리에 가방을 올렸다.
+        다리를 건너면 강을 따라 걷는 길이 나온다.
+        꽃밭을 지나 오른쪽으로 돌면 화장실이 있어요.
+        저녁마다 운동하는 사람들이 산책로를 한 바퀴 돈다.
+        새로 생긴 그네는 저쪽 놀이터에 있대.
+
+        시장 끝에 있는 가게에서 두부를 샀다.
+        새콤한 귤과 달콤한 귤을 한 상자씩 골랐다.
+        이 모자는 써 보고 살 수 있어요?
+        장바구니를 펼쳐서 무거운 병부터 담았다.
+        손님이 많아서 주문한 빵이 금세 동이 났다.
+        오후 4시가 되면 떡을 새로 만든대.
+        계산대에서 받은 영수증을 주머니에 넣었다.
+        포장지 대신 천 가방에 담아 주세요.
+        마트에 가기 전에 필요한 물건을 적어 뒀다.
+        시장 골목에 들어서자 구운 밤 냄새가 났다.
+
+        회의가 끝나자 각자 맡은 일을 다시 확인했다.
+        달력에 마감일을 표시하고 준비할 목록을 적었다.
+        지난주 자료는 공유 폴더에 올려 두었습니다.
+        표가 한눈에 들어오도록 열의 너비를 조절했다.
+        점심 전에 초안을 다 읽을 수 있을까요?
+        발표할 때 쓸 그림을 두 장 골랐다.
+        회의실 문 앞에서 동료가 오기를 기다렸다.
+        메모가 뒤섞여서 날짜 순서대로 정리했다.
+        두 사람의 의견을 듣고 수정할 부분을 표시했다.
+        고친 문서에는 파일 이름 뒤에 날짜를 붙였다.
+
+        충전기를 꽂으니 화면에 배터리 표시가 나타났다.
+        무선 이어폰을 연결한 뒤에 소리를 줄였다.
+        오래된 사진을 정리하고 필요한 것만 남겼다.
+        커서가 멈춰서 마우스의 전원을 다시 켰다.
+        회의 중에 알림이 울리지 않도록 설정했다.
+        사진 밝기는 조금 올리고 색은 그대로 뒀다.
+        파일이 너무 커서 사진 3장을 따로 보냈다.
+        앱을 닫기 전에 입력한 내용을 저장하세요.
+        블루투스를 켰는데도 스피커가 목록에 없네.
+        네트워크 연결이 돌아올 때까지 기다려 보자.
+
+        뜨개질하다가 한 코를 빠뜨려서 윗줄을 풀었다.
+        퍼즐 조각을 색깔별로 나누니 찾기가 쉬웠다.
+        어제 찍은 사진 중에 가장 잘 나온 건 뭐야?
+        주말에 만든 도자기를 선반에 올려놓았다.
+        편지를 접어 봉투에 넣고 우표를 붙였다.
+        집 앞에서 주운 잎으로 책갈피를 만들었다.
+        붓에 물을 조금 덜 묻혀서 선을 그었다.
+        천의 가장자리에 얇은 실로 매듭을 지었다.
+        모은 엽서를 한 장씩 꺼내 펼쳐 보았다.
+        낚싯줄이 엉켜서 천천히 매듭을 풀었다.
+
+        박자가 빨라지는 곳부터 천천히 다시 연습했다.
+        피아노 위에 있던 악보를 펼쳤다.
+        관객의 박수가 끝나자 무대 조명이 켜졌다.
+        첫 소절을 듣자마자 무슨 곡인지 알아챘다.
+        오늘 공연에서 가장 좋았던 곡은 뭐였어?
+        드럼 소리가 너무 커서 기타가 잘 들리지 않았다.
+        새벽에 듣기 좋은 노래를 따로 모아 뒀다.
+        지휘자가 손을 들자 단원들이 숨을 골랐다.
+        오른손으로 멜로디를 치고 왼손으로 반주를 한다.
+        같은 노래라도 연주하는 사람에 따라 느낌이 달라.
+
+        공을 받기 전에 두 손을 앞으로 뻗었다.
+        경기 종료 1분 전에 우리 팀이 동점 골을 넣었다.
+        모두 모이면 운동장을 천천히 한 바퀴 돌자.
+        수영을 마치고 샤워실 앞에서 친구를 기다렸다.
+        줄을 너무 높이 뛰어넘으면 금방 지쳐.
+        경기장에 들어서자 응원 소리가 크게 들렸다.
+        공이 그물에 걸려서 판정이 잠시 미뤄졌다.
+        경기 전에는 발목과 손목부터 가볍게 풀었다.
+        이번 주에는 달리는 거리를 조금 늘려 볼까?
+        연습을 끝내고 물병에 물을 다시 채웠다.
+
+        표를 끊고 탑승구 번호부터 확인했다.
+        가방이 무거워서 숙소에 먼저 짐을 맡겼다.
+        창밖에 보이는 마을 이름을 지도에서 찾아봤다.
+        박물관은 월요일에 쉬니까 화요일에 가자.
+        저녁 7시까지 체크인할 수 있을까요?
+        기차가 연착돼서 저녁 약속 시간을 바꿨다.
+        여행 중에 쓸 작은 공책을 하나 샀다.
+        맑은 날에는 언덕 위에서 마을 전체가 보인대.
+        돌아오는 길에 역 앞 빵집에 들렀다.
+        바로 옆 골목으로 가면 전망대에 더 빨리 닿는다.
+
+        해가 지기 전에 평평한 자리를 찾아 텐트를 쳤다.
+        랜턴을 켜니 작은 벌레들이 불빛으로 모여들었다.
+        밤에는 서늘해서 얇은 담요를 한 장 더 꺼냈다.
+        텐트 지퍼가 열려 있으니 끝까지 닫아 줘.
+        지도에 표시된 식수대까지 걸어서 10분이 걸렸다.
+        빛이 번지는 모닥불 옆에서 이야기를 나눴다.
+        새벽에 눈을 뜨자 천막에 빗소리가 들렸다.
+        의자를 접고 주변에 떨어진 종이도 주웠다.
+        산 아래 캠핑장은 바람이 덜 불어서 조용했다.
+        떠나기 전에 텐트를 말려서 가방에 넣었다.
+
+        파도가 발끝까지 밀려왔다가 금세 물러갔다.
+        물이 빠지자 검은 바위 아래에서 꽃게가 나왔다.
+        등대 불빛이 일정한 간격으로 반짝였다.
+        해변을 걷다가 조개껍데기 하나를 주웠다.
+        낚싯배가 들어오니 갈매기가 항구로 몰려들었다.
+        새벽에는 파도 소리만 나서 바닷가가 조용했다.
+        돗자리에 앉아 젖은 양말을 햇볕에 말렸다.
+        유리창 너머로 은빛 물고기 떼가 지나갔다.
+        바닷바람 때문에 모자가 멀리 날아갈 뻔했다.
+        배에서 내린 뒤 방파제 끝까지 걸어갔다.
+
+        갈림길에서 계곡 쪽으로 난 표지판을 따라갔다.
+        오르막이 끝난 곳에서 잠시 걸음을 멈췄다.
+        젖은 나무 계단을 밟을 때 발이 미끄러웠다.
+        정상에 올라가니 저 멀리 구불구불한 강이 보였다.
+        등산길 중턱에 쉴 수 있는 나무 의자가 있다.
+        숲에 들어서자 바깥보다 공기가 시원했다.
+        작은 개울을 건너려고 징검다리에 발을 올렸다.
+        배낭에 남은 간식이 한 봉지뿐이야.
+        낙엽이 길을 덮어서 바닥이 보이지 않았다.
+        하산길에 올 때 봤던 소나무를 다시 지났다.
+
+        상추 잎이 너무 빽빽해서 모종 몇 개를 옮겼다.
+        일주일 전에 심은 씨앗에서 싹이 올라왔다.
+        해가 뜨기 전에 밭에 물을 주고 돌아왔다.
+        수확한 토마토 중에서 잘 익은 것을 골랐다.
+        화분 바닥으로 물이 빠질 때까지 조금 기다렸다.
+        애호박이 줄기를 따라 담장 가까이까지 자랐다.
+        밭을 둘러보니 밤새 달팽이가 잎을 먹었다.
+        바람에 꺾이지 않도록 어린 나무에 지지대를 세웠다.
+        올해는 작은 텃밭에 깻잎도 심어 볼까?
+        창턱의 바질에서 새 잎이 두 장 나왔다.
+
+        고양이는 햇볕이 닿는 창틀에 몸을 웅크렸다.
+        다람쥐가 떨어진 도토리를 물고 나무를 탔다.
+        개구리 울음소리가 논 건너편에서 들렸다.
+        연못에 떠 있던 오리가 날개를 크게 펼쳤다.
+        꽃 위에 앉은 벌이 잠시 날갯짓을 멈췄다.
+        지렁이가 비에 젖은 흙 위로 고개를 내밀었다.
+        햄스터가 볼에 해바라기씨를 잔뜩 넣었다.
+        말이 울타리 안을 천천히 한 바퀴 돌았다.
+        저녁 무렵 제비 여러 마리가 전깃줄에 앉았다.
+        길고양이 한 마리가 골목 모퉁이로 사라졌다.
+
+        전시장에서는 작은 목소리로 이야기했다.
+        연필로 밑그림을 그린 후에 물감으로 색을 입혔다.
+        어두운 배경 때문에 꽃잎 색이 더 밝아 보였다.
+        그림 앞 안내판에 제목과 제작 연도가 적혀 있다.
+        찰흙에 빗살 모양을 새기니 표면이 달라졌다.
+        사진 속 골목이 옛날 모습 그대로 남아 있었다.
+        같은 색을 여러 겹 칠해서 그림자가 짙어졌다.
+        전시를 보고 나니 오래 써 온 붓을 다시 꺼내고 싶었다.
+        벽화 끝에 그려진 작은 새를 이제야 발견했다.
+        이 색과 저 색을 섞으면 어떤 빛깔이 나올까?
+
+        영화가 시작하자 극장 안이 천천히 어두워졌다.
+        예고편이 끝나기 전에 자리에 앉았다.
+        자막을 읽느라 배우의 표정을 놓칠 뻔했어.
+        이 영화의 마지막 장면은 어디에서 찍었대?
+        연극 도중에 무대 배경이 세 번 바뀌었다.
+        두 배우가 마주 보는 장면에서 음악이 멈췄다.
+        성우의 목소리를 듣고 어릴 때 보던 만화를 떠올렸다.
+        극장을 나오며 서로 기억에 남는 장면을 이야기했다.
+        감독과 관객이 이야기를 나누는 시간이 있었다.
+        공연이 끝날 때 출연진 모두가 다시 무대에 섰다.
+
+        약속 시간보다 조금 일찍 카페에 도착했다.
+        내일 오전 9시에 도서관 앞에서 만날래?
+        출발까지 15분 남아서 음료를 사기로 했다.
+        다음 달 첫째 주에 건강 검진을 받기로 했다.
+        늦잠을 잤지만 평소에 쓰는 가방은 챙겼다.
+        달력에서 쉬는 날을 찾아 여행 날짜를 골랐다.
+        시계가 멈춰 있어서 새 건전지로 바꿨다.
+        기다렸던 소포가 해 질 무렵에 도착했다.
+        오늘 할 일을 끝내고 내일 일정도 확인했다.
+        고장 난 시계가 벽에서 내려온 지 벌써 일주일이다.
+
+        잠들기 전에는 휴대폰을 책상 위에 두었다.
+        오래 앉아 있으면 가끔 일어나 다리를 편다.
+        아침에 마실 물을 머그잔에 미리 따라 뒀다.
+        읽은 쪽수를 달력에 표시하며 책을 읽고 있다.
+        아침 산책에서 돌아와서 신발 밑창을 닦았다.
+        낮잠에서 깨어나니 방 안에 노을빛이 들었다.
+        마시던 찻잔을 씻고 창문을 살짝 열었다.
+        메모장 한쪽에 오늘 있었던 일을 짧게 남겼다.
+        편한 신발을 신고 평소보다 한 정거장 더 걸었다.
+        책을 읽다가 졸려서 불부터 끄고 누웠다.
+
+        천천히 말해 주면 놓치지 않고 들을 수 있어.
+        다음에 만날 때는 네가 고른 곳으로 가자.
+        괜찮다면 이 의자에 잠깐 앉아도 될까요?
+        응원해 줘서 마지막까지 힘을 낼 수 있었어.
+        어제 못 물어봤는데 그 소식은 누가 알려 줬어?
+        물건을 건네고 나서 비로소 이름을 물었다.
+        서두르지 말고 하나씩 얘기해 봐.
+        잘 들리지 않아서 한 걸음 가까이 다가갔다.
+        좋아, 그럼 바깥에서 만나서 같이 들어가자.
+        무슨 뜻인지 이제 알겠어!
+
+        명절 아침에 식구들과 떡국을 나눠 먹었다.
+        보름달이 떠오르자 다들 마당 쪽으로 나왔다.
+        할아버지가 나무로 팽이를 깎아서 만들어 주셨다.
+        송편 속에 깨를 넣고 가장자리를 꼭 눌렀다.
+        연이 바람을 타고 담장보다 높이 올라갔다.
+        정월 대보름에 견과를 깨고 소원을 빌었다.
+        전통 시장에서 한지로 만든 등을 구경했다.
+        한옥의 문을 열자 작은 마당이 한눈에 들어왔다.
+        마을 잔치에서 따뜻한 국수를 한 그릇 받았다.
+        포장지를 풀자 매듭으로 묶은 작은 보자기가 나왔다.
+
+        옆집 이웃과 엘리베이터에서 아침 인사를 나눴다.
+        분리수거를 마치고 빈 상자를 접어서 버렸다.
+        골목길 끝에 작은 세탁소가 새로 문을 열었다.
+        빵집 주인이 오늘 구운 빵을 진열대에 놓았다.
+        공동 현관 앞에 떨어진 우편물을 주워 드렸다.
+        오래된 나무 옆에 새 가로등이 세워졌다.
+        우체국 직원에게 소포를 보내는 방법을 물었다.
+        횡단보도 건너편에서 친구가 손을 흔들었다.
+        아파트 화단의 봄꽃이 지난주보다 많이 폈다.
+        목요일마다 동네 공터에 작은 장터가 선다.
+
+        횡단보도를 건너기 전에 양쪽을 먼저 살폈다.
+        어두운 복도에서는 손잡이를 잡고 천천히 걸었다.
+        자전거에 올라타기 전에 헬멧 끈을 맞췄다.
+        계단 입구에 젖은 바닥을 알리는 안내판이 놓였다.
+        물을 쏟자 바로 걸레를 가져와서 닦았다.
+        길 안내 표지판 아래에 공사 구간이 표시돼 있었다.
+        경사가 가파른 곳에서는 자전거를 끌고 갔다.
+        비 오는 날에는 우산이 부딪히지 않게 간격을 뒀다.
+        큰 짐을 들고 갈 때는 계단 대신 승강기를 탔다.
+        닫힌 문 옆 벽에 비상구 방향이 표시돼 있다.
+
+        오래된 사진 속에서 어릴 때 신던 운동화를 알아봤다.
+        친구가 빌려준 책 사이에 쪽지가 들어 있었다.
+        어릴 때 모아 둔 구슬이 상자에 가득 들어 있었다.
+        오랜만에 만난 친구와 처음 만났던 날을 떠올렸다.
+        할머니는 내 손을 잡고 다니던 길을 기억하셨다.
+        우체통에 넣을 엽서에 받을 사람의 주소를 적었다.
+        선물 상자를 열자 내가 좋아하는 색의 모자가 나왔다.
+        서랍 깊숙이 넣어 둔 공책을 찾아 펼쳤다.
+        아무 일 없던 날이라고 생각했는데 사진이 많이 남아 있었다.
+        친구의 생일 케이크에 초를 꽂고 불을 밝혔다.
+    `);
+
+    const sentencesByCharacter = {
+      collie: readSentences(`
+        목줄은 현관 앞에 있어.
+        공원까지 같이 뛰어가자.
+        잠깐만, 여기 냄새를 맡을래.
+        공을 던지면 내가 가져올게.
+        그늘에서 물 한 모금 마시자.
+        오늘 산책은 조금 더 길게 하자.
+        내일도 같이 산책하자.
+        내 장난감이 소파 밑에 들어갔어.
+        공이 수풀 속에 떨어졌는데 찾을 수 있을까?
+        오늘은 나무가 많은 길로 가고 싶어.
+        발을 닦을 동안 얌전히 기다릴게.
+        빨간 원반을 보면 꼬리가 저절로 흔들려.
+        저 강아지랑 인사하고 가도 돼?
+        눈 위에 내 발자국이 길게 이어졌어.
+        발바닥이 젖었어, 수건을 가져다줄래?
+        잔디밭에서 공을 한 번 더 던져 줘!
+        물을 다 마셨으니 이제 출발하자.
+        네가 멈추면 나도 옆에서 기다릴게.
+        집 앞에서는 뛰지 않고 천천히 걸었어.
+        신발을 신는 소리가 나면 현관으로 달려가.
+      `),
+      parrot: readSentences(`
+        오늘은 네 어깨에 앉을래.
+        저 나무에도 새가 있어.
+        안녕이라고 인사해 볼까?
+        바람이 불면 깃털이 간지러워.
+        저 꽃 앞에서 잠깐 쉬어 가자.
+        집에 가면 간식 한 조각 줘.
+        산책가자, 내일도 산책가자!
+        나뭇가지 위에서 네가 부르는 소리를 들었어.
+        햇볕이 좋아서 날개를 활짝 펼쳤어.
+        내가 새로 배운 단어를 한 번 들어 볼래?
+        오늘은 사과보다 포도가 먹고 싶어.
+        예쁜 깃털 하나가 바닥에 떨어져 있어.
+        유리창에 비친 새한테 세 번 인사했어.
+        해바라기씨는 발로 하나씩 잡고 먹을 수 있어.
+        문을 열기 전에 내가 잘 앉아 있는지 봐 줘.
+        종이 상자에 구멍이 있으면 자꾸 들여다보게 돼.
+        휘파람을 불면 나도 따라서 불어 볼게.
+        깃털을 말리는 동안 딱 한 곡만 불러 줘.
+        높은 곳에 앉으니 거리의 지붕이 다 보여.
+        네가 웃던 소리를 오늘도 흉내 내 봤어.
+      `)
+    };
+
+    const setSize = 100;
+    const remainingPrompts = new Map();
+    const beginnerMascot = { character: "parrot", speaker: "앵무새", dialogue: "날 따라 해봐라 인간" };
+    const walkInvitation = "산책가자";
+    const sharedDialogue = [walkInvitation, ...commonSentences.map(sentence =>
+      sentence.replace(/([가-힣])다\.$/u, (ending, syllable) => {
+        // A final ㅆ covers endings such as 보였다 and 있다.
+        const finalConsonant = (syllable.charCodeAt(0) - 0xac00) % 28;
+        return finalConsonant === 20 || syllable === "없" ? `${syllable}어.` : ending;
+      })
+    )];
+    const lessons = {
+      jamo: {
+        ...beginnerMascot,
+        language: "ko",
+        dialogue: "한글 입력 상태에서 자음과 모음을 하나씩 입력해요.",
+        pool: Array.from("ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ")
+      },
+      alphabet: {
+        ...beginnerMascot,
+        language: "en",
+        dialogue: "영어 입력 상태에서 소문자를 하나씩 입력해요.",
+        pool: Array.from("abcdefghijklmnopqrstuvwxyz")
+      },
+      symbols: {
+        ...beginnerMascot,
+        language: "en",
+        dialogue: "키 위쪽의 특수문자는 Shift 키를 누른 채 입력해요.",
+        pool: Array.from("!@#$%^&*()-_=+[]{};:'\",.<>/?`~\\|")
+      },
+      ko: { ...beginnerMascot, language: "ko", pool: wordLists.ko },
+      en: { ...beginnerMascot, language: "en", pool: wordLists.en },
+      collie: {
+        character: "collie",
+        speaker: "보더콜리",
+        dialogue: walkInvitation,
+        pool: [...sharedDialogue, ...sentencesByCharacter.collie]
+      },
+      parrot: {
+        character: "parrot",
+        speaker: "앵무새",
+        dialogue: walkInvitation,
+        pool: [...sharedDialogue, ...sentencesByCharacter.parrot]
+      }
+    };
+
+    const jamoKeys = {
+      "ㄱ": "r", "ㄲ": "R", "ㄴ": "s", "ㄷ": "e", "ㄸ": "E", "ㄹ": "f", "ㅁ": "a", "ㅂ": "q", "ㅃ": "Q", "ㅅ": "t",
+      "ㅆ": "T", "ㅇ": "d", "ㅈ": "w", "ㅉ": "W", "ㅊ": "c", "ㅋ": "z", "ㅌ": "x", "ㅍ": "v", "ㅎ": "g",
+      "ㅏ": "k", "ㅐ": "o", "ㅑ": "i", "ㅒ": "O", "ㅓ": "j", "ㅔ": "p", "ㅕ": "u", "ㅖ": "P", "ㅗ": "h", "ㅘ": "hk",
+      "ㅙ": "ho", "ㅚ": "hl", "ㅛ": "y", "ㅜ": "n", "ㅝ": "nj", "ㅞ": "np", "ㅟ": "nl", "ㅠ": "b", "ㅡ": "m", "ㅢ": "ml", "ㅣ": "l",
+      "ㄳ": "rt", "ㄵ": "sw", "ㄶ": "sg", "ㄺ": "fr", "ㄻ": "fa", "ㄼ": "fq", "ㄽ": "ft", "ㄾ": "fx", "ㄿ": "fv", "ㅀ": "fg", "ㅄ": "qt"
+    };
+    const initialKeys = Array.from("ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ", jamo => jamoKeys[jamo]);
+    const medialKeys = Array.from("ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ", jamo => jamoKeys[jamo]);
+    const finalKeys = ["", ...Array.from("ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ", jamo => jamoKeys[jamo])];
+    const jamoForKey = Object.fromEntries(Object.entries(jamoKeys)
+      .filter(([, keys]) => keys.length === 1)
+      .map(([jamo, key]) => [key, jamo]));
+
+    const keyboardRows = [
+      ["`~", "1!", "2@", "3#", "4$", "5%", "6^", "7&", "8*", "9(", "0)", "-_", "=+", "Backspace"],
+      ["Tab", ..."qwertyuiop", "[{", "]}", "\\|"],
+      ["CapsLock", ..."asdfghjkl", ";:", "'\"", "Enter"],
+      ["ShiftLeft", ..."zxcvbnm", ",<", ".>", "/?", "ShiftRight"],
+      ["Space"]
+    ];
+    const specialKeys = {
+      Backspace: { label: "⌫", units: 2 }, Tab: { label: "Tab", units: 1.5 }, CapsLock: { label: "Caps", units: 1.75 },
+      Enter: { label: "Enter", units: 2.25 }, ShiftLeft: { label: "Shift", units: 2.25 }, ShiftRight: { label: "Shift", units: 2.75 },
+      Space: { label: "Space", units: 1 }
+    };
+    const keyElements = new Map();
+    const hintsByCharacter = new Map([[" ", { key: "Space", label: "Space", shifted: false }]]);
+    const leftHandKeys = new Set("`12345qwertasdfgzxcvb");
+
+    const levelButtons = document.querySelectorAll(".level[data-level]");
+    const characterButtons = document.querySelectorAll(".character");
+    const languageButtons = document.querySelectorAll("[data-language].language");
+    const introTypeButtons = document.querySelectorAll("[data-intro-type]");
+    const characters = document.querySelector("#characters");
+    const languages = document.querySelector("#languages");
+    const introTypes = document.querySelector("#intro-types");
+    const pageTitle = document.querySelector("#page-title");
+    const description = document.querySelector("#description");
+    const scene = document.querySelector("#scene");
+    const mascot = document.querySelector("#mascot");
+    const speaker = document.querySelector("#speaker");
+    const bubble = document.querySelector("#bubble");
+    const practice = document.querySelector("#practice");
+    const practiceStats = document.querySelector("#practice-stats");
+    const exerciseHeading = document.querySelector("#exercise-heading");
+    const exerciseLabel = document.querySelector("#exercise-label");
+    const round = document.querySelector("#round");
+    const target = document.querySelector("#target");
+    const prompt = document.querySelector("#prompt");
+    const form = document.querySelector("#typing-form");
+    const input = document.querySelector("#typing-input");
+    const typingSubmit = document.querySelector("#typing-submit");
+    const guidance = document.querySelector("#guidance");
+    const introGuidance = document.querySelector("#intro-guidance");
+    const submitGuidance = document.querySelector("#submit-guidance");
+    const notice = document.querySelector("#notice");
+    const completion = document.querySelector("#completion");
+    const completionTitle = document.querySelector("#completion-title");
+    const completionSummary = document.querySelector("#completion-summary");
+    const completedCount = document.querySelector("#completed-count");
+    const totalCount = document.querySelector("#total-count");
+    const progress = document.querySelector("#progress");
+    const accuracy = document.querySelector("#accuracy");
+    const poolTotal = document.querySelector("#pool-total");
+    const repeat = document.querySelector("#repeat");
+    const keyboardGuide = document.querySelector("#keyboard-guide");
+    const keyboardTitle = document.querySelector("#keyboard-title");
+    const keyboard = document.querySelector("#keyboard");
+    const keyboardNext = document.querySelector("#keyboard-next");
+    const keyboardHint = document.querySelector("#keyboard-hint");
+    const keyboardMessage = document.querySelector("#keyboard-message");
+
+    const defenseArea = document.querySelector("#defense");
+    const defenseWave = document.querySelector("#defense-wave");
+    const defenseCheese = document.querySelector("#defense-cheese");
+    const defenseBlocked = document.querySelector("#defense-blocked");
+    const defensePause = document.querySelector("#defense-pause");
+    const cheeseGoal = document.querySelector("#cheese-goal");
+    const arenaMessage = document.querySelector("#arena-message");
+    const arenaOverlay = document.querySelector("#arena-overlay");
+    const defenseTitle = document.querySelector("#defense-title");
+    const defenseSummary = document.querySelector("#defense-summary");
+    const defenseAction = document.querySelector("#defense-action");
+    const lanes = document.querySelectorAll(".mouse-lane");
+    const mouseTemplate = document.querySelector("#mouse-template");
+
+    const sessions = new Map();
+    let level = document.body.dataset.level;
+    let introType = "jamo";
+    let language = "ko";
+    let selectedCharacter = "collie";
+    let composing = false;
+    let finishingIntroComposition = false;
+    let highlightedKeys = [];
+
+    const cheeseCount = 3;
+    const defenseWaves = [
+      { count: 4, interval: 8, travelTime: 32 },
+      { count: 5, interval: 7, travelTime: 29 },
+      { count: 6, interval: 6, travelTime: 26 }
+    ];
+    const defenseMouseCount = defenseWaves.reduce((total, wave) => total + wave.count, 0);
+    let game = newDefenseGame();
+    let defenseFrame = null;
+    let previousFrameAt = null;
+
+    function shuffledCopy(pool) {
+      const shuffled = [...pool];
+      for (let index = shuffled.length - 1; index > 0; index--) {
+        const other = Math.floor(Math.random() * (index + 1));
+        [shuffled[index], shuffled[other]] = [shuffled[other], shuffled[index]];
+      }
+      return shuffled;
+    }
+
+    function nextPromptSet(id, pool) {
+      let available = remainingPrompts.get(id);
+      if (!available || available.length < setSize) {
+        const shuffled = shuffledCopy(pool);
+        const carryover = available ?? [];
+        const carried = new Set(carryover);
+        available = [
+          ...carryover,
+          ...shuffled.filter(item => !carried.has(item)),
+          ...shuffled.filter(item => carried.has(item))
+        ];
+        remainingPrompts.set(id, available);
+      }
+      return available.splice(0, setSize);
+    }
+
+    function newSession(prompts) {
+      return { prompts, completed: 0, attempts: 0, draft: "" };
+    }
+
+    function activeLesson() {
+      const intro = level === "intro";
+      const id = intro ? introType : level === "beginner" ? language : selectedCharacter;
+      const lesson = lessons[id];
+      if (!sessions.has(id)) {
+        const prompts = intro ? lesson.pool : nextPromptSet(id, lesson.pool);
+        sessions.set(id, newSession(prompts));
+      }
+      return { lesson, session: sessions.get(id), id };
+    }
+
+    function dubeolsikKeys(text) {
+      return Array.from(text, character => {
+        const code = character.codePointAt(0);
+        if (code >= 0xac00 && code <= 0xd7a3) {
+          // A Hangul syllable encodes the initial, medial, and optional final jamo.
+          const syllable = code - 0xac00;
+          const initial = Math.floor(syllable / 588);
+          const medial = Math.floor(syllable / 28) % 21;
+          return initialKeys[initial] + medialKeys[medial] + finalKeys[syllable % 28];
+        }
+        if (code >= 0x1100 && code <= 0x1112) return initialKeys[code - 0x1100];
+        if (code >= 0x1161 && code <= 0x1175) return medialKeys[code - 0x1161];
+        if (code >= 0x11a8 && code <= 0x11c2) return finalKeys[code - 0x11a7];
+        return jamoKeys[character] ?? character;
+      }).join("");
+    }
+
+    function keyLegend(text, className) {
+      const legend = document.createElement("span");
+      legend.className = className;
+      legend.textContent = text;
+      return legend;
+    }
+
+    function drawKeyboard() {
+      for (const keys of keyboardRows) {
+        const row = document.createElement("div");
+        row.className = "key-row";
+        for (const key of keys) {
+          const cap = document.createElement("span");
+          cap.className = "key";
+          const special = specialKeys[key];
+          if (special) {
+            cap.dataset.key = key;
+            cap.style.setProperty("--units", special.units);
+            cap.append(keyLegend(special.label, "key-main"));
+          } else {
+            const [base, symbol] = key;
+            const label = base.toUpperCase();
+            const hangul = jamoForKey[base];
+            const shifted = hangul ? label : symbol;
+            cap.dataset.key = base;
+            if (symbol) cap.append(keyLegend(symbol, "key-secondary"));
+            cap.append(keyLegend(label, "key-main"));
+            if (hangul) cap.append(keyLegend(hangul, "key-secondary key-hangul"));
+            hintsByCharacter.set(base, { key: base, label, shifted: false });
+            if (shifted) hintsByCharacter.set(shifted, { key: base, label, shifted: true });
+          }
+          keyElements.set(cap.dataset.key, cap);
+          row.append(cap);
+        }
+        keyboard.append(row);
+      }
+    }
+
+    function updateKeyboardHint(expected, inputLanguage) {
+      const typed = input.value.normalize("NFC");
+      const korean = inputLanguage === "ko";
+      const wrongInputMode = korean ? /[a-z]/i.test(typed) : /[가-힣\u1100-\u11ff\u3130-\u318f]/.test(typed);
+      const expectedKeys = korean ? dubeolsikKeys(expected) : expected;
+      const typedKeys = korean ? dubeolsikKeys(typed) : typed;
+      const nextCharacter = expectedKeys[typedKeys.length];
+      const needsCorrection = wrongInputMode || (typed !== expected && (!nextCharacter || !expectedKeys.startsWith(typedKeys)));
+      let hint;
+
+      if (needsCorrection) {
+        hint = { key: "Backspace", label: "Backspace" };
+      } else if (typed === expected) {
+        hint = { key: "Enter", label: "Enter" };
+      } else {
+        hint = hintsByCharacter.get(nextCharacter) ?? { label: nextCharacter };
+      }
+
+      const nextKeys = [keyElements.get(hint.key)];
+      if (hint.shifted) {
+        const shiftKey = leftHandKeys.has(hint.key) ? "ShiftRight" : "ShiftLeft";
+        nextKeys.push(keyElements.get(shiftKey));
+      }
+      for (const cap of highlightedKeys) cap.classList.remove("is-next");
+      highlightedKeys = nextKeys.filter(Boolean);
+      for (const cap of highlightedKeys) cap.classList.add("is-next");
+
+      const jamo = korean && !needsCorrection && jamoForKey[nextCharacter];
+      keyboardNext.hidden = false;
+      keyboardNext.dataset.kind = needsCorrection ? "error" : "";
+      keyboardHint.textContent = `${hint.shifted ? "Shift + " : ""}${hint.label}${jamo ? ` · ${jamo}` : ""}`;
+      keyboardMessage.textContent = wrongInputMode ? `입력 모드를 ${korean ? "한글" : "영어"}로 바꿔 주세요.` : "";
+    }
+
+    function clearKeyboardHint() {
+      for (const cap of highlightedKeys) cap.classList.remove("is-next");
+      highlightedKeys = [];
+      keyboardNext.hidden = true;
+      keyboardMessage.textContent = "";
+    }
+
+    function updateTarget(expected, typed) {
+      const display = level === "intermediate" ? bubble : target;
+      const typedCharacters = Array.from(typed.normalize("NFC"));
+      const letters = Array.from(expected, (letter, index) => {
+        const span = document.createElement("span");
+        span.textContent = letter;
+        if (index < typedCharacters.length) {
+          span.className = letter === typedCharacters[index] ? "matched" : "mismatch";
+        }
+        return span;
+      });
+      display.replaceChildren(...letters);
+    }
+
+    function displayPrompt(expected, draft, inputLanguage) {
+      input.value = draft;
+      input.lang = inputLanguage;
+      prompt.lang = inputLanguage;
+      target.lang = inputLanguage;
+      prompt.textContent = expected;
+      keyboard.dataset.language = inputLanguage;
+      keyboardTitle.textContent = inputLanguage === "ko" ? "두벌식 키보드" : "영어 키보드";
+      updateTarget(expected, draft);
+      updateKeyboardHint(expected, inputLanguage);
+    }
+
+    function showNotice(message = "", kind = "") {
+      guidance.hidden = Boolean(message);
+      notice.dataset.kind = kind;
+      notice.textContent = message;
+    }
+
+    function updateStats(session) {
+      completedCount.textContent = session.completed;
+      totalCount.textContent = session.prompts.length;
+      progress.max = session.prompts.length;
+      progress.value = session.completed;
+      accuracy.textContent = session.attempts ? `${Math.round(session.completed / session.attempts * 100)}%` : "—";
+    }
+
+    function newDefenseGame() {
+      return {
+        phase: "ready", cheese: cheeseCount, blocked: 0, waveIndex: 0, waveSpawns: 0,
+        mice: [], sentences: [], spawned: 0, spawnIn: 0, currentMouse: null, draft: ""
+      };
+    }
+
+    function renderDefense() {
+      const running = game.phase === "running";
+      const inGame = running || game.phase === "paused";
+      const sentence = game.currentMouse?.sentence;
+      defenseWave.textContent = game.waveIndex + 1;
+      defenseCheese.textContent = game.cheese;
+      defenseBlocked.textContent = game.blocked;
+      cheeseGoal.dataset.lives = game.cheese;
+      defensePause.disabled = !running;
+      arenaOverlay.hidden = running;
+      arenaMessage.textContent = running && !sentence && game.waveSpawns === 0
+        ? `웨이브 ${game.waveIndex + 1} 준비 중` : "";
+
+      if (!running) {
+        const result = `쥐 ${game.blocked}마리를 막았어요.`;
+        switch (game.phase) {
+          case "paused":
+            defenseTitle.textContent = "일시 정지";
+            defenseSummary.textContent = "이어서 하면 쥐가 다시 움직여요.";
+            defenseAction.textContent = "계속하기";
+            break;
+          case "won":
+            defenseTitle.textContent = "치즈를 지켰어요!";
+            defenseSummary.textContent = `${result} 치즈 ${game.cheese}조각이 남았어요.`;
+            defenseAction.textContent = "다시 도전";
+            break;
+          case "lost":
+            defenseTitle.textContent = "치즈를 모두 빼앗겼어요!";
+            defenseSummary.textContent = result;
+            defenseAction.textContent = "다시 도전";
+            break;
+          default:
+            defenseTitle.textContent = "쥐가 오고 있어요!";
+            defenseSummary.textContent = "쥐가 치즈에 닿기 전에 문장을 치고 Enter를 누르세요.";
+            defenseAction.textContent = "게임 시작";
+        }
+      }
+
+      practice.hidden = !inGame;
+      round.hidden = !inGame;
+      completion.hidden = true;
+      keyboardGuide.hidden = !inGame;
+      exerciseHeading.hidden = false;
+      exerciseLabel.textContent = "따라 칠 문장";
+      typingSubmit.textContent = "방어";
+      input.disabled = !running;
+      input.readOnly = !sentence;
+      typingSubmit.disabled = !running || !sentence;
+      input.removeAttribute("aria-invalid");
+      showNotice();
+
+      if (sentence && inGame) {
+        displayPrompt(sentence, game.draft, "ko");
+      } else {
+        const message = "다음 문장을 기다리는 중이에요.";
+        input.value = "";
+        prompt.textContent = message;
+        target.textContent = message;
+        clearKeyboardHint();
+      }
+    }
+
+    function stopDefenseClock() {
+      if (defenseFrame !== null) cancelAnimationFrame(defenseFrame);
+      defenseFrame = null;
+      previousFrameAt = null;
+    }
+
+    function resetDefense() {
+      stopDefenseClock();
+      if (composing) input.blur();
+      composing = false;
+      for (const lane of lanes) lane.replaceChildren();
+      game = newDefenseGame();
+    }
+
+    function startDefense() {
+      resetDefense();
+      game.sentences = shuffledCopy(commonSentences).slice(0, defenseMouseCount);
+      game.phase = "running";
+      spawnMouse();
+      input.focus();
+      defenseFrame = requestAnimationFrame(tickDefense);
+    }
+
+    function pauseDefense(focusAction = false) {
+      if (game.phase !== "running") return;
+      if (composing) input.blur();
+      composing = false;
+      game.draft = input.value;
+      game.phase = "paused";
+      stopDefenseClock();
+      renderDefense();
+      if (focusAction) defenseAction.focus({ preventScroll: true });
+    }
+
+    function resumeDefense() {
+      game.phase = "running";
+      renderDefense();
+      input.focus();
+      defenseFrame = requestAnimationFrame(tickDefense);
+    }
+
+    function selectDefenseTarget(mouse) {
+      if (game.currentMouse === mouse) return;
+      const hadFocus = document.activeElement === input;
+      if (composing) input.blur();
+      composing = false;
+      game.currentMouse?.element.classList.remove("is-target");
+      game.currentMouse = mouse;
+      game.draft = "";
+      mouse?.element.classList.add("is-target");
+      if (hadFocus) input.focus({ preventScroll: true });
+    }
+
+    function spawnMouse() {
+      const element = mouseTemplate.content.firstElementChild.cloneNode(true);
+      const mouse = { element, sentence: game.sentences[game.spawned], distance: 0 };
+      const lane = lanes[game.spawned % lanes.length];
+      lane.append(element);
+      game.mice.push(mouse);
+      game.spawned += 1;
+      game.waveSpawns += 1;
+      game.spawnIn = defenseWaves[game.waveIndex].interval;
+      if (!game.currentMouse) {
+        selectDefenseTarget(mouse);
+        renderDefense();
+      }
+    }
+
+    function retireMouse(mouse, animation) {
+      game.mice.splice(game.mice.indexOf(mouse), 1);
+      mouse.element.classList.add(animation);
+      // Cleanup stays local to this sprite if the player restarts during its animation.
+      window.setTimeout(() => mouse.element.remove(), 580);
+    }
+
+    function endDefense(phase) {
+      game.phase = phase;
+      stopDefenseClock();
+      selectDefenseTarget(null);
+      renderDefense();
+      defenseTitle.focus({ preventScroll: true });
+    }
+
+    function continueDefense() {
+      if (game.cheese === 0) {
+        endDefense("lost");
+        return;
+      }
+
+      if (game.mice.length === 0) {
+        const wave = defenseWaves[game.waveIndex];
+        if (game.waveSpawns === wave.count) {
+          if (game.waveIndex + 1 === defenseWaves.length) {
+            endDefense("won");
+            return;
+          }
+          game.waveIndex += 1;
+          game.waveSpawns = 0;
+          game.spawnIn = 2;
+        } else {
+          game.spawnIn = Math.min(game.spawnIn, .9);
+        }
+      }
+
+      selectDefenseTarget(game.mice[0] ?? null);
+      renderDefense();
+    }
+
+    function blockMouse() {
+      retireMouse(game.currentMouse, "is-defeated");
+      game.blocked += 1;
+      continueDefense();
+      if (game.phase === "running") {
+        showNotice("쥐를 막았어요!", "success");
+        input.focus({ preventScroll: true });
+      }
+    }
+
+    function advanceDefense(elapsed) {
+      const travelTime = defenseWaves[game.waveIndex].travelTime;
+      const arrivals = [];
+      for (const mouse of game.mice) {
+        mouse.distance += elapsed / travelTime;
+        mouse.element.style.setProperty("--travel", Math.min(mouse.distance, 1));
+        if (mouse.distance >= 1) arrivals.push(mouse);
+      }
+
+      for (const mouse of arrivals) {
+        retireMouse(mouse, "is-escaped");
+        game.cheese -= 1;
+        if (game.cheese === 0) break;
+      }
+      if (arrivals.length) continueDefense();
+      if (game.phase !== "running") return;
+
+      game.spawnIn -= elapsed;
+      const wave = defenseWaves[game.waveIndex];
+      if (game.spawnIn <= 0 && game.waveSpawns < wave.count && game.mice.length < lanes.length) {
+        spawnMouse();
+      }
+      if (arrivals.length) showNotice("쥐가 치즈 한 조각을 가져갔어요.", "error");
+    }
+
+    function tickDefense(time) {
+      defenseFrame = null;
+      if (game.phase !== "running") return;
+      if (previousFrameAt !== null) advanceDefense(Math.min((time - previousFrameAt) / 1000, .2));
+      if (game.phase === "running") {
+        previousFrameAt = time;
+        defenseFrame = requestAnimationFrame(tickDefense);
+      }
+    }
+
+    function render() {
+      const advanced = level === "advanced";
+      const intermediate = level === "intermediate";
+      const beginner = level === "beginner";
+      const intro = level === "intro";
+      document.body.dataset.level = level;
+      pageTitle.textContent = advanced ? "치즈 디펜스" : "타자연습";
+      for (const button of levelButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.level === level));
+      }
+      defenseArea.hidden = !advanced;
+      scene.hidden = advanced;
+      practiceStats.hidden = advanced;
+      characters.hidden = !intermediate;
+      languages.hidden = !beginner;
+      introTypes.hidden = !intro;
+      target.hidden = intermediate;
+      poolTotal.hidden = intro;
+      typingSubmit.hidden = intro;
+      introGuidance.hidden = !intro;
+      submitGuidance.hidden = intro;
+
+      if (advanced) {
+        description.textContent = "달려오는 쥐를 막고 세 웨이브 동안 치즈를 지켜 보세요.";
+        renderDefense();
+        return;
+      }
+
+      const { lesson, session } = activeLesson();
+      const unit = intro ? "글자" : beginner ? "단어" : "문장";
+      const inputLanguage = lesson.language ?? "ko";
+      const expected = session.prompts[session.completed];
+      const finished = expected === undefined;
+      practice.hidden = false;
+      input.disabled = false;
+      input.readOnly = false;
+      typingSubmit.disabled = false;
+      typingSubmit.textContent = "확인";
+      if (intro) {
+        description.textContent = "한글 자모, 영문, 특수문자를 한 글자씩 입력해 보세요.";
+        exerciseLabel.textContent = finished ? "연습 종류" : "따라 칠 글자";
+      } else if (beginner) {
+        description.textContent = `한국어 또는 영어를 골라 무작위로 나온 단어 ${setSize}개를 따라 쳐 보세요.`;
+        exerciseLabel.textContent = finished ? "연습 언어" : "따라 칠 단어";
+      } else {
+        description.textContent = `캐릭터를 골라 말풍선에 나오는 문장 ${setSize}개를 따라 쳐 보세요.`;
+        exerciseLabel.textContent = "말풍선 따라 치기";
+      }
+      exerciseHeading.hidden = finished && intermediate;
+      for (const button of introTypeButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.introType === introType));
+      }
+      for (const button of languageButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.language === language));
+      }
+      for (const button of characterButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.character === selectedCharacter));
+      }
+      scene.dataset.character = lesson.character;
+      mascot.setAttribute("href", `#${lesson.character}-art`);
+      speaker.textContent = lesson.speaker;
+      bubble.setAttribute("aria-hidden", String(intermediate && !finished));
+      if (!intermediate || finished) bubble.textContent = lesson.dialogue;
+      poolTotal.textContent = `전체 ${unit} ${lesson.pool.length}개`;
+      keyboardGuide.hidden = finished;
+      if (finished) clearKeyboardHint();
+
+      round.hidden = finished;
+      completion.hidden = !finished;
+      updateStats(session);
+      input.removeAttribute("aria-invalid");
+      showNotice();
+
+      if (finished) {
+        completionSummary.textContent = `${unit} ${session.prompts.length}개를 모두 입력했어요. 정답률은 ${accuracy.textContent}예요.`;
+        repeat.textContent = intro ? "한 번 더 연습하기" : beginner ? "새 단어로 연습하기" : "새 문장으로 연습하기";
+        return;
+      }
+
+      displayPrompt(expected, session.draft, inputLanguage);
+    }
+
+    function typingContext() {
+      if (level === "advanced") {
+        if (game.phase !== "running" || !game.currentMouse) return null;
+        return { expected: game.currentMouse.sentence, inputLanguage: "ko", session: game };
+      }
+
+      const { lesson, session } = activeLesson();
+      const expected = session.prompts[session.completed];
+      return expected === undefined ? null : { expected, inputLanguage: lesson.language ?? "ko", session };
+    }
+
+    function updateDraft(inComposition = false) {
+      if (finishingIntroComposition) return;
+      const context = typingContext();
+      if (!context) return;
+      const { expected, inputLanguage, session } = context;
+      if (level === "intro" && input.value) {
+        checkIntroCharacter(expected, inputLanguage, session, inComposition || composing);
+        return;
+      }
+      if (!inComposition && !composing) {
+        session.draft = input.value;
+        input.removeAttribute("aria-invalid");
+        showNotice();
+        updateTarget(expected, session.draft);
+      }
+      updateKeyboardHint(expected, inputLanguage);
+    }
+
+    function checkIntroCharacter(expected, inputLanguage, session, inComposition) {
+      const normalization = inputLanguage === "ko" ? "NFKC" : "NFC";
+      const matched = input.value.normalize(normalization) === expected.normalize(normalization);
+      if (inComposition && !matched) {
+        updateKeyboardHint(expected, inputLanguage);
+        return;
+      }
+
+      const hadFocus = document.activeElement === input;
+      if (inComposition) {
+        // Commit this jamo before the IME can combine it with the next one.
+        finishingIntroComposition = true;
+        input.blur();
+        composing = false;
+        finishingIntroComposition = false;
+      }
+
+      session.attempts += 1;
+      input.value = "";
+      if (matched) {
+        session.completed += 1;
+        render();
+        if (!completion.hidden) completionTitle.focus();
+      } else {
+        input.setAttribute("aria-invalid", "true");
+        showNotice("보기에 나온 글자를 다시 눌러 보세요.", "error");
+        updateStats(session);
+        updateKeyboardHint(expected, inputLanguage);
+      }
+      if (hadFocus && completion.hidden) input.focus({ preventScroll: true });
+    }
+
+    function restart(useNewSet = false) {
+      if (level === "advanced") {
+        resetDefense();
+        renderDefense();
+        defenseAction.focus();
+        return;
+      }
+      const { id, session } = activeLesson();
+      if (useNewSet) {
+        sessions.delete(id);
+      } else {
+        sessions.set(id, newSession(session.prompts));
+      }
+      render();
+      input.focus();
+    }
+
+    for (const button of levelButtons) {
+      button.addEventListener("click", () => {
+        if (level === button.dataset.level) return;
+        if (level === "advanced") pauseDefense();
+        level = button.dataset.level;
+        render();
+        if (level === "intro" && completion.hidden) input.focus({ preventScroll: true });
+      });
+    }
+
+    for (const button of characterButtons) {
+      button.addEventListener("click", () => {
+        if (selectedCharacter === button.dataset.character) return;
+        selectedCharacter = button.dataset.character;
+        render();
+      });
+    }
+
+    for (const button of languageButtons) {
+      button.addEventListener("click", () => {
+        if (language === button.dataset.language) return;
+        language = button.dataset.language;
+        render();
+      });
+    }
+
+    for (const button of introTypeButtons) {
+      button.addEventListener("click", () => {
+        if (introType !== button.dataset.introType) {
+          introType = button.dataset.introType;
+          render();
+        }
+        if (completion.hidden) input.focus({ preventScroll: true });
+      });
+    }
+
+    input.addEventListener("compositionstart", () => { composing = true; });
+    input.addEventListener("compositionend", () => {
+      composing = false;
+      updateDraft();
+    });
+    input.addEventListener("input", event => updateDraft(event.isComposing));
+    input.addEventListener("keydown", event => {
+      if (event.key !== "Enter" || event.isComposing || event.keyCode === 229 || composing) return;
+      event.preventDefault();
+      form.requestSubmit();
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (level === "intro" || composing) return;
+
+      const context = typingContext();
+      if (!context) return;
+      const { expected, session } = context;
+      const defense = level === "advanced";
+
+      const typed = input.value.normalize("NFC");
+      if (!typed.trim()) {
+        showNotice("먼저 글자를 입력해 주세요.", "error");
+        input.focus();
+        return;
+      }
+
+      if (!defense) session.attempts += 1;
+      if (typed !== expected) {
+        session.draft = input.value;
+        input.setAttribute("aria-invalid", "true");
+        showNotice("보기와 다른 부분을 고쳐 보세요.", "error");
+        if (!defense) updateStats(session);
+        input.focus();
+        return;
+      }
+
+      if (defense) {
+        blockMouse();
+        return;
+      }
+
+      session.completed += 1;
+      session.draft = "";
+      render();
+      if (completion.hidden) {
+        showNotice("정답이에요! 다음 글을 입력해 보세요.", "success");
+        input.focus();
+      } else {
+        completionTitle.focus();
+      }
+    });
+
+    document.querySelector("#reset").addEventListener("click", () => restart());
+    repeat.addEventListener("click", () => restart(true));
+    defensePause.addEventListener("click", () => pauseDefense(true));
+    defenseAction.addEventListener("click", () => {
+      if (game.phase === "paused") resumeDefense();
+      else startDefense();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && level === "advanced") pauseDefense();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key !== "Escape" || event.repeat || event.isComposing || composing || level !== "advanced") return;
+      if (game.phase === "running") {
+        event.preventDefault();
+        pauseDefense(true);
+      } else if (game.phase === "paused") {
+        event.preventDefault();
+        resumeDefense();
+      }
+    });
+    drawKeyboard();
+    render();
+  </script>
+</body>
+</html>

@@ -353,6 +353,254 @@
       font-weight: 750;
     }
     .arena-message:empty { display: none; }
+    .character[data-advanced-game="pvz"] .character-icon { background: #dff4d7; }
+    .character[data-advanced-game="cheese"] .character-icon { background: #fdf0cc; }
+
+    /* 식물 vs 좀비 디펜스 */
+    .pvz-arena {
+      position: relative;
+      display: grid;
+      grid-template-columns: clamp(46px, 6.5vw, 66px) minmax(0, 1fr) clamp(18px, 2.5vw, 30px);
+      height: 284px;
+      border-top: 1px solid #2b5031;
+      isolation: isolate;
+      background: #356634;
+      overflow: hidden;
+      user-select: none;
+    }
+    .pvz-porch {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      background: repeating-linear-gradient(90deg, #b89c78 0 11px, #ac8f6b 11px 13px);
+      border-right: 3px solid #7f6647;
+      box-shadow: inset -4px 0 6px #3a2b182e;
+    }
+    .pvz-porch-slot {
+      position: relative;
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid #7d644738;
+    }
+    .pvz-porch-slot:last-child { border-bottom: 0; }
+    .pvz-mower {
+      width: clamp(36px, 5vw, 48px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 3px 3px #1e2d1a70);
+      transition: opacity .2s ease;
+    }
+    .pvz-mower.is-spent { opacity: 0; pointer-events: none; }
+    .pvz-lawn {
+      position: relative;
+      display: grid;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+    }
+    .pvz-lane {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+    }
+    .pvz-lane + .pvz-lane { border-top: 1px solid #35663055; }
+    .pvz-cell {
+      position: relative;
+      background: #67ad50;
+    }
+    .pvz-lane:nth-child(odd) .pvz-cell:nth-child(even) { background: #5ca246; }
+    .pvz-lane:nth-child(even) .pvz-cell:nth-child(odd) { background: #5da347; }
+    .pvz-lane:nth-child(even) .pvz-cell:nth-child(even) { background: #52963e; }
+    .pvz-road {
+      background: repeating-linear-gradient(180deg, #626c62 0 18px, #586258 18px 20px);
+      border-left: 3px solid #485447;
+    }
+    .pvz-entities {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .pvz-plant {
+      position: absolute;
+      width: calc(100% / 8);
+      height: 100%;
+      left: 0;
+      top: 0;
+      display: grid;
+      place-items: center;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .pvz-plant svg {
+      width: min(86%, 58px);
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 3px 3px #1b36176e);
+      animation: pvz-plant-idle 2.4s ease-in-out infinite;
+    }
+    .pvz-plant.is-aiming svg {
+      filter: drop-shadow(0 0 8px #e9ff9a) drop-shadow(0 3px 3px #1b36176e);
+    }
+    .pvz-plant.is-shooting svg { animation: pvz-plant-shoot .3s ease-out; }
+    @keyframes pvz-plant-idle {
+      0%, 100% { transform: translateY(0) scaleY(1); }
+      50% { transform: translateY(-2px) scaleY(1.03); }
+    }
+    @keyframes pvz-plant-shoot {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.18, .9) translateX(5px); }
+      100% { transform: scale(1); }
+    }
+
+    .pvz-zombie {
+      position: absolute;
+      top: 52%;
+      width: clamp(44px, 5.8vw, 56px);
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 3;
+    }
+    .pvz-zombie > svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      filter: drop-shadow(0 4px 3px #152b1475);
+      animation: pvz-zombie-walk .85s ease-in-out infinite;
+    }
+    .pvz-zombie.is-hit > svg { filter: brightness(1.55) drop-shadow(0 0 6px #fff); }
+    .pvz-zombie.is-target { z-index: 5; }
+    .pvz-zombie.is-target > svg { filter: drop-shadow(0 0 7px #f8ff9c); }
+    .pvz-zombie.is-dead {
+      pointer-events: none;
+      animation: pvz-zombie-fall .45s ease-out both;
+    }
+    .pvz-zombie-tag {
+      position: absolute;
+      bottom: 2px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: #eaff9e;
+      color: #173c22;
+      font-size: .625rem;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 2px 4px #11241278;
+      z-index: 2;
+    }
+    .pvz-zombie:not(.is-target) .pvz-zombie-tag { display: none; }
+    .pvz-zombie-hp {
+      position: absolute;
+      top: 0;
+      left: 12%;
+      width: 76%;
+      height: 4px;
+      border-radius: 99px;
+      background: #142214b5;
+      overflow: hidden;
+    }
+    .pvz-zombie-hp > span {
+      display: block;
+      height: 100%;
+      background: #ef604b;
+      border-radius: 99px;
+      transition: width .12s ease;
+    }
+    .pvz-zombie.has-armor .pvz-zombie-hp > span { background: #f3b13b; }
+    @keyframes pvz-zombie-walk {
+      0%, 100% { transform: rotate(-3deg) translateY(0); }
+      50% { transform: rotate(3deg) translateY(-3px); }
+    }
+    @keyframes pvz-zombie-fall {
+      40% { transform: translate(-45%, -68%) rotate(58deg); opacity: 1; }
+      to { transform: translate(-35%, -30%) rotate(96deg) scale(.65); opacity: 0; }
+    }
+
+    .pvz-pea {
+      position: absolute;
+      top: 44%;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle at 35% 30%, #eeffbc, #5cd83f 62%, #2b8a23);
+      border: 2px solid #1d5724;
+      box-shadow: 0 0 10px #b6f55c, -8px 0 10px #7ae04f80;
+      z-index: 6;
+      pointer-events: none;
+    }
+    .pvz-active-mower {
+      position: absolute;
+      top: 50%;
+      width: 48px;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 5px #11241288);
+    }
+    .pvz-float {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 900;
+      white-space: nowrap;
+      z-index: 8;
+      pointer-events: none;
+      animation: pvz-float-up .95s ease-out forwards;
+    }
+    .pvz-float.is-dmg {
+      background: #235935;
+      color: #ecffba;
+      border: 1px solid #96df7c;
+    }
+    .pvz-float.is-warn {
+      background: #9f2d25;
+      color: #fff;
+    }
+    @keyframes pvz-float-up {
+      0% { transform: translate(-50%, -30%) scale(.8); opacity: 0; }
+      20% { transform: translate(-50%, -60%) scale(1.05); opacity: 1; }
+      100% { transform: translate(-50%, -155%) scale(.96); opacity: 0; }
+    }
+    .pvz-banner {
+      position: absolute;
+      z-index: 6;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 10px 20px;
+      border: 2px solid #fff2b2;
+      border-radius: 12px;
+      background: #1d442cd9;
+      color: #fff6c9;
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      font-weight: 900;
+      letter-spacing: -.03em;
+      box-shadow: 0 8px 20px #0f241485;
+      pointer-events: none;
+      text-align: center;
+    }
+    .pvz-banner:empty { display: none; }
+    .sound-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 36px;
+      min-height: 36px;
+      padding: 5px 8px;
+      border: 1px solid #cbdacf;
+      border-radius: 8px;
+      background: #f1f7f0;
+      color: var(--green-dark);
+      font-size: .875rem;
+      font-weight: 750;
+    }
+    .sound-button:hover { background: #ddeee1; }
+    .sound-button[aria-pressed="false"] { opacity: .6; }
+
     body[data-level="advanced"] .practice { grid-template-columns: minmax(0, 1fr); grid-template-areas: "exercise" "keyboard"; }
     body[data-level="advanced"] .exercise { padding-block: 12px; }
 
@@ -551,11 +799,14 @@
       .arena { min-height: 172px; }
       .arena-overlay { padding-inline: 10px; }
       .arena-dialog { padding: 12px; }
+      .pvz-arena { height: 224px; grid-template-columns: 38px minmax(0, 1fr) 12px; }
       body[data-level="advanced"] .keyboard-guide { border-radius: 0 0 14px 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .progress::-webkit-progress-value { transition: none; }
       .mouse.is-defeated, .mouse.is-escaped { animation-duration: .05s; }
+      .pvz-plant svg, .pvz-zombie > svg { animation: none; }
+      .pvz-zombie.is-dead, .pvz-float { animation-duration: .05s; }
     }
   </style>
 </head>
@@ -660,6 +911,83 @@
         <ellipse cx="162" cy="98" rx="3.3" ry="4.5" fill="#22302a"/>
         <ellipse cx="214.5" cy="98" rx="3.3" ry="4.5" fill="#22302a"/>
       </symbol>
+      <symbol id="peashooter-art" viewBox="0 0 64 64">
+        <ellipse cx="30" cy="56" rx="16" ry="4" fill="#1e3c1b" opacity=".32"/>
+        <g stroke="#1f4925" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 54c4-7 12-8 16-4-6 3-11 6-16 4Zm28 0c-5-7-12-8-16-4 5 3 11 6 16 4Z" fill="#4aa844"/>
+          <path d="M31 53c-2-10-1-17 0-22" fill="none" stroke="#3c9437" stroke-width="5.2"/>
+          <path d="M31 53c-2-10-1-17 0-22" fill="none" stroke="#1f4925" stroke-width="1.8"/>
+          <path d="M22 25c-6-5-11-3-12 2 5 2 9 2 12 0Z" fill="#4aa844"/>
+          <path d="M31 12c-10 0-17 7-17 15.5S21 42 31 42c6 0 11-3 14-7h7c3 0 5-3.2 5-7.5S55 20 52 20h-7c-3-4.8-8-8-14-8Z" fill="#7cd857"/>
+          <path d="M20 35c5 5 17 5 24-1-4 5-9 8-14 8-5 0-8-2-10-7Z" fill="#59b940" stroke="none"/>
+          <ellipse cx="52.5" cy="27.5" rx="3.4" ry="5.6" fill="#215326"/>
+          <circle cx="35" cy="23.5" r="4.1" fill="#1d3522" stroke="none"/>
+          <circle cx="36.2" cy="22.1" r="1.4" fill="#fff" stroke="none"/>
+          <path d="M23 18c2-2 5-3 8-3" fill="none" stroke="#c7ff9c" stroke-width="2.2"/>
+        </g>
+      </symbol>
+      <symbol id="lawnmower-art" viewBox="0 0 64 46">
+        <ellipse cx="32" cy="41" rx="22" ry="4" fill="#1e2d1a" opacity=".4"/>
+        <g stroke="#292422" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 27 8 10h9" fill="none" stroke="#6d787b" stroke-width="3.2"/>
+          <path d="M16 26h33c4 0 7 3 7 8H14c0-5 1-8 2-8Z" fill="#d94638"/>
+          <rect x="24" y="18" width="16" height="8" rx="3" fill="#465359"/>
+          <circle cx="21" cy="34" r="6.5" fill="#2f373b"/>
+          <circle cx="21" cy="34" r="2.6" fill="#d6dde0" stroke="none"/>
+          <circle cx="47" cy="34" r="6.5" fill="#2f373b"/>
+          <circle cx="47" cy="34" r="2.6" fill="#d6dde0" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="zombie-body" viewBox="0 0 64 72">
+        <ellipse cx="34" cy="66" rx="16" ry="4" fill="#142914" opacity=".38"/>
+        <g stroke="#233128" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28 50l-3 14m13-14 4 14" fill="none" stroke="#455163" stroke-width="6"/>
+          <path d="M22 64h7m9 0h8" fill="none" stroke="#362822" stroke-width="4.5"/>
+          <path d="M23 32h20l3 20H21l2-20Z" fill="#77614c"/>
+          <path d="M29 32h7l-2 15-4-15Z" fill="#e9e4d7" stroke="none"/>
+          <path d="M31 33h3l1 13-2.5 2-2.5-2 1-13Z" fill="#c94038" stroke-width="1.4"/>
+          <path d="M25 36H9m16 4H11" fill="none" stroke="#7d644d" stroke-width="5.2"/>
+          <circle cx="9" cy="37" r="3.4" fill="#9bb885"/>
+          <circle cx="11" cy="41" r="3.2" fill="#8ea979"/>
+          <path d="M34 11c-9 0-15 6.5-15 14 0 7.5 6 12 14.5 12 8.5 0 14.5-4.5 14.5-12S43 11 34 11Z" fill="#a2c18a"/>
+          <path d="M24 31c4 3 13 3 19-1-2 4-7 7-11 7-4 0-7-2-8-6Z" fill="#87a671" stroke="none"/>
+          <circle cx="27" cy="23" r="4.2" fill="#fff"/>
+          <circle cx="37.5" cy="22.5" r="3.4" fill="#fff"/>
+          <circle cx="26" cy="23.2" r="1.8" fill="#1e2a21" stroke="none"/>
+          <circle cx="36.8" cy="22.8" r="1.5" fill="#1e2a21" stroke="none"/>
+          <path d="M24 30.5c3.5 1.8 9 1.5 12-.5" fill="none" stroke="#2c3c2e" stroke-width="1.9"/>
+          <rect x="28" y="31" width="3.5" height="3" rx=".7" fill="#f7f4e4" stroke="none"/>
+        </g>
+      </symbol>
+      <symbol id="zombie-normal-art" viewBox="0 0 64 72">
+        <use href="#zombie-body"/>
+        <path d="M29 12c2-4 7-4 10-1" fill="none" stroke="#3c342e" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="zombie-cone-art" viewBox="0 0 64 72">
+        <use href="#zombie-body"/>
+        <g stroke="#6b2f0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16 33 2l13 14Z" fill="#f27a24"/>
+          <path d="M26 11h14" fill="none" stroke="#ffe7c2" stroke-width="3"/>
+          <ellipse cx="33.5" cy="16.5" rx="14.5" ry="3.2" fill="#e26817"/>
+        </g>
+      </symbol>
+      <symbol id="zombie-bucket-art" viewBox="0 0 64 72">
+        <use href="#zombie-body"/>
+        <g stroke="#2c3a42" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 18 23 4h21l3 14Z" fill="#a8b7bf"/>
+          <path d="M24 16l2-10h4l-2 10Z" fill="#d9e4e8" stroke="none"/>
+          <path d="M19 18h29" fill="none" stroke="#62737c" stroke-width="3"/>
+          <path d="M22 10c-5 2-6 7-2 10" fill="none" stroke="#53626b" stroke-width="1.8"/>
+        </g>
+      </symbol>
+      <symbol id="zombie-flag-art" viewBox="0 0 64 72">
+        <use href="#zombie-body"/>
+        <g stroke="#2f231e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 38V6" fill="none" stroke="#855a36" stroke-width="2.8"/>
+          <path d="M10 7h19l-4 5.5 4 5.5H10Z" fill="#e0483e"/>
+          <circle cx="17" cy="12.5" r="2.2" fill="#ffe79e" stroke="none"/>
+        </g>
+      </symbol>
     </defs>
   </svg>
 
@@ -703,6 +1031,60 @@
       </button>
     </div>
 
+    <div class="characters" id="advanced-games" role="group" aria-label="고급 게임 선택" hidden>
+      <button class="character" type="button" data-advanced-game="pvz" aria-pressed="true">
+        <svg class="character-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#peashooter-art"/></svg>식물 vs 좀비
+      </button>
+      <button class="character" type="button" data-advanced-game="cheese" aria-pressed="false">
+        <svg class="character-icon" viewBox="-4 -18 108 92" aria-hidden="true"><use href="#mouse-art" width="99" height="57"/></svg>치즈 디펜스
+      </button>
+    </div>
+
+    <section class="defense" id="pvz-defense" aria-label="식물 vs 좀비 디펜스 게임" hidden>
+      <div class="defense-hud">
+        <dl class="defense-score">
+          <div class="defense-stat"><dt>웨이브</dt><dd><strong id="pvz-wave">1</strong> / 5</dd></div>
+          <div class="defense-stat"><dt>처치</dt><dd><strong id="pvz-kills">0</strong></dd></div>
+          <div class="defense-stat"><dt>잔디깎이</dt><dd><strong id="pvz-mowers">4</strong> / 4</dd></div>
+        </dl>
+        <div class="defense-controls">
+          <label class="defense-speed">출제
+            <select id="pvz-mode">
+              <option value="sentence" selected>문장</option>
+              <option value="word">단어</option>
+            </select>
+          </label>
+          <label class="defense-speed">속도
+            <select id="pvz-speed">
+              <option value="0.5" selected>0.5배</option>
+              <option value="0.75">0.75배</option>
+              <option value="1">1배</option>
+              <option value="1.25">1.25배</option>
+              <option value="1.5">1.5배</option>
+              <option value="2">2배</option>
+            </select>
+          </label>
+          <button class="sound-button" id="pvz-sound" type="button" aria-pressed="true" title="효과음 켜기/끄기">🔊</button>
+          <button class="pause-button" id="pvz-pause" type="button" aria-keyshortcuts="Escape" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#pause-icon"/></svg>일시 정지
+          </button>
+        </div>
+      </div>
+      <div class="pvz-arena" id="pvz-arena">
+        <div class="pvz-porch" id="pvz-porch" aria-hidden="true"></div>
+        <div class="pvz-lawn" id="pvz-lawn"></div>
+        <div class="pvz-road" aria-hidden="true"></div>
+        <div class="pvz-banner" id="pvz-banner" role="status"></div>
+        <div class="arena-overlay" id="pvz-overlay">
+          <div class="arena-dialog">
+            <h2 id="pvz-title" tabindex="-1">좀비가 정원으로 몰려와요!</h2>
+            <p id="pvz-summary">글을 입력하고 Enter를 누르면 완두콩이 좀비를 향해 발사돼요.<br>좀비가 집에 닿기 전에 5웨이브를 막아내세요!</p>
+            <button class="primary" id="pvz-action" type="button">게임 시작</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <figure class="scene" id="scene" data-character="parrot">
       <svg class="mascot" viewBox="0 0 360 232" aria-hidden="true"><use id="mascot" href="#parrot-art"/></svg>
       <figcaption class="scene-copy">
@@ -725,9 +1107,9 @@
         <div class="defense-controls">
           <label class="defense-speed">쥐 속도
             <select id="defense-speed">
-              <option value="0.5">0.5배</option>
+              <option value="0.5" selected>0.5배</option>
               <option value="0.75">0.75배</option>
-              <option value="1" selected>1배</option>
+              <option value="1">1배</option>
               <option value="1.25">1.25배</option>
               <option value="1.5">1.5배</option>
               <option value="2">2배</option>
@@ -1364,10 +1746,12 @@
     const leftHandKeys = new Set("`12345qwertasdfgzxcvb");
 
     const levelButtons = document.querySelectorAll(".level[data-level]");
-    const characterButtons = document.querySelectorAll(".character");
+    const characterButtons = document.querySelectorAll("#characters .character");
+    const advancedGameButtons = document.querySelectorAll("#advanced-games .character");
     const languageButtons = document.querySelectorAll("[data-language].language");
     const introTypeButtons = document.querySelectorAll("[data-intro-type]");
     const characters = document.querySelector("#characters");
+    const advancedGames = document.querySelector("#advanced-games");
     const languages = document.querySelector("#languages");
     const introTypes = document.querySelector("#intro-types");
     const pageTitle = document.querySelector("#page-title");
@@ -1421,8 +1805,25 @@
     const lanes = document.querySelectorAll(".mouse-lane");
     const mouseTemplate = document.querySelector("#mouse-template");
 
+    const pvzArea = document.querySelector("#pvz-defense");
+    const pvzWaveEl = document.querySelector("#pvz-wave");
+    const pvzKillsEl = document.querySelector("#pvz-kills");
+    const pvzMowersEl = document.querySelector("#pvz-mowers");
+    const pvzMode = document.querySelector("#pvz-mode");
+    const pvzSpeed = document.querySelector("#pvz-speed");
+    const pvzSoundBtn = document.querySelector("#pvz-sound");
+    const pvzPauseBtn = document.querySelector("#pvz-pause");
+    const pvzPorch = document.querySelector("#pvz-porch");
+    const pvzLawn = document.querySelector("#pvz-lawn");
+    const pvzBanner = document.querySelector("#pvz-banner");
+    const pvzOverlay = document.querySelector("#pvz-overlay");
+    const pvzTitle = document.querySelector("#pvz-title");
+    const pvzSummary = document.querySelector("#pvz-summary");
+    const pvzAction = document.querySelector("#pvz-action");
+
     const sessions = new Map();
     let level = document.body.dataset.level;
+    let advancedGame = "pvz";
     let introType = "jamo";
     let language = "ko";
     let selectedCharacter = "collie";
@@ -1439,6 +1840,32 @@
     let game = newDefenseGame();
     let defenseFrame = null;
     let previousFrameAt = null;
+
+    const pvzRows = 4;
+    const pvzCols = 8;
+    const pvzZombies = {
+      normal: { name: "일반 좀비", hp: 100, armor: 0, speed: 0.22, art: "zombie-normal-art" },
+      flag: { name: "깃발 좀비", hp: 100, armor: 0, speed: 0.27, art: "zombie-flag-art" },
+      cone: { name: "고깔 좀비", hp: 100, armor: 100, speed: 0.20, art: "zombie-cone-art" },
+      bucket: { name: "양동이 좀비", hp: 100, armor: 200, speed: 0.17, art: "zombie-bucket-art" }
+    };
+    const pvzWaves = [
+      { queue: ["normal", "normal", "normal", "normal"], interval: 6.5, banner: "웨이브 1 · 정원을 지켜라!" },
+      { queue: ["normal", "normal", "cone", "normal", "cone", "normal"], interval: 5.8, banner: "웨이브 2 · 고깔 좀비 등장!" },
+      { queue: ["flag", "normal", "cone", "normal", "cone", "normal", "cone", "normal"], interval: 5.2, banner: "웨이브 3 · 깃발 좀비 돌격!" },
+      { queue: ["normal", "cone", "bucket", "normal", "cone", "normal", "bucket", "cone", "normal"], interval: 4.8, banner: "웨이브 4 · 양동이 좀비 접근!" },
+      { queue: ["flag", "cone", "normal", "bucket", "cone", "normal", "bucket", "cone", "bucket", "normal", "cone"], interval: 4.3, banner: "마지막 웨이브! 완두콩 총공격!" }
+    ];
+    let pvz = newPvzGame();
+    let pvzFrame = null;
+    let pvzPrevAt = null;
+    let pvzSoundEnabled = true;
+    let pvzAudioCtx = null;
+    const pvzEntityEls = [];
+    const pvzShooterEls = [];
+    const pvzMowerEls = [];
+    let pvzFxEl = null;
+    let pvzBannerTimer = null;
 
     function shuffledCopy(pool) {
       const shuffled = [...pool];
@@ -1852,8 +2279,562 @@
       }
     }
 
+    function createSvgUse(symbolId, viewBox) {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", viewBox);
+      svg.setAttribute("aria-hidden", "true");
+      const use = document.createElementNS(ns, "use");
+      use.setAttribute("href", `#${symbolId}`);
+      svg.append(use);
+      return svg;
+    }
+
+    function playPvzSound(kind) {
+      if (!pvzSoundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!pvzAudioCtx) pvzAudioCtx = new AudioCtx();
+        if (pvzAudioCtx.state === "suspended") pvzAudioCtx.resume();
+        const now = pvzAudioCtx.currentTime;
+        const osc = pvzAudioCtx.createOscillator();
+        const gain = pvzAudioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(pvzAudioCtx.destination);
+        if (kind === "pea") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(240, now + 0.07);
+          gain.gain.setValueAtTime(0.06, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.085);
+        } else if (kind === "super") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(360, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.12);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        } else if (kind === "hit") {
+          osc.type = "square";
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.exponentialRampToValueAtTime(95, now + 0.06);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.075);
+        } else if (kind === "sun") {
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(587, now);
+          osc.frequency.setValueAtTime(784, now + 0.07);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.23);
+        } else if (kind === "plant") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(260, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.09);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (kind === "boom") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.exponentialRampToValueAtTime(38, now + 0.36);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.38);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        } else if (kind === "mower") {
+          osc.type = "sawtooth";
+          osc.frequency.setValueAtTime(115, now);
+          osc.frequency.linearRampToValueAtTime(185, now + 0.25);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+          osc.start(now);
+          osc.stop(now + 0.34);
+        } else if (kind === "wave") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(330, now);
+          osc.frequency.setValueAtTime(440, now + 0.12);
+          osc.frequency.setValueAtTime(554, now + 0.24);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+          osc.start(now);
+          osc.stop(now + 0.44);
+        } else if (kind === "win") {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(523, now);
+          osc.frequency.setValueAtTime(659, now + 0.12);
+          osc.frequency.setValueAtTime(784, now + 0.24);
+          osc.frequency.setValueAtTime(1047, now + 0.36);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.62);
+          osc.start(now);
+          osc.stop(now + 0.64);
+        }
+      } catch {
+        // Ignore audio errors on restricted devices.
+      }
+    }
+
+    function newPvzGame() {
+      return {
+        phase: "ready",
+        kills: 0,
+        typedCount: 0,
+        waveIndex: 0,
+        waveQueue: [],
+        spawnIn: 0,
+        lastSpawnRow: -1,
+        mowers: Array(pvzRows).fill("ready"),
+        activeMowers: [],
+        zombies: [],
+        peas: [],
+        lockedTarget: null,
+        promptQueue: [],
+        prompt: "",
+        draft: ""
+      };
+    }
+
+    function buildPvzBoard() {
+      pvzPorch.replaceChildren();
+      pvzLawn.replaceChildren();
+      pvzEntityEls.length = 0;
+      pvzShooterEls.length = 0;
+      pvzMowerEls.length = 0;
+
+      for (let row = 0; row < pvzRows; row++) {
+        const porchSlot = document.createElement("div");
+        porchSlot.className = "pvz-porch-slot";
+        const mowerSvg = createSvgUse("lawnmower-art", "0 0 64 46");
+        mowerSvg.classList.add("pvz-mower");
+        porchSlot.append(mowerSvg);
+        pvzPorch.append(porchSlot);
+        pvzMowerEls.push(mowerSvg);
+
+        const lane = document.createElement("div");
+        lane.className = "pvz-lane";
+        for (let col = 0; col < pvzCols; col++) {
+          const cell = document.createElement("div");
+          cell.className = "pvz-cell";
+          lane.append(cell);
+        }
+
+        const shooter = document.createElement("div");
+        shooter.className = "pvz-plant";
+        shooter.append(createSvgUse("peashooter-art", "0 0 64 64"));
+        lane.append(shooter);
+        pvzShooterEls.push(shooter);
+
+        const entities = document.createElement("div");
+        entities.className = "pvz-entities";
+        lane.append(entities);
+        pvzLawn.append(lane);
+        pvzEntityEls.push(entities);
+      }
+
+      pvzFxEl = document.createElement("div");
+      pvzFxEl.className = "pvz-entities";
+      pvzLawn.append(pvzFxEl);
+    }
+
+    function showPvzBanner(text, duration = 2200) {
+      if (pvzBannerTimer) window.clearTimeout(pvzBannerTimer);
+      pvzBanner.textContent = text;
+      if (text && duration > 0) {
+        pvzBannerTimer = window.setTimeout(() => {
+          pvzBanner.textContent = "";
+          pvzBannerTimer = null;
+        }, duration);
+      }
+    }
+
+    function spawnPvzFloat(text, xRatio, yRatio, kind = "dmg") {
+      const el = document.createElement("span");
+      el.className = `pvz-float is-${kind}`;
+      el.textContent = text;
+      el.style.left = `${Math.max(8, Math.min(92, xRatio * 100))}%`;
+      el.style.top = `${Math.max(10, Math.min(90, yRatio * 100))}%`;
+      pvzFxEl.append(el);
+      window.setTimeout(() => el.remove(), 980);
+    }
+
+    function nextPvzPrompt() {
+      if (!pvz.promptQueue.length) {
+        const pool = pvzMode.value === "word" ? wordLists.ko : commonSentences;
+        pvz.promptQueue = shuffledCopy(pool);
+      }
+      pvz.prompt = pvz.promptQueue.pop();
+      pvz.draft = "";
+    }
+
+    function getActivePvzTarget() {
+      if (pvz.lockedTarget && !pvz.lockedTarget.dead) return pvz.lockedTarget;
+      pvz.lockedTarget = null;
+      let best = null;
+      for (const z of pvz.zombies) {
+        if (!z.dead && (!best || z.x < best.x)) best = z;
+      }
+      return best;
+    }
+
+    function refreshPvzTargetHighlight() {
+      const active = getActivePvzTarget();
+      for (const z of pvz.zombies) {
+        z.el.classList.toggle("is-target", z === active);
+      }
+      for (let row = 0; row < pvzShooterEls.length; row++) {
+        pvzShooterEls[row].classList.toggle("is-aiming", Boolean(active && active.row === row));
+      }
+    }
+
+    function spawnPvzZombie(type) {
+      const spec = pvzZombies[type];
+      let row = Math.floor(Math.random() * pvzRows);
+      if (row === pvz.lastSpawnRow && Math.random() < 0.72) {
+        row = (row + 1 + Math.floor(Math.random() * (pvzRows - 1))) % pvzRows;
+      }
+      pvz.lastSpawnRow = row;
+
+      const totalHp = spec.hp + spec.armor;
+      const el = document.createElement("div");
+      el.className = `pvz-zombie${spec.armor > 0 ? " has-armor" : ""}`;
+      el.style.left = "102%";
+
+      const tag = document.createElement("span");
+      tag.className = "pvz-zombie-tag";
+      tag.textContent = "입력 대상";
+
+      const hpBar = document.createElement("div");
+      hpBar.className = "pvz-zombie-hp";
+      const hpFill = document.createElement("span");
+      hpFill.style.width = "100%";
+      hpBar.append(hpFill);
+
+      const svg = createSvgUse(spec.art, "0 0 64 72");
+      const useEl = svg.querySelector("use");
+      el.append(hpBar, svg, tag);
+
+      const zombie = {
+        type, row, x: pvzCols + 0.25,
+        hp: totalHp, maxHp: totalHp, baseHp: spec.hp,
+        hasArmor: spec.armor > 0,
+        speed: spec.speed, dead: false,
+        el, hpFill, useEl
+      };
+
+      el.addEventListener("click", event => {
+        event.stopPropagation();
+        if (pvz.phase !== "running" || zombie.dead) return;
+        pvz.lockedTarget = zombie;
+        refreshPvzTargetHighlight();
+        input.focus({ preventScroll: true });
+      });
+
+      pvzEntityEls[row].append(el);
+      pvz.zombies.push(zombie);
+      refreshPvzTargetHighlight();
+    }
+
+    function spawnPvzPea(row, startX, damage) {
+      const el = document.createElement("div");
+      el.className = "pvz-pea";
+      el.style.left = `${(startX / pvzCols) * 100}%`;
+      pvzEntityEls[row].append(el);
+      pvz.peas.push({ row, x: startX, damage, el });
+    }
+
+    function damagePvzZombie(z, amount, { showNumber = false } = {}) {
+      if (z.dead) return;
+      z.hp -= amount;
+      z.el.classList.add("is-hit");
+      window.setTimeout(() => z.el.classList.remove("is-hit"), 110);
+
+      if (z.hasArmor && z.hp > 0 && z.hp <= z.baseHp) {
+        z.hasArmor = false;
+        z.el.classList.remove("has-armor");
+        z.useEl.setAttribute("href", "#zombie-normal-art");
+        spawnPvzFloat("갑옷 파괴!", z.x / pvzCols, (z.row + 0.3) / pvzRows, "dmg");
+      } else if (showNumber && z.hp > 0) {
+        spawnPvzFloat("명중!", Math.min(z.x / pvzCols, 0.94), (z.row + 0.35) / pvzRows, "dmg");
+      }
+
+      z.hpFill.style.width = `${Math.max(0, (z.hp / z.maxHp) * 100)}%`;
+
+      if (z.hp <= 0) {
+        z.dead = true;
+        const idx = pvz.zombies.indexOf(z);
+        if (idx !== -1) pvz.zombies.splice(idx, 1);
+        if (pvz.lockedTarget === z) pvz.lockedTarget = null;
+        pvz.kills += 1;
+        pvzKillsEl.textContent = pvz.kills;
+        z.el.classList.remove("is-target");
+        z.el.classList.add("is-dead");
+        window.setTimeout(() => z.el.remove(), 480);
+        refreshPvzTargetHighlight();
+      }
+    }
+
+    function triggerPvzMower(row) {
+      pvz.mowers[row] = "spent";
+      pvzMowerEls[row].classList.add("is-spent");
+      pvzMowersEl.textContent = pvz.mowers.filter(state => state === "ready").length;
+      const el = createSvgUse("lawnmower-art", "0 0 64 46");
+      el.classList.add("pvz-active-mower");
+      el.style.left = "0%";
+      pvzEntityEls[row].append(el);
+      pvz.activeMowers.push({ row, x: 0, el });
+      spawnPvzFloat("잔디깎이 출동!", 0.16, (row + 0.45) / pvzRows, "warn");
+      playPvzSound("mower");
+    }
+
+    function firePvzTypingAttack() {
+      pvz.typedCount += 1;
+      const targetZombie = getActivePvzTarget();
+      const row = targetZombie ? targetZombie.row : Math.floor(Math.random() * pvzRows);
+      const shooter = pvzShooterEls[row];
+      if (shooter) {
+        shooter.classList.remove("is-shooting");
+        void shooter.offsetWidth;
+        shooter.classList.add("is-shooting");
+      }
+
+      spawnPvzPea(row, 0.72, 100);
+      playPvzSound("super");
+      showNotice(targetZombie ? "완두콩 발사!" : "다음 좀비를 기다리는 중이에요!", "success");
+
+      nextPvzPrompt();
+      displayPrompt(pvz.prompt, "", "ko");
+      input.focus({ preventScroll: true });
+    }
+
+    function stopPvzClock() {
+      if (pvzFrame !== null) cancelAnimationFrame(pvzFrame);
+      pvzFrame = null;
+      pvzPrevAt = null;
+    }
+
+    function resetPvz() {
+      stopPvzClock();
+      if (pvzBannerTimer) window.clearTimeout(pvzBannerTimer);
+      pvzBannerTimer = null;
+      pvzBanner.textContent = "";
+      if (composing) input.blur();
+      composing = false;
+      for (const entities of pvzEntityEls) entities.replaceChildren();
+      if (pvzFxEl) pvzFxEl.replaceChildren();
+      for (const shooter of pvzShooterEls) shooter.classList.remove("is-aiming", "is-shooting");
+      for (const mower of pvzMowerEls) mower.classList.remove("is-spent");
+      pvz = newPvzGame();
+    }
+
+    function startPvz() {
+      resetPvz();
+      pvz.phase = "running";
+      pvz.waveIndex = 0;
+      pvz.waveQueue = [...pvzWaves[0].queue];
+      pvz.spawnIn = 1.4;
+      nextPvzPrompt();
+      renderPvz();
+      showPvzBanner(pvzWaves[0].banner, 2000);
+      playPvzSound("wave");
+      input.focus({ preventScroll: true });
+      pvzFrame = requestAnimationFrame(tickPvz);
+    }
+
+    function pausePvz(focusAction = false) {
+      if (pvz.phase !== "running") return;
+      if (composing) input.blur();
+      composing = false;
+      pvz.draft = input.value;
+      pvz.phase = "paused";
+      stopPvzClock();
+      renderPvz();
+      if (focusAction) pvzAction.focus({ preventScroll: true });
+    }
+
+    function resumePvz() {
+      pvz.phase = "running";
+      renderPvz();
+      input.focus({ preventScroll: true });
+      pvzFrame = requestAnimationFrame(tickPvz);
+    }
+
+    function endPvz(phase) {
+      pvz.phase = phase;
+      stopPvzClock();
+      if (phase === "won") playPvzSound("win");
+      renderPvz();
+      pvzTitle.focus({ preventScroll: true });
+    }
+
+    function renderPvz() {
+      const running = pvz.phase === "running";
+      const inGame = running || pvz.phase === "paused";
+      pvzWaveEl.textContent = pvz.waveIndex + 1;
+      pvzKillsEl.textContent = pvz.kills;
+      pvzMowersEl.textContent = pvz.mowers.filter(state => state === "ready").length;
+      pvzPauseBtn.disabled = !running;
+      pvzOverlay.hidden = running;
+
+      if (!running) {
+        const result = `좀비 ${pvz.kills}마리를 처치하고 ${pvz.typedCount}번 입력했어요.`;
+        switch (pvz.phase) {
+          case "paused":
+            pvzTitle.textContent = "일시 정지";
+            pvzSummary.textContent = "계속하기를 누르면 좀비가 다시 움직여요.";
+            pvzAction.textContent = "계속하기";
+            break;
+          case "won":
+            pvzTitle.textContent = "정원을 완벽하게 지켰어요!";
+            pvzSummary.textContent = `${result} 남은 잔디깎이 ${pvzMowersEl.textContent}대!`;
+            pvzAction.textContent = "다시 도전";
+            break;
+          case "lost":
+            pvzTitle.textContent = "좀비가 집에 들어왔어요!";
+            pvzSummary.textContent = result;
+            pvzAction.textContent = "다시 도전";
+            break;
+          default:
+            pvzTitle.textContent = "좀비가 정원으로 몰려와요!";
+            pvzSummary.textContent = "글을 입력하고 Enter를 누르면 완두콩이 좀비를 향해 발사돼요. 좀비가 집에 닿기 전에 5웨이브를 막아내세요!";
+            pvzAction.textContent = "게임 시작";
+        }
+      }
+
+      practice.hidden = !inGame;
+      round.hidden = !inGame;
+      completion.hidden = true;
+      keyboardGuide.hidden = !inGame;
+      exerciseHeading.hidden = false;
+      exerciseLabel.textContent = pvzMode.value === "word" ? "따라 칠 단어" : "따라 칠 문장";
+      typingSubmit.textContent = "발사";
+      input.disabled = !running;
+      input.readOnly = !pvz.prompt;
+      typingSubmit.disabled = !running || !pvz.prompt;
+      input.removeAttribute("aria-invalid");
+      showNotice();
+
+      if (pvz.prompt && inGame) {
+        displayPrompt(pvz.prompt, pvz.draft, "ko");
+      } else {
+        input.value = "";
+        prompt.textContent = "";
+        target.textContent = "";
+        clearKeyboardHint();
+      }
+    }
+
+    function advancePvz(dt) {
+      const spd = Number(pvzSpeed.value);
+      const step = dt * spd;
+
+      // Update active lawnmowers
+      for (let i = pvz.activeMowers.length - 1; i >= 0; i--) {
+        const mower = pvz.activeMowers[i];
+        mower.x += 7.0 * step;
+        mower.el.style.left = `${(mower.x / pvzCols) * 100}%`;
+        for (const z of [...pvz.zombies]) {
+          if (!z.dead && z.row === mower.row && Math.abs(z.x - mower.x) < 0.6) {
+            damagePvzZombie(z, 9999);
+          }
+        }
+        if (mower.x > pvzCols + 0.8) {
+          mower.el.remove();
+          pvz.activeMowers.splice(i, 1);
+        }
+      }
+
+      // Update peas
+      for (let i = pvz.peas.length - 1; i >= 0; i--) {
+        const pea = pvz.peas[i];
+        pea.x += 11.5 * step;
+        pea.el.style.left = `${(pea.x / pvzCols) * 100}%`;
+
+        let hitZombie = null;
+        for (const z of pvz.zombies) {
+          if (!z.dead && z.row === pea.row && pea.x >= z.x - 0.36 && pea.x <= z.x + 0.52) {
+            if (!hitZombie || z.x < hitZombie.x) hitZombie = z;
+          }
+        }
+
+        if (hitZombie) {
+          damagePvzZombie(hitZombie, pea.damage, { showNumber: true });
+          playPvzSound("hit");
+          pea.el.remove();
+          pvz.peas.splice(i, 1);
+        } else if (pea.x > pvzCols + 0.6) {
+          pea.el.remove();
+          pvz.peas.splice(i, 1);
+        }
+      }
+
+      // Update zombies
+      for (const z of [...pvz.zombies]) {
+        if (z.dead) continue;
+        z.x -= z.speed * step;
+        z.el.style.left = `${(z.x / pvzCols) * 100}%`;
+        if (z.x <= 0.92) {
+          if (pvz.mowers[z.row] === "ready") {
+            triggerPvzMower(z.row);
+          } else {
+            endPvz("lost");
+            return;
+          }
+        }
+      }
+
+      refreshPvzTargetHighlight();
+
+      // Spawn & wave progression
+      if (pvz.waveQueue.length > 0) {
+        pvz.spawnIn -= step;
+        if (pvz.spawnIn <= 0) {
+          const nextType = pvz.waveQueue.shift();
+          spawnPvzZombie(nextType);
+          pvz.spawnIn = pvzWaves[pvz.waveIndex].interval;
+        }
+      } else if (pvz.zombies.length === 0) {
+        if (pvz.waveIndex + 1 >= pvzWaves.length) {
+          endPvz("won");
+          return;
+        }
+        pvz.waveIndex += 1;
+        pvzWaveEl.textContent = pvz.waveIndex + 1;
+        const nextWave = pvzWaves[pvz.waveIndex];
+        pvz.waveQueue = [...nextWave.queue];
+        pvz.spawnIn = 2.6;
+        showPvzBanner(nextWave.banner, 2200);
+        playPvzSound("wave");
+      }
+    }
+
+    function tickPvz(time) {
+      pvzFrame = null;
+      if (pvz.phase !== "running") return;
+      if (pvzPrevAt !== null) advancePvz(Math.min((time - pvzPrevAt) / 1000, 0.2));
+      if (pvz.phase === "running") {
+        pvzPrevAt = time;
+        pvzFrame = requestAnimationFrame(tickPvz);
+      }
+    }
+
+    function pauseActiveDefense(focusAction = false) {
+      if (advancedGame === "pvz") pausePvz(focusAction);
+      else pauseDefense(focusAction);
+    }
+
     function render() {
       const advanced = level === "advanced";
+      const pvzSelected = advanced && advancedGame === "pvz";
+      const cheeseSelected = advanced && advancedGame === "cheese";
       const intermediate = level === "intermediate";
       const beginner = level === "beginner";
       const intro = level === "intro";
@@ -1862,11 +2843,16 @@
       keyboard.setAttribute("aria-hidden", String(!jamoPractice));
       for (const button of jamoButtons) button.disabled = !jamoPractice;
       input.placeholder = jamoPractice ? "여기를 선택하고 키보드를 눌러 보세요" : "여기에 입력하세요";
-      pageTitle.textContent = advanced ? "치즈 디펜스" : "타자연습";
+      pageTitle.textContent = pvzSelected ? "식물 vs 좀비" : cheeseSelected ? "치즈 디펜스" : "타자연습";
       for (const button of levelButtons) {
         button.setAttribute("aria-pressed", String(button.dataset.level === level));
       }
-      defenseArea.hidden = !advanced;
+      for (const button of advancedGameButtons) {
+        button.setAttribute("aria-pressed", String(button.dataset.advancedGame === advancedGame));
+      }
+      advancedGames.hidden = !advanced;
+      pvzArea.hidden = !pvzSelected;
+      defenseArea.hidden = !cheeseSelected;
       scene.hidden = advanced;
       practiceStats.hidden = advanced;
       characters.hidden = !intermediate;
@@ -1878,7 +2864,13 @@
       introGuidance.hidden = !intro;
       submitGuidance.hidden = intro;
 
-      if (advanced) {
+      if (pvzSelected) {
+        description.textContent = "글을 입력해 완두콩을 발사하고 5웨이브 동안 좀비를 막아 보세요.";
+        renderPvz();
+        return;
+      }
+
+      if (cheeseSelected) {
         description.textContent = "달려오는 쥐를 막고 세 웨이브 동안 치즈를 지켜 보세요.";
         renderDefense();
         return;
@@ -1940,6 +2932,10 @@
 
     function typingContext() {
       if (level === "advanced") {
+        if (advancedGame === "pvz") {
+          if (pvz.phase !== "running" || !pvz.prompt) return null;
+          return { expected: pvz.prompt, inputLanguage: "ko", session: pvz };
+        }
         if (game.phase !== "running" || !game.currentMouse) return null;
         return { expected: game.currentMouse.sentence, inputLanguage: "ko", session: game };
       }
@@ -1989,6 +2985,12 @@
 
     function restart(useNewSet = false) {
       if (level === "advanced") {
+        if (advancedGame === "pvz") {
+          resetPvz();
+          renderPvz();
+          pvzAction.focus();
+          return;
+        }
         resetDefense();
         renderDefense();
         defenseAction.focus();
@@ -2007,10 +3009,19 @@
     for (const button of levelButtons) {
       button.addEventListener("click", () => {
         if (level === button.dataset.level) return;
-        if (level === "advanced") pauseDefense();
+        if (level === "advanced") pauseActiveDefense();
         level = button.dataset.level;
         render();
         if (level === "intro" && completion.hidden) input.focus({ preventScroll: true });
+      });
+    }
+
+    for (const button of advancedGameButtons) {
+      button.addEventListener("click", () => {
+        if (advancedGame === button.dataset.advancedGame) return;
+        pauseActiveDefense();
+        advancedGame = button.dataset.advancedGame;
+        render();
       });
     }
 
@@ -2039,6 +3050,30 @@
         if (completion.hidden) input.focus({ preventScroll: true });
       });
     }
+
+    pvzMode.addEventListener("change", () => {
+      pvz.promptQueue = [];
+      if (pvz.phase === "running" || pvz.phase === "paused") {
+        if (composing) input.blur();
+        composing = false;
+        nextPvzPrompt();
+        renderPvz();
+        if (pvz.phase === "running") input.focus({ preventScroll: true });
+      }
+    });
+
+    pvzSoundBtn.addEventListener("click", () => {
+      pvzSoundEnabled = !pvzSoundEnabled;
+      pvzSoundBtn.setAttribute("aria-pressed", String(pvzSoundEnabled));
+      pvzSoundBtn.textContent = pvzSoundEnabled ? "🔊" : "🔇";
+      if (pvz.phase === "running") input.focus({ preventScroll: true });
+    });
+
+    pvzPauseBtn.addEventListener("click", () => pausePvz(true));
+    pvzAction.addEventListener("click", () => {
+      if (pvz.phase === "paused") resumePvz();
+      else startPvz();
+    });
 
     input.addEventListener("compositionstart", () => { composing = true; });
     input.addEventListener("compositionend", () => {
@@ -2091,7 +3126,8 @@
       }
 
       if (defense) {
-        blockMouse();
+        if (advancedGame === "pvz") firePvzTypingAttack();
+        else blockMouse();
         return;
       }
 
@@ -2114,10 +3150,20 @@
       else startDefense();
     });
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden && level === "advanced") pauseDefense();
+      if (document.hidden && level === "advanced") pauseActiveDefense();
     });
     document.addEventListener("keydown", event => {
       if (event.key !== "Escape" || event.repeat || event.isComposing || composing || level !== "advanced") return;
+      if (advancedGame === "pvz") {
+        if (pvz.phase === "running") {
+          event.preventDefault();
+          pausePvz(true);
+        } else if (pvz.phase === "paused") {
+          event.preventDefault();
+          resumePvz();
+        }
+        return;
+      }
       if (game.phase === "running") {
         event.preventDefault();
         pauseDefense(true);
@@ -2127,6 +3173,7 @@
       }
     });
     drawKeyboard();
+    buildPvzBoard();
     render();
   </script>
 </body>

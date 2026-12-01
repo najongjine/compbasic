@@ -20,9 +20,9 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     body { margin: 0; word-break: keep-all; }
-    button, input { font: inherit; }
+    button, input, select { font: inherit; }
     button { cursor: pointer; }
-    button:focus-visible, input:focus-visible {
+    button:focus-visible, input:focus-visible, select:focus-visible {
       outline: 3px solid #327c56;
       outline-offset: 3px;
     }
@@ -214,12 +214,22 @@
       background: #fff;
       overflow: hidden;
     }
-    .defense-hud { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 11px 16px; }
+    .defense-hud { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 11px 16px; }
     .defense-score { display: flex; gap: clamp(13px, 5vw, 54px); margin: 0; }
     .defense-stat { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; }
     .defense-stat dt { color: var(--muted); font-size: .875rem; font-weight: 700; }
     .defense-stat dd { margin: 0; color: #284436; font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
     .defense-stat strong { color: #1d3d2d; font-size: 1.25rem; font-weight: 900; }
+    .defense-controls { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; }
+    .defense-speed { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .875rem; font-weight: 700; white-space: nowrap; }
+    .defense-speed select {
+      min-height: 36px;
+      padding: 5px 6px;
+      border: 1px solid #cbdacf;
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--green-dark);
+    }
     .pause-button {
       display: inline-flex;
       align-items: center;
@@ -456,6 +466,7 @@
       justify-content: center;
       min-width: 0;
       height: 32px;
+      padding: 0;
       border: 1px solid #ccd9ce;
       border-radius: 6px;
       background: #fff;
@@ -465,6 +476,7 @@
       font-weight: 750;
       line-height: 1;
     }
+    .key:disabled { cursor: default; }
     .key-main { white-space: nowrap; }
     .key-secondary { color: #52665a; font-size: .625rem; line-height: 1.1; }
     .keyboard[data-language="en"] .key-hangul { display: none; }
@@ -710,9 +722,21 @@
           <div class="defense-stat"><dt>남은 치즈</dt><dd><strong id="defense-cheese">3</strong> / 3</dd></div>
           <div class="defense-stat"><dt>막은 쥐</dt><dd><strong id="defense-blocked">0</strong></dd></div>
         </dl>
-        <button class="pause-button" id="defense-pause" type="button" aria-keyshortcuts="Escape" disabled>
-          <svg class="icon" aria-hidden="true"><use href="#pause-icon"/></svg>일시 정지
-        </button>
+        <div class="defense-controls">
+          <label class="defense-speed">쥐 속도
+            <select id="defense-speed">
+              <option value="0.5">0.5배</option>
+              <option value="0.75">0.75배</option>
+              <option value="1" selected>1배</option>
+              <option value="1.25">1.25배</option>
+              <option value="1.5">1.5배</option>
+              <option value="2">2배</option>
+            </select>
+          </label>
+          <button class="pause-button" id="defense-pause" type="button" aria-keyshortcuts="Escape" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#pause-icon"/></svg>일시 정지
+          </button>
+        </div>
       </div>
       <div class="arena">
         <div class="mouse-lanes" aria-hidden="true">
@@ -902,7 +926,7 @@
     };
 
     function readSentences(text) {
-      return text.split("\n").map(line => line.trim()).filter(Boolean);
+      return text.split("\n").map(line => line.trim().replace(/\.$/, "")).filter(Boolean);
     }
 
     const commonSentences = readSentences(`
@@ -1267,17 +1291,17 @@
     const beginnerMascot = { character: "parrot", speaker: "앵무새", dialogue: "날 따라 해봐라 인간" };
     const walkInvitation = "산책가자";
     const sharedDialogue = [walkInvitation, ...commonSentences.map(sentence =>
-      sentence.replace(/([가-힣])다\.$/u, (ending, syllable) => {
+      sentence.replace(/([가-힣])다$/u, (ending, syllable) => {
         // A final ㅆ covers endings such as 보였다 and 있다.
         const finalConsonant = (syllable.charCodeAt(0) - 0xac00) % 28;
-        return finalConsonant === 20 || syllable === "없" ? `${syllable}어.` : ending;
+        return finalConsonant === 20 || syllable === "없" ? `${syllable}어` : ending;
       })
     )];
     const lessons = {
       jamo: {
         ...beginnerMascot,
         language: "ko",
-        dialogue: "한글 입력 상태에서 자음과 모음을 하나씩 입력해요.",
+        dialogue: "키보드나 아래 자판에서 자음과 모음을 하나씩 눌러 보세요.",
         pool: Array.from("ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ")
       },
       alphabet: {
@@ -1335,6 +1359,7 @@
       Space: { label: "Space", units: 1 }
     };
     const keyElements = new Map();
+    const jamoButtons = [];
     const hintsByCharacter = new Map([[" ", { key: "Space", label: "Space", shifted: false }]]);
     const leftHandKeys = new Set("`12345qwertasdfgzxcvb");
 
@@ -1385,6 +1410,7 @@
     const defenseWave = document.querySelector("#defense-wave");
     const defenseCheese = document.querySelector("#defense-cheese");
     const defenseBlocked = document.querySelector("#defense-blocked");
+    const defenseSpeed = document.querySelector("#defense-speed");
     const defensePause = document.querySelector("#defense-pause");
     const cheeseGoal = document.querySelector("#cheese-goal");
     const arenaMessage = document.querySelector("#arena-message");
@@ -1401,7 +1427,6 @@
     let language = "ko";
     let selectedCharacter = "collie";
     let composing = false;
-    let finishingIntroComposition = false;
     let highlightedKeys = [];
 
     const cheeseCount = 3;
@@ -1479,12 +1504,26 @@
       return legend;
     }
 
+    function isJamoPractice() {
+      return level === "intro" && introType === "jamo";
+    }
+
     function drawKeyboard() {
       for (const keys of keyboardRows) {
         const row = document.createElement("div");
         row.className = "key-row";
         for (const key of keys) {
-          const cap = document.createElement("span");
+          const hangul = jamoForKey[key];
+          const cap = document.createElement(hangul ? "button" : "span");
+          if (hangul) {
+            cap.type = "button";
+            cap.setAttribute("aria-label", `${hangul} (${key.toUpperCase()})`);
+            cap.addEventListener("click", event => {
+              scoreIntroCharacter(hangul);
+              if (event.detail && completion.hidden) input.focus({ preventScroll: true });
+            });
+            jamoButtons.push(cap);
+          }
           cap.className = "key";
           const special = specialKeys[key];
           if (special) {
@@ -1494,7 +1533,6 @@
           } else {
             const [base, symbol] = key;
             const label = base.toUpperCase();
-            const hangul = jamoForKey[base];
             const shifted = hangul ? label : symbol;
             cap.dataset.key = base;
             if (symbol) cap.append(keyLegend(symbol, "key-secondary"));
@@ -1780,9 +1818,10 @@
 
     function advanceDefense(elapsed) {
       const travelTime = defenseWaves[game.waveIndex].travelTime;
+      const travel = elapsed * Number(defenseSpeed.value) / travelTime;
       const arrivals = [];
       for (const mouse of game.mice) {
-        mouse.distance += elapsed / travelTime;
+        mouse.distance += travel;
         mouse.element.style.setProperty("--travel", Math.min(mouse.distance, 1));
         if (mouse.distance >= 1) arrivals.push(mouse);
       }
@@ -1818,7 +1857,11 @@
       const intermediate = level === "intermediate";
       const beginner = level === "beginner";
       const intro = level === "intro";
+      const jamoPractice = isJamoPractice();
       document.body.dataset.level = level;
+      keyboard.setAttribute("aria-hidden", String(!jamoPractice));
+      for (const button of jamoButtons) button.disabled = !jamoPractice;
+      input.placeholder = jamoPractice ? "여기를 선택하고 키보드를 눌러 보세요" : "여기에 입력하세요";
       pageTitle.textContent = advanced ? "치즈 디펜스" : "타자연습";
       for (const button of levelButtons) {
         button.setAttribute("aria-pressed", String(button.dataset.level === level));
@@ -1848,7 +1891,7 @@
       const finished = expected === undefined;
       practice.hidden = false;
       input.disabled = false;
-      input.readOnly = false;
+      input.readOnly = jamoPractice;
       typingSubmit.disabled = false;
       typingSubmit.textContent = "확인";
       if (intro) {
@@ -1907,12 +1950,13 @@
     }
 
     function updateDraft(inComposition = false) {
-      if (finishingIntroComposition) return;
+      if (isJamoPractice()) return;
       const context = typingContext();
       if (!context) return;
       const { expected, inputLanguage, session } = context;
       if (level === "intro" && input.value) {
-        checkIntroCharacter(expected, inputLanguage, session, inComposition || composing);
+        if (inComposition || composing) updateKeyboardHint(expected, inputLanguage);
+        else scoreIntroCharacter(input.value.normalize("NFC"));
         return;
       }
       if (!inComposition && !composing) {
@@ -1924,26 +1968,14 @@
       updateKeyboardHint(expected, inputLanguage);
     }
 
-    function checkIntroCharacter(expected, inputLanguage, session, inComposition) {
-      const normalization = inputLanguage === "ko" ? "NFKC" : "NFC";
-      const matched = input.value.normalize(normalization) === expected.normalize(normalization);
-      if (inComposition && !matched) {
-        updateKeyboardHint(expected, inputLanguage);
-        return;
-      }
-
-      const hadFocus = document.activeElement === input;
-      if (inComposition) {
-        // Commit this jamo before the IME can combine it with the next one.
-        finishingIntroComposition = true;
-        input.blur();
-        composing = false;
-        finishingIntroComposition = false;
-      }
+    function scoreIntroCharacter(character) {
+      const context = typingContext();
+      if (!context) return;
+      const { expected, inputLanguage, session } = context;
 
       session.attempts += 1;
       input.value = "";
-      if (matched) {
+      if (character === expected) {
         session.completed += 1;
         render();
         if (!completion.hidden) completionTitle.focus();
@@ -1953,7 +1985,6 @@
         updateStats(session);
         updateKeyboardHint(expected, inputLanguage);
       }
-      if (hadFocus && completion.hidden) input.focus({ preventScroll: true });
     }
 
     function restart(useNewSet = false) {
@@ -2016,6 +2047,18 @@
     });
     input.addEventListener("input", event => updateDraft(event.isComposing));
     input.addEventListener("keydown", event => {
+      if (isJamoPractice()) {
+        if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+        const letter = /^Key[A-Z]$/.test(event.code) ? event.code.slice(3) : "";
+        if (!letter && event.key.length !== 1) return;
+        event.preventDefault();
+        // Read the two-set key directly so the IME cannot combine successive answers.
+        const character = letter
+          ? (event.shiftKey && jamoForKey[letter]) || jamoForKey[letter.toLowerCase()]
+          : event.key;
+        scoreIntroCharacter(character);
+        return;
+      }
       if (event.key !== "Enter" || event.isComposing || event.keyCode === 229 || composing) return;
       event.preventDefault();
       form.requestSubmit();

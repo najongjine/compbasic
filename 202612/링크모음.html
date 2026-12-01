@@ -1,414 +1,593 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>컴퓨터 기초 수업 · 링크 모음</title>
-  <style>
-    :root {
-      --bg: #f4f7f2;
-      --paper: #ffffff;
-      --ink: #1b2822;
-      --muted: #52635b;
-      --line: #dbe4dc;
-      --primary: #1b6b52;
-      --primary-soft: #e8f5ef;
-      --blue: #2457a7;
-      --shadow: 0 10px 26px rgba(20, 42, 31, 0.07);
-      --fs: 18px;
-    }
-
-    * { box-sizing: border-box; }
-    html { font-size: var(--fs); }
-    body {
-      margin: 0;
-      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
-      color: var(--ink);
-      background: var(--bg);
-      line-height: 1.7;
-      word-break: keep-all;
-    }
-
-    .wrap {
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 28px 18px 64px;
-    }
-
-    .header {
-      background: linear-gradient(135deg, #165944 0%, #247d60 100%);
-      color: #fff;
-      border-radius: 24px;
-      padding: 28px 30px;
-      margin-bottom: 24px;
-      box-shadow: 0 14px 30px rgba(22, 89, 68, 0.2);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .header h1 {
-      margin: 0 0 6px;
-      font-size: 1.75rem;
-    }
-    .header p {
-      margin: 0;
-      font-size: 0.98rem;
-      color: rgba(255, 255, 255, 0.92);
-    }
-    .tools {
-      display: flex;
-      gap: 6px;
-    }
-    .tool-btn {
-      border: 1.5px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      font-family: inherit;
-      font-weight: 800;
-      font-size: 0.85rem;
-      padding: 7px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-    }
-    .tool-btn:hover, .tool-btn.active {
-      background: #fff;
-      color: var(--primary);
-    }
-
-    .card {
-      background: var(--paper);
-      border: 1.5px solid var(--line);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: var(--shadow);
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-    }
-    thead th {
-      background: #edf5f0;
-      color: #164e3c;
-      font-size: 0.98rem;
-      font-weight: 800;
-      text-align: left;
-      padding: 14px 16px;
-      border-bottom: 2.5px solid #b9d9ca;
-    }
-    tbody td {
-      padding: 18px 16px;
-      border-bottom: 1.5px solid #e7eee8;
-      vertical-align: middle;
-    }
-    tbody tr:last-child td { border-bottom: none; }
-    tbody tr:hover { background: #fafdfa; }
-
-    .site-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.05rem;
-      white-space: nowrap;
-    }
-    .icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      background: var(--primary-soft);
-      flex-shrink: 0;
-    }
-
-    .link-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .link-url {
-      color: var(--blue);
-      font-family: Consolas, "Malgun Gothic", monospace;
-      font-weight: 700;
-      font-size: 0.92rem;
-      text-decoration: none;
-      word-break: break-all;
-    }
-    .link-url:hover { text-decoration: underline; }
-
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 6px 12px;
-      border-radius: 9px;
-      font-size: 0.84rem;
-      font-weight: 800;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-    }
-    .btn-open { background: var(--primary); color: #fff; }
-    .btn-open:hover { opacity: 0.92; }
-    .btn-local { background: #2457a7; color: #fff; }
-    .btn-copy {
-      background: #f1f5f2;
-      color: var(--ink);
-      border: 1.5px solid #cbd8ce;
-    }
-    .btn-copy:hover { background: #e3ece5; }
-
-    .desc {
-      font-size: 0.94rem;
-      color: var(--muted);
-    }
-    .desc strong { color: var(--ink); }
-
-    .footer-nav {
-      margin-top: 20px;
-      text-align: center;
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-    .footer-nav a {
-      color: var(--primary);
-      font-weight: 800;
-      text-decoration: none;
-    }
-    .footer-nav a:hover { text-decoration: underline; }
-
-    #toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: #1b2822;
-      color: #fff;
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.92rem;
-      opacity: 0;
-      transition: all 0.25s ease;
-      pointer-events: none;
-    }
-    #toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @media print {
-      .tools, .btn-row { display: none !important; }
-      body { background: #fff; }
-      .header, .card { box-shadow: none; }
-    }
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <header class="header">
-      <div>
-        <h1>🔗 컴퓨터 기초 수업 · 링크 모음</h1>
-        <p>수업 시간에 자주 쓰는 사이트를 한곳에 모았습니다. 초록색 [열기] 버튼을 눌러 바로 들어가세요!</p>
-      </div>
-      <div class="tools" aria-label="글자 크기 조절">
-        <button class="tool-btn" onclick="setSize(16)" id="s16">작게</button>
-        <button class="tool-btn active" onclick="setSize(18)" id="s18">보통</button>
-        <button class="tool-btn" onclick="setSize(21)" id="s21">크게</button>
-        <button class="tool-btn" onclick="window.print()">🖨️ 인쇄</button>
-      </div>
-    </header>
-
-    <section class="card">
-      <table>
-        <thead>
-          <tr>
-            <th style="width: 24%;">제목</th>
-            <th style="width: 38%;">링크</th>
-            <th style="width: 38%;">설명</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>
-              <div class="site-title">
-                <span class="icon">🔍</span>
-                <span>구글 (Google)</span>
-              </div>
-            </td>
-            <td>
-              <div class="link-box">
-                <a class="link-url" href="https://www.google.com" target="_blank" rel="noopener">https://www.google.com</a>
-                <div class="btn-row">
-                  <a class="btn btn-open" href="https://www.google.com" target="_blank" rel="noopener">열기 ↗</a>
-                  <button class="btn btn-copy" onclick="copyUrl('https://www.google.com', '구글')">주소 복사</button>
-                </div>
-              </div>
-            </td>
-            <td class="desc">
-              전 세계에서 가장 많이 쓰는 검색 사이트입니다. <strong>구글 로그인</strong>을 해두면 ChatGPT·Gemini·유튜브를 편하게 쓸 수 있습니다.
-            </td>
-          </tr>
-
-          <tr>
-            <td>
-              <div class="site-title">
-                <span class="icon">🟩</span>
-                <span>네이버 (Naver)</span>
-              </div>
-            </td>
-            <td>
-              <div class="link-box">
-                <a class="link-url" href="https://www.naver.com" target="_blank" rel="noopener">https://www.naver.com</a>
-                <div class="btn-row">
-                  <a class="btn btn-open" href="https://www.naver.com" target="_blank" rel="noopener">열기 ↗</a>
-                  <button class="btn btn-copy" onclick="copyUrl('https://www.naver.com', '네이버')">주소 복사</button>
-                </div>
-              </div>
-            </td>
-            <td class="desc">
-              한국에서 가장 많이 쓰는 포털 사이트입니다. 뉴스·날씨 검색부터 <strong>네이버 메일, 카페, 블로그, 지도</strong>까지 한 번에 이용합니다.
-            </td>
-          </tr>
-
-          <tr>
-            <td>
-              <div class="site-title">
-                <span class="icon">⌨️</span>
-                <span>한컴타자</span>
-              </div>
-            </td>
-            <td>
-              <div class="link-box">
-                <a class="link-url" href="https://www.hancomtaja.com" target="_blank" rel="noopener">https://www.hancomtaja.com</a>
-                <div class="btn-row">
-                  <a class="btn btn-open" href="https://www.hancomtaja.com" target="_blank" rel="noopener">열기 ↗</a>
-                  <button class="btn btn-copy" onclick="copyUrl('https://www.hancomtaja.com', '한컴타자')">주소 복사</button>
-                </div>
-              </div>
-            </td>
-            <td class="desc">
-              키보드 <strong>자리연습, 낱말연습, 짧은 글 연습</strong>과 재미있는 타자 게임을 무료로 할 수 있는 대표 타자연습 사이트입니다.
-            </td>
-          </tr>
-
-          <tr>
-            <td>
-              <div class="site-title">
-                <span class="icon">🎹</span>
-                <span>우리 반 타자연습<br><small style="color:#52635b; font-weight:700;">(타닥연습장)</small></span>
-              </div>
-            </td>
-            <td>
-              <div class="link-box">
-                <a class="link-url" href="https://github.com/najongjine/compbasic/blob/main/%ED%83%80%EC%9E%90%EC%97%B0%EC%8A%B5/index.html" target="_blank" rel="noopener">github.com/najongjine/compbasic/.../타자연습/index.html</a>
-                <div class="btn-row">
-                  <a class="btn btn-open" href="https://github.com/najongjine/compbasic/blob/main/%ED%83%80%EC%9E%90%EC%97%B0%EC%8A%B5/index.html" target="_blank" rel="noopener">GitHub 열기 ↗</a>
-                  <a class="btn btn-local" href="../타자연습/index.html" target="_blank">컴퓨터에서 바로 열기 ↗</a>
-                  <button class="btn btn-copy" onclick="copyUrl('https://github.com/najongjine/compbasic/blob/main/%ED%83%80%EC%9E%90%EC%97%B0%EC%8A%B5/index.html', '타자연습')">주소 복사</button>
-                </div>
-              </div>
-            </td>
-            <td class="desc">
-              로그인 없이 바로 연습할 수 있는 <strong>우리 수업 전용 한글 타자연습</strong> 페이지입니다. 매일 10분씩 천천히 정확하게 연습해 보세요!
-            </td>
-          </tr>
-
-          <tr>
-            <td>
-              <div class="site-title">
-                <span class="icon">🟢</span>
-                <span>ChatGPT (챗지피티)</span>
-              </div>
-            </td>
-            <td>
-              <div class="link-box">
-                <a class="link-url" href="https://chatgpt.com" target="_blank" rel="noopener">https://chatgpt.com</a>
-                <div class="btn-row">
-                  <a class="btn btn-open" href="https://chatgpt.com" target="_blank" rel="noopener">열기 ↗</a>
-                  <button class="btn btn-copy" onclick="copyUrl('https://chatgpt.com', 'ChatGPT')">주소 복사</button>
-                </div>
-              </div>
-            </td>
-            <td class="desc">
-              세상의 객관적 지식을 배운 대표 AI 비서입니다. <strong>구글 로그인</strong> 후 수학·과학·의학·법률 질문과 <strong>그림 그리기·사진 변신</strong>에 사용합니다.
-            </td>
-          </tr>
-
-          <tr>
-            <td>
-              <div class="site-title">
-                <span class="icon">🔵</span>
-                <span>Gemini (제미나이)</span>
-              </div>
-            </td>
-            <td>
-              <div class="link-box">
-                <a class="link-url" href="https://gemini.google.com" target="_blank" rel="noopener">https://gemini.google.com</a>
-                <div class="btn-row">
-                  <a class="btn btn-open" href="https://gemini.google.com" target="_blank" rel="noopener">열기 ↗</a>
-                  <button class="btn btn-copy" onclick="copyUrl('https://gemini.google.com', 'Gemini')">주소 복사</button>
-                </div>
-              </div>
-            </td>
-            <td class="desc">
-              구글(Google)이 만든 똑똑한 AI 비서입니다. 구글 계정으로 바로 접속해 <strong>정보 검색, 질문하기, 동물·캐릭터 그림 그리기</strong>를 할 수 있습니다.
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <div class="footer-nav">
-      📘 <a href="20261201_교재.html">오늘 수업 교재(20261201_교재.html)로 돌아가기 →</a>
-    </div>
-  </main>
-
-  <div id="toast" role="status" aria-live="polite">주소를 복사했습니다!</div>
-
-  <script>
-    function setSize(px) {
-      document.documentElement.style.setProperty('--fs', px + 'px');
-      ['s16', 's18', 's21'].forEach(id => {
-        document.getElementById(id).classList.toggle('active', id === 's' + px);
-      });
-    }
-
-    let timer;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(timer);
-      timer = setTimeout(() => el.classList.remove('show'), 2000);
-    }
-
-    function copyUrl(url, name) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(() => showToast('✅ ' + name + ' 주소를 복사했습니다!'));
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = url;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('✅ ' + name + ' 주소를 복사했습니다!');
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>컴퓨터 기초 수업 · 링크 모음</title>
+    <style>
+      :root {
+        --bg: #f4f7f2;
+        --paper: #ffffff;
+        --ink: #1b2822;
+        --muted: #52635b;
+        --line: #dbe4dc;
+        --primary: #1b6b52;
+        --primary-soft: #e8f5ef;
+        --blue: #2457a7;
+        --shadow: 0 10px 26px rgba(20, 42, 31, 0.07);
+        --fs: 18px;
       }
-    }
-  </script>
-</body>
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        font-size: var(--fs);
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui,
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.7;
+        word-break: keep-all;
+      }
+
+      .wrap {
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 28px 18px 64px;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #165944 0%, #247d60 100%);
+        color: #fff;
+        border-radius: 24px;
+        padding: 28px 30px;
+        margin-bottom: 24px;
+        box-shadow: 0 14px 30px rgba(22, 89, 68, 0.2);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .header h1 {
+        margin: 0 0 6px;
+        font-size: 1.75rem;
+      }
+      .header p {
+        margin: 0;
+        font-size: 0.98rem;
+        color: rgba(255, 255, 255, 0.92);
+      }
+      .tools {
+        display: flex;
+        gap: 6px;
+      }
+      .tool-btn {
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        background: rgba(255, 255, 255, 0.16);
+        color: #fff;
+        font-family: inherit;
+        font-weight: 800;
+        font-size: 0.85rem;
+        padding: 7px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .tool-btn:hover,
+      .tool-btn.active {
+        background: #fff;
+        color: var(--primary);
+      }
+
+      .card {
+        background: var(--paper);
+        border: 1.5px solid var(--line);
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 680px;
+      }
+      thead th {
+        background: #edf5f0;
+        color: #164e3c;
+        font-size: 0.98rem;
+        font-weight: 800;
+        text-align: left;
+        padding: 14px 16px;
+        border-bottom: 2.5px solid #b9d9ca;
+      }
+      tbody td {
+        padding: 18px 16px;
+        border-bottom: 1.5px solid #e7eee8;
+        vertical-align: middle;
+      }
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+      tbody tr:hover {
+        background: #fafdfa;
+      }
+
+      .site-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.05rem;
+        white-space: nowrap;
+      }
+      .icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.35rem;
+        background: var(--primary-soft);
+        flex-shrink: 0;
+      }
+
+      .link-box {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .link-url {
+        color: var(--blue);
+        font-family: Consolas, "Malgun Gothic", monospace;
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-decoration: none;
+        word-break: break-all;
+      }
+      .link-url:hover {
+        text-decoration: underline;
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 6px 12px;
+        border-radius: 9px;
+        font-size: 0.84rem;
+        font-weight: 800;
+        text-decoration: none;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .btn-open {
+        background: var(--primary);
+        color: #fff;
+      }
+      .btn-open:hover {
+        opacity: 0.92;
+      }
+      .btn-local {
+        background: #2457a7;
+        color: #fff;
+      }
+      .btn-copy {
+        background: #f1f5f2;
+        color: var(--ink);
+        border: 1.5px solid #cbd8ce;
+      }
+      .btn-copy:hover {
+        background: #e3ece5;
+      }
+
+      .desc {
+        font-size: 0.94rem;
+        color: var(--muted);
+      }
+      .desc strong {
+        color: var(--ink);
+      }
+
+      .footer-nav {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+      .footer-nav a {
+        color: var(--primary);
+        font-weight: 800;
+        text-decoration: none;
+      }
+      .footer-nav a:hover {
+        text-decoration: underline;
+      }
+
+      #toast {
+        position: fixed;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: #1b2822;
+        color: #fff;
+        padding: 11px 22px;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 0.92rem;
+        opacity: 0;
+        transition: all 0.25s ease;
+        pointer-events: none;
+      }
+      #toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      @media print {
+        .tools,
+        .btn-row {
+          display: none !important;
+        }
+        body {
+          background: #fff;
+        }
+        .header,
+        .card {
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="header">
+        <div>
+          <h1>🔗 컴퓨터 기초 수업 · 링크 모음</h1>
+          <p>
+            수업 시간에 자주 쓰는 사이트를 한곳에 모았습니다. 초록색 [열기]
+            버튼을 눌러 바로 들어가세요!
+          </p>
+        </div>
+        <div class="tools" aria-label="글자 크기 조절">
+          <button class="tool-btn" onclick="setSize(16)" id="s16">작게</button>
+          <button class="tool-btn active" onclick="setSize(18)" id="s18">
+            보통
+          </button>
+          <button class="tool-btn" onclick="setSize(21)" id="s21">크게</button>
+          <button class="tool-btn" onclick="window.print()">🖨️ 인쇄</button>
+        </div>
+      </header>
+
+      <section class="card">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%">제목</th>
+              <th style="width: 38%">링크</th>
+              <th style="width: 38%">설명</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="site-title">
+                  <span class="icon">🔍</span>
+                  <span>구글 (Google)</span>
+                </div>
+              </td>
+              <td>
+                <div class="link-box">
+                  <a
+                    class="link-url"
+                    href="https://www.google.com"
+                    target="_blank"
+                    rel="noopener"
+                    >https://www.google.com</a
+                  >
+                  <div class="btn-row">
+                    <a
+                      class="btn btn-open"
+                      href="https://www.google.com"
+                      target="_blank"
+                      rel="noopener"
+                      >열기 ↗</a
+                    >
+                    <button
+                      class="btn btn-copy"
+                      onclick="copyUrl('https://www.google.com', '구글')"
+                    >
+                      주소 복사
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <td class="desc">
+                전 세계에서 가장 많이 쓰는 검색 사이트입니다.
+                <strong>구글 로그인</strong>을 해두면 ChatGPT·Gemini·유튜브를
+                편하게 쓸 수 있습니다.
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="site-title">
+                  <span class="icon">🟩</span>
+                  <span>네이버 (Naver)</span>
+                </div>
+              </td>
+              <td>
+                <div class="link-box">
+                  <a
+                    class="link-url"
+                    href="https://www.naver.com"
+                    target="_blank"
+                    rel="noopener"
+                    >https://www.naver.com</a
+                  >
+                  <div class="btn-row">
+                    <a
+                      class="btn btn-open"
+                      href="https://www.naver.com"
+                      target="_blank"
+                      rel="noopener"
+                      >열기 ↗</a
+                    >
+                    <button
+                      class="btn btn-copy"
+                      onclick="copyUrl('https://www.naver.com', '네이버')"
+                    >
+                      주소 복사
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <td class="desc">
+                한국에서 가장 많이 쓰는 포털 사이트입니다. 뉴스·날씨 검색부터
+                <strong>네이버 메일, 카페, 블로그, 지도</strong>까지 한 번에
+                이용합니다.
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="site-title">
+                  <span class="icon">⌨️</span>
+                  <span>한컴타자</span>
+                </div>
+              </td>
+              <td>
+                <div class="link-box">
+                  <a
+                    class="link-url"
+                    href="https://www.hancomtaja.com"
+                    target="_blank"
+                    rel="noopener"
+                    >https://www.hancomtaja.com</a
+                  >
+                  <div class="btn-row">
+                    <a
+                      class="btn btn-open"
+                      href="https://www.hancomtaja.com"
+                      target="_blank"
+                      rel="noopener"
+                      >열기 ↗</a
+                    >
+                    <button
+                      class="btn btn-copy"
+                      onclick="
+                        copyUrl('https://www.hancomtaja.com', '한컴타자')
+                      "
+                    >
+                      주소 복사
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <td class="desc">
+                키보드 <strong>자리연습, 낱말연습, 짧은 글 연습</strong>과
+                재미있는 타자 게임을 무료로 할 수 있는 대표 타자연습
+                사이트입니다.
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="site-title">
+                  <span class="icon">🎹</span>
+                  <span
+                    >우리 반 타자연습<br /><small
+                      style="color: #52635b; font-weight: 700"
+                      >(타닥연습장)</small
+                    ></span
+                  >
+                </div>
+              </td>
+              <td>
+                <div class="link-box">
+                  <a
+                    class="link-url"
+                    href="https://github.com/najongjine/compbasic/blob/main/%ED%83%80%EC%9E%90%EC%97%B0%EC%8A%B5/%ED%83%80%EC%9E%90%EC%97%B0%EC%8A%B5.html"
+                    target="_blank"
+                    rel="noopener"
+                    >github.com/najongjine/compbasic/.../타자연습/타자연습.html</a
+                  >
+                  <div class="btn-row">
+                    <a
+                      class="btn btn-open"
+                      href="https://github.com/najongjine/compbasic/blob/main/%ED%83%80%EC%9E%90%EC%97%B0%EC%8A%B5/%ED%83%80%EC%9E%90%EC%97%B0%EC%8A%B5.html"
+                      target="_blank"
+                      rel="noopener"
+                      >GitHub 열기 ↗</a
+                    >
+                    <a
+                      class="btn btn-local"
+                      href="../타자연습/타자연습.html"
+                      target="_blank"
+                      >컴퓨터에서 바로 열기 ↗</a
+                    >
+                    <button
+                      class="btn btn-copy"
+                      onclick="
+                        copyUrl(
+                          'https://github.com/najongjine/compbasic/blob/main/%ED%83%80%EC%9E%90%EC%97%B0%EC%8A%B5/%ED%83%80%EC%9E%90%EC%97%B0%EC%8A%B5.html',
+                          '타자연습',
+                        )
+                      "
+                    >
+                      주소 복사
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <td class="desc">
+                로그인 없이 바로 연습할 수 있는
+                <strong>우리 수업 전용 한글 타자연습</strong> 페이지입니다. 매일
+                10분씩 천천히 정확하게 연습해 보세요!
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="site-title">
+                  <span class="icon">🟢</span>
+                  <span>ChatGPT (챗지피티)</span>
+                </div>
+              </td>
+              <td>
+                <div class="link-box">
+                  <a
+                    class="link-url"
+                    href="https://chatgpt.com"
+                    target="_blank"
+                    rel="noopener"
+                    >https://chatgpt.com</a
+                  >
+                  <div class="btn-row">
+                    <a
+                      class="btn btn-open"
+                      href="https://chatgpt.com"
+                      target="_blank"
+                      rel="noopener"
+                      >열기 ↗</a
+                    >
+                    <button
+                      class="btn btn-copy"
+                      onclick="copyUrl('https://chatgpt.com', 'ChatGPT')"
+                    >
+                      주소 복사
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <td class="desc">
+                세상의 객관적 지식을 배운 대표 AI 비서입니다.
+                <strong>구글 로그인</strong> 후 수학·과학·의학·법률 질문과
+                <strong>그림 그리기·사진 변신</strong>에 사용합니다.
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="site-title">
+                  <span class="icon">🔵</span>
+                  <span>Gemini (제미나이)</span>
+                </div>
+              </td>
+              <td>
+                <div class="link-box">
+                  <a
+                    class="link-url"
+                    href="https://gemini.google.com"
+                    target="_blank"
+                    rel="noopener"
+                    >https://gemini.google.com</a
+                  >
+                  <div class="btn-row">
+                    <a
+                      class="btn btn-open"
+                      href="https://gemini.google.com"
+                      target="_blank"
+                      rel="noopener"
+                      >열기 ↗</a
+                    >
+                    <button
+                      class="btn btn-copy"
+                      onclick="copyUrl('https://gemini.google.com', 'Gemini')"
+                    >
+                      주소 복사
+                    </button>
+                  </div>
+                </div>
+              </td>
+              <td class="desc">
+                구글(Google)이 만든 똑똑한 AI 비서입니다. 구글 계정으로 바로
+                접속해
+                <strong>정보 검색, 질문하기, 동물·캐릭터 그림 그리기</strong>를
+                할 수 있습니다.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="footer-nav">
+        📘
+        <a href="20261201_교재.html"
+          >오늘 수업 교재(20261201_교재.html)로 돌아가기 →</a
+        >
+      </div>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite">주소를 복사했습니다!</div>
+
+    <script>
+      function setSize(px) {
+        document.documentElement.style.setProperty("--fs", px + "px");
+        ["s16", "s18", "s21"].forEach((id) => {
+          document
+            .getElementById(id)
+            .classList.toggle("active", id === "s" + px);
+        });
+      }
+
+      let timer;
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(timer);
+        timer = setTimeout(() => el.classList.remove("show"), 2000);
+      }
+
+      function copyUrl(url, name) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(url)
+            .then(() => showToast("✅ " + name + " 주소를 복사했습니다!"));
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = url;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("✅ " + name + " 주소를 복사했습니다!");
+        }
+      }
+    </script>
+  </body>
 </html>

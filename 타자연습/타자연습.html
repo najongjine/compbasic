@@ -355,6 +355,8 @@
     .arena-message:empty { display: none; }
     .character[data-advanced-game="pvz"] .character-icon { background: #dff4d7; }
     .character[data-advanced-game="cheese"] .character-icon { background: #fdf0cc; }
+    .character[data-advanced-game="magic"] .character-icon { background: #f8e4f4; }
+    #advanced-games { grid-template-columns: repeat(3, 1fr); }
 
     /* 식물 vs 좀비 디펜스 */
     .pvz-arena {
@@ -601,6 +603,445 @@
     .sound-button:hover { background: #ddeee1; }
     .sound-button[aria-pressed="false"] { opacity: .6; }
 
+    /* 별빛 마법소녀 RPG 배틀 */
+    .magic-hearts { color: #d94662; letter-spacing: 1px; font-size: 1.05rem; }
+    .magic-charge { color: #d68a13; letter-spacing: 1px; font-size: 1.05rem; }
+    .magic-arena {
+      --magic-sky-top: #cfefff;
+      --magic-sky-bottom: #fff6e5;
+      --magic-hill-back: #a7dca3;
+      --magic-hill-front: #7fc47d;
+      --magic-ground: #60a95e;
+      --magic-ground-edge: #4e904e;
+      position: relative;
+      height: 312px;
+      border-top: 1px solid #d7e3d9;
+      isolation: isolate;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--magic-sky-top) 0%, var(--magic-sky-bottom) 64%, var(--magic-ground) 64%);
+      user-select: none;
+    }
+    .magic-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .magic-sun {
+      position: absolute;
+      top: 18px;
+      left: 50%;
+      width: 66px;
+      height: 66px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbe2 35%, #ffe58f 72%, transparent 74%);
+      opacity: .92;
+    }
+    .magic-cloud {
+      position: absolute;
+      height: 22px;
+      border-radius: 999px;
+      background: #ffffffd6;
+      box-shadow: 18px -6px 0 3px #ffffffd6, -14px -4px 0 1px #ffffffc8;
+    }
+    .magic-cloud.c1 { top: 32px; left: 13%; width: 56px; }
+    .magic-cloud.c2 { top: 44px; right: 14%; width: 64px; opacity: .88; }
+    .magic-hill {
+      position: absolute;
+      bottom: 84px;
+      border-radius: 50% 50% 0 0;
+    }
+    .magic-hill.back {
+      left: -10%;
+      width: 68%;
+      height: 112px;
+      background: var(--magic-hill-back);
+    }
+    .magic-hill.front {
+      right: -12%;
+      width: 72%;
+      height: 98px;
+      background: var(--magic-hill-front);
+    }
+    .magic-ground {
+      position: absolute;
+      inset: auto 0 0 0;
+      height: 112px;
+      background:
+        radial-gradient(circle at 14% 48%, #ffdf7a 0 4px, transparent 5px),
+        radial-gradient(circle at 18% 58%, #ff9ec4 0 4px, transparent 5px),
+        radial-gradient(circle at 82% 52%, #fff5a8 0 4px, transparent 5px),
+        radial-gradient(circle at 86% 66%, #ff9ec4 0 4px, transparent 5px),
+        radial-gradient(circle at 50% 76%, #fff4b8 0 3.5px, transparent 4.5px),
+        linear-gradient(180deg, var(--magic-ground) 0%, var(--magic-ground-edge) 100%);
+      border-top: 4px solid #8dd17e;
+    }
+    .magic-stage-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px 0;
+      pointer-events: none;
+    }
+    .magic-stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border: 1px solid #ffffffc4;
+      border-radius: 999px;
+      background: #1f3d32cc;
+      color: #fffbe8;
+      font-size: .875rem;
+      font-weight: 850;
+      box-shadow: 0 3px 8px #182b2330;
+    }
+    .magic-encounter-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #ffffffd9;
+      border: 1px solid #d4e3d6;
+      color: #244034;
+      font-size: .8125rem;
+      font-weight: 800;
+    }
+    .magic-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #cad8cc;
+      border: 1.5px solid #6b8473;
+    }
+    .magic-dot.is-done { background: #3e9d62; border-color: #21633b; }
+    .magic-dot.is-now { background: #f6b83b; border-color: #9b5c0a; transform: scale(1.22); }
+    .magic-dot.is-boss { border-radius: 3px; transform: rotate(45deg); }
+    .magic-dot.is-boss.is-now { transform: rotate(45deg) scale(1.22); }
+
+    .magic-battlefield {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+      height: calc(100% - 44px);
+      padding: 8px clamp(16px, 5vw, 58px) 22px;
+      gap: 12px;
+    }
+    .magic-actor {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .magic-actor-card {
+      width: min(100%, 228px);
+      padding: 8px 12px;
+      border: 1.5px solid #ffffffe0;
+      border-radius: 13px;
+      background: #ffffffeb;
+      box-shadow: 0 4px 10px #1e332826;
+      color: #20362b;
+    }
+    .magic-actor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      font-size: .9rem;
+      font-weight: 900;
+    }
+    .magic-actor-role {
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: #fbe4f0;
+      color: #8f2259;
+      font-size: .72rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+    .magic-actor.is-enemy .magic-actor-role { background: #e8eefb; color: #2b4785; }
+    .magic-actor.is-boss .magic-actor-role { background: #ffdfb0; color: #8c3d00; }
+    .magic-hp-track {
+      height: 11px;
+      margin-top: 6px;
+      border-radius: 999px;
+      background: #dfe7e1;
+      overflow: hidden;
+    }
+    .magic-hp-fill {
+      display: block;
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f25f89, #ff8bb0);
+      transition: width .24s ease;
+    }
+    .magic-actor.is-enemy .magic-hp-fill {
+      background: linear-gradient(90deg, #e75145, #f59442);
+    }
+    .magic-hp-text {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      font-size: .78rem;
+      font-weight: 800;
+      color: #485e52;
+    }
+    .magic-atk-wrap { margin-top: 5px; }
+    .magic-atk-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: .72rem;
+      font-weight: 800;
+      color: #5b695f;
+      margin-bottom: 2px;
+    }
+    .magic-atk-track {
+      height: 7px;
+      border-radius: 999px;
+      background: #e5ebe6;
+      overflow: hidden;
+    }
+    .magic-atk-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #f0b43b;
+      transition: background-color .2s ease;
+    }
+    .magic-atk-fill.is-warn { background: #e86b2c; }
+    .magic-atk-fill.is-danger { background: #d62d30; }
+
+    .magic-sprite-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      height: 136px;
+      width: 148px;
+    }
+    .magic-sprite {
+      width: 124px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 6px #182b1e45);
+      animation: magic-bob 2.2s ease-in-out infinite;
+    }
+    .magic-actor.is-boss .magic-sprite { width: 138px; }
+    .magic-sprite.is-cast { animation: magic-cast .4s ease-out; }
+    .magic-sprite.is-hurt { animation: magic-hurt .42s ease-out; }
+    .magic-sprite.is-lunge { animation: magic-lunge .42s ease-out; }
+    .magic-sprite.is-defeated { animation: magic-defeated .58s ease-out forwards; }
+
+    .magic-speech {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 210px;
+      padding: 4px 10px;
+      border: 1.5px solid #d9e6dc;
+      border-radius: 10px;
+      background: #fffdf8f5;
+      color: #243b2e;
+      font-size: .8rem;
+      font-weight: 850;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px #182e2124;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .magic-speech:empty { display: none; }
+
+    .magic-fx {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .magic-bolt {
+      position: absolute;
+      top: 56%;
+      left: 26%;
+      width: 34px;
+      height: 34px;
+      transform: translate(-50%, -50%);
+      animation: magic-bolt-fly .38s cubic-bezier(.22,.68,.38,1) forwards;
+    }
+    .magic-bolt.is-super {
+      width: 62px;
+      height: 62px;
+      filter: drop-shadow(0 0 12px #ffe066);
+      animation-duration: .48s;
+    }
+    .magic-bolt.is-enemy {
+      left: 74%;
+      width: 32px;
+      height: 32px;
+      animation: magic-enemy-bolt .38s ease-in forwards;
+    }
+    .magic-burst {
+      position: absolute;
+      top: 56%;
+      left: 74%;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%) scale(.2);
+      background: radial-gradient(circle, #fffce0 0%, #ffd25a 45%, #ff7ec300 72%);
+      animation: magic-burst-pop .44s ease-out forwards;
+    }
+    .magic-burst.is-super {
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, #ffffff 0%, #ffe66d 38%, #ff79c6 62%, transparent 76%);
+    }
+    .magic-burst.is-enemy {
+      left: 26%;
+      background: radial-gradient(circle, #fff3e6 0%, #f05a4f 45%, transparent 74%);
+    }
+    .magic-float {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: .92rem;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px #182b1e36;
+      animation: pvz-float-up 1.05s ease-out forwards;
+    }
+    .magic-float.is-dmg { background: #6b2d8a; color: #fff7c2; border: 1.5px solid #ffd86b; }
+    .magic-float.is-super { background: #d9467e; color: #fffbe0; border: 2px solid #ffe46b; font-size: 1.06rem; }
+    .magic-float.is-heal { background: #26784b; color: #eaffec; border: 1.5px solid #96e8ad; }
+    .magic-float.is-hurt { background: #b82c2c; color: #fff; border: 1.5px solid #ffb3b3; }
+    #magic-banner {
+      top: 50px;
+      transform: translateX(-50%);
+      padding: 6px 16px;
+      font-size: clamp(.92rem, 2vw, 1.12rem);
+    }
+
+    /* RPG 스토리 대화창 */
+    .magic-dialogue {
+      position: absolute;
+      inset: 0;
+      z-index: 7;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 14px;
+      background: linear-gradient(180deg, #16292238 0%, #16292282 100%);
+    }
+    .magic-dialogue-box {
+      width: min(100%, 760px);
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      border: 2.5px solid #f7d57c;
+      border-radius: 18px;
+      background: #fffdf8f7;
+      color: #21362b;
+      box-shadow: 0 10px 26px #10241b5c;
+    }
+    .magic-portrait {
+      width: 78px;
+      height: 78px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      border: 2px solid #e9d9ec;
+      background: #fdf2fa;
+      overflow: hidden;
+    }
+    .magic-portrait svg { width: 68px; height: 68px; display: block; }
+    .magic-dialogue-copy { min-width: 0; }
+    .magic-dialogue-speaker {
+      display: inline-block;
+      margin-bottom: 5px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: #5a3480;
+      color: #fff8d6;
+      font-size: .85rem;
+      font-weight: 850;
+    }
+    .magic-dialogue-text {
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      font-weight: 750;
+      line-height: 1.5;
+      color: #1f3328;
+    }
+    .magic-dialogue-hint {
+      margin-top: 6px;
+      font-size: .8125rem;
+      font-weight: 700;
+      color: #5b6d61;
+    }
+    .magic-dialogue-next {
+      min-width: 102px;
+      min-height: 48px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 12px;
+      background: #6c3a94;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 850;
+      box-shadow: 0 3px 0 #472266;
+    }
+    .magic-dialogue-next:hover { background: #562b7a; }
+
+    @keyframes magic-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    @keyframes magic-cast {
+      0% { transform: translateX(0) scale(1); }
+      35% { transform: translateX(18px) scale(1.09) rotate(4deg); }
+      100% { transform: translateX(0) scale(1); }
+    }
+    @keyframes magic-lunge {
+      0% { transform: translateX(0); }
+      35% { transform: translateX(-22px) scale(1.08) rotate(-5deg); }
+      100% { transform: translateX(0); }
+    }
+    @keyframes magic-hurt {
+      0%, 100% { transform: translateX(0); filter: drop-shadow(0 6px 6px #182b1e45); }
+      25% { transform: translateX(10px) rotate(6deg); filter: brightness(1.7) drop-shadow(0 0 10px #fff); }
+      60% { transform: translateX(-6px) rotate(-4deg); filter: brightness(1.3); }
+    }
+    @keyframes magic-defeated {
+      35% { transform: translateY(-14px) rotate(14deg) scale(1.06); opacity: 1; }
+      100% { transform: translateY(20px) rotate(42deg) scale(.45); opacity: 0; }
+    }
+    @keyframes magic-bolt-fly {
+      0% { left: 26%; transform: translate(-50%, -50%) scale(.7) rotate(0deg); opacity: 1; }
+      100% { left: 74%; transform: translate(-50%, -50%) scale(1.25) rotate(260deg); opacity: 1; }
+    }
+    @keyframes magic-enemy-bolt {
+      0% { left: 74%; transform: translate(-50%, -50%) scale(.8); opacity: 1; }
+      100% { left: 26%; transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+    }
+    @keyframes magic-burst-pop {
+      0% { transform: translate(-50%, -50%) scale(.2); opacity: 1; }
+      65% { transform: translate(-50%, -50%) scale(1.05); opacity: .92; }
+      100% { transform: translate(-50%, -50%) scale(1.25); opacity: 0; }
+    }
+
     body[data-level="advanced"] .practice { grid-template-columns: minmax(0, 1fr); grid-template-areas: "exercise" "keyboard"; }
     body[data-level="advanced"] .exercise { padding-block: 12px; }
 
@@ -800,6 +1241,15 @@
       .arena-overlay { padding-inline: 10px; }
       .arena-dialog { padding: 12px; }
       .pvz-arena { height: 224px; grid-template-columns: 38px minmax(0, 1fr) 12px; }
+      .magic-arena { height: 288px; }
+      .magic-battlefield { padding: 6px 10px 14px; }
+      .magic-sprite-wrap { height: 102px; width: 106px; }
+      .magic-sprite { width: 92px; }
+      .magic-actor.is-boss .magic-sprite { width: 102px; }
+      .magic-dialogue-box { grid-template-columns: 54px minmax(0, 1fr); padding: 12px; gap: 10px; }
+      .magic-portrait { width: 54px; height: 54px; }
+      .magic-portrait svg { width: 48px; height: 48px; }
+      .magic-dialogue-next { grid-column: 1 / -1; width: 100%; min-height: 42px; }
       body[data-level="advanced"] .keyboard-guide { border-radius: 0 0 14px 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -807,6 +1257,8 @@
       .mouse.is-defeated, .mouse.is-escaped { animation-duration: .05s; }
       .pvz-plant svg, .pvz-zombie > svg { animation: none; }
       .pvz-zombie.is-dead, .pvz-float { animation-duration: .05s; }
+      .magic-sprite { animation: none; }
+      .magic-bolt, .magic-burst, .magic-float { animation-duration: .08s; }
     }
   </style>
 </head>
@@ -988,6 +1440,134 @@
           <circle cx="17" cy="12.5" r="2.2" fill="#ffe79e" stroke="none"/>
         </g>
       </symbol>
+      <symbol id="magical-girl-art" viewBox="0 0 120 128">
+        <ellipse cx="56" cy="119" rx="30" ry="6" fill="#234029" opacity=".28"/>
+        <g stroke="#3d284d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 머리카락 뒷부분 & 트윈테일 -->
+          <path d="M31 44c-14 4-22 18-17 34 3 10 12 10 17 2-3-9 2-19 9-25Z" fill="#f37ba7"/>
+          <path d="M81 44c14 4 21 18 16 34-3 10-12 10-16 2 3-9-2-19-9-25Z" fill="#f37ba7"/>
+          <!-- 리본 -->
+          <path d="M27 42c-7-7-15-4-14 4 1 6 9 6 15 2Z" fill="#ffe169"/>
+          <path d="M85 42c7-7 15-4 14 4-1 6-9 6-15 2Z" fill="#ffe169"/>
+          <!-- 다리 & 부츠 -->
+          <path d="M47 97v16m18-16v16" stroke="#ffdfb8" stroke-width="7"/>
+          <path d="M42 108h11v9c0 2-2 3-6 3s-7-1-7-4 1-8 2-8Zm20 0h11v9c0 2-2 3-6 3s-7-1-7-4 1-8 2-8Z" fill="#e6538d"/>
+          <!-- 망토 & 프릴 드레스 -->
+          <path d="M41 68c-8 10-14 23-16 32h62c-2-9-8-22-16-32Z" fill="#ff7eb3"/>
+          <path d="M33 93c8 5 16 5 23 1 7 4 15 4 23-1l4 8H29Z" fill="#fff4fa"/>
+          <path d="M44 69h24l4 15H40Z" fill="#fff8fc"/>
+          <path d="M49 71l7 8 7-8" fill="#8f54c4"/>
+          <circle cx="56" cy="79" r="4.5" fill="#ffe169"/>
+          <!-- 왼팔 -->
+          <path d="M42 74c-7 5-10 10-8 14 3 3 8 1 11-4" fill="#ffdfb8"/>
+          <!-- 오른팔 & 별빛 지팡이 -->
+          <path d="M70 74c8 1 16-2 22-7" fill="none" stroke="#ffdfb8" stroke-width="6.5"/>
+          <path d="M70 74c8 1 16-2 22-7" fill="none" stroke="#3d284d" stroke-width="2.2"/>
+          <path d="M87 87 104 37" fill="none" stroke="#f0a830" stroke-width="4.6"/>
+          <path d="M87 87 104 37" fill="none" stroke="#3d284d" stroke-width="1.8"/>
+          <!-- 지팡이 별 -->
+          <path d="m106 20 4.5 9.5 10.5 1.3-7.7 7.2 2 10.4-9.3-5.1-9.3 5.1 2-10.4-7.7-7.2 10.5-1.3Z" fill="#ffe566" stroke="#854f08" stroke-width="2.2"/>
+          <circle cx="106" cy="35" r="3.4" fill="#fffef0" stroke="none"/>
+          <!-- 얼굴 -->
+          <circle cx="56" cy="48" r="23" fill="#ffe6cc"/>
+          <!-- 앞머리 -->
+          <path d="M32 46c1-17 12-27 25-27 14 0 24 10 25 27-6-4-11-9-15-15-3 6-8 10-14 12-4-5-6-9-8-13-4 7-8 12-13 16Z" fill="#f789b3"/>
+          <!-- 별 머리핀 -->
+          <path d="m38 28 2.4 4.8 5.3.7-3.8 3.6.9 5.3-4.8-2.6-4.8 2.6.9-5.3-3.8-3.6 5.3-.7Z" fill="#ffe566" stroke="#854f08" stroke-width="1.6"/>
+        </g>
+        <!-- 눈 & 볼터치 & 미소 -->
+        <ellipse cx="47" cy="51" rx="4.2" ry="5.2" fill="#3a2352"/>
+        <ellipse cx="65" cy="51" rx="4.2" ry="5.2" fill="#3a2352"/>
+        <circle cx="48.5" cy="49" r="1.7" fill="#fff"/>
+        <circle cx="66.5" cy="49" r="1.7" fill="#fff"/>
+        <circle cx="45.8" cy="53.5" r="1" fill="#ffd9ec"/>
+        <circle cx="63.8" cy="53.5" r="1" fill="#ffd9ec"/>
+        <ellipse cx="40.5" cy="57" rx="4.2" ry="2.4" fill="#ff9bb8" opacity=".65"/>
+        <ellipse cx="71.5" cy="57" rx="4.2" ry="2.4" fill="#ff9bb8" opacity=".65"/>
+        <path d="M51 59c2.5 3.2 7.5 3.2 10 0" fill="none" stroke="#8a3b58" stroke-width="2.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="fairy-star-art" viewBox="0 0 80 80">
+        <g stroke="#7a4c08" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 40c-10-9-16-2-11 7 4 6 11 4 14 1Zm36 0c10-9 16-2 11 7-4 6-11 4-14 1Z" fill="#dff6ff" stroke="#5b8eb0"/>
+          <path d="m40 10 8.5 17.5 19.3 2.6-14.1 13.5 3.5 19.2L40 53.6 22.8 62.8l3.5-19.2-14.1-13.5 19.3-2.6Z" fill="#ffe66b"/>
+        </g>
+        <circle cx="33" cy="39" r="3" fill="#3b2614"/>
+        <circle cx="47" cy="39" r="3" fill="#3b2614"/>
+        <circle cx="34" cy="38" r="1" fill="#fff"/>
+        <circle cx="48" cy="38" r="1" fill="#fff"/>
+        <path d="M36 45c2 2.4 6 2.4 8 0" fill="none" stroke="#804318" stroke-width="2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="magic-star-bolt" viewBox="0 0 48 48">
+        <path d="m24 3 5.8 12.2L43 17l-9.7 9.2 2.5 13.3L24 33l-11.8 6.5 2.5-13.3L5 17l13.2-1.8Z" fill="#ffe866" stroke="#c96b10" stroke-width="2.4" stroke-linejoin="round"/>
+        <circle cx="24" cy="23" r="5" fill="#fffef2"/>
+      </symbol>
+      <symbol id="magic-enemy-orb" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="14" fill="#9a56d4" stroke="#3c1b5c" stroke-width="2.6"/>
+        <circle cx="20" cy="19" r="4.5" fill="#e5c8ff"/>
+      </symbol>
+      <!-- 스테이지 1 몬스터들 (도감 No.01 ~ No.03) -->
+      <symbol id="mon-dew-slime" viewBox="0 0 120 120">
+        <ellipse cx="60" cy="108" rx="38" ry="8" fill="#1d3b27" opacity=".28"/>
+        <g stroke="#1e5370" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 22c-16 14-42 36-42 62 0 17 17 24 42 24s42-7 42-24c0-26-26-48-42-62Z" fill="#6fd4ff"/>
+          <path d="M23 86c9 10 24 15 37 15 16 0 29-5 37-15-3 14-18 20-37 20-19 0-34-6-37-20Z" fill="#46b5eb" stroke="none"/>
+          <ellipse cx="44" cy="52" rx="7" ry="12" transform="rotate(24 44 52)" fill="#d6f6ff" stroke="none" opacity=".82"/>
+          <circle cx="34" cy="67" r="3.5" fill="#d6f6ff" stroke="none" opacity=".78"/>
+        </g>
+        <circle cx="46" cy="74" r="5.4" fill="#183547"/>
+        <circle cx="74" cy="74" r="5.4" fill="#183547"/>
+        <circle cx="48" cy="72" r="2" fill="#fff"/>
+        <circle cx="76" cy="72" r="2" fill="#fff"/>
+        <ellipse cx="36" cy="82" rx="5.5" ry="3" fill="#ff8db3" opacity=".6"/>
+        <ellipse cx="84" cy="82" rx="5.5" ry="3" fill="#ff8db3" opacity=".6"/>
+        <path d="M53 84c3 3.8 11 3.8 14 0" fill="none" stroke="#183547" stroke-width="2.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="mon-dandelion-shroom" viewBox="0 0 120 120">
+        <ellipse cx="60" cy="109" rx="30" ry="7" fill="#1d3b27" opacity=".28"/>
+        <g stroke="#523718" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 몸통 -->
+          <path d="M39 62h42c3 16 4 30-2 39-5 7-33 7-38 0-6-9-5-23-2-39Z" fill="#fff3d6"/>
+          <!-- 발 -->
+          <ellipse cx="47" cy="105" rx="9" ry="5" fill="#e5b869"/>
+          <ellipse cx="73" cy="105" rx="9" ry="5" fill="#e5b869"/>
+          <!-- 민들레 버섯 갓 -->
+          <path d="M16 62c2-28 21-44 44-44s42 16 44 44c-13 6-29 9-44 9s-31-3-44-9Z" fill="#ffd24c"/>
+          <circle cx="40" cy="39" r="7" fill="#fff8d6" stroke="none"/>
+          <circle cx="67" cy="31" r="6" fill="#fff8d6" stroke="none"/>
+          <circle cx="83" cy="48" r="5.5" fill="#fff8d6" stroke="none"/>
+          <!-- 꼭지 꽃잎 -->
+          <path d="M60 18v-9m-6 5 6-5 6 5" fill="none" stroke="#4f9946" stroke-width="3.2"/>
+        </g>
+        <!-- 장난기 어린 표정 -->
+        <path d="M41 75l8 3-8 3m38-6-8 3 8 3" fill="none" stroke="#3f2814" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M53 88c4 4 10 4 14 0" fill="none" stroke="#3f2814" stroke-width="2.6" stroke-linecap="round"/>
+        <ellipse cx="39" cy="85" rx="4.5" ry="2.5" fill="#ff9478" opacity=".6"/>
+        <ellipse cx="81" cy="85" rx="4.5" ry="2.5" fill="#ff9478" opacity=".6"/>
+      </symbol>
+      <symbol id="mon-jelly-king" viewBox="0 0 132 132">
+        <ellipse cx="66" cy="118" rx="46" ry="9" fill="#1d3b27" opacity=".32"/>
+        <g stroke="#441c54" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <!-- 왕관 망토 -->
+          <path d="M22 76c-10 10-12 25-6 34h100c6-9 4-24-6-34Z" fill="#cf3e68"/>
+          <!-- 거대 젤리 몸체 -->
+          <path d="M66 34c-25 0-46 21-46 49 0 21 17 31 46 31s46-10 46-31c0-28-21-49-46-49Z" fill="#b46cf2"/>
+          <path d="M25 89c10 13 25 20 41 20 17 0 32-7 41-20-3 16-19 24-41 24-22 0-38-8-41-24Z" fill="#8f45d4" stroke="none"/>
+          <ellipse cx="44" cy="58" rx="8" ry="13" transform="rotate(26 44 58)" fill="#ebd4ff" stroke="none" opacity=".78"/>
+          <!-- 황금 왕관 -->
+          <path d="M40 39 36 15l16 12 14-16 14 16 16-12-4 24Z" fill="#ffda47" stroke="#855106" stroke-width="2.6"/>
+          <circle cx="66" cy="27" r="4" fill="#ff4d79" stroke="none"/>
+          <circle cx="49" cy="30" r="3" fill="#5ad2ff" stroke="none"/>
+          <circle cx="83" cy="30" r="3" fill="#5ad2ff" stroke="none"/>
+        </g>
+        <!-- 위엄+귀여운 보스 표정 -->
+        <path d="M42 66 55 71m35-5-13 5" fill="none" stroke="#301242" stroke-width="3.2" stroke-linecap="round"/>
+        <circle cx="49" cy="77" r="5.5" fill="#2d103d"/>
+        <circle cx="83" cy="77" r="5.5" fill="#2d103d"/>
+        <circle cx="51" cy="75" r="2" fill="#fff"/>
+        <circle cx="85" cy="75" r="2" fill="#fff"/>
+        <path d="M54 91c6 5 18 5 24 0" fill="#591845" stroke="#2d103d" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M58 91h4v4h-4zm12 0h4v4h-4z" fill="#fff"/>
+      </symbol>
     </defs>
   </svg>
 
@@ -1038,7 +1618,126 @@
       <button class="character" type="button" data-advanced-game="cheese" aria-pressed="false">
         <svg class="character-icon" viewBox="-4 -18 108 92" aria-hidden="true"><use href="#mouse-art" width="99" height="57"/></svg>치즈 디펜스
       </button>
+      <button class="character" type="button" data-advanced-game="magic" aria-pressed="false">
+        <svg class="character-icon" viewBox="8 8 104 104" aria-hidden="true"><use href="#magical-girl-art"/></svg>별빛 마법소녀
+      </button>
     </div>
+
+    <section class="defense" id="magic-rpg" aria-label="별빛 마법소녀 RPG 배틀" hidden>
+      <div class="defense-hud">
+        <dl class="defense-score">
+          <div class="defense-stat"><dt>스테이지</dt><dd><strong id="magic-stage-num">1</strong> / 20</dd></div>
+          <div class="defense-stat"><dt>몬스터</dt><dd><strong id="magic-enc-num">1</strong> / <span id="magic-enc-total">3</span></dd></div>
+          <div class="defense-stat"><dt>체력</dt><dd><span class="magic-hearts" id="magic-hearts" aria-label="체력 5">♥♥♥♥♥</span></dd></div>
+          <div class="defense-stat"><dt>대마법</dt><dd><span class="magic-charge" id="magic-charge" aria-label="대마법 충전 0">☆☆☆</span></dd></div>
+        </dl>
+        <div class="defense-controls">
+          <label class="defense-speed">출제
+            <select id="magic-mode">
+              <option value="word" selected>단어</option>
+              <option value="sentence">문장</option>
+            </select>
+          </label>
+          <label class="defense-speed">공격 속도
+            <select id="magic-speed">
+              <option value="0">천천히(공격 없음)</option>
+              <option value="0.5" selected>아주 느리게</option>
+              <option value="0.75">느리게</option>
+              <option value="1">보통</option>
+              <option value="1.5">빠르게</option>
+            </select>
+          </label>
+          <button class="sound-button" id="magic-sound" type="button" aria-pressed="true" title="효과음 켜기/끄기">🔊</button>
+          <button class="pause-button" id="magic-pause" type="button" aria-keyshortcuts="Escape" disabled>
+            <svg class="icon" aria-hidden="true"><use href="#pause-icon"/></svg>일시 정지
+          </button>
+        </div>
+      </div>
+      <div class="magic-arena" id="magic-arena">
+        <div class="magic-backdrop" aria-hidden="true">
+          <div class="magic-sun"></div>
+          <div class="magic-cloud c1"></div>
+          <div class="magic-cloud c2"></div>
+          <div class="magic-hill back"></div>
+          <div class="magic-hill front"></div>
+          <div class="magic-ground"></div>
+        </div>
+        <div class="magic-stage-bar">
+          <span class="magic-stage-badge" id="magic-stage-title">스테이지 1 · 햇살 꽃마을 입구</span>
+          <span class="magic-encounter-dots" id="magic-dots" aria-hidden="true"></span>
+        </div>
+        <div class="magic-battlefield">
+          <div class="magic-actor is-hero" id="magic-hero-actor">
+            <div class="magic-actor-card">
+              <div class="magic-actor-head">
+                <span>루나</span>
+                <span class="magic-actor-role">마법소녀</span>
+              </div>
+              <div class="magic-hp-track"><span class="magic-hp-fill" id="magic-hero-hp-fill"></span></div>
+              <div class="magic-hp-text">
+                <span id="magic-hero-hp-text">체력 5 / 5</span>
+                <span id="magic-combo-text">충전 0 / 3</span>
+              </div>
+            </div>
+            <div class="magic-sprite-wrap">
+              <p class="magic-speech" id="magic-hero-speech"></p>
+              <svg class="magic-sprite" id="magic-hero-sprite" viewBox="0 0 120 128" aria-hidden="true">
+                <use href="#magical-girl-art"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="magic-actor is-enemy" id="magic-enemy-actor">
+            <div class="magic-actor-card">
+              <div class="magic-actor-head">
+                <span id="magic-enemy-name">이슬 슬라임</span>
+                <span class="magic-actor-role" id="magic-enemy-badge">도감 No.01</span>
+              </div>
+              <div class="magic-hp-track"><span class="magic-hp-fill" id="magic-enemy-hp-fill"></span></div>
+              <div class="magic-hp-text">
+                <span id="magic-enemy-hp-text">체력 2 / 2</span>
+                <span id="magic-enemy-kind">일반 몬스터</span>
+              </div>
+              <div class="magic-atk-wrap" id="magic-atk-wrap">
+                <div class="magic-atk-label">
+                  <span>몬스터 공격 준비</span>
+                  <span id="magic-atk-status">여유</span>
+                </div>
+                <div class="magic-atk-track"><span class="magic-atk-fill" id="magic-atk-fill"></span></div>
+              </div>
+            </div>
+            <div class="magic-sprite-wrap">
+              <p class="magic-speech" id="magic-enemy-speech"></p>
+              <svg class="magic-sprite" id="magic-enemy-sprite" viewBox="0 0 120 120" aria-hidden="true">
+                <use id="magic-enemy-use" href="#mon-dew-slime"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="magic-fx" id="magic-fx" aria-hidden="true"></div>
+        <div class="pvz-banner" id="magic-banner" role="status"></div>
+        <div class="magic-dialogue" id="magic-dialogue" hidden>
+          <div class="magic-dialogue-box">
+            <div class="magic-portrait" id="magic-portrait" aria-hidden="true">
+              <svg viewBox="0 0 80 80"><use id="magic-portrait-use" href="#fairy-star-art"/></svg>
+            </div>
+            <div class="magic-dialogue-copy">
+              <span class="magic-dialogue-speaker" id="magic-dialogue-speaker">요정 별이</span>
+              <p class="magic-dialogue-text" id="magic-dialogue-text"></p>
+              <p class="magic-dialogue-hint">키보드 <strong>Enter</strong>를 누르거나 <strong>다음</strong> 버튼을 눌러 보세요.</p>
+            </div>
+            <button class="magic-dialogue-next" id="magic-dialogue-next" type="button">다음 ▶</button>
+          </div>
+        </div>
+        <div class="arena-overlay" id="magic-overlay">
+          <div class="arena-dialog">
+            <h2 id="magic-title" tabindex="-1">별빛 마법소녀 · 스테이지 1</h2>
+            <p id="magic-summary">글자를 치고 Enter를 누르면 루나가 별빛 마법을 쏴요!<br>3번 맞추면 자동으로 강력한 별빛 대마법이 발동합니다.</p>
+            <button class="primary" id="magic-action" type="button">모험 시작</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section class="defense" id="pvz-defense" aria-label="식물 vs 좀비 디펜스 게임" hidden>
       <div class="defense-hud">
@@ -1821,6 +2520,49 @@
     const pvzSummary = document.querySelector("#pvz-summary");
     const pvzAction = document.querySelector("#pvz-action");
 
+    const magicArea = document.querySelector("#magic-rpg");
+    const magicStageNumEl = document.querySelector("#magic-stage-num");
+    const magicEncNumEl = document.querySelector("#magic-enc-num");
+    const magicEncTotalEl = document.querySelector("#magic-enc-total");
+    const magicHeartsEl = document.querySelector("#magic-hearts");
+    const magicChargeEl = document.querySelector("#magic-charge");
+    const magicMode = document.querySelector("#magic-mode");
+    const magicSpeed = document.querySelector("#magic-speed");
+    const magicSoundBtn = document.querySelector("#magic-sound");
+    const magicPauseBtn = document.querySelector("#magic-pause");
+    const magicArena = document.querySelector("#magic-arena");
+    const magicStageTitleEl = document.querySelector("#magic-stage-title");
+    const magicDotsEl = document.querySelector("#magic-dots");
+    const magicHeroHpFill = document.querySelector("#magic-hero-hp-fill");
+    const magicHeroHpText = document.querySelector("#magic-hero-hp-text");
+    const magicComboText = document.querySelector("#magic-combo-text");
+    const magicHeroSpeech = document.querySelector("#magic-hero-speech");
+    const magicHeroSprite = document.querySelector("#magic-hero-sprite");
+    const magicEnemyActor = document.querySelector("#magic-enemy-actor");
+    const magicEnemyNameEl = document.querySelector("#magic-enemy-name");
+    const magicEnemyBadgeEl = document.querySelector("#magic-enemy-badge");
+    const magicEnemyHpFill = document.querySelector("#magic-enemy-hp-fill");
+    const magicEnemyHpText = document.querySelector("#magic-enemy-hp-text");
+    const magicEnemyKindEl = document.querySelector("#magic-enemy-kind");
+    const magicAtkWrap = document.querySelector("#magic-atk-wrap");
+    const magicAtkStatus = document.querySelector("#magic-atk-status");
+    const magicAtkFill = document.querySelector("#magic-atk-fill");
+    const magicEnemySpeech = document.querySelector("#magic-enemy-speech");
+    const magicEnemySprite = document.querySelector("#magic-enemy-sprite");
+    const magicEnemyUse = document.querySelector("#magic-enemy-use");
+    const magicFxEl = document.querySelector("#magic-fx");
+    const magicBanner = document.querySelector("#magic-banner");
+    const magicDialogue = document.querySelector("#magic-dialogue");
+    const magicPortrait = document.querySelector("#magic-portrait");
+    const magicPortraitUse = document.querySelector("#magic-portrait-use");
+    const magicDialogueSpeaker = document.querySelector("#magic-dialogue-speaker");
+    const magicDialogueText = document.querySelector("#magic-dialogue-text");
+    const magicDialogueNext = document.querySelector("#magic-dialogue-next");
+    const magicOverlay = document.querySelector("#magic-overlay");
+    const magicTitle = document.querySelector("#magic-title");
+    const magicSummary = document.querySelector("#magic-summary");
+    const magicAction = document.querySelector("#magic-action");
+
     const sessions = new Map();
     let level = document.body.dataset.level;
     let advancedGame = "pvz";
@@ -1866,6 +2608,97 @@
     const pvzMowerEls = [];
     let pvzFxEl = null;
     let pvzBannerTimer = null;
+
+    // 별빛 마법소녀 RPG (총 20스테이지 · 50몬스터 확장형 데이터 구조)
+    const RPG_TOTAL_STAGES = 20;
+    const RPG_HERO_MAX_HP = 5;
+    const RPG_CHARGE_MAX = 3;
+    const RPG_THEMES = {
+      flower_village: {
+        skyTop: "#cfefff",
+        skyBottom: "#fff6e5",
+        hillBack: "#a7dca3",
+        hillFront: "#7fc47d",
+        ground: "#60a95e",
+        groundEdge: "#4e904e"
+      }
+    };
+    const RPG_PORTRAITS = {
+      fairy: { name: "요정 별이", art: "fairy-star-art", viewBox: "0 0 80 80", bg: "#fff9db" },
+      luna: { name: "마법소녀 루나", art: "magical-girl-art", viewBox: "10 6 100 100", bg: "#fdeef7" },
+      jelly_king: { name: "왕관 젤리킹", art: "mon-jelly-king", viewBox: "8 6 116 116", bg: "#f2e6ff" }
+    };
+    const RPG_MONSTERS = {
+      dew_slime: {
+        no: "01",
+        name: "이슬 슬라임",
+        art: "mon-dew-slime",
+        viewBox: "0 0 120 120",
+        hp: 2,
+        atkInterval: 11,
+        atkDamage: 1,
+        isBoss: false,
+        introLine: "말랑말랑~ 꽃잎 좀 나눠줘!",
+        hitLine: "으악, 간지러워!",
+        defeatLine: "잘못했어요, 돌아갈게요~"
+      },
+      dandelion_shroom: {
+        no: "02",
+        name: "민들레 버섯돌이",
+        art: "mon-dandelion-shroom",
+        viewBox: "0 0 120 120",
+        hp: 3,
+        atkInterval: 10.5,
+        atkDamage: 1,
+        isBoss: false,
+        introLine: "킁킁! 마을 꽃향기는 내 거야!",
+        hitLine: "아이코, 내 버섯 모자!",
+        defeatLine: "향기 돌려줄게요, 훌쩍!"
+      },
+      jelly_king: {
+        no: "03",
+        name: "왕관 젤리킹",
+        art: "mon-jelly-king",
+        viewBox: "0 0 132 132",
+        hp: 5,
+        atkInterval: 9.5,
+        atkDamage: 1,
+        isBoss: true,
+        introLine: "출렁출렁! 이 꽃마을의 대장은 바로 나다!",
+        hitLine: "으음, 별빛 마법이 따끔하구나!",
+        defeatLine: "항복이다! 별조각을 돌려주마!"
+      }
+    };
+    const RPG_STAGES = [
+      {
+        id: 1,
+        name: "햇살 꽃마을 입구",
+        theme: "flower_village",
+        encounters: ["dew_slime", "dandelion_shroom", "jelly_king"],
+        introDialogues: [
+          { speaker: "fairy", text: "큰일 났어요, 루나! 어둠의 마왕이 별빛 왕국의 20개 별조각을 흩뿌려 놓았어요!" },
+          { speaker: "luna", text: "걱정 마, 별아! 첫 번째 별조각이 떨어진 햇살 꽃마을부터 지켜내자!" },
+          { speaker: "fairy", text: "화면에 나오는 글자를 치고 Enter를 누르면 루나가 별빛 마법을 쏴요. 3번 맞추면 강력한 대마법이 나간답니다!" }
+        ],
+        bossDialogues: [
+          { speaker: "jelly_king", text: "출렁출렁! 내 부하들을 물리치다니 대단하구나. 하지만 첫 번째 별조각은 못 넘겨준다!" },
+          { speaker: "luna", text: "왕관 젤리킹! 마을 사람들을 괴롭히지 말고 별조각을 돌려줘! 별빛 마법, 받아라!" }
+        ],
+        clearDialogues: [
+          { speaker: "jelly_king", text: "으으, 반짝이는 마법에 눈이 부시다… 별조각을 돌려줄 테니 이제 착하게 지낼게!" },
+          { speaker: "fairy", text: "해냈어요! 첫 번째 별조각을 되찾았어요! 꽃마을에 다시 따뜻한 햇살이 돌아왔네요!" },
+          { speaker: "luna", text: "정말 고마워요! 어르신의 멋진 타자 실력 덕분이에요. 다음 모험에서도 함께해 주세요!" }
+        ]
+      }
+    ];
+    let magic = newMagicGame();
+    let magicFrame = null;
+    let magicPrevAt = null;
+    let magicSoundEnabled = true;
+    let magicBannerTimer = null;
+    let magicHeroSpeechTimer = null;
+    let magicEnemySpeechTimer = null;
+    let magicStepTimer = null;
 
     function shuffledCopy(pool) {
       const shuffled = [...pool];
@@ -2826,8 +3659,569 @@
       }
     }
 
+    function newMagicGame(stageIndex = 0) {
+      return {
+        phase: "ready", // ready | dialogue | running | paused | won | lost
+        stageIndex,
+        encounterIndex: 0,
+        heroHp: RPG_HERO_MAX_HP,
+        charge: 0,
+        enemy: null,
+        enemyHp: 0,
+        enemyAtkProgress: 0,
+        kills: 0,
+        typedCount: 0,
+        busy: false,
+        dialogueQueue: [],
+        dialogueIndex: 0,
+        dialogueOnDone: null,
+        promptQueue: [],
+        prompt: "",
+        draft: ""
+      };
+    }
+
+    function playMagicSound(kind) {
+      if (!magicSoundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!pvzAudioCtx) pvzAudioCtx = new AudioCtx();
+        if (pvzAudioCtx.state === "suspended") pvzAudioCtx.resume();
+        const now = pvzAudioCtx.currentTime;
+        const playTone = (type, freqs, times, peak, dur) => {
+          const osc = pvzAudioCtx.createOscillator();
+          const gain = pvzAudioCtx.createGain();
+          osc.type = type;
+          osc.connect(gain);
+          gain.connect(pvzAudioCtx.destination);
+          freqs.forEach((f, i) => osc.frequency.setValueAtTime(f, now + times[i]));
+          gain.gain.setValueAtTime(peak, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.start(now);
+          osc.stop(now + dur + 0.02);
+        };
+        if (kind === "cast") {
+          playTone("triangle", [523, 659, 880], [0, 0.05, 0.1], 0.09, 0.22);
+        } else if (kind === "super") {
+          playTone("triangle", [523, 659, 784, 1047, 1319], [0, 0.06, 0.12, 0.18, 0.24], 0.12, 0.45);
+        } else if (kind === "hit") {
+          playTone("sine", [320, 220], [0, 0.05], 0.08, 0.12);
+        } else if (kind === "hurt") {
+          playTone("sawtooth", [200, 130], [0, 0.09], 0.08, 0.22);
+        } else if (kind === "defeat") {
+          playTone("triangle", [440, 554, 659, 880], [0, 0.07, 0.14, 0.21], 0.09, 0.36);
+        } else if (kind === "heal") {
+          playTone("sine", [587, 784, 988], [0, 0.08, 0.16], 0.08, 0.3);
+        } else if (kind === "talk") {
+          playTone("sine", [480, 620], [0, 0.04], 0.05, 0.09);
+        } else if (kind === "win") {
+          playTone("triangle", [523, 659, 784, 1047, 1319], [0, 0.1, 0.2, 0.3, 0.42], 0.11, 0.7);
+        }
+      } catch {
+        // Ignore audio errors on restricted devices.
+      }
+    }
+
+    function applyMagicTheme(themeKey) {
+      const theme = RPG_THEMES[themeKey] ?? RPG_THEMES.flower_village;
+      magicArena.style.setProperty("--magic-sky-top", theme.skyTop);
+      magicArena.style.setProperty("--magic-sky-bottom", theme.skyBottom);
+      magicArena.style.setProperty("--magic-hill-back", theme.hillBack);
+      magicArena.style.setProperty("--magic-hill-front", theme.hillFront);
+      magicArena.style.setProperty("--magic-ground", theme.ground);
+      magicArena.style.setProperty("--magic-ground-edge", theme.groundEdge);
+    }
+
+    function showMagicBanner(text, duration = 2000) {
+      if (magicBannerTimer) window.clearTimeout(magicBannerTimer);
+      magicBanner.textContent = text;
+      if (text && duration > 0) {
+        magicBannerTimer = window.setTimeout(() => {
+          magicBanner.textContent = "";
+          magicBannerTimer = null;
+        }, duration);
+      }
+    }
+
+    function setMagicSpeech(who, text, duration = 2200) {
+      if (who === "hero") {
+        if (magicHeroSpeechTimer) window.clearTimeout(magicHeroSpeechTimer);
+        magicHeroSpeech.textContent = text;
+        if (text && duration > 0) {
+          magicHeroSpeechTimer = window.setTimeout(() => {
+            magicHeroSpeech.textContent = "";
+            magicHeroSpeechTimer = null;
+          }, duration);
+        }
+      } else {
+        if (magicEnemySpeechTimer) window.clearTimeout(magicEnemySpeechTimer);
+        magicEnemySpeech.textContent = text;
+        if (text && duration > 0) {
+          magicEnemySpeechTimer = window.setTimeout(() => {
+            magicEnemySpeech.textContent = "";
+            magicEnemySpeechTimer = null;
+          }, duration);
+        }
+      }
+    }
+
+    function animateMagicSprite(el, className, duration = 450) {
+      el.classList.remove("is-cast", "is-hurt", "is-lunge");
+      void el.offsetWidth;
+      el.classList.add(className);
+      window.setTimeout(() => el.classList.remove(className), duration);
+    }
+
+    function spawnMagicFloat(text, xPercent, yPercent, kind = "dmg") {
+      const el = document.createElement("span");
+      el.className = `magic-float is-${kind}`;
+      el.textContent = text;
+      el.style.left = `${xPercent}%`;
+      el.style.top = `${yPercent}%`;
+      magicFxEl.append(el);
+      window.setTimeout(() => el.remove(), 1080);
+    }
+
+    function spawnMagicProjectile(kind) {
+      const symbol = kind === "enemy" ? "magic-enemy-orb" : "magic-star-bolt";
+      const bolt = createSvgUse(symbol, "0 0 48 48");
+      bolt.classList.add("magic-bolt");
+      if (kind === "super") bolt.classList.add("is-super");
+      if (kind === "enemy") bolt.classList.add("is-enemy");
+      magicFxEl.append(bolt);
+      const flyMs = kind === "super" ? 450 : 350;
+      window.setTimeout(() => {
+        bolt.remove();
+        const burst = document.createElement("div");
+        burst.className = `magic-burst${kind === "super" ? " is-super" : kind === "enemy" ? " is-enemy" : ""}`;
+        magicFxEl.append(burst);
+        window.setTimeout(() => burst.remove(), 460);
+      }, flyMs);
+    }
+
+    function nextMagicPrompt() {
+      if (!magic.promptQueue.length) {
+        const pool = magicMode.value === "word" ? wordLists.ko : commonSentences;
+        magic.promptQueue = shuffledCopy(pool);
+      }
+      magic.prompt = magic.promptQueue.pop();
+      magic.draft = "";
+    }
+
+    function stopMagicClock() {
+      if (magicFrame !== null) cancelAnimationFrame(magicFrame);
+      magicFrame = null;
+      magicPrevAt = null;
+    }
+
+    function clearMagicTimers() {
+      if (magicBannerTimer) window.clearTimeout(magicBannerTimer);
+      if (magicHeroSpeechTimer) window.clearTimeout(magicHeroSpeechTimer);
+      if (magicEnemySpeechTimer) window.clearTimeout(magicEnemySpeechTimer);
+      if (magicStepTimer) window.clearTimeout(magicStepTimer);
+      magicBannerTimer = null;
+      magicHeroSpeechTimer = null;
+      magicEnemySpeechTimer = null;
+      magicStepTimer = null;
+    }
+
+    function currentMagicStage() {
+      return RPG_STAGES[magic.stageIndex] ?? RPG_STAGES[0];
+    }
+
+    function loadMagicEncounter(index, announce = true) {
+      const stage = currentMagicStage();
+      const monsterId = stage.encounters[index];
+      const spec = RPG_MONSTERS[monsterId];
+      magic.encounterIndex = index;
+      magic.enemy = spec;
+      magic.enemyHp = spec.hp;
+      magic.enemyAtkProgress = 0;
+      magic.busy = false;
+      magicEnemySprite.classList.remove("is-defeated", "is-hurt", "is-lunge");
+      magicEnemySprite.setAttribute("viewBox", spec.viewBox);
+      magicEnemyUse.setAttribute("href", `#${spec.art}`);
+      magicEnemyActor.classList.toggle("is-boss", Boolean(spec.isBoss));
+      if (announce) announceMagicEncounter();
+    }
+
+    function announceMagicEncounter() {
+      if (!magic.enemy) return;
+      setMagicSpeech("enemy", magic.enemy.introLine, 2600);
+      showMagicBanner(
+        magic.enemy.isBoss
+          ? `★ 보스 등장 · ${magic.enemy.name}!`
+          : `${magic.encounterIndex + 1}번째 몬스터 · ${magic.enemy.name}!`,
+        2000
+      );
+    }
+
+    function openMagicDialogue(lines, onDone) {
+      stopMagicClock();
+      showMagicBanner("");
+      setMagicSpeech("hero", "");
+      setMagicSpeech("enemy", "");
+      magic.phase = "dialogue";
+      magic.dialogueQueue = lines;
+      magic.dialogueIndex = 0;
+      magic.dialogueOnDone = onDone;
+      playMagicSound("talk");
+      renderMagic();
+      magicDialogueNext.focus({ preventScroll: true });
+    }
+
+    function advanceMagicDialogue() {
+      if (magic.phase !== "dialogue") return;
+      magic.dialogueIndex += 1;
+      if (magic.dialogueIndex < magic.dialogueQueue.length) {
+        playMagicSound("talk");
+        renderMagic();
+        return;
+      }
+      const onDone = magic.dialogueOnDone;
+      magic.dialogueQueue = [];
+      magic.dialogueIndex = 0;
+      magic.dialogueOnDone = null;
+      if (onDone) onDone();
+    }
+
+    function enterMagicBattle(announce = true) {
+      magic.phase = "running";
+      if (!magic.prompt) nextMagicPrompt();
+      renderMagic();
+      if (announce) announceMagicEncounter();
+      window.requestAnimationFrame(() => {
+        if (magic.phase === "running") input.focus({ preventScroll: true });
+      });
+      magicPrevAt = null;
+      magicFrame = requestAnimationFrame(tickMagic);
+    }
+
+    function resetMagic(stageIndex = 0) {
+      stopMagicClock();
+      clearMagicTimers();
+      if (composing) input.blur();
+      composing = false;
+      magicBanner.textContent = "";
+      magicHeroSpeech.textContent = "";
+      magicEnemySpeech.textContent = "";
+      magicFxEl.replaceChildren();
+      magicHeroSprite.classList.remove("is-cast", "is-hurt");
+      magicEnemySprite.classList.remove("is-defeated", "is-hurt", "is-lunge");
+      magic = newMagicGame(stageIndex);
+      const stage = currentMagicStage();
+      applyMagicTheme(stage.theme);
+      const firstMonster = RPG_MONSTERS[stage.encounters[0]];
+      magic.enemy = firstMonster;
+      magic.enemyHp = firstMonster.hp;
+      magicEnemySprite.setAttribute("viewBox", firstMonster.viewBox);
+      magicEnemyUse.setAttribute("href", `#${firstMonster.art}`);
+      magicEnemyActor.classList.toggle("is-boss", Boolean(firstMonster.isBoss));
+    }
+
+    function startMagic(stageIndex = 0) {
+      resetMagic(stageIndex);
+      const stage = currentMagicStage();
+      const hasIntro = Boolean(stage.introDialogues?.length);
+      loadMagicEncounter(0, !hasIntro);
+      nextMagicPrompt();
+      if (hasIntro) {
+        openMagicDialogue(stage.introDialogues, () => {
+          setMagicSpeech("hero", "별빛 마법으로 지켜낼게!", 2000);
+          enterMagicBattle(true);
+        });
+      } else {
+        enterMagicBattle(false);
+      }
+    }
+
+    function pauseMagic(focusAction = false) {
+      if (magic.phase !== "running") return;
+      if (composing) input.blur();
+      composing = false;
+      magic.draft = input.value;
+      magic.phase = "paused";
+      stopMagicClock();
+      renderMagic();
+      if (focusAction) magicAction.focus({ preventScroll: true });
+    }
+
+    function resumeMagic() {
+      if (magic.phase !== "paused") return;
+      magic.phase = "running";
+      renderMagic();
+      input.focus({ preventScroll: true });
+      magicPrevAt = null;
+      magicFrame = requestAnimationFrame(tickMagic);
+    }
+
+    function endMagic(phase) {
+      magic.phase = phase;
+      magic.busy = false;
+      stopMagicClock();
+      if (phase === "won") playMagicSound("win");
+      renderMagic();
+      magicTitle.focus({ preventScroll: true });
+    }
+
+    function fireMagicTypingAttack() {
+      if (magic.phase !== "running" || magic.busy || !magic.enemy) return;
+      magic.typedCount += 1;
+      magic.charge += 1;
+      const isSuper = magic.charge >= RPG_CHARGE_MAX;
+      if (isSuper) magic.charge = 0;
+      const damage = isSuper ? 2 : 1;
+
+      animateMagicSprite(magicHeroSprite, "is-cast", 420);
+      spawnMagicProjectile(isSuper ? "super" : "normal");
+      playMagicSound(isSuper ? "super" : "cast");
+      setMagicSpeech("hero", isSuper ? "반짝여라, 별빛 대마법!" : "별빛 마법, 발사!", 1500);
+      const castNotice = isSuper ? "★ 별빛 대마법 발동! 2배 피해!" : "별빛 마법이 날아갔어요!";
+
+      // 공격 직후 적에게 명중 처리
+      magic.enemyHp = Math.max(0, magic.enemyHp - damage);
+      // 정답을 맞추면 몬스터의 공격 준비가 살짝 밀려 어르신 부담 완화
+      magic.enemyAtkProgress = Math.max(0, magic.enemyAtkProgress - (isSuper ? 0.35 : 0.18));
+
+      const enemySpec = magic.enemy;
+      const defeated = magic.enemyHp <= 0;
+      if (defeated) magic.busy = true;
+
+      window.setTimeout(() => {
+        if (magic.phase !== "running") return;
+        spawnMagicFloat(
+          isSuper ? `★ 대마법 -${damage}!` : `마법 명중 -${damage}`,
+          73,
+          54,
+          isSuper ? "super" : "dmg"
+        );
+        if (defeated) {
+          magicEnemySprite.classList.add("is-defeated");
+          setMagicSpeech("enemy", enemySpec.defeatLine, 1600);
+          playMagicSound("defeat");
+        } else {
+          animateMagicSprite(magicEnemySprite, "is-hurt", 420);
+          setMagicSpeech("enemy", enemySpec.hitLine, 1500);
+          playMagicSound("hit");
+        }
+      }, isSuper ? 300 : 240);
+
+      if (defeated) {
+        magic.kills += 1;
+        magic.prompt = "";
+        magic.draft = "";
+        renderMagic();
+        showNotice(`${enemySpec.name}을(를) 물리쳤어요!`, "success");
+
+        const stage = currentMagicStage();
+        const nextIdx = magic.encounterIndex + 1;
+        magicStepTimer = window.setTimeout(() => {
+          magicStepTimer = null;
+          if (magic.phase !== "running") return;
+          if (nextIdx >= stage.encounters.length) {
+            if (stage.clearDialogues?.length) {
+              openMagicDialogue(stage.clearDialogues, () => endMagic("won"));
+            } else {
+              endMagic("won");
+            }
+            return;
+          }
+          // 몬스터 처치 시 하트 1 회복 (최대치 이하일 때)
+          if (magic.heroHp < RPG_HERO_MAX_HP) {
+            magic.heroHp += 1;
+            spawnMagicFloat("체력 +1 회복 ♥", 27, 54, "heal");
+            playMagicSound("heal");
+          }
+          const nextMonSpec = RPG_MONSTERS[stage.encounters[nextIdx]];
+          const hasBossTalk = Boolean(nextMonSpec?.isBoss && stage.bossDialogues?.length);
+          loadMagicEncounter(nextIdx, !hasBossTalk);
+          nextMagicPrompt();
+          if (hasBossTalk) {
+            openMagicDialogue(stage.bossDialogues, () => enterMagicBattle(true));
+          } else {
+            renderMagic();
+            input.focus({ preventScroll: true });
+          }
+        }, 900);
+        return;
+      }
+
+      nextMagicPrompt();
+      renderMagic();
+      showNotice(castNotice, "success");
+      input.focus({ preventScroll: true });
+    }
+
+    function triggerMagicEnemyAttack() {
+      if (!magic.enemy || magic.busy) return;
+      magic.enemyAtkProgress = 0;
+      animateMagicSprite(magicEnemySprite, "is-lunge", 440);
+      spawnMagicProjectile("enemy");
+      setMagicSpeech("enemy", `${magic.enemy.name}의 장난 공격!`, 1600);
+
+      window.setTimeout(() => {
+        if (magic.phase !== "running") return;
+        magic.heroHp = Math.max(0, magic.heroHp - magic.enemy.atkDamage);
+        animateMagicSprite(magicHeroSprite, "is-hurt", 420);
+        spawnMagicFloat(`앗! 체력 -${magic.enemy.atkDamage}`, 27, 54, "hurt");
+        setMagicSpeech("hero", "아야! 다시 힘내자!", 1500);
+        playMagicSound("hurt");
+        renderMagicHud();
+        if (magic.heroHp <= 0) {
+          endMagic("lost");
+        }
+      }, 280);
+    }
+
+    function renderMagicHud() {
+      const stage = currentMagicStage();
+      const totalEnc = stage.encounters.length;
+      magicStageNumEl.textContent = stage.id;
+      magicEncNumEl.textContent = Math.min(magic.encounterIndex + 1, totalEnc);
+      magicEncTotalEl.textContent = totalEnc;
+      magicStageTitleEl.textContent = `스테이지 ${stage.id} · ${stage.name}`;
+
+      magicHeartsEl.textContent = "♥".repeat(magic.heroHp) + "♡".repeat(Math.max(0, RPG_HERO_MAX_HP - magic.heroHp));
+      magicHeartsEl.setAttribute("aria-label", `체력 ${magic.heroHp} / ${RPG_HERO_MAX_HP}`);
+      magicChargeEl.textContent = "★".repeat(magic.charge) + "☆".repeat(Math.max(0, RPG_CHARGE_MAX - magic.charge));
+      magicChargeEl.setAttribute("aria-label", `대마법 충전 ${magic.charge} / ${RPG_CHARGE_MAX}`);
+
+      magicHeroHpFill.style.width = `${(magic.heroHp / RPG_HERO_MAX_HP) * 100}%`;
+      magicHeroHpText.textContent = `체력 ${magic.heroHp} / ${RPG_HERO_MAX_HP}`;
+      magicComboText.textContent = magic.charge === RPG_CHARGE_MAX - 1
+        ? "다음 타자 대마법!"
+        : `충전 ${magic.charge} / ${RPG_CHARGE_MAX}`;
+
+      magicDotsEl.replaceChildren();
+      const label = document.createElement("span");
+      label.textContent = "진행";
+      magicDotsEl.append(label);
+      stage.encounters.forEach((monId, idx) => {
+        const dot = document.createElement("span");
+        const isBoss = Boolean(RPG_MONSTERS[monId]?.isBoss);
+        dot.className = `magic-dot${isBoss ? " is-boss" : ""}${idx < magic.encounterIndex ? " is-done" : idx === magic.encounterIndex ? " is-now" : ""}`;
+        magicDotsEl.append(dot);
+      });
+
+      if (magic.enemy) {
+        magicEnemyNameEl.textContent = magic.enemy.name;
+        magicEnemyBadgeEl.textContent = magic.enemy.isBoss ? `★ 보스 No.${magic.enemy.no}` : `도감 No.${magic.enemy.no}`;
+        magicEnemyKindEl.textContent = magic.enemy.isBoss ? "스테이지 보스" : "일반 몬스터";
+        magicEnemyHpFill.style.width = `${Math.max(0, (magic.enemyHp / magic.enemy.hp) * 100)}%`;
+        magicEnemyHpText.textContent = `체력 ${magic.enemyHp} / ${magic.enemy.hp}`;
+      }
+
+      const spd = Number(magicSpeed.value);
+      if (spd <= 0) {
+        magicAtkFill.style.width = "0%";
+        magicAtkFill.classList.remove("is-warn", "is-danger");
+        magicAtkStatus.textContent = "공격 안 함";
+      } else {
+        const pct = Math.min(100, Math.round(magic.enemyAtkProgress * 100));
+        magicAtkFill.style.width = `${pct}%`;
+        magicAtkFill.classList.toggle("is-warn", pct >= 60 && pct < 85);
+        magicAtkFill.classList.toggle("is-danger", pct >= 85);
+        magicAtkStatus.textContent = pct >= 85 ? "곧 공격!" : pct >= 60 ? "준비 중" : "여유";
+      }
+    }
+
+    function renderMagic() {
+      const stage = currentMagicStage();
+      const running = magic.phase === "running";
+      const inDialogue = magic.phase === "dialogue";
+      const inGame = running || magic.phase === "paused";
+
+      renderMagicHud();
+      magicPauseBtn.disabled = !running;
+      magicDialogue.hidden = !inDialogue;
+      magicOverlay.hidden = running || inDialogue;
+
+      if (inDialogue) {
+        const line = magic.dialogueQueue[magic.dialogueIndex];
+        const portrait = RPG_PORTRAITS[line.speaker] ?? RPG_PORTRAITS.fairy;
+        magicPortrait.style.background = portrait.bg;
+        magicPortrait.querySelector("svg").setAttribute("viewBox", portrait.viewBox);
+        magicPortraitUse.setAttribute("href", `#${portrait.art}`);
+        magicDialogueSpeaker.textContent = portrait.name;
+        magicDialogueText.textContent = line.text;
+        const isLast = magic.dialogueIndex === magic.dialogueQueue.length - 1;
+        magicDialogueNext.textContent = isLast ? "시작 ▶" : "다음 ▶";
+      }
+
+      if (!running && !inDialogue) {
+        const result = `몬스터 ${magic.kills}마리를 물리치고 ${magic.typedCount}번 마법을 쐈어요.`;
+        switch (magic.phase) {
+          case "paused":
+            magicTitle.textContent = "일시 정지";
+            magicSummary.textContent = "계속하기를 누르면 모험이 다시 이어져요.";
+            magicAction.textContent = "계속하기";
+            break;
+          case "won":
+            magicTitle.textContent = `스테이지 ${stage.id} 클리어! ★`;
+            magicSummary.textContent = `${stage.name}의 첫 번째 별조각을 되찾았어요! (${result})`;
+            magicAction.textContent = RPG_STAGES[magic.stageIndex + 1] ? "다음 스테이지로" : "스테이지 1 다시 하기";
+            break;
+          case "lost":
+            magicTitle.textContent = "루나가 잠시 지쳤어요!";
+            magicSummary.textContent = `${result} 속도를 '천천히(공격 없음)'로 바꾸면 더 편하게 도전할 수 있어요.`;
+            magicAction.textContent = "다시 도전";
+            break;
+          default:
+            magicTitle.textContent = `별빛 마법소녀 · 스테이지 ${stage.id}`;
+            magicSummary.textContent = "글자를 치고 Enter를 누르면 루나가 별빛 마법을 쏴요! 3번 맞추면 자동으로 강력한 별빛 대마법이 발동합니다.";
+            magicAction.textContent = "모험 시작";
+        }
+      }
+
+      practice.hidden = !inGame;
+      round.hidden = !inGame;
+      completion.hidden = true;
+      keyboardGuide.hidden = !inGame;
+      exerciseHeading.hidden = false;
+      exerciseLabel.textContent = magicMode.value === "word" ? "마법 주문 (단어)" : "마법 주문 (문장)";
+      typingSubmit.textContent = magic.charge === RPG_CHARGE_MAX - 1 ? "★ 대마법" : "마법 발사";
+      input.disabled = !running || magic.busy;
+      input.readOnly = !magic.prompt;
+      typingSubmit.disabled = !running || magic.busy || !magic.prompt;
+      input.removeAttribute("aria-invalid");
+      showNotice();
+
+      if (magic.prompt && inGame) {
+        displayPrompt(magic.prompt, magic.draft, "ko");
+      } else {
+        input.value = "";
+        prompt.textContent = "";
+        target.textContent = "";
+        clearKeyboardHint();
+      }
+    }
+
+    function advanceMagic(dt) {
+      if (magic.busy || !magic.enemy) return;
+      const spd = Number(magicSpeed.value);
+      if (spd <= 0) return;
+      magic.enemyAtkProgress += (dt * spd) / magic.enemy.atkInterval;
+      if (magic.enemyAtkProgress >= 1) {
+        triggerMagicEnemyAttack();
+      } else {
+        renderMagicHud();
+      }
+    }
+
+    function tickMagic(time) {
+      magicFrame = null;
+      if (magic.phase !== "running") return;
+      if (magicPrevAt !== null) advanceMagic(Math.min((time - magicPrevAt) / 1000, 0.2));
+      if (magic.phase === "running") {
+        magicPrevAt = time;
+        magicFrame = requestAnimationFrame(tickMagic);
+      }
+    }
+
     function pauseActiveDefense(focusAction = false) {
       if (advancedGame === "pvz") pausePvz(focusAction);
+      else if (advancedGame === "magic") pauseMagic(focusAction);
       else pauseDefense(focusAction);
     }
 
@@ -2835,6 +4229,7 @@
       const advanced = level === "advanced";
       const pvzSelected = advanced && advancedGame === "pvz";
       const cheeseSelected = advanced && advancedGame === "cheese";
+      const magicSelected = advanced && advancedGame === "magic";
       const intermediate = level === "intermediate";
       const beginner = level === "beginner";
       const intro = level === "intro";
@@ -2843,7 +4238,7 @@
       keyboard.setAttribute("aria-hidden", String(!jamoPractice));
       for (const button of jamoButtons) button.disabled = !jamoPractice;
       input.placeholder = jamoPractice ? "여기를 선택하고 키보드를 눌러 보세요" : "여기에 입력하세요";
-      pageTitle.textContent = pvzSelected ? "식물 vs 좀비" : cheeseSelected ? "치즈 디펜스" : "타자연습";
+      pageTitle.textContent = pvzSelected ? "식물 vs 좀비" : cheeseSelected ? "치즈 디펜스" : magicSelected ? "별빛 마법소녀" : "타자연습";
       for (const button of levelButtons) {
         button.setAttribute("aria-pressed", String(button.dataset.level === level));
       }
@@ -2853,6 +4248,7 @@
       advancedGames.hidden = !advanced;
       pvzArea.hidden = !pvzSelected;
       defenseArea.hidden = !cheeseSelected;
+      magicArea.hidden = !magicSelected;
       scene.hidden = advanced;
       practiceStats.hidden = advanced;
       characters.hidden = !intermediate;
@@ -2873,6 +4269,12 @@
       if (cheeseSelected) {
         description.textContent = "달려오는 쥐를 막고 세 웨이브 동안 치즈를 지켜 보세요.";
         renderDefense();
+        return;
+      }
+
+      if (magicSelected) {
+        description.textContent = "마법소녀 루나와 함께 타자로 마법을 쏘며 20개 스테이지의 별조각을 되찾아 보세요.";
+        renderMagic();
         return;
       }
 
@@ -2936,6 +4338,10 @@
           if (pvz.phase !== "running" || !pvz.prompt) return null;
           return { expected: pvz.prompt, inputLanguage: "ko", session: pvz };
         }
+        if (advancedGame === "magic") {
+          if (magic.phase !== "running" || magic.busy || !magic.prompt) return null;
+          return { expected: magic.prompt, inputLanguage: "ko", session: magic };
+        }
         if (game.phase !== "running" || !game.currentMouse) return null;
         return { expected: game.currentMouse.sentence, inputLanguage: "ko", session: game };
       }
@@ -2989,6 +4395,12 @@
           resetPvz();
           renderPvz();
           pvzAction.focus();
+          return;
+        }
+        if (advancedGame === "magic") {
+          resetMagic(magic.stageIndex);
+          renderMagic();
+          magicAction.focus();
           return;
         }
         resetDefense();
@@ -3075,6 +4487,38 @@
       else startPvz();
     });
 
+    magicMode.addEventListener("change", () => {
+      magic.promptQueue = [];
+      if (magic.phase === "running" || magic.phase === "paused") {
+        if (composing) input.blur();
+        composing = false;
+        nextMagicPrompt();
+        renderMagic();
+        if (magic.phase === "running") input.focus({ preventScroll: true });
+      }
+    });
+
+    magicSpeed.addEventListener("change", () => {
+      if (Number(magicSpeed.value) <= 0) magic.enemyAtkProgress = 0;
+      renderMagicHud();
+      if (magic.phase === "running") input.focus({ preventScroll: true });
+    });
+
+    magicSoundBtn.addEventListener("click", () => {
+      magicSoundEnabled = !magicSoundEnabled;
+      magicSoundBtn.setAttribute("aria-pressed", String(magicSoundEnabled));
+      magicSoundBtn.textContent = magicSoundEnabled ? "🔊" : "🔇";
+      if (magic.phase === "running") input.focus({ preventScroll: true });
+    });
+
+    magicPauseBtn.addEventListener("click", () => pauseMagic(true));
+    magicDialogueNext.addEventListener("click", () => advanceMagicDialogue());
+    magicAction.addEventListener("click", () => {
+      if (magic.phase === "paused") resumeMagic();
+      else if (magic.phase === "won" && RPG_STAGES[magic.stageIndex + 1]) startMagic(magic.stageIndex + 1);
+      else startMagic(magic.stageIndex);
+    });
+
     input.addEventListener("compositionstart", () => { composing = true; });
     input.addEventListener("compositionend", () => {
       composing = false;
@@ -3127,6 +4571,7 @@
 
       if (defense) {
         if (advancedGame === "pvz") firePvzTypingAttack();
+        else if (advancedGame === "magic") fireMagicTypingAttack();
         else blockMouse();
         return;
       }
@@ -3153,7 +4598,13 @@
       if (document.hidden && level === "advanced") pauseActiveDefense();
     });
     document.addEventListener("keydown", event => {
-      if (event.key !== "Escape" || event.repeat || event.isComposing || composing || level !== "advanced") return;
+      if (event.repeat || event.isComposing || composing || level !== "advanced") return;
+      if (advancedGame === "magic" && magic.phase === "dialogue" && (event.key === "Enter" || event.key === " ")) {
+        event.preventDefault();
+        advanceMagicDialogue();
+        return;
+      }
+      if (event.key !== "Escape") return;
       if (advancedGame === "pvz") {
         if (pvz.phase === "running") {
           event.preventDefault();
@@ -3161,6 +4612,16 @@
         } else if (pvz.phase === "paused") {
           event.preventDefault();
           resumePvz();
+        }
+        return;
+      }
+      if (advancedGame === "magic") {
+        if (magic.phase === "running") {
+          event.preventDefault();
+          pauseMagic(true);
+        } else if (magic.phase === "paused") {
+          event.preventDefault();
+          resumeMagic();
         }
         return;
       }
@@ -3174,6 +4635,7 @@
     });
     drawKeyboard();
     buildPvzBoard();
+    resetMagic(0);
     render();
   </script>
 </body>

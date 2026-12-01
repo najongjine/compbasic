@@ -1,0 +1,2609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>컴퓨터 기초 4일차 교재 · 그림판·웹브라우저·화면캡처·이메일 (3시간)</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --paper: #ffffff;
+      --ink: #1b2822;
+      --muted: #52635b;
+      --line: #dbe4dc;
+      --p1: #1b6b52;        /* 1교시 숲초록 */
+      --p1-soft: #e8f5ef;
+      --p2: #2457a7;        /* 2교시 신뢰파랑 */
+      --p2-soft: #eaf1fc;
+      --p3: #c25e00;        /* 3교시 활기오렌지 */
+      --p3-soft: #fff3e4;
+      --good: #0f7b4f;
+      --good-bg: #e7f8ef;
+      --bad: #c53030;
+      --bad-bg: #fdecec;
+      --tip: #6d28d9;
+      --tip-bg: #f3ecff;
+      --shadow: 0 10px 28px rgba(20, 42, 31, 0.07);
+      --radius: 20px;
+      --fs: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--fs);
+    }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    /* 상단 고정 내비게이션 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--line);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--p1);
+      text-decoration: none;
+    }
+    .brand-badge {
+      background: var(--p1);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f0f4f1;
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover { background: var(--p1); color: #fff; }
+    .nav-links a.n1:hover { background: var(--p1); }
+    .nav-links a.n2:hover { background: var(--p2); }
+    .nav-links a.n3:hover { background: var(--p3); }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool-btn {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tool-btn:hover { background: #eef3ef; border-color: var(--p1); }
+    .tool-btn.active { background: var(--p1); color: #fff; border-color: var(--p1); }
+
+    /* 진행률 바 */
+    .progress-strip {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #e5ece6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--p1), #34a87a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* 메인 컨테이너 */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 18px 80px;
+    }
+
+    /* 표지 (히어로) */
+    .hero {
+      background: linear-gradient(135deg, #165944 0%, #2457a7 55%, #b85600 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 36px 34px;
+      box-shadow: 0 16px 36px rgba(27, 68, 135, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.98rem;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 1.04rem;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 820px;
+    }
+    .hero-goals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .hero-goal {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+    .hero-goal strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #ffe899;
+    }
+
+    /* 시간표 카드 */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .sched-card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      border-top-width: 7px;
+    }
+    .sched-card.c1 { border-top-color: var(--p1); }
+    .sched-card.c2 { border-top-color: var(--p2); }
+    .sched-card.c3 { border-top-color: var(--p3); }
+    .sched-time {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .c1 .sched-time { background: var(--p1-soft); color: var(--p1); }
+    .c2 .sched-time { background: var(--p2-soft); color: var(--p2); }
+    .c3 .sched-time { background: var(--p3-soft); color: var(--p3); }
+    .sched-card h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .sched-card ul { margin: 0; padding-left: 20px; font-size: 0.93rem; color: var(--muted); }
+    .sched-card li { margin-bottom: 5px; }
+
+    /* 교시 배너 */
+    .period-banner {
+      margin: 44px 0 22px;
+      padding: 22px 26px;
+      border-radius: 22px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .period-banner.p1 { background: linear-gradient(120deg, #165944, #258767); }
+    .period-banner.p2 { background: linear-gradient(120deg, #1b4487, #326cc7); }
+    .period-banner.p3 { background: linear-gradient(120deg, #a64d00, #df7412); }
+    .period-banner .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .period-banner h2 { margin: 0; font-size: 1.52rem; }
+    .period-banner .time-box {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* 콘텐츠 카드 */
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--line);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #fff;
+      background: var(--p1);
+    }
+    .step-badge.b2 { background: var(--p2); }
+    .step-badge.b3 { background: var(--p3); }
+    .step-badge.b-naver { background: #03a84d; }
+    .step-badge.b-gmail { background: #d93025; }
+    .card-header h3 {
+      margin: 0;
+      font-size: 1.32rem;
+      flex: 1;
+    }
+    .min-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f0f4f1;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* 비유 / 팁 / 주의 박스 */
+    .analogy {
+      background: #fffbeb;
+      border: 2px solid #f5d061;
+      border-left: 8px solid #e6a817;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .analogy-title {
+      font-weight: 800;
+      color: #925800;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tip-box {
+      background: var(--tip-bg);
+      border: 1.5px solid #d6c2ff;
+      border-left: 7px solid var(--tip);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--bad-bg);
+      border: 1.5px solid #f6b8b8;
+      border-left: 7px solid var(--bad);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .good-box {
+      background: var(--good-bg);
+      border: 1.5px solid #96ddb9;
+      border-left: 7px solid var(--good);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    /* 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    /* 흐름도 스텝 */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .flow-step {
+      background: #f8faf8;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .flow-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--p1);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .flow-num.n2 { background: var(--p2); }
+    .flow-num.n3 { background: var(--p3); }
+    .flow-step strong { display: block; margin-bottom: 5px; font-size: 0.98rem; }
+    .flow-step p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* 시각 모형 래퍼 */
+    .visual-box {
+      background: #f8fafc;
+      border: 2px solid #dce5ef;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+    .visual-caption {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    /* 버튼 & URL 바 */
+    .url-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: Consolas, monospace;
+      font-size: 0.93rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      word-break: break-all;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { opacity: 0.93; transform: translateY(-1px); }
+    .btn-primary { background: var(--p1); color: #fff; }
+    .btn-blue { background: var(--p2); color: #fff; }
+    .btn-orange { background: var(--p3); color: #fff; }
+    .btn-naver { background: #03c75a; color: #fff; }
+    .btn-gmail { background: #d93025; color: #fff; }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; }
+    .btn-ghost:hover { background: #f1f5f9; }
+
+    /* 키캡 & 경로 */
+    kbd {
+      display: inline-block;
+      padding: 3px 9px;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-size: 0.88em;
+      font-weight: 800;
+      color: #1e293b;
+      background: linear-gradient(180deg, #ffffff 0%, #e9eef4 100%);
+      border: 1.5px solid #94a3b8;
+      border-bottom-width: 4px;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .path-pill {
+      display: inline-block;
+      background: #1e293b;
+      color: #fde047;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+
+    /* 윈도우 모형 */
+    .win-mock {
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+    }
+    .win-titlebar {
+      background: #e2e8f0;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #1e293b;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .win-btns { display: flex; gap: 6px; }
+    .win-btn {
+      width: 26px;
+      height: 22px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      font-size: 0.8rem;
+    }
+    .win-btn.close { background: #ef4444; color: #fff; border-color: #dc2626; }
+
+    /* 그림판 툴바 클릭형 안내 모형 */
+    .paint-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px;
+      background: #f1f5f9;
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+    .ribbon-group {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .ribbon-group-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      justify-content: center;
+    }
+    .ribbon-group-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #64748b;
+      border-top: 1px dashed #e2e8f0;
+      width: 100%;
+      text-align: center;
+      padding-top: 3px;
+    }
+    .p-tool {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .p-tool:hover { background: #e8f5ef; border-color: var(--p1); transform: translateY(-1px); }
+    .p-tool.active { background: var(--p1); color: #fff; border-color: var(--p1); box-shadow: 0 3px 8px rgba(27,107,82,0.28); }
+    .tool-explain-bar {
+      background: #1b2822;
+      color: #fff;
+      padding: 14px 18px;
+      font-size: 0.93rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .tool-explain-badge {
+      background: #fde047;
+      color: #1b2822;
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    /* 인터랙티브 미니 그림판 체험장 */
+    .paint-lab {
+      background: linear-gradient(180deg, #f0faf5 0%, #ffffff 100%);
+      border: 2.5px solid #75cfa0;
+      border-radius: 20px;
+      padding: 18px;
+      margin: 20px 0;
+    }
+    .paint-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active { border-color: #111827; box-shadow: 0 0 0 3px rgba(27, 107, 82, 0.3); transform: scale(1.12); }
+    .canvas-wrap {
+      background: #ffffff;
+      border: 2.5px solid #94a3b8;
+      border-radius: 14px;
+      overflow: hidden;
+      touch-action: none;
+      position: relative;
+    }
+    #miniPaintCanvas {
+      display: block;
+      width: 100%;
+      height: 320px;
+      cursor: crosshair;
+      background: #fff;
+    }
+
+    /* 인터랙티브 웹브라우저 시뮬레이터 */
+    .browser-sim {
+      border: 2.5px solid #3b82f6;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(36, 87, 167, 0.14);
+    }
+    .b-tabbar {
+      background: #dbeafe;
+      padding: 8px 10px 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .b-tab {
+      background: #bfdbfe;
+      color: #1e3a8a;
+      border: none;
+      border-radius: 10px 10px 0 0;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .b-tab.active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 -2px 8px rgba(0,0,0,0.06);
+    }
+    .b-tab-x {
+      font-size: 0.78rem;
+      padding: 1px 5px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.08);
+    }
+    .b-tab-x:hover { background: #ef4444; color: #fff; }
+    .b-tab-add {
+      background: #eff6ff;
+      border: 1.5px dashed #60a5fa;
+      color: #1d4ed8;
+      border-radius: 9px 9px 0 0;
+      padding: 6px 11px;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 0.9rem;
+      margin-bottom: 1px;
+    }
+    .b-toolbar {
+      background: #ffffff;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding: 9px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+    .b-navbtn {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+      color: #1e293b;
+    }
+    .b-navbtn:hover { background: #dbeafe; border-color: #3b82f6; }
+    .b-navbtn.starred { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+    .b-omnibox {
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f8fafc;
+      border: 2px solid #93c5fd;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+    .b-bookmarks {
+      background: #f8fafc;
+      border-bottom: 1.5px solid #e2e8f0;
+      padding: 6px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+    .b-bm-item {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+    }
+    .b-bm-item:hover { background: #eff6ff; border-color: #3b82f6; }
+    .b-viewport {
+      padding: 18px;
+      background: #fafcff;
+      min-height: 155px;
+    }
+
+    /* 이미지 3종 실습 카드 */
+    .sample-img-card {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .sample-img-card img {
+      max-width: 100%;
+      width: 260px;
+      height: 170px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    /* 실습 미션 박스 & 체크리스트 */
+    .practice-box {
+      background: linear-gradient(180deg, #f4fbf7 0%, #ffffff 100%);
+      border: 2.5px solid #86cfa9;
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-top: 20px;
+    }
+    .practice-box.blue {
+      background: linear-gradient(180deg, #f3f7ff 0%, #ffffff 100%);
+      border-color: #93b8f7;
+    }
+    .practice-box.orange {
+      background: linear-gradient(180deg, #fff8ef 0%, #ffffff 100%);
+      border-color: #f3b567;
+    }
+    .practice-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--p1);
+      margin-bottom: 12px;
+    }
+    .practice-box.blue .practice-title { color: var(--p2); }
+    .practice-box.orange .practice-title { color: var(--p3); }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .checklist li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .checklist li label:hover { border-color: var(--p1); background: #f9fdfb; }
+    .checklist input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--p1);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist li.done label {
+      background: #eef8f2;
+      border-color: #7cc9a1;
+      color: #3f5d4e;
+      text-decoration: line-through;
+    }
+
+    /* 비교/기능 카드 */
+    .feature-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      border-top: 6px solid var(--p1);
+    }
+    .feature-card.fc-blue { border-top-color: var(--p2); }
+    .feature-card.fc-orange { border-top-color: var(--p3); }
+    .feature-card.fc-purple { border-top-color: #7c3aed; }
+    .feature-card h4 { margin: 0 0 6px; font-size: 1.04rem; }
+    .feature-card p { margin: 0; font-size: 0.89rem; color: var(--muted); }
+
+    /* 표 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1.5px solid var(--line);
+      padding: 11px 14px;
+      text-align: left;
+    }
+    th { background: #eef4f0; font-weight: 800; }
+
+    /* 쉬는 시간 배너 */
+    .break-banner {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      border: 2px dashed #d97706;
+      border-radius: 20px;
+      padding: 18px 24px;
+      margin: 34px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #78350f;
+      font-weight: 800;
+    }
+
+    /* 미니 퀴즈 */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .quiz-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .quiz-q { font-weight: 800; margin-bottom: 10px; font-size: 0.94rem; }
+    .quiz-btns { display: flex; gap: 8px; }
+    .quiz-btns button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .quiz-btns button:hover { background: #e2e8f0; }
+    .quiz-res {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: none;
+    }
+    .quiz-res.ok { display: block; background: var(--good-bg); color: var(--good); }
+    .quiz-res.no { display: block; background: var(--bad-bg); color: var(--bad); }
+
+    /* 토스트 */
+    #toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1b2822;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .topbar, .tools, .btn-row button, .quiz-btns, .paint-lab { display: none !important; }
+      body { background: #fff; }
+      .card, .hero, .period-banner { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 1.55rem; }
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">컴퓨터 기초</span>
+        <span>2026년 12월 3일 수업 교재 (3시간)</span>
+      </a>
+      <nav class="nav-links" aria-label="교재 목차">
+        <a href="#schedule">시간표</a>
+        <a href="#period1" class="n1">1교시 그림판</a>
+        <a href="#period2" class="n2">2교시 웹브라우저·캡처</a>
+        <a href="#period3" class="n3">3교시 이메일</a>
+        <a href="#summary">마무리</a>
+      </nav>
+      <div class="tools" aria-label="화면 도구">
+        <button class="tool-btn" onclick="setFontSize(16)" id="fs16">작게</button>
+        <button class="tool-btn active" onclick="setFontSize(18)" id="fs18">보통</button>
+        <button class="tool-btn" onclick="setFontSize(21)" id="fs21">크게</button>
+        <button class="tool-btn" onclick="window.print()">🖨️ 인쇄</button>
+      </div>
+    </div>
+    <div class="progress-strip">
+      <span>🎯 오늘의 실습 진행률</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 / 0 완료</span>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- 표지 -->
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-pill">📅 2026년 12월 3일 (목) · 4일차</span>
+        <span class="hero-pill">⏰ 총 3시간 (50분 수업 × 3교시)</span>
+        <span class="hero-pill">🎨 쉬운 비유 + 직접 만져보는 실습 중심</span>
+      </div>
+      <h1>그림판으로 뚝딱 꾸미고,<br>웹브라우저 자유자재로 쓰고, 이메일로 선물까지 보내기!</h1>
+      <p>
+        어제 배운 마우스·복사·폴더 정리 실력을 오늘 제대로 써먹어 봅니다!
+        <strong>그림판</strong>으로 그림과 사진을 꾸미고, <strong>웹브라우저</strong>에서 원하는 사진과 화면을 찰칵 캡처한 뒤,
+        <strong>네이버 메일과 구글 Gmail</strong>에 예쁘게 첨부해서 직접 보내는 것까지 한 번에 완성합니다!
+      </p>
+      <div class="hero-goals">
+        <div class="hero-goal">
+          <strong>🎨 1교시 · 그림판 (MS Paint)</strong>
+          도구 기능 이해, 도형·색채우기·글자·자르기, <code>Ctrl+Z</code> 되돌리기 &amp; 작품 3개 완성
+        </div>
+        <div class="hero-goal">
+          <strong>🌐 2교시 · 웹브라우저 &amp; 화면 캡처</strong>
+          탭·뒤로가기·주소창·새로고침·즐겨찾기·검색, 이미지 3종 다루기, <code>Win+Shift+S</code> 캡처
+        </div>
+        <div class="hero-goal">
+          <strong>✉️ 3교시 · 네이버 메일 &amp; 구글 Gmail</strong>
+          이메일 주소 구조, 메일 보내기, 파일 첨부(📎)와 본문 이미지 삽입(🖼️) 완벽 실습
+        </div>
+      </div>
+    </section>
+
+    <!-- 3시간 수업 시간표 -->
+    <section class="card" id="schedule">
+      <div class="card-header">
+        <span class="step-badge">전체 흐름</span>
+        <h3>오늘 3시간 수업 시간표 (한눈에 보기)</h3>
+        <span class="min-tag">총 180분</span>
+      </div>
+      <div class="schedule-grid">
+        <div class="sched-card c1">
+          <span class="sched-time">1교시 · 50분</span>
+          <h3>🎨 그림판 기능 &amp; 창작 실습</h3>
+          <ul>
+            <li><strong>12분:</strong> 그림판 열기, 도구 12종 쉬운 설명, <code>Ctrl+Z</code>·<code>Shift</code> 꿀팁</li>
+            <li><strong>8분:</strong> 교재 안 미니 그림판으로 손풀기 워밍업</li>
+            <li><strong>30분:</strong> 진짜 그림판 3단계 실습 (우리집 그리기 → 초대장 → 사진 자르기·표시)</li>
+          </ul>
+        </div>
+        <div class="sched-card c2">
+          <span class="sched-time">2교시 · 50분</span>
+          <h3>🌐 웹브라우저 · 이미지 · 화면 캡처</h3>
+          <ul>
+            <li><strong>15분:</strong> 탭·뒤로가기·주소창·새로고침·즐겨찾기·검색 (+ 닫은 탭 살리기!)</li>
+            <li><strong>15분:</strong> 이미지 다루기 3대장 (다운로드 · 복사 · 새 탭에서 열기)</li>
+            <li><strong>20분:</strong> 화면 캡처 <code>Win+Shift+S</code> 실습 → 그림판에 붙여넣어 꾸미기!</li>
+          </ul>
+        </div>
+        <div class="sched-card c3">
+          <span class="sched-time">3교시 · 50분</span>
+          <h3>✉️ 네이버 메일 &amp; 구글 Gmail</h3>
+          <ul>
+            <li><strong>10분:</strong> 이메일 주소 구조(<code>@</code>), 첨부파일 vs 본문 사진 차이, 안전 수칙</li>
+            <li><strong>18분:</strong> 🟩 네이버 메일 쓰기 + 파일·이미지 첨부 &amp; 확인</li>
+            <li><strong>22분:</strong> 🔴 구글 Gmail 쓰기 + 첨부 + <strong>오늘 배운 3종 종합 미션!</strong></li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box" style="margin-top:16px; margin-bottom:0;">
+        💡 <strong>오늘 수업의 비밀 연결고리!</strong>
+        1교시 그림판에서 만든 그림 + 2교시 웹브라우저에서 찾고 캡처한 사진 → <strong>3교시에 내 이메일로 모두 첨부해서 보내볼 거예요!</strong>
+        파일들은 어제 만든 <span class="path-pill">D:\컴퓨터기초\2612</span> 폴더(또는 <code>바탕화면</code>)에 차곡차곡 저장해 두세요!
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 1교시 : 그림판 (MS Paint) -->
+    <!-- ===================================================== -->
+    <div class="period-banner p1" id="period1">
+      <div>
+        <span class="tag">1교시 · 50분</span>
+        <h2>🎨 그림판(Paint) 기능 완전 정복 &amp; 3단계 실습</h2>
+      </div>
+      <div class="time-box">⏱️ 이론 12분 + 체험 8분 + 실습 30분</div>
+    </div>
+
+    <!-- 1-1. 그림판 개념 & 도구 12종 안내 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-1</span>
+        <h3>그림판이 뭐고, 각 버튼은 무슨 일을 하나요?</h3>
+        <span class="min-tag">약 12분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">🎨 아주 쉬운 비유 — 그림판은 “컴퓨터 속 무료 스케치북 + 가위 + 형광펜 세트!”</div>
+        그림판은 화가처럼 멋진 그림을 그릴 때만 쓰는 게 아닙니다!
+        실생활에서는 <strong>① 사진에서 필요한 부분만 싹둑 자르기</strong>, <strong>② 중요한 곳에 빨간 동그라미·화살표 그리기</strong>,
+        <strong>③ 사진 위에 안내 글씨 쓰기</strong>, <strong>④ 화면 캡처한 그림을 붙여넣고 저장하기</strong>에 매일 쓰는 꿀도구입니다!
+      </div>
+
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num">1</div>
+          <strong>돋보기(검색) 클릭</strong>
+          <p>화면 맨 아래 작업표시줄 왼쪽의 <strong>🔍 검색창</strong>을 클릭합니다.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">2</div>
+          <strong>‘그림판’ 입력</strong>
+          <p>키보드로 <strong>그림판</strong>이라고 세 글자만 칩니다.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">3</div>
+          <strong>🎨 팔레트 아이콘 클릭</strong>
+          <p>맨 위에 뜨는 <strong>그림판 앱</strong>을 클릭하면 하얀 도화지가 짠!</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">4</div>
+          <strong>도화지 크기 조절</strong>
+          <p>하얀 도화지 모서리의 <strong>작은 흰 네모 점</strong>을 잡아당겨 키웁니다.</p>
+        </div>
+      </div>
+
+      <!-- 인터랙티브 그림판 리본 도구 안내 -->
+      <div class="visual-box">
+        <div style="font-weight:800; color:var(--p1); margin-bottom:10px; font-size:0.96rem;">
+          👆 아래 그림판 메뉴 버튼을 <strong>하나씩 클릭</strong>해 보세요! 무슨 기능인지 바로 알려줍니다.
+        </div>
+        <div class="win-mock">
+          <div class="win-titlebar">
+            <span>🎨 제목 없음 - 그림판 (MS Paint 도구 지도)</span>
+            <div class="win-btns"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn close">✕</span></div>
+          </div>
+          <div class="paint-ribbon">
+            <div class="ribbon-group">
+              <div class="ribbon-group-btns">
+                <button class="p-tool active" onclick="explainPaintTool(this, '⏪ 되돌리기 (Ctrl+Z)', '방금 그린 선이나 색칠이 마음에 안 들 때 1초 만에 취소! 그림판에서 제일 많이 쓰는 마법의 버튼입니다. 다시 살리기는 Ctrl+Y!')">↩️ 되돌리기</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '💾 저장 (Ctrl+S)', '내가 그린 그림을 컴퓨터에 파일로 저장합니다. 처음 저장할 땐 폴더(D:\\컴퓨터기초\\2612)와 이름을 정하고 PNG 형식으로 저장하세요!')">💾 저장</button>
+              </div>
+              <div class="ribbon-group-label">기본</div>
+            </div>
+
+            <div class="ribbon-group">
+              <div class="ribbon-group-btns">
+                <button class="p-tool" onclick="explainPaintTool(this, '⬜ 선택 (점선 네모)', '원하는 부분만 네모로 감싸서 옮기거나(드래그), 복사(Ctrl+C)하거나, Delete 키로 싹 지울 때 씁니다!')">⬜ 선택</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '✂️ 자르기 (Crop)', '[선택]으로 원하는 부분만 네모로 잡은 뒤 [자르기]를 누르면, 네모 바깥쪽은 싹둑 잘려나가고 알맹이만 남아요!')">✂️ 자르기</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '📐 크기 조정', '사진 용량이 너무 크거나 작을 때 50%(절반) 또는 원하는 픽셀 크기로 사진 전체 크기를 줄이거나 키웁니다.')">📐 크기조정</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '🔄 회전 / 뒤집기', '옆으로 누워 있는 사진을 오른쪽 90°로 똑바로 세우거나, 거울처럼 좌우 대칭으로 뒤집을 수 있어요!')">🔄 회전</button>
+              </div>
+              <div class="ribbon-group-label">이미지 편집</div>
+            </div>
+
+            <div class="ribbon-group">
+              <div class="ribbon-group-btns">
+                <button class="p-tool" onclick="explainPaintTool(this, '✏️ 연필', '가장 얇고 또렷한 선을 자유롭게 그릴 때 씁니다. 마우스 왼쪽 버튼을 꾹 누른 채 움직여 보세요!')">✏️ 연필</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '🪣 색 채우기 (페인트통)', '네모·동그라미처럼 꽉 닫힌 공간 안을 클릭 한 번으로 색깔로 꽉 채워줍니다! (선 틈이 열려있으면 밖으로 새요!)')">🪣 채우기</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '🔤 텍스트 (A)', '도화지를 클릭하면 글자 상자가 생겨요! 글꼴·크기·색깔을 고른 뒤 키보드로 글씨를 쓰면 끝! (바깥을 클릭하면 확정됩니다)')">🔤 텍스트(A)</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '🧽 지우개', '일부분만 쓱쓱 지우고 싶을 때 씁니다. 팁: 지우개를 선택한 상태에서 Ctrl + (+) 키를 누르면 지우개가 커져요!')">🧽 지우개</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '🧪 색 선택 (스포이드)', '사진 속에 있는 예쁜 색을 콕 찍어서 똑같은 색깔을 그대로 뽑아 쓰는 마법의 스포이드입니다!')">🧪 스포이드</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '🔍 돋보기', '세밀하게 그려야 할 때 화면을 크게 확대(좌클릭)하거나 축소(우클릭)해서 봅니다. 오른쪽 아래 100% 슬라이더도 같아요!')">🔍 돋보기</button>
+              </div>
+              <div class="ribbon-group-label">도구 6총사</div>
+            </div>
+
+            <div class="ribbon-group">
+              <div class="ribbon-group-btns">
+                <button class="p-tool" onclick="explainPaintTool(this, '🖌️ 브러시', '붓, 크레용, 마커, 수채화, 에어브러시(스프레이) 등 다양한 질감의 붓을 골라 진짜 그림처럼 칠해요!')">🖌️ 브러시</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '🔷 도형 (선·네모·원·화살표·하트)', '손으로 삐뚤빼뚤 그릴 필요 없이 반듯한 네모, 동그라미, 세모, 화살표, 말풍선, 하트를 뚝딱 그려줍니다!')">🔷 도형</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '📏 선 굵기 (크기)', '연필·브러시·도형 테두리의 두께를 얇게 또는 아주 두껍게 조절합니다.')">📏 크기</button>
+                <button class="p-tool" onclick="explainPaintTool(this, '🎨 색 1 / 색 2 &amp; 팔레트', '[색 1]은 내가 그리는 주 색깔(마우스 왼쪽 클릭), [색 2]는 배경·지우개 색깔(마우스 오른쪽 클릭)입니다! 색을 바꾸려면 먼저 [색 1]을 확인하세요!')">🎨 색 1 / 색 2</button>
+              </div>
+              <div class="ribbon-group-label">브러시 · 도형 · 색</div>
+            </div>
+          </div>
+          <div class="tool-explain-bar" id="paintToolExplain">
+            <span class="tool-explain-badge">⏪ 되돌리기 (Ctrl+Z)</span>
+            <span>방금 그린 선이나 색칠이 마음에 안 들 때 1초 만에 취소! 그림판에서 제일 많이 쓰는 마법의 버튼입니다. 다시 살리기는 Ctrl+Y!</span>
+          </div>
+        </div>
+        <div class="visual-caption">[그림 1] 그림판 상단 도구 모음 — 버튼이 많아 보여도 자주 쓰는 건 딱 8개(선택·자르기·채우기·텍스트·브러시·도형·색·Ctrl+Z)!</div>
+      </div>
+
+      <!-- 초보자가 꼭 알아야 할 그림판 4대 꿀팁 (시각 SVG 포함) -->
+      <h4 style="margin:22px 0 10px; font-size:1.1rem; color:var(--p1);">💡 초보자가 100% 겪는 상황! 미리 알면 고수 되는 4가지 꿀팁</h4>
+
+      <div class="visual-box">
+        <svg viewBox="0 0 880 210" width="100%" style="max-height:220px; display:block; margin:0 auto;" role="img" aria-label="페인트통 채우기 누수 원리와 Shift 키로 반듯한 도형 그리기 그림">
+          <!-- 왼쪽: 페인트통 누수 비교 -->
+          <rect x="12" y="12" width="415" height="186" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="220" y="38" text-anchor="middle" font-size="14.5" font-weight="900" fill="#1b2822">🪣 페인트통(채우기) 주의! 선에 틈이 없어야 해요</text>
+
+          <!-- O 닫힌 도형 -->
+          <rect x="34" y="54" width="172" height="126" rx="12" fill="#e7f8ef" stroke="#0f7b4f" stroke-width="2"/>
+          <circle cx="120" cy="108" r="34" fill="#fde047" stroke="#1e293b" stroke-width="4"/>
+          <text x="120" y="164" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0f7b4f">⭕ 선이 꽉 닫힘 → 안쪽만 칠해짐!</text>
+
+          <!-- X 열린 도형 -->
+          <rect x="226" y="54" width="180" height="126" rx="12" fill="#fde047" stroke="#c53030" stroke-width="2"/>
+          <path d="M 316 74 A 34 34 0 1 0 347 122" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="344" cy="96" r="10" fill="none" stroke="#c53030" stroke-width="2.5" stroke-dasharray="3,2"/>
+          <text x="366" y="99" font-size="11" font-weight="900" fill="#c53030">틈!</text>
+          <text x="316" y="164" text-anchor="middle" font-size="12" font-weight="800" fill="#991b1b">❌ 틈이 있으면 배경까지 다 샘!</text>
+
+          <!-- 오른쪽: Shift 키 마법 -->
+          <rect x="448" y="12" width="420" height="186" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="658" y="38" text-anchor="middle" font-size="14.5" font-weight="900" fill="#1b2822">📐 Shift 키를 누른 채 드래그하면 반듯반듯!</text>
+
+          <!-- 그냥 드래그 -->
+          <rect x="468" y="54" width="176" height="126" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+          <ellipse cx="556" cy="104" rx="48" ry="26" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/>
+          <text x="556" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#475569">그냥 드래그하면</text>
+          <text x="556" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#64748b">찌그러진 타원·직사각형</text>
+
+          <!-- Shift + 드래그 -->
+          <rect x="664" y="54" width="184" height="126" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <circle cx="722" cy="104" r="28" fill="#93c5fd" stroke="#1d4ed8" stroke-width="3"/>
+          <rect x="764" y="76" width="56" height="56" fill="#bbf7d0" stroke="#15803d" stroke-width="3"/>
+          <text x="756" y="152" text-anchor="middle" font-size="12.5" font-weight="900" fill="#1d4ed8">Shift + 드래그 = ⭕ 정원 · ⬜ 정사각형!</text>
+          <text x="756" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">직선도 완벽한 수평·수직선!</text>
+        </svg>
+        <div class="visual-caption">[그림 2] 페인트통이 화면 전체로 번졌다면? 당황하지 말고 바로 Ctrl + Z 한 방이면 원래대로 돌아옵니다!</div>
+      </div>
+
+      <div class="grid-2">
+        <div class="feature-card">
+          <h4>⏪ 1. 실수해도 0.1초 복구: <kbd>Ctrl</kbd> + <kbd>Z</kbd></h4>
+          <p>지우개로 힘들게 지우지 마세요! <kbd>Ctrl</kbd>을 누른 채 <kbd>Z</kbd>를 톡 누르면 방금 한 실수가 마법처럼 사라집니다. 여러 번 누르면 그전 단계까지 계속 되돌아가요!</p>
+        </div>
+        <div class="feature-card fc-blue">
+          <h4>🔤 2. 글씨(텍스트)는 확정 전에만 수정 가능!</h4>
+          <p><code>A</code> 버튼으로 글씨를 쓸 때 점선 테두리가 보이는 동안에만 글자 크기·색·위치를 바꿀 수 있어요. 바깥을 클릭해 도화지에 도장처럼 찍히면 수정이 안 되니, 틀렸을 땐 <kbd>Ctrl</kbd>+<kbd>Z</kbd>!</p>
+        </div>
+        <div class="feature-card fc-orange">
+          <h4>🎨 3. 색이 안 바뀌어요? [색 1]을 확인!</h4>
+          <p>실수로 <code>색 2</code>가 선택된 상태에서 빨간색을 누르면 내 붓 색은 안 바뀌고 배경색만 바뀌어요! 항상 <strong>[색 1]</strong>이 선택되어 있는지 확인하세요.</p>
+        </div>
+        <div class="feature-card fc-purple">
+          <h4>📋 4. 복사한 그림 바로 넣기: <kbd>Ctrl</kbd> + <kbd>V</kbd></h4>
+          <p>인터넷에서 복사한 사진이나 2교시에 배울 화면 캡처는 그림판을 열고 <strong><kbd>Ctrl</kbd> + <kbd>V</kbd></strong>만 누르면 도화지에 딱! 붙습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1-2. 교재 안에서 먼저 손풀기! 인터랙티브 미니 그림판 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-2</span>
+        <h3>🖌️ 손풀기 체험! 교재 안 미니 그림판에서 먼저 그려보기</h3>
+        <span class="min-tag">약 8분</span>
+      </div>
+      <p style="margin-top:0;">
+        진짜 윈도우 그림판을 열기 전에, 아래 연습장에서 <strong>연필·굵은 붓·네모·동그라미·지우개·되돌리기</strong> 감각을 먼저 익혀보세요!
+        다 그린 그림은 맨 오른쪽 <strong>[💾 그림 저장]</strong> 버튼을 눌러 진짜 PNG 파일로 내려받을 수도 있어요!
+      </p>
+
+      <div class="paint-lab">
+        <div class="paint-controls" role="toolbar" aria-label="미니 그림판 도구">
+          <button class="p-tool active" data-mtool="pen" onclick="setMiniTool('pen', this)">✏️ 연필</button>
+          <button class="p-tool" data-mtool="brush" onclick="setMiniTool('brush', this)">🖌️ 굵은붓</button>
+          <button class="p-tool" data-mtool="rect" onclick="setMiniTool('rect', this)">⬜ 네모</button>
+          <button class="p-tool" data-mtool="circle" onclick="setMiniTool('circle', this)">⭕ 동그라미</button>
+          <button class="p-tool" data-mtool="eraser" onclick="setMiniTool('eraser', this)">🧽 지우개</button>
+          <span style="color:#cbd5e1;">|</span>
+          <div style="display:flex; gap:6px; align-items:center;" aria-label="색상 선택">
+            <button class="swatch active" style="background:#1b2822;" onclick="setMiniColor('#1b2822', this)" title="검정"></button>
+            <button class="swatch" style="background:#ef4444;" onclick="setMiniColor('#ef4444', this)" title="빨강"></button>
+            <button class="swatch" style="background:#f97316;" onclick="setMiniColor('#f97316', this)" title="주황"></button>
+            <button class="swatch" style="background:#eab308;" onclick="setMiniColor('#eab308', this)" title="노랑"></button>
+            <button class="swatch" style="background:#16a34a;" onclick="setMiniColor('#16a34a', this)" title="초록"></button>
+            <button class="swatch" style="background:#2563eb;" onclick="setMiniColor('#2563eb', this)" title="파랑"></button>
+            <button class="swatch" style="background:#9333ea;" onclick="setMiniColor('#9333ea', this)" title="보라"></button>
+            <button class="swatch" style="background:#ec4899;" onclick="setMiniColor('#ec4899', this)" title="분홍"></button>
+          </div>
+          <span style="color:#cbd5e1;">|</span>
+          <button class="tool-btn" onclick="undoMiniPaint()">↩️ 되돌리기</button>
+          <button class="tool-btn" onclick="clearMiniPaint()">🗑️ 싹 지우기</button>
+          <button class="btn btn-primary" style="padding:6px 12px; font-size:0.82rem;" onclick="downloadMiniPaint()">💾 그림 저장</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="miniPaintCanvas" width="960" height="320"></canvas>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; font-size:0.86rem; color:var(--muted); font-weight:700;">
+          <span id="miniPaintStatus">✏️ 현재 도구: 연필 · 마우스 왼쪽 버튼을 꾹 누른 채 자유롭게 그려보세요!</span>
+          <span>💡 미션: 웃는 얼굴 😊 하나와 집 🏠 하나를 그려보고 [↩️ 되돌리기]도 눌러보세요!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1-3. 진짜 윈도우 그림판 3단계 집중 실습 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-3</span>
+        <h3>🏆 진짜 윈도우 그림판 3단계 집중 실습!</h3>
+        <span class="min-tag">약 30분</span>
+      </div>
+
+      <p style="margin-top:0;">
+        이제 진짜 <strong>윈도우 그림판</strong>을 실행해서 3개의 작품을 만들어 봅시다!
+        완성한 그림들은 모두 <span class="path-pill">D:\컴퓨터기초\2612</span> (또는 <code>바탕화면</code>)에 저장해 두면 3교시 이메일 첨부에 바로 쓸 수 있어요!
+      </p>
+
+      <div class="grid-3">
+        <div class="feature-card">
+          <h4>🏠 실습 ① 우리 집과 해님 (도형+채우기)</h4>
+          <p>
+            <strong>1)</strong> 도형 [사각형]으로 집 몸통, [삼각형]으로 지붕 그리기<br>
+            <strong>2)</strong> <kbd>Shift</kbd>+드래그로 [타원] 해님과 창문 2개 그리기<br>
+            <strong>3)</strong> 🪣 [채우기]로 지붕·벽·해님·하늘 색칠!<br>
+            <strong>4)</strong> 🔤 [텍스트(A)]로 “OOO의 행복한 집” 쓰기<br>
+            <strong>5)</strong> <kbd>Ctrl</kbd>+<kbd>S</kbd> → <code>내그림1_우리집.png</code> 저장!
+          </p>
+        </div>
+        <div class="feature-card fc-blue">
+          <h4>💌 실습 ② 우리 반 초대장 (브러시+꾸미기)</h4>
+          <p>
+            <strong>1)</strong> [파일] → [새로 만들기]로 새 도화지 펼치기<br>
+            <strong>2)</strong> 🪣 [채우기]로 연노랑/하늘색 배경 채우기<br>
+            <strong>3)</strong> 🔷 [하트], [별], [둥근 사각형]으로 예쁜 테두리 꾸미기<br>
+            <strong>4)</strong> 🔤 [텍스트(A)] 크게(36pt 이상) “컴퓨터기초반 파이팅!” 쓰기<br>
+            <strong>5)</strong> <kbd>Ctrl</kbd>+<kbd>S</kbd> → <code>내그림2_초대장.png</code> 저장!
+          </p>
+        </div>
+        <div class="feature-card fc-orange">
+          <h4>✂️ 실습 ③ 사진 자르기 &amp; 강조 표시 (실무 필수!)</h4>
+          <p>
+            <strong>1)</strong> 방금 만든 <code>내그림1_우리집.png</code> 열기 ([파일]→[열기])<br>
+            <strong>2)</strong> ⬜ [선택]으로 <strong>집 부분만</strong> 네모로 드래그!<br>
+            <strong>3)</strong> ✂️ <strong>[자르기]</strong> 클릭 → 집만 딱 남는 마법 확인!<br>
+            <strong>4)</strong> 빨간색 선택 → 🔷 [타원](채우기 없음)과 [화살표]로 “여기가 포인트!” 표시<br>
+            <strong>5)</strong> [다른 이름으로 저장] → <code>내그림3_편집완성.png</code>!
+          </p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        ✨ <strong>강사님 보너스 재미 팁 — 그림판 투명/지우개 놀이!</strong>
+        시간이 남으면 <strong>[브러시] → [에어브러시(스프레이)]</strong>로 밤하늘 별빛을 뿌려보거나,
+        <strong>[선택]</strong>으로 해님만 네모로 잡아서 하늘 다른 곳으로 이사를 시켜보세요! (선택 후 <kbd>Ctrl</kbd>+<kbd>C</kbd>, <kbd>Ctrl</kbd>+<kbd>V</kbd> 하면 해님이 2개로 복제됩니다!)
+      </div>
+
+      <div class="practice-box">
+        <div class="practice-title">✅ 1교시 그림판 실습 체크리스트 (다 했으면 체크!)</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="d4-01"><span><strong>그림판 실행:</strong> 작업표시줄 돋보기에서 <code>그림판</code>을 검색해 실행하고 도화지 크기를 조절해 보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-02"><span><strong>손풀기 완료:</strong> 교재 위 미니 그림판에서 선·도형·색 바꾸기·되돌리기를 직접 체험했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-03"><span><strong>도형 &amp; Shift 체험:</strong> 도형 메뉴에서 네모·세모·동그라미를 그리고, <kbd>Shift</kbd>를 누른 채 완벽한 정원을 그려보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-04"><span><strong>페인트통 &amp; Ctrl+Z:</strong> 🪣 색 채우기로 색칠하고, 일부러 실수한 뒤 <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 되돌려 보았다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-05"><span><strong>실습 ① 완성:</strong> 🔤 텍스트(A)로 내 이름까지 넣은 <code>내그림1_우리집.png</code>를 저장했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-06"><span><strong>실습 ② 완성:</strong> 하트·별·글씨로 꾸민 나만의 카드 <code>내그림2_초대장.png</code>를 저장했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-07"><span><strong>실습 ③ 자르기 성공:</strong> [선택] → <strong>[자르기]</strong>로 그림의 원하는 부분만 깔끔하게 오려냈다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-08"><span><strong>실습 ③ 강조 표시:</strong> 빨간색 동그라미와 화살표를 그려 <code>내그림3_편집완성.png</code>로 다른 이름 저장했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 쉬는 시간 1 -->
+    <div class="break-banner">
+      <span>☕ 1교시 끝! 10분 쉬는 시간입니다 — 어깨를 활짝 펴고 먼 곳을 바라보며 눈을 쉬게 해주세요!</span>
+      <span>다음 2교시 예고: 🌐 웹브라우저 자유자재 + 이미지 다루기 + 화면 캡처 찰칵!</span>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 2교시 : 웹브라우저 · 이미지 다루기 · 화면 캡처 -->
+    <!-- ===================================================== -->
+    <div class="period-banner p2" id="period2">
+      <div>
+        <span class="tag">2교시 · 50분</span>
+        <h2>🌐 웹브라우저 자유자재 + 이미지 3종 다루기 + 화면 캡처</h2>
+      </div>
+      <div class="time-box">⏱️ 브라우저 15분 + 이미지 15분 + 캡처 20분</div>
+    </div>
+
+    <!-- 2-1. 웹브라우저 핵심 버튼 6종 & 인터랙티브 시뮬레이터 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-1</span>
+        <h3>웹브라우저 상단 지도! 탭 · 뒤로가기 · 주소창 · 새로고침 · 즐겨찾기</h3>
+        <span class="min-tag">약 15분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">🚗 아주 쉬운 비유 — 웹브라우저는 “인터넷 세상으로 나가는 자동차(창문)!”</div>
+        인터넷을 쓰려면 먼저 <strong>크롬(Chrome), 엣지(Edge), 네이버 웨일(Whale)</strong> 같은 웹브라우저를 열어야 합니다.
+        자동차 회사(현대·기아·벤츠)가 달라도 핸들·브레이크 위치가 똑같듯, <strong>어떤 브라우저를 써도 위쪽 핵심 버튼 6개는 99% 똑같습니다!</strong>
+      </div>
+
+      <!-- 인터랙티브 웹브라우저 시뮬레이터 -->
+      <div class="visual-box">
+        <div style="font-weight:800; color:var(--p2); margin-bottom:10px; font-size:0.96rem;">
+          👆 직접 눌러보는 <strong>모의 웹브라우저 체험장</strong>! 탭 전환, <code>+</code> 새 탭, <code>←</code> 뒤로가기, <code>↻</code> 새로고침, <code>⭐</code> 즐겨찾기를 눌러보세요!
+        </div>
+        <div class="browser-sim" id="browserSim">
+          <!-- 탭 줄 -->
+          <div class="b-tabbar" id="bTabBar">
+            <button class="b-tab active" data-tab="naver" onclick="simSelectTab('naver')">
+              <span>🟩 네이버</span><span class="b-tab-x" onclick="simCloseTab(event, 'naver')" title="탭 닫기">✕</span>
+            </button>
+            <button class="b-tab" data-tab="google" onclick="simSelectTab('google')">
+              <span>🔵 구글</span><span class="b-tab-x" onclick="simCloseTab(event, 'google')" title="탭 닫기">✕</span>
+            </button>
+            <button class="b-tab" data-tab="weather" onclick="simSelectTab('weather')">
+              <span>☀️ 오늘 날씨</span><span class="b-tab-x" onclick="simCloseTab(event, 'weather')" title="탭 닫기">✕</span>
+            </button>
+            <button class="b-tab-add" onclick="simAddTab()" title="새 탭 열기">＋ 새 탭</button>
+            <button class="b-tab-add" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;" onclick="simReopenTab()" title="Ctrl+Shift+T 효과">↩️ 닫은 탭 살리기</button>
+          </div>
+
+          <!-- 도구 줄 (뒤로·앞으로·새로고침·주소창·즐겨찾기) -->
+          <div class="b-toolbar">
+            <button class="b-navbtn" onclick="simBack()" title="뒤로가기 (Alt+←)">← 뒤로</button>
+            <button class="b-navbtn" onclick="simForward()" title="앞으로가기 (Alt+→)">→</button>
+            <button class="b-navbtn" onclick="simReload()" title="새로고침 (F5)">↻ 새로고침</button>
+            <div class="b-omnibox">
+              <span>🔒</span>
+              <input id="simUrlInput" type="text" value="https://www.naver.com"
+                style="border:none; background:transparent; outline:none; flex:1; font-family:inherit; font-size:0.88rem; font-weight:700; color:#1e3a8a;"
+                onkeydown="if(event.key==='Enter') simGoUrl()"
+                aria-label="모의 주소창" />
+              <button class="tool-btn" style="padding:3px 9px; font-size:0.76rem;" onclick="simGoUrl()">이동</button>
+            </div>
+            <button class="b-navbtn" id="simStarBtn" onclick="simToggleBookmark()" title="즐겨찾기(북마크) 등록">☆ 즐겨찾기</button>
+          </div>
+
+          <!-- 즐겨찾기(북마크) 바 -->
+          <div class="b-bookmarks" id="simBookmarks">
+            <span style="font-weight:800; color:#64748b;">⭐ 즐겨찾기 바:</span>
+            <button class="b-bm-item" onclick="simOpenPreset('naver')">🟩 네이버</button>
+            <button class="b-bm-item" onclick="simOpenPreset('google')">🔵 구글</button>
+            <button class="b-bm-item" onclick="simOpenPreset('youtube')">📺 유튜브</button>
+          </div>
+
+          <!-- 페이지 화면 -->
+          <div class="b-viewport" id="simViewport">
+            <div style="font-size:1.12rem; font-weight:900; color:#03a84d; margin-bottom:6px;">🟩 네이버 (NAVER) 화면입니다!</div>
+            <p style="margin:0 0 10px; font-size:0.9rem; color:var(--muted);">
+              위쪽의 <strong>[🔵 구글]</strong> 탭이나 <strong>[☀️ 오늘 날씨]</strong> 탭을 눌러 화면이 1초 만에 바뀌는 걸 확인해 보세요!
+              주소창에 <code>제주도 맛집</code>이라고 치고 <kbd>Enter</kbd>를 눌러도 됩니다!
+            </p>
+            <div style="background:#1b2822; color:#fde047; border-radius:10px; padding:10px 14px; font-size:0.86rem; font-weight:800;" id="simGuideMsg">
+              💡 안내: 위쪽 버튼(탭, +, ←, ↻, 주소창, ☆)을 아무거나 눌러보세요!
+            </div>
+          </div>
+        </div>
+        <div class="visual-caption">[그림 3] 웹브라우저 핵심 6종 — 탭·뒤로가기·앞으로가기·새로고침·주소창·즐겨찾기(⭐)!</div>
+      </div>
+
+      <!-- 핵심 기능 6종 깔끔 정리 표 -->
+      <table>
+        <thead>
+          <tr>
+            <th style="width:20%;">기능 이름</th>
+            <th style="width:18%;">모양 / 단축키</th>
+            <th style="width:36%;">쉬운 비유 &amp; 언제 쓰나요?</th>
+            <th style="width:26%;">초보자 꿀팁!</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 탭 (Tab)</strong></td>
+            <td><code>＋</code> 새 탭 / <code>✕</code> 닫기<br><kbd>Ctrl</kbd>+<kbd>T</kbd></td>
+            <td>책에 <strong>책갈피 여러 개</strong> 꽂아두고 네이버·유튜브·메일을 동시에 열어 왔다 갔다 보기!</td>
+            <td>실수로 탭을 닫았다면?<br><strong><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></strong>로 즉시 부활!</td>
+          </tr>
+          <tr>
+            <td><strong>② 뒤로가기 / 앞으로</strong></td>
+            <td><code>←</code> / <code>→</code><br><kbd>Alt</kbd>+<kbd>←</kbd></td>
+            <td>방금 보고 있던 <strong>이전 페이지로 한 장 되돌아가기</strong>! (뉴스 보다가 목록으로 돌아올 때)</td>
+            <td>창을 끄지 말고 항상 <code>←</code> 버튼으로 돌아오세요!</td>
+          </tr>
+          <tr>
+            <td><strong>③ 주소창 (URL)</strong></td>
+            <td><code>https://...</code><br><kbd>Ctrl</kbd>+<kbd>L</kbd></td>
+            <td>택시 기사님께 <strong>정확한 집 주소</strong> 알려주기! (예: <code>naver.com</code>, <code>mail.google.com</code>)</td>
+            <td>주소를 몰라도 주소창에 <strong>궁금한 말</strong>을 그냥 치고 <kbd>Enter</kbd> 하면 바로 검색돼요!</td>
+          </tr>
+          <tr>
+            <td><strong>④ 새로고침</strong></td>
+            <td><code>↻</code><br><kbd>F5</kbd></td>
+            <td>화면이 안 뜨거나 멈췄을 때, 최신 메일·뉴스를 보고 싶을 때 <strong>새 화면 다시 불러오기</strong>!</td>
+            <td>페이지가 이상할 땐 <kbd>F5</kbd> 한 번만 톡 눌러보세요!</td>
+          </tr>
+          <tr>
+            <td><strong>⑤ 즐겨찾기 (북마크)</strong></td>
+            <td><code>⭐</code> 별표<br><kbd>Ctrl</kbd>+<kbd>D</kbd></td>
+            <td>자주 가는 단골 사이트(네이버·메일·우리반 링크모음)를 <strong>원클릭 버튼으로 저장</strong>!</td>
+            <td>즐겨찾기 줄이 안 보이면<br><strong><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd></strong>로 켜기!</td>
+          </tr>
+          <tr>
+            <td><strong>⑥ 화면 확대/축소</strong><br><span style="font-size:0.78rem; color:var(--p2);">(보너스 필수!)</span></td>
+            <td><kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>-</kbd><br>원래대로 <kbd>Ctrl</kbd>+<kbd>0</kbd></td>
+            <td>웹페이지 글씨가 너무 작아 눈이 아플 때 화면만 <strong>돋보기처럼 크게 키우기</strong>!</td>
+            <td><kbd>Ctrl</kbd> 누른 채 <strong>마우스 휠</strong>을 위로 굴려도 커져요!</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 2-2. 검색 요령 & 이미지 다루기 3대장 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-2</span>
+        <h3>똑똑한 검색 요령 &amp; 웹 이미지 다루기 3대장 (다운로드 · 복사 · 새 탭 열기)</h3>
+        <span class="min-tag">약 15분</span>
+      </div>
+
+      <!-- 검색 꿀팁 -->
+      <div class="grid-2">
+        <div class="good-box" style="margin:0;">
+          <strong>🔎 똑똑하게 검색하는 황금 공식!</strong><br>
+          문장처럼 길게 치지 말고 <strong>핵심 단어 2~3개를 띄어쓰기</strong>로 넣으세요!<br>
+          <span style="color:var(--bad);">❌ “제주도에서 가족이랑 갈만한 바다 보이는 예쁜 카페 알려줘”</span><br>
+          <span style="color:var(--good);"><strong>⭕ <code>제주도 바다 카페 추천</code></strong></span>
+        </div>
+        <div class="tip-box" style="margin:0;">
+          <strong>🧭 네이버 vs 구글 언제 쓸까요?</strong><br>
+          • <strong>🟩 네이버:</strong> 한국 맛집, 블로그 후기, 국내 뉴스, 날씨, 쇼핑<br>
+          • <strong>🔵 구글:</strong> 고화질 사진, 전 세계 정보, 컴퓨터 오류 해결, 공식 사이트<br>
+          👉 검색 후 위쪽 <strong>[이미지]</strong> 탭을 누르면 사진만 쫙 모여요!
+        </div>
+      </div>
+
+      <!-- 이미지 우클릭 3종 비교 모형 -->
+      <h4 style="margin:22px 0 10px; font-size:1.1rem; color:var(--p2);">🖼️ 인터넷 사진 위에서 [마우스 오른쪽 버튼(우클릭)] 했을 때 3대 핵심 메뉴!</h4>
+
+      <div class="visual-box">
+        <div class="grid-2" style="align-items:center;">
+          <!-- 가짜 우클릭 메뉴 시각 모형 -->
+          <div style="background:#fff; border:2.5px solid #2457a7; border-radius:16px; padding:14px; box-shadow:0 8px 20px rgba(36,87,167,0.14);">
+            <div style="font-size:0.84rem; font-weight:800; color:#64748b; margin-bottom:8px; padding-bottom:6px; border-bottom:1.5px dashed #cbd5e1;">
+              🖱️ 사진 위에서 우클릭 시 뜨는 메뉴판
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px; font-size:0.9rem; font-weight:800;">
+              <div style="background:#eff6ff; border:2px solid #3b82f6; color:#1d4ed8; padding:9px 12px; border-radius:10px;">
+                ① 🔍 새 탭에서 이미지 열기
+                <span style="display:block; font-size:0.78rem; font-weight:700; color:#334155;">작은 미리보기 말고 원본 크기로 크게 선명하게 보기!</span>
+              </div>
+              <div style="background:#e7f8ef; border:2px solid #0f7b4f; color:#0f7b4f; padding:9px 12px; border-radius:10px;">
+                ② 💾 이미지를 다른 이름으로 저장 (다운로드)
+                <span style="display:block; font-size:0.78rem; font-weight:700; color:#334155;">내 컴퓨터 폴더에 그림 파일로 영구 저장!</span>
+              </div>
+              <div style="background:#fff3e4; border:2px solid #d97706; color:#b45309; padding:9px 12px; border-radius:10px;">
+                ③ 📋 이미지 복사
+                <span style="display:block; font-size:0.78rem; font-weight:700; color:#334155;">파일 저장 없이 바로 그림판·카톡·이메일에 Ctrl+V 붙여넣기!</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 상황별 선택 가이드 -->
+          <div>
+            <table style="margin:0;">
+              <thead>
+                <tr>
+                  <th>메뉴</th>
+                  <th>언제 쓰나요?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>💾 다른 이름으로 저장</strong></td>
+                  <td>내 PC(<code>다운로드</code> 또는 <code>2612</code> 폴더)에 <strong>파일로 오래 보관</strong>하거나, 나중에 이메일 첨부파일로 보낼 때!</td>
+                </tr>
+                <tr>
+                  <td><strong>📋 이미지 복사</strong></td>
+                  <td>파일 저장은 귀찮고 <strong>지금 당장 그림판·카톡·문서에 <kbd>Ctrl</kbd>+<kbd>V</kbd></strong>로 딱 붙이고 싶을 때!</td>
+                </tr>
+                <tr>
+                  <td><strong>🔍 새 탭에서 열기</strong></td>
+                  <td>사진이 너무 작게 보일 때 <strong>원본 크기</strong>로 띄워서 확인하거나, 저장이 잘 안 되는 사진을 깔끔히 열 때!</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="visual-caption">[그림 4] 저장은 “내 서랍에 보관”, 복사는 “잠깐 손에 들고 가서 Ctrl+V”, 새 탭에서 열기는 “원본 크게 보기”!</div>
+      </div>
+
+      <!-- 교재 안 직접 우클릭 실습용 이미지 2장 -->
+      <div style="background:#eff6ff; border:2px solid #93c5fd; border-radius:18px; padding:18px; margin-top:16px;">
+        <div style="font-weight:900; color:#1d4ed8; font-size:1.02rem; margin-bottom:6px;">
+          🎯 바로 해보세요! 아래 연습용 그림 위에서 진짜 마우스 [우클릭] 해보기!
+        </div>
+        <p style="margin:0 0 12px; font-size:0.9rem; color:#334155;">
+          아래 두 그림은 진짜 PNG 이미지입니다! 지금 바로 그림 위에서 <strong>오른쪽 클릭</strong>해서
+          ① <strong>새 탭에서 이미지 열기</strong>, ② <strong>이미지를 다른 이름으로 저장</strong>, ③ <strong>이미지 복사 → 그림판에 <kbd>Ctrl</kbd>+<kbd>V</kbd></strong>를 모두 테스트해 보세요!
+        </p>
+        <div class="grid-2">
+          <div class="sample-img-card">
+            <img id="sampleImg1" alt="실습용 해바라기 꽃밭 그림" />
+            <strong>🌻 연습 그림 1: 해바라기와 파란 하늘</strong>
+            <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">우클릭 → [이미지를 다른 이름으로 저장] 해보세요!</div>
+          </div>
+          <div class="sample-img-card">
+            <img id="sampleImg2" alt="실습용 제주 바다와 등대 그림" />
+            <strong>🌊 연습 그림 2: 바다와 빨간 등대</strong>
+            <div style="font-size:0.82rem; color:var(--muted); margin-top:4px;">우클릭 → [이미지 복사] 후 그림판에 <kbd>Ctrl</kbd>+<kbd>V</kbd>!</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        ⚖️ <strong>인터넷 이미지 저작권 주의!</strong>
+        수업 연습용이나 내 개인 배경화면으로 저장하는 건 괜찮지만, 남이 찍은 사진·캐릭터를 <strong>내 블로그·유튜브·장사(상업적) 홍보물에 허락 없이 올리면 저작권 문제</strong>가 생길 수 있어요!
+        (무료 사진이 필요할 땐 <code>픽사베이(Pixabay)</code>나 1일차에 배운 <strong>AI 그림 만들기</strong>를 활용하세요!)
+      </div>
+    </section>
+
+    <!-- 2-3. 화면 캡처 완벽 정복 & 2교시 실습 체크리스트 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-3</span>
+        <h3>📸 화면 캡처(스크린샷) 완벽 정복! — <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></h3>
+        <span class="min-tag">약 20분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">📸 아주 쉬운 비유 — 스마트폰 화면 캡처의 컴퓨터 버전!</div>
+        컴퓨터를 쓰다가 <strong>예약 확인증, 약도(지도), 오늘 날씨, 영수증, 오류 화면</strong>을 그대로 사진 찍어 남기고 싶을 때 쓰는 기술입니다!
+        특히 <strong>“일부만 네모로 잘라 찍기”</strong>를 알면 직장에서도 집에서도 컴퓨터 고수 소리를 듣습니다!
+      </div>
+
+      <!-- 화면 캡처 3가지 방법 비교 -->
+      <table>
+        <thead>
+          <tr>
+            <th style="width:26%;">방법 (단축키)</th>
+            <th style="width:30%;">어떻게 찍히나요?</th>
+            <th style="width:44%;">찍은 사진은 어디로 가나요?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background:#eff6ff;">
+            <td><strong>🏆 ① <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></strong><br><span style="font-size:0.8rem; color:#1d4ed8;">(가장 추천! 부분 캡처)</span></td>
+            <td>화면이 어두워지며 십자가(+) 등장! <strong>원하는 네모 영역만 드래그</strong>해서 찰칵!</td>
+            <td><strong>자동 복사(클립보드)</strong>됨! 그림판·카톡·이메일에 바로 <strong><kbd>Ctrl</kbd>+<kbd>V</kbd></strong>! (또는 오른쪽 아래 알림 클릭해 저장!)</td>
+          </tr>
+          <tr>
+            <td><strong>② <kbd>Win</kbd>+<kbd>PrtSc</kbd></strong><br><span style="font-size:0.8rem; color:var(--muted);">(전체 화면 자동 저장)</span></td>
+            <td>화면이 0.5초 깜빡이며 <strong>모니터 전체</strong>가 한 방에 찍힘!</td>
+            <td>내 컴퓨터의 <strong><code>사진 &gt; 스크린샷</code></strong> 폴더에 PNG 파일로 자동 저장!</td>
+          </tr>
+          <tr>
+            <td><strong>③ <kbd>PrtSc</kbd> 키 하나</strong><br><span style="font-size:0.8rem; color:var(--muted);">(Print Screen)</span></td>
+            <td>모니터 전체 복사 (윈도우 11에서는 캡처 도구가 바로 열리기도 해요!)</td>
+            <td>그림판이나 한글을 열고 <strong><kbd>Ctrl</kbd>+<kbd>V</kbd></strong>로 붙여넣기!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 시각 SVG: Win+Shift+S 캡처 흐름도 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 205" width="100%" style="max-height:215px; display:block; margin:0 auto;" role="img" aria-label="Win+Shift+S로 화면을 드래그 캡처하여 그림판에 붙여넣거나 이메일에 바로 붙이는 흐름도">
+          <defs>
+            <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2457a7"/>
+            </marker>
+          </defs>
+
+          <!-- 1단계 -->
+          <rect x="14" y="34" width="188" height="136" rx="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="108" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#1d4ed8">STEP 1 · 단축키 꾹!</text>
+          <rect x="28" y="78" width="160" height="38" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+          <text x="108" y="102" text-anchor="middle" font-size="14" font-weight="900" fill="#1e293b">Win + Shift + S</text>
+          <text x="108" y="138" text-anchor="middle" font-size="12" font-weight="700" fill="#475569">왼손으로 3개 동시에!</text>
+          <text x="108" y="156" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">(화면이 살짝 어두워져요)</text>
+
+          <line x1="206" y1="102" x2="246" y2="102" stroke="#2457a7" stroke-width="3.5" marker-end="url(#arrB)"/>
+
+          <!-- 2단계 -->
+          <rect x="254" y="34" width="194" height="136" rx="16" fill="#fffbeb" stroke="#e6a817" stroke-width="2.5"/>
+          <text x="351" y="64" text-anchor="middle" font-size="13" font-weight="900" fill="#925800">STEP 2 · 네모 드래그!</text>
+          <rect x="284" y="78" width="134" height="54" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <text x="351" y="110" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">✂️ 여기만 찰칵!</text>
+          <text x="351" y="154" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">마우스 놓는 순간 자동 복사!</text>
+
+          <line x1="452" y1="102" x2="492" y2="102" stroke="#2457a7" stroke-width="3.5" marker-end="url(#arrB)"/>
+
+          <!-- 3단계 (2갈래 활용) -->
+          <rect x="500" y="14" width="366" height="82" rx="14" fill="#e7f8ef" stroke="#0f7b4f" stroke-width="2"/>
+          <text x="683" y="46" text-anchor="middle" font-size="14" font-weight="900" fill="#0f7b4f">🎨 활용 A: 그림판 열고 Ctrl + V !</text>
+          <text x="683" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#165944">빨간 동그라미·글씨로 꾸며서 PNG 파일로 저장!</text>
+
+          <rect x="500" y="110" width="366" height="82" rx="14" fill="#fff3e4" stroke="#df7412" stroke-width="2"/>
+          <text x="683" y="142" text-anchor="middle" font-size="14" font-weight="900" fill="#b45309">✉️ 활용 B: 카톡 · 이메일 본문에 바로 Ctrl + V !</text>
+          <text x="683" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#7c2d12">파일 저장 없이도 1초 만에 상대방에게 바로 전송!</text>
+        </svg>
+        <div class="visual-caption">[그림 5] Win + Shift + S 로 찍고 → Ctrl + V 로 붙이기! 이 한 가지만 알아도 컴퓨터 활용력이 2배 올라갑니다!</div>
+      </div>
+
+      <div class="tip-box">
+        ⌨️ <strong>키보드에서 <code>Win</code> 키와 <code>PrtSc</code> 키 못 찾겠어요!</strong><br>
+        • <strong><kbd>Win</kbd> (윈도우 키):</strong> 키보드 맨 아랫줄 왼쪽 <kbd>Ctrl</kbd>과 <kbd>Alt</kbd> 사이에 있는 <strong>네모 4개 창문 모양 🪟 키</strong>!<br>
+        • <strong><kbd>Shift</kbd> 키:</strong> 왼쪽 아래 화살표(⇧)가 그려진 긴 키!<br>
+        • <strong>주의:</strong> 세 키를 동시에 누르기 어렵다면 <kbd>Win</kbd> 누른 채 → <kbd>Shift</kbd> 누르고 → 마지막에 <kbd>S</kbd>를 톡! 누르세요!
+      </div>
+
+      <!-- 2교시 실습 체크리스트 -->
+      <div class="practice-box blue">
+        <div class="practice-title">✅ 2교시 웹브라우저 · 이미지 · 캡처 집중 실습 체크리스트</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="d4-09"><span><strong>모의 브라우저 체험:</strong> 위 시뮬레이터에서 탭 전환, <code>+ 새 탭</code>, <code>← 뒤로</code>, <code>↻ 새로고침</code>, <code>☆ 즐겨찾기</code>를 모두 눌러보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-10"><span><strong>진짜 브라우저 탭 3개 열기:</strong> 크롬(또는 엣지)에서 <code>+</code> 버튼으로 탭 3개를 열어 각각 <strong>네이버 · 구글 · 기상청(날씨)</strong>을 띄웠다.</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-11"><span><strong>닫은 탭 살리기 마법:</strong> 탭 하나를 <code>✕</code>로 닫은 뒤 <strong><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></strong>를 눌러 방금 닫은 탭이 되살아나는 걸 확인했다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-12"><span><strong>뒤로가기·새로고침·즐겨찾기:</strong> 네이버에서 뉴스 하나를 클릭했다가 <code>← 뒤로가기</code>로 돌아오고, <code>⭐ 별표</code>로 네이버를 즐겨찾기했다! (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd>로 즐겨찾기 바 확인)</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-13"><span><strong>검색 + 이미지 탭:</strong> 구글(또는 네이버)에서 핵심 단어(예: <code>귀여운 강아지</code> 또는 <code>제주도 바다</code>)를 검색하고 <strong>[이미지]</strong> 탭을 눌렀다.</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-14"><span><strong>이미지 새 탭에서 열기:</strong> 마음에 드는 사진을 우클릭 → <strong>[새 탭에서 이미지 열기]</strong>로 원본을 크게 확인했다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-15"><span><strong>이미지 다운로드:</strong> 사진을 우클릭 → <strong>[이미지를 다른 이름으로 저장]</strong>해서 <code>D:\컴퓨터기초\2612</code> 폴더에 <code>마음에드는사진.jpg</code>(또는 <code>.png</code>)로 저장했다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-16"><span><strong>이미지 복사 → 그림판 붙여넣기:</strong> 다른 사진을 우클릭 → <strong>[이미지 복사]</strong> → 그림판 열고 <strong><kbd>Ctrl</kbd>+<kbd>V</kbd></strong>로 붙여넣어 보았다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-17"><span><strong>화면 캡처 완성!:</strong> 네이버에서 <code>오늘 날씨</code>를 검색한 뒤 <strong><kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></strong>로 날씨 네모만 캡처 → 그림판에 <kbd>Ctrl</kbd>+<kbd>V</kbd> → 빨간 동그라미 표시 → <code>오늘날씨_캡처.png</code>로 저장했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 쉬는 시간 2 -->
+    <div class="break-banner">
+      <span>🍵 2교시 끝! 마지막 10분 쉬는 시간입니다 — 물 한 잔 마시고 손목을 가볍게 돌려주세요!</span>
+      <span>마지막 3교시 예고: ✉️ 네이버 메일 &amp; 구글 Gmail로 방금 만든 그림·캡처 사진 직접 보내기!</span>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 3교시 : 이메일 (네이버 메일 · 구글 Gmail) -->
+    <!-- ===================================================== -->
+    <div class="period-banner p3" id="period3">
+      <div>
+        <span class="tag">3교시 · 50분</span>
+        <h2>✉️ 이메일 보내기 (네이버 · 구글) &amp; 파일·이미지 첨부</h2>
+      </div>
+      <div class="time-box">⏱️ 원리 10분 + 네이버 18분 + 구글·종합 22분</div>
+    </div>
+
+    <!-- 3-1. 이메일 원리 & 주소 해부 & 첨부 차이 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-1</span>
+        <h3>이메일 주소 읽는 법 &amp; ‘파일 첨부(📎)’ vs ‘본문 사진 넣기(🖼️)’</h3>
+        <span class="min-tag">약 10분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">📮 아주 쉬운 비유 — 이메일은 “전 세계 1초 무료 우체국 + 소포 택배!”</div>
+        카카오톡이 가벼운 수다 쪽지라면, <strong>이메일(전자우편)</strong>은 <strong>중요한 서류·압축파일(<code>.zip</code>)·큰 사진 여러 장</strong>을 깔끔하게 보내고 오래 보관할 때 쓰는 공식 편지입니다!
+        심지어 <strong>‘내 이메일 → 내 이메일’</strong>로 보내면 나만의 파일 보관함으로도 쓸 수 있어요!
+      </div>
+
+      <!-- 시각 SVG 6: 이메일 주소 해부도 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 200" width="100%" style="max-height:210px; display:block; margin:0 auto;" role="img" aria-label="이메일 주소 아이디 골뱅이 도메인 구조 설명">
+          <!-- 큰 주소 박스 -->
+          <rect x="40" y="24" width="280" height="72" rx="16" fill="#e8f5ef" stroke="#1b6b52" stroke-width="3"/>
+          <text x="180" y="68" text-anchor="middle" font-size="24" font-weight="900" fill="#165944" font-family="Consolas, monospace">honggildong</text>
+
+          <rect x="342" y="24" width="96" height="72" rx="16" fill="#fff3e4" stroke="#c25e00" stroke-width="3"/>
+          <text x="390" y="70" text-anchor="middle" font-size="34" font-weight="900" fill="#c25e00">@</text>
+
+          <rect x="460" y="24" width="380" height="72" rx="16" fill="#eaf1fc" stroke="#2457a7" stroke-width="3"/>
+          <text x="650" y="68" text-anchor="middle" font-size="23" font-weight="900" fill="#1b4487" font-family="Consolas, monospace">naver.com / gmail.com</text>
+
+          <!-- 설명 3개 -->
+          <line x1="180" y1="96" x2="180" y2="122" stroke="#1b6b52" stroke-width="2.5"/>
+          <text x="180" y="146" text-anchor="middle" font-size="14.5" font-weight="900" fill="#165944">① 내 이름표 (아이디)</text>
+          <text x="180" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#52635b">로그인할 때 쓰는 내 고유 이름!</text>
+
+          <line x1="390" y1="96" x2="390" y2="122" stroke="#c25e00" stroke-width="2.5"/>
+          <text x="390" y="146" text-anchor="middle" font-size="14.5" font-weight="900" fill="#c25e00">② 골뱅이 (at, ~에 사는)</text>
+          <text x="390" y="168" text-anchor="middle" font-size="12.5" font-weight="900" fill="#9a3412">입력법: Shift + 숫자 2 !</text>
+
+          <line x1="650" y1="96" x2="650" y2="122" stroke="#2457a7" stroke-width="2.5"/>
+          <text x="650" y="146" text-anchor="middle" font-size="14.5" font-weight="900" fill="#1b4487">③ 우체국 주소 (도메인)</text>
+          <text x="650" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#52635b">네이버 우체국? 구글 우체국? 정확히 확인!</text>
+        </svg>
+        <div class="visual-caption">[그림 6] 이메일 주소는 띄어쓰기 없이 모두 영어로! <code>@</code> 기호는 반드시 <kbd>Shift</kbd> + <kbd>2</kbd> 로 입력합니다!</div>
+      </div>
+
+      <!-- 첨부파일 vs 본문 사진 차이 -->
+      <table>
+        <thead>
+          <tr>
+            <th style="width:24%;">구분</th>
+            <th style="width:38%;">📎 파일 첨부 (클립 아이콘)</th>
+            <th style="width:38%;">🖼️ 본문에 이미지 넣기 (사진 아이콘 / Ctrl+V)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>비유</strong></td>
+            <td>편지 봉투 안에 <strong>별도 선물·서류 파일</strong>을 동봉하기!</td>
+            <td>편지지 글 사이에 <strong>사진을 풀로 딱 붙여서</strong> 보여주기!</td>
+          </tr>
+          <tr>
+            <td><strong>어떻게 보이나요?</strong></td>
+            <td>메일 위·아래에 파일 이름이 뜨고 <strong>[다운로드]</strong> 버튼으로 저장!</td>
+            <td>메일을 열자마자 <strong>편지글 안에서 사진이 바로 펼쳐져 보임!</strong></td>
+          </tr>
+          <tr>
+            <td><strong>언제 쓰나요?</strong></td>
+            <td>한글·엑셀·PDF 문서, <code>.zip</code> 압축파일, 원본 고화질 사진 보낼 때!</td>
+            <td>인사 카드, 안내 포스터, 화면 캡처 설명을 바로 보여주고 싶을 때!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div class="tip-box" style="margin:0;">
+          📦 <strong>용량 제한은 어떻게 되나요?</strong><br>
+          • <strong>네이버 메일:</strong> 일반 첨부 10MB (큰 파일은 자동으로 <strong>대용량 2GB</strong>로 전환!)<br>
+          • <strong>구글 Gmail:</strong> 최대 25MB (넘으면 어제 배운 <strong>구글 드라이브 링크</strong>로 자동 첨부!)
+        </div>
+        <div class="warn-box" style="margin:0;">
+          🛡️ <strong>이메일 안전 수칙 (필수!)</strong><br>
+          • 모르는 사람이 보낸 <em>“택배 반송”, “청구서 확인”, “당첨금”</em> 메일의 첨부파일·링크는 <strong>절대 클릭 금지!</strong><br>
+          • 강의실처럼 공용 PC에서는 수업 끝나면 꼭 <strong>[로그아웃]</strong>!
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-2. 네이버 메일 보내기 & 첨부 실습 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b-naver">3-2</span>
+        <h3>🟩 네이버 메일 보내기 + 파일·이미지 첨부 집중 실습</h3>
+        <span class="min-tag">약 18분</span>
+      </div>
+
+      <div style="background:#edfdf3; border:2px solid #6ee7a0; border-radius:16px; padding:16px; margin-bottom:16px;">
+        <div class="url-bar">🌐 https://mail.naver.com</div>
+        <div class="btn-row">
+          <a class="btn btn-naver" href="https://mail.naver.com" target="_blank" rel="noopener">네이버 메일 바로 열기 ↗</a>
+          <button class="btn btn-ghost" onclick="copyText('https://mail.naver.com', '네이버 메일 주소를 복사했습니다!')">주소 복사</button>
+        </div>
+      </div>
+
+      <!-- 네이버 메일 UI 모형 -->
+      <div class="visual-box">
+        <div class="win-mock">
+          <div class="win-titlebar" style="background:#e7f9ee; color:#0b6e35;">
+            <span>🟩 NAVER 메일 — 메일 쓰기 화면 안내</span>
+            <div class="win-btns"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn close">✕</span></div>
+          </div>
+          <div style="display:grid; grid-template-columns: 185px 1fr; min-height:270px;">
+            <!-- 좌측 메뉴 -->
+            <div style="background:#f6fbf8; border-right:1.5px solid #d5eadd; padding:12px; font-size:0.83rem;">
+              <div style="display:flex; gap:4px; margin-bottom:10px;">
+                <div style="flex:1; background:#03c75a; color:#fff; padding:8px 4px; border-radius:8px; font-weight:900; text-align:center;">① 메일 쓰기</div>
+                <div style="flex:1; background:#fff; border:1.5px solid #03c75a; color:#0b6e35; padding:8px 4px; border-radius:8px; font-weight:900; text-align:center;">내게 쓰기</div>
+              </div>
+              <div style="padding:5px 8px; font-weight:800; color:#0b6e35;">📥 받은메일함</div>
+              <div style="padding:5px 8px; color:#52635b;">📤 보낸메일함 (확인!)</div>
+              <div style="padding:5px 8px; color:#52635b;">📝 내게쓴메일함</div>
+              <div style="padding:5px 8px; color:#52635b;">📁 임시보관함</div>
+            </div>
+            <!-- 우측 작성 영역 -->
+            <div style="padding:14px; font-size:0.84rem;">
+              <div style="display:flex; gap:8px; align-items:center; padding-bottom:10px; border-bottom:1.5px solid #e2e8f0; margin-bottom:10px;">
+                <span style="background:#03c75a; color:#fff; padding:6px 14px; border-radius:8px; font-weight:900;">⑥ 보내기 ✈️</span>
+                <span style="background:#f1f5f9; color:#475569; padding:6px 10px; border-radius:8px; font-weight:700;">임시저장</span>
+                <span style="font-size:0.78rem; color:#0b6e35; font-weight:700;">← 다 썼으면 마지막에 [보내기] 꾹!</span>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:7px;">
+                <strong style="width:76px; color:#334155;">② 받는사람</strong>
+                <div style="flex:1; border:1.5px solid #93c5fd; background:#f8fafc; border-radius:8px; padding:5px 10px; font-family:Consolas, monospace;">
+                  <span style="background:#dbeafe; color:#1e40af; padding:2px 8px; border-radius:999px; font-weight:800;">내아이디@gmail.com ✕</span>
+                  <span style="font-size:0.76rem; color:#64748b; margin-left:6px;">(주소 치고 Enter!)</span>
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:7px;">
+                <strong style="width:76px; color:#334155;">③ 제목</strong>
+                <div style="flex:1; border:1.5px solid #cbd5e1; border-radius:8px; padding:5px 10px; font-weight:700;">
+                  [실습] 12월 3일 그림판 작품과 오늘 날씨 보냅니다!
+                </div>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <strong style="width:76px; color:#334155;">④ 파일첨부</strong>
+                <div style="flex:1; border:1.5px dashed #03c75a; background:#f2fbf6; border-radius:8px; padding:6px 10px;">
+                  <span style="background:#fff; border:1.5px solid #03c75a; color:#0b6e35; padding:2px 9px; border-radius:6px; font-weight:900; margin-right:6px;">📎 내 PC</span>
+                  <span style="font-size:0.78rem; font-weight:700; color:#165944;">내그림1_우리집.png · 오늘날씨_캡처.png</span>
+                </div>
+              </div>
+
+              <div style="border:1.5px solid #cbd5e1; border-radius:10px; overflow:hidden;">
+                <div style="background:#f8fafc; border-bottom:1px solid #e2e8f0; padding:5px 10px; font-size:0.78rem; font-weight:800; color:#334155;">
+                  글꼴 | 크기 | <strong>B</strong> | <span style="background:#fef3c7; border:1.5px solid #f59e0b; color:#92400e; padding:2px 8px; border-radius:6px;">⑤ 🖼️ 사진 (본문에 넣기!)</span>
+                </div>
+                <div style="padding:10px; color:#334155; line-height:1.5;">
+                  안녕하세요! 오늘 수업에서 직접 그린 그림과 화면 캡처를 보냅니다.<br>
+                  <span style="display:inline-block; margin-top:4px; background:#eff6ff; border:1px solid #93c5fd; color:#1d4ed8; padding:3px 10px; border-radius:8px; font-size:0.78rem; font-weight:800;">🖼️ [여기에 본문 사진이 짠! 표시됩니다]</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="visual-caption">[그림 7] 네이버 메일 6단계 순서: ① 메일 쓰기 → ② 받는사람 → ③ 제목 → ④ 파일첨부(내 PC) → ⑤ 본문 사진 → ⑥ 보내기!</div>
+      </div>
+
+      <div class="practice-box">
+        <div class="practice-title">✅ 네이버 메일 6단계 집중 실습</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="d4-18"><span><strong>1단계 (로그인):</strong> <code>mail.naver.com</code>에 접속해서 내 네이버 아이디로 로그인했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-19"><span><strong>2단계 (내게 쓰기 워밍업):</strong> 왼쪽 <strong>[내게 쓰기]</strong> 클릭 → 제목: <code>내 첫 메일 연습</code> → <strong>[파일첨부 → 내 PC]</strong>로 <code>내그림1_우리집.png</code> 첨부 → <strong>[저장(보내기)]</strong> 성공!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-20"><span><strong>3단계 (다른 사람/구글로 메일 쓰기):</strong> 왼쪽 초록색 <strong>[메일 쓰기]</strong> 클릭 → <strong>받는사람</strong>에 <strong>내 구글 주소(<code>내아이디@gmail.com</code>)</strong> 또는 짝꿍 주소를 정확히 치고 <kbd>Enter</kbd>를 눌렀다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-21"><span><strong>4단계 (파일 2개 동시 첨부!):</strong> 제목을 쓰고 <strong>[파일첨부 → 내 PC]</strong>를 눌러 <code>내그림3_편집완성.png</code>와 <code>오늘날씨_캡처.png</code>(또는 어제 만든 <code>.zip</code> 파일) 2개를 첨부했다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-22"><span><strong>5단계 (본문에 이미지 넣기!):</strong> 본문 칸에 인사말을 쓴 뒤 도구줄의 <strong>[🖼️ 사진]</strong> 버튼(또는 복사 후 <kbd>Ctrl</kbd>+<kbd>V</kbd>)으로 그림이 글 사이에 바로 보이게 넣었다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-23"><span><strong>6단계 (발송 &amp; 확인):</strong> 왼쪽 위 <strong>[보내기]</strong>를 누른 뒤, 왼쪽 메뉴 <strong>[보낸메일함]</strong>에 방금 보낸 메일이 잘 기록되었는지 확인했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3-3. 구글 Gmail 보내기 & 첨부 실습 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b-gmail">3-3</span>
+        <h3>🔴 구글 Gmail 보내기 + 파일·이미지 첨부 집중 실습</h3>
+        <span class="min-tag">약 22분</span>
+      </div>
+
+      <div style="background:#fef2f2; border:2px solid #fca5a5; border-radius:16px; padding:16px; margin-bottom:16px;">
+        <div class="url-bar" style="color:#991b1b;">🌐 https://mail.google.com</div>
+        <div class="btn-row">
+          <a class="btn btn-gmail" href="https://mail.google.com" target="_blank" rel="noopener">구글 Gmail 바로 열기 ↗</a>
+          <button class="btn btn-ghost" onclick="copyText('https://mail.google.com', '구글 Gmail 주소를 복사했습니다!')">주소 복사</button>
+        </div>
+      </div>
+
+      <!-- 구글 Gmail UI 모형 -->
+      <div class="visual-box">
+        <div class="win-mock">
+          <div class="win-titlebar" style="background:#fce8e6; color:#a50e0e;">
+            <span>🔴 Google Gmail — 새 메일 작성 화면 안내</span>
+            <div class="win-btns"><span class="win-btn">─</span><span class="win-btn">□</span><span class="win-btn close">✕</span></div>
+          </div>
+          <div style="display:grid; grid-template-columns: 180px 1fr; min-height:275px;">
+            <!-- 왼쪽 메뉴 -->
+            <div style="background:#f8fafd; border-right:1.5px solid #e2e8f0; padding:12px; font-size:0.83rem;">
+              <div style="background:#c2e7ff; color:#001d35; padding:10px 12px; border-radius:14px; font-weight:900; text-align:center; box-shadow:0 2px 6px rgba(0,0,0,0.08); margin-bottom:12px;">
+                ✏️ ① 편지쓰기
+              </div>
+              <div style="padding:5px 8px; background:#d3e3fd; border-radius:999px; font-weight:800; color:#041e49; margin-bottom:4px;">📥 받은편지함</div>
+              <div style="padding:5px 8px; color:#52635b;">⭐ 별표편지함</div>
+              <div style="padding:5px 8px; color:#52635b;">📤 보낸편지함</div>
+              <div style="padding:5px 8px; color:#52635b;">🗑️ 휴지통</div>
+            </div>
+
+            <!-- 오른쪽: 새 메일 팝업 모형 -->
+            <div style="padding:14px; background:#f1f5f9;">
+              <div style="background:#fff; border:2px solid #93c5fd; border-radius:12px; overflow:hidden; box-shadow:0 6px 16px rgba(0,0,0,0.1); font-size:0.84rem;">
+                <div style="background:#f2f6fc; padding:7px 12px; display:flex; justify-content:space-between; font-weight:900; color:#1f2937; border-bottom:1px solid #e2e8f0;">
+                  <span>새 메일</span>
+                  <span style="color:#1d4ed8;">⤢ 크게 펼치기 · ✕</span>
+                </div>
+                <div style="padding:8px 12px; border-bottom:1px solid #e5e7eb;">
+                  <strong>② 받는사람:</strong> <span style="background:#e8f0fe; color:#174ea6; padding:2px 8px; border-radius:999px; font-family:Consolas, monospace; font-weight:800;">내아이디@naver.com</span>
+                </div>
+                <div style="padding:8px 12px; border-bottom:1px solid #e5e7eb;">
+                  <strong>③ 제목:</strong> 구글 Gmail에서도 파일·사진 보내기 성공!
+                </div>
+                <div style="padding:10px 12px; min-height:78px; color:#334155;">
+                  ④ 본문: 네이버에서 보낸 메일 잘 받았습니다! 답장으로 그림판 초대장 보냅니다.<br>
+                  <div style="margin-top:6px; display:inline-block; background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:3px 9px; font-size:0.78rem; font-weight:800;">
+                    📎 내그림2_초대장.png (128K) ✕
+                  </div>
+                </div>
+                <div style="background:#f8fafc; border-top:1px solid #e2e8f0; padding:8px 12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                  <span style="background:#0b57d0; color:#fff; padding:6px 16px; border-radius:999px; font-weight:900;">⑤ 보내기</span>
+                  <span style="background:#e7f8ef; border:2px solid #0f7b4f; color:#0f7b4f; padding:4px 10px; border-radius:8px; font-weight:900;">⑥ 📎 파일 첨부</span>
+                  <span style="background:#fff3e4; border:2px solid #d97706; color:#b45309; padding:4px 10px; border-radius:8px; font-weight:900;">⑦ 🖼️ 사진 삽입</span>
+                  <span style="font-size:0.76rem; color:#64748b; font-weight:700;">← 맨 아래 아이콘 2개가 핵심!</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="visual-caption">[그림 8] Gmail은 창이 오른쪽 아래에 작게 뜹니다! 좁으면 오른쪽 위 <strong>⤢(전체 화면)</strong>을 눌러 넓게 쓰고, 맨 아래 📎·🖼️로 첨부하세요!</div>
+      </div>
+
+      <div class="practice-box orange">
+        <div class="practice-title">✅ 구글 Gmail 6단계 집중 실습 (+ 최종 종합 미션!)</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="d4-24"><span><strong>1단계 (접속 &amp; 도착 확인!):</strong> <code>mail.google.com</code> 로그인 → <strong>[받은편지함]</strong>에 방금 네이버에서 보낸 내 메일이 도착해 있는지 열어보고 첨부 사진까지 확인했다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-25"><span><strong>2단계 (편지쓰기 열기):</strong> 왼쪽 위 <strong>[✏️ 편지쓰기]</strong> 클릭 → 화면이 작으면 창 오른쪽 위 <code>⤢</code> 버튼을 눌러 크게 펼쳐보았다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-26"><span><strong>3단계 (받는사람 &amp; 제목):</strong> 받는사람에 <strong>내 네이버 이메일(<code>내아이디@naver.com</code>)</strong> 입력 → 제목과 인사말 작성!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-27"><span><strong>4단계 (📎 파일 첨부):</strong> 메일 창 맨 아래 <strong>클립 아이콘(📎)</strong> 클릭 → <code>내그림2_초대장.png</code> 파일 첨부!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-28"><span><strong>5단계 (🖼️ 본문에 사진 삽입):</strong> 맨 아래 <strong>산·해 그림 아이콘(🖼️ 사진 삽입)</strong> → [업로드] → 원하는 사진을 <strong>[인라인(본문 안)]</strong>으로 쏙 넣었다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-29"><span><strong>6단계 (보내기 &amp; 왕복 확인!):</strong> 파란색 <strong>[보내기]</strong> 클릭 → 네이버 메일 탭으로 가서 <code>↻ 새로고침</code>을 눌러 내 Gmail 편지가 도착한 걸 확인했다!</span></label></li>
+          <li><label><input type="checkbox" data-id="d4-30"><span><strong>🏆 [최종 종합 미션!] 오늘 배운 3가지를 하나로 연결하기:</strong> ① 웹브라우저에서 가고 싶은 여행지 검색 → ② <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>로 사진 캡처 → ③ 그림판에 <kbd>Ctrl</kbd>+<kbd>V</kbd>하고 “올겨울 꼭 가고 싶은 곳!” 글씨 써서 저장 → ④ 이메일로 나에게(또는 가족에게) 첨부 발송 성공!!</span></label></li>
+        </ul>
+      </div>
+
+      <!-- 오늘 복습 미니 퀴즈 -->
+      <div style="margin-top:22px; background:#f8faf8; border:2px solid var(--line); border-radius:16px; padding:18px;">
+        <strong style="font-size:1.05rem;">🧠 오늘 배운 핵심 총정리 퀴즈! (눌러서 정답을 확인해 보세요)</strong>
+        <div class="quiz-grid">
+          <div class="quiz-card">
+            <div class="quiz-q">Q1. 그림판에서 페인트통 색이 화면 전체로 번졌을 때 1초 복구 단축키는?</div>
+            <div class="quiz-btns">
+              <button onclick="checkQuiz(this, true, '정답! Ctrl+Z는 방금 한 실수를 즉시 되돌려주는 최고의 마법 단축키예요!')">Ctrl + Z</button>
+              <button onclick="checkQuiz(this, false, 'Ctrl+S는 저장하기예요! 실수를 그대로 저장하면 안 되니 Ctrl+Z로 되돌리세요!')">Ctrl + S</button>
+            </div>
+            <div class="quiz-res"></div>
+          </div>
+          <div class="quiz-card">
+            <div class="quiz-q">Q2. 웹브라우저에서 실수로 탭을 ✕ 눌러 닫았을 때 되살리는 단축키는?</div>
+            <div class="quiz-btns">
+              <button onclick="checkQuiz(this, false, 'F5는 현재 화면 새로고침이에요! 닫은 탭 부활은 Ctrl+Shift+T입니다!')">F5</button>
+              <button onclick="checkQuiz(this, true, '정답! Ctrl+Shift+T를 누르면 방금 닫은 탭이 그대로 살아 돌아옵니다!')">Ctrl + Shift + T</button>
+            </div>
+            <div class="quiz-res"></div>
+          </div>
+          <div class="quiz-card">
+            <div class="quiz-q">Q3. 모니터에서 원하는 네모 부분만 쏙 잘라 화면 캡처하는 단축키는?</div>
+            <div class="quiz-btns">
+              <button onclick="checkQuiz(this, true, '정답! Win+Shift+S로 네모 드래그 후, 그림판·이메일에 Ctrl+V 하면 끝!')">Win + Shift + S</button>
+              <button onclick="checkQuiz(this, false, 'Ctrl+C는 글자·파일 복사예요! 부분 화면 캡처는 Win+Shift+S입니다!')">Ctrl + C</button>
+            </div>
+            <div class="quiz-res"></div>
+          </div>
+          <div class="quiz-card">
+            <div class="quiz-q">Q4. Gmail에서 컴퓨터의 파일을 첨부할 때 누르는 아이콘 모양은?</div>
+            <div class="quiz-btns">
+              <button onclick="checkQuiz(this, true, '정답! 📎 클립 아이콘은 파일 첨부, 🖼️ 산 그림 아이콘은 본문 사진 삽입이에요!')">📎 클립 모양</button>
+              <button onclick="checkQuiz(this, false, '휴지통은 작성 중인 메일을 지우는 버튼이에요! 파일 첨부는 📎 클립입니다!')">🗑️ 휴지통</button>
+            </div>
+            <div class="quiz-res"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 마무리 정리 -->
+    <section class="card" id="summary" style="border:2.5px solid var(--p1); background:linear-gradient(180deg, #f2fbf6 0%, #ffffff 100%);">
+      <div class="card-header">
+        <span class="step-badge">오늘의 정리</span>
+        <h3>🎉 수고하셨습니다! 오늘 내가 마스터한 3대 생활 기술</h3>
+        <button class="tool-btn" onclick="resetChecks()">↺ 체크 초기화</button>
+      </div>
+      <div class="grid-3">
+        <div style="background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:16px;">
+          <strong style="color:var(--p1);">🎨 1교시 · 그림판</strong>
+          <p style="font-size:0.9rem; margin:6px 0 0;">도형(<kbd>Shift</kbd>)·채우기·텍스트·선택·자르기, 마법의 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 되돌리기까지 정복!</p>
+        </div>
+        <div style="background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:16px;">
+          <strong style="color:var(--p2);">🌐 2교시 · 웹브라우저 &amp; 캡처</strong>
+          <p style="font-size:0.9rem; margin:6px 0 0;">탭(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>)·뒤로가기·주소창·새로고침·즐겨찾기, 이미지 3종 &amp; <kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> 캡처 성공!</p>
+        </div>
+        <div style="background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:16px;">
+          <strong style="color:var(--p3);">✉️ 3교시 · 네이버 &amp; 구글 이메일</strong>
+          <p style="font-size:0.9rem; margin:6px 0 0;">이메일 주소(<code>@</code>=<kbd>Shift</kbd>+<kbd>2</kbd>), 네이버 메일·Gmail 보내기와 파일(📎)·이미지(🖼️) 첨부 완료!</p>
+        </div>
+      </div>
+      <div class="warn-box" style="margin-top:16px; margin-bottom:0;">
+        🚪 <strong>수업 마무리 체크!</strong> 강의실 컴퓨터를 끄기 전에 <strong>네이버 메일과 구글 Gmail에서 꼭 [로그아웃]</strong> 했는지 마지막으로 확인해 주세요!
+      </div>
+      <div class="btn-row" style="justify-content:center; margin-top:20px;">
+        <a class="btn btn-ghost" href="20261202_교재.html">◀ 어제 교재 (12월 2일) 보기</a>
+        <a class="btn btn-primary" href="링크모음.html">🔗 수업 링크 모음 열기</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" role="status" aria-live="polite">복사되었습니다!</div>
+
+  <script>
+    // =====================================================
+    // 1. 글자 크기 조절 & 토스트 & 클립보드 복사
+    // =====================================================
+    function setFontSize(px) {
+      document.documentElement.style.setProperty('--fs', px + 'px');
+      ['fs16', 'fs18', 'fs21'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.classList.toggle('active', id === 'fs' + px);
+      });
+      try { localStorage.setItem('compbasic_261203_fs', px); } catch (e) {}
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('✅ ' + msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('✅ ' + msg); } catch (e) { showToast('복사에 실패했습니다.'); }
+      document.body.removeChild(ta);
+    }
+
+    // =====================================================
+    // 2. 1교시: 그림판 상단 도구 클릭 설명
+    // =====================================================
+    function explainPaintTool(btn, title, desc) {
+      btn.closest('.paint-ribbon').querySelectorAll('.p-tool').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const bar = document.getElementById('paintToolExplain');
+      bar.innerHTML = `<span class="tool-explain-badge">${title}</span><span>${desc}</span>`;
+    }
+
+    // =====================================================
+    // 3. 1교시: 인터랙티브 미니 그림판 (HTML5 Canvas)
+    // =====================================================
+    const canvas = document.getElementById('miniPaintCanvas');
+    const ctx = canvas.getContext('2d');
+    let mTool = 'pen';
+    let mColor = '#1b2822';
+    let isDrawing = false;
+    let startX = 0, startY = 0;
+    let snapImage = null;
+    const undoStack = [];
+
+    function initCanvasBg() {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      saveUndoState();
+    }
+
+    function saveUndoState() {
+      if (undoStack.length >= 25) undoStack.shift();
+      undoStack.push(ctx.getImageData(0, 0, canvas.width, canvas.height));
+    }
+
+    function getCanvasPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    function setMiniTool(tool, btn) {
+      mTool = tool;
+      btn.closest('.paint-controls').querySelectorAll('.p-tool').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const labels = {
+        pen: '✏️ 현재 도구: 연필 · 마우스 왼쪽 버튼을 꾹 누른 채 자유롭게 그려보세요!',
+        brush: '🖌️ 현재 도구: 굵은 붓 · 시원시원하게 굵은 선으로 색칠해 보세요!',
+        rect: '⬜ 현재 도구: 네모 · 시작점에서 대각선으로 드래그하면 반듯한 네모가 그려져요!',
+        circle: '⭕ 현재 도구: 동그라미 · 시작점에서 드래그하면 동그라미가 짠!',
+        eraser: '🧽 현재 도구: 지우개 · 틀린 부분을 쓱쓱 지워보세요!'
+      };
+      document.getElementById('miniPaintStatus').textContent = labels[tool] || '';
+    }
+
+    function setMiniColor(hex, btn) {
+      mColor = hex;
+      btn.parentElement.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      if (mTool === 'eraser') {
+        const penBtn = document.querySelector('[data-mtool="pen"]');
+        if (penBtn) setMiniTool('pen', penBtn);
+      }
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      isDrawing = true;
+      const pos = getCanvasPos(e);
+      startX = pos.x;
+      startY = pos.y;
+      snapImage = ctx.getImageData(0, 0, canvas.width, canvas.height);
+
+      if (mTool === 'pen' || mTool === 'brush' || mTool === 'eraser') {
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.strokeStyle = mTool === 'eraser' ? '#ffffff' : mColor;
+        ctx.lineWidth = mTool === 'pen' ? 3.5 : (mTool === 'brush' ? 12 : 22);
+      }
+    }
+
+    function moveDraw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getCanvasPos(e);
+
+      if (mTool === 'pen' || mTool === 'brush' || mTool === 'eraser') {
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      } else if (mTool === 'rect') {
+        ctx.putImageData(snapImage, 0, 0);
+        ctx.strokeStyle = mColor;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(startX, startY, pos.x - startX, pos.y - startY);
+      } else if (mTool === 'circle') {
+        ctx.putImageData(snapImage, 0, 0);
+        ctx.beginPath();
+        const rx = Math.abs(pos.x - startX) / 2;
+        const ry = Math.abs(pos.y - startY) / 2;
+        const cx = (startX + pos.x) / 2;
+        const cy = (startY + pos.y) / 2;
+        ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.strokeStyle = mColor;
+        ctx.lineWidth = 4;
+        ctx.stroke();
+      }
+    }
+
+    function endDraw() {
+      if (!isDrawing) return;
+      isDrawing = false;
+      ctx.closePath();
+      saveUndoState();
+    }
+
+    canvas.addEventListener('mousedown', startDraw);
+    canvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    canvas.addEventListener('touchstart', startDraw, { passive: false });
+    canvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+
+    function undoMiniPaint() {
+      if (undoStack.length <= 1) {
+        showToast('더 이상 되돌릴 기록이 없어요!');
+        return;
+      }
+      undoStack.pop();
+      ctx.putImageData(undoStack[undoStack.length - 1], 0, 0);
+      showToast('↩️ 방금 그린 내용을 되돌렸습니다! (진짜 그림판은 Ctrl+Z)');
+    }
+
+    function clearMiniPaint() {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      saveUndoState();
+      showToast('🗑️ 도화지를 깨끗이 비웠습니다!');
+    }
+
+    function downloadMiniPaint() {
+      const link = document.createElement('a');
+      link.download = '미니그림판_연습작품.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('💾 미니그림판_연습작품.png 파일로 저장했습니다!');
+    }
+
+    // =====================================================
+    // 4. 2교시: 인터랙티브 웹브라우저 시뮬레이터
+    // =====================================================
+    const simPages = {
+      naver: {
+        title: '🟩 네이버',
+        url: 'https://www.naver.com',
+        color: '#03a84d',
+        heading: '🟩 네이버 (NAVER) 화면입니다!',
+        desc: '한국 뉴스, 맛집, 블로그, 날씨를 검색할 때 최고! 위쪽 다른 탭도 눌러보세요.'
+      },
+      google: {
+        title: '🔵 구글',
+        url: 'https://www.google.com',
+        color: '#1d4ed8',
+        heading: '🔵 구글 (Google) 검색 화면입니다!',
+        desc: '전 세계 정보와 고화질 사진 검색에 강해요! [이미지] 탭을 자주 쓰게 됩니다.'
+      },
+      weather: {
+        title: '☀️ 오늘 날씨',
+        url: 'https://www.weather.go.kr',
+        color: '#c25e00',
+        heading: '☀️ 기상청 오늘의 날씨 화면입니다!',
+        desc: '오늘 하늘은 맑음 ☀️ 기온 8℃! 이런 화면을 Win+Shift+S로 찰칵 캡처할 수 있어요.'
+      },
+      youtube: {
+        title: '📺 유튜브',
+        url: 'https://www.youtube.com',
+        color: '#dc2626',
+        heading: '📺 유튜브 (YouTube) 동영상 화면입니다!',
+        desc: '즐겨찾기 바에서 원클릭으로 바로 들어왔어요! 자주 가는 사이트는 꼭 ⭐ 별표를 눌러두세요.'
+      }
+    };
+
+    let simTabs = ['naver', 'google', 'weather'];
+    let simClosedTabs = [];
+    let simActive = 'naver';
+    let simHistory = ['naver'];
+    let simHistIdx = 0;
+    let simBookmarkedUrls = new Set(['https://www.naver.com', 'https://www.google.com', 'https://www.youtube.com']);
+    let customTabCounter = 1;
+
+    function renderSimTabs() {
+      const bar = document.getElementById('bTabBar');
+      let html = '';
+      simTabs.forEach(id => {
+        const p = simPages[id];
+        html += `<button class="b-tab ${id === simActive ? 'active' : ''}" onclick="simSelectTab('${id}')">
+          <span>${p.title}</span><span class="b-tab-x" onclick="simCloseTab(event, '${id}')" title="탭 닫기">✕</span>
+        </button>`;
+      });
+      html += `<button class="b-tab-add" onclick="simAddTab()" title="새 탭 열기">＋ 새 탭</button>`;
+      html += `<button class="b-tab-add" style="background:#fef3c7; border-color:#f59e0b; color:#92400e;" onclick="simReopenTab()" title="Ctrl+Shift+T">↩️ 닫은 탭 살리기</button>`;
+      bar.innerHTML = html;
+    }
+
+    function renderSimPage(guideMsg) {
+      const p = simPages[simActive];
+      document.getElementById('simUrlInput').value = p.url;
+      const starBtn = document.getElementById('simStarBtn');
+      const isStar = simBookmarkedUrls.has(p.url);
+      starBtn.textContent = isStar ? '⭐ 즐겨찾기됨' : '☆ 즐겨찾기';
+      starBtn.classList.toggle('starred', isStar);
+
+      document.getElementById('simViewport').innerHTML = `
+        <div style="font-size:1.12rem; font-weight:900; color:${p.color}; margin-bottom:6px;">${p.heading}</div>
+        <p style="margin:0 0 10px; font-size:0.9rem; color:var(--muted);">${p.desc}</p>
+        <div style="background:#1b2822; color:#fde047; border-radius:10px; padding:10px 14px; font-size:0.86rem; font-weight:800;" id="simGuideMsg">${guideMsg}</div>
+      `;
+    }
+
+    function pushSimHistory(id) {
+      if (simHistory[simHistIdx] !== id) {
+        simHistory = simHistory.slice(0, simHistIdx + 1);
+        simHistory.push(id);
+        simHistIdx = simHistory.length - 1;
+      }
+    }
+
+    function simSelectTab(id, msg) {
+      if (!simTabs.includes(id)) simTabs.push(id);
+      simActive = id;
+      pushSimHistory(id);
+      renderSimTabs();
+      renderSimPage(msg || `📑 [${simPages[id].title}] 탭으로 전환했습니다! 여러 창을 동시에 켜두고 책갈피처럼 오갈 수 있어요.`);
+    }
+
+    function simAddTab() {
+      const id = 'new_' + (customTabCounter++);
+      simPages[id] = {
+        title: '✨ 새 탭 ' + (customTabCounter - 1),
+        url: 'https://search.google.com/새탭',
+        color: '#6d28d9',
+        heading: '✨ 새 탭이 열렸습니다!',
+        desc: '위쪽 주소창에 원하는 주소나 검색어(예: 제주도 맛집)를 입력하고 [이동] 또는 Enter를 눌러보세요!'
+      };
+      simTabs.push(id);
+      simSelectTab(id, '➕ [새 탭 열기] 성공! 진짜 브라우저에서는 Ctrl + T 를 눌러도 새 탭이 열립니다!');
+    }
+
+    function simCloseTab(e, id) {
+      e.stopPropagation();
+      if (simTabs.length <= 1) {
+        showToast('마지막 탭은 남겨둘게요! + 버튼으로 새 탭을 먼저 열어보세요.');
+        return;
+      }
+      simTabs = simTabs.filter(t => t !== id);
+      simClosedTabs.push(id);
+      if (simActive === id) simActive = simTabs[simTabs.length - 1];
+      renderSimTabs();
+      renderSimPage(`✕ [${simPages[id].title}] 탭을 닫았습니다! 실수로 닫았다면 노란색 [↩️ 닫은 탭 살리기]를 눌러보세요! (실제 단축키: Ctrl+Shift+T)`);
+    }
+
+    function simReopenTab() {
+      if (simClosedTabs.length === 0) {
+        showToast('먼저 아무 탭의 ✕ 버튼을 눌러 닫아본 뒤 다시 눌러보세요!');
+        return;
+      }
+      const id = simClosedTabs.pop();
+      simTabs.push(id);
+      simSelectTab(id, `🎉 [닫은 탭 살리기] 성공! [${simPages[id].title}] 탭이 그대로 살아났어요! 진짜 브라우저 단축키는 Ctrl + Shift + T!`);
+    }
+
+    function simBack() {
+      if (simHistIdx <= 0) {
+        showToast('더 이상 뒤로 갈 기록이 없어요! 다른 탭을 먼저 눌러보세요.');
+        return;
+      }
+      simHistIdx--;
+      const id = simHistory[simHistIdx];
+      if (!simTabs.includes(id)) simTabs.push(id);
+      simActive = id;
+      renderSimTabs();
+      renderSimPage(`⬅️ [뒤로가기] 성공! 방금 전 보고 있던 [${simPages[id].title}] 화면으로 돌아왔습니다.`);
+    }
+
+    function simForward() {
+      if (simHistIdx >= simHistory.length - 1) {
+        showToast('가장 최신 페이지입니다!');
+        return;
+      }
+      simHistIdx++;
+      const id = simHistory[simHistIdx];
+      if (!simTabs.includes(id)) simTabs.push(id);
+      simActive = id;
+      renderSimTabs();
+      renderSimPage(`➡️ [앞으로가기] 성공! 다시 [${simPages[id].title}] 화면으로 이동했습니다.`);
+    }
+
+    function simReload() {
+      const vp = document.getElementById('simViewport');
+      vp.style.opacity = '0.35';
+      setTimeout(() => {
+        vp.style.opacity = '1';
+        renderSimPage('↻ [새로고침] 완료! 화면이 멈췄거나 새 메일·최신 뉴스를 불러올 때 ↻ (또는 F5)를 누릅니다!');
+      }, 220);
+    }
+
+    function simGoUrl() {
+      const val = document.getElementById('simUrlInput').value.trim();
+      if (!val) return;
+      const id = 'search_' + (customTabCounter++);
+      const isUrl = val.includes('.') && !val.includes(' ');
+      simPages[id] = {
+        title: isUrl ? '🌐 ' + val.replace(/^https?:\/\//, '').slice(0, 12) : '🔎 ' + val.slice(0, 10),
+        url: isUrl ? (val.startsWith('http') ? val : 'https://' + val) : 'https://www.google.com/search?q=' + encodeURIComponent(val),
+        color: '#1b6b52',
+        heading: isUrl ? `🌐 [${val}] 사이트로 이동했습니다!` : `🔎 “${val}” 검색 결과 화면입니다!`,
+        desc: isUrl
+          ? '주소창에 정확한 인터넷 주소를 입력해서 사이트로 바로 도착했어요!'
+          : '주소창에 일반 단어를 입력해도 자동으로 검색이 됩니다! 정말 편리하죠?'
+      };
+      simTabs.push(id);
+      simSelectTab(id, isUrl ? '📍 [주소창 이동] 성공! 정확한 주소로 바로 찾아갔습니다.' : `🔎 [주소창 검색] 성공! “${val}” 검색 결과를 불러왔습니다.`);
+    }
+
+    function simToggleBookmark() {
+      const targetId = simActive;
+      const p = simPages[targetId];
+      const bar = document.getElementById('simBookmarks');
+      if (simBookmarkedUrls.has(p.url)) {
+        simBookmarkedUrls.delete(p.url);
+        const existing = bar.querySelector(`[data-bm-url="${CSS.escape(p.url)}"]`);
+        if (existing) existing.remove();
+        renderSimPage(`☆ [${p.title}] 즐겨찾기를 해제했습니다.`);
+      } else {
+        simBookmarkedUrls.add(p.url);
+        const btn = document.createElement('button');
+        btn.className = 'b-bm-item';
+        btn.dataset.bmUrl = p.url;
+        btn.textContent = p.title;
+        btn.onclick = () => simSelectTab(targetId, `⭐ 즐겨찾기 바에서 [${p.title}]을(를) 원클릭으로 열었습니다!`);
+        bar.appendChild(btn);
+        renderSimPage(`⭐ [${p.title}]을(를) 즐겨찾기 바에 등록했습니다! 다음부턴 주소 안 쳐도 한 번에 쏙 들어가요! (단축키: Ctrl+D)`);
+      }
+    }
+
+    function simOpenPreset(id) {
+      simSelectTab(id, `⭐ 즐겨찾기 바에서 [${simPages[id].title}]을(를) 원클릭으로 열었습니다!`);
+    }
+
+    // =====================================================
+    // 5. 2교시: 진짜 우클릭 실습용 PNG 이미지 2장 생성
+    // =====================================================
+    function generateSampleImages() {
+      // 그림 1: 해바라기와 파란 하늘
+      const c1 = document.createElement('canvas');
+      c1.width = 520; c1.height = 340;
+      const g1 = c1.getContext('2d');
+      const sky = g1.createLinearGradient(0, 0, 0, 240);
+      sky.addColorStop(0, '#38bdf8');
+      sky.addColorStop(1, '#bae6fd');
+      g1.fillStyle = sky;
+      g1.fillRect(0, 0, 520, 340);
+      // 해님
+      g1.fillStyle = '#fde047';
+      g1.beginPath(); g1.arc(430, 72, 38, 0, Math.PI * 2); g1.fill();
+      // 구름
+      g1.fillStyle = '#ffffff';
+      [[110, 72, 26], [140, 66, 32], [174, 74, 24]].forEach(([x, y, r]) => {
+        g1.beginPath(); g1.arc(x, y, r, 0, Math.PI * 2); g1.fill();
+      });
+      // 초록 들판
+      g1.fillStyle = '#22c55e';
+      g1.fillRect(0, 235, 520, 105);
+      // 해바라기 2송이
+      function drawSunflower(cx, cy, scale) {
+        g1.strokeStyle = '#15803d'; g1.lineWidth = 8 * scale;
+        g1.beginPath(); g1.moveTo(cx, cy); g1.lineTo(cx, 315); g1.stroke();
+        g1.fillStyle = '#facc15';
+        for (let i = 0; i < 12; i++) {
+          const a = (i * Math.PI) / 6;
+          g1.beginPath();
+          g1.ellipse(cx + Math.cos(a) * 34 * scale, cy + Math.sin(a) * 34 * scale, 16 * scale, 9 * scale, a, 0, Math.PI * 2);
+          g1.fill();
+        }
+        g1.fillStyle = '#713f12';
+        g1.beginPath(); g1.arc(cx, cy, 22 * scale, 0, Math.PI * 2); g1.fill();
+      }
+      drawSunflower(185, 195, 1.05);
+      drawSunflower(315, 215, 0.85);
+      // 제목 워터마크
+      g1.fillStyle = 'rgba(27,40,34,0.78)';
+      g1.fillRect(14, 14, 225, 34);
+      g1.fillStyle = '#ffffff';
+      g1.font = 'bold 16px Malgun Gothic, sans-serif';
+      g1.fillText('🌻 컴퓨터기초 실습 그림 1', 26, 37);
+      document.getElementById('sampleImg1').src = c1.toDataURL('image/png');
+
+      // 그림 2: 바다와 빨간 등대
+      const c2 = document.createElement('canvas');
+      c2.width = 520; c2.height = 340;
+      const g2 = c2.getContext('2d');
+      const sunset = g2.createLinearGradient(0, 0, 0, 210);
+      sunset.addColorStop(0, '#60a5fa');
+      sunset.addColorStop(1, '#fed7aa');
+      g2.fillStyle = sunset;
+      g2.fillRect(0, 0, 520, 210);
+      // 바다
+      const sea = g2.createLinearGradient(0, 210, 0, 340);
+      sea.addColorStop(0, '#0284c7');
+      sea.addColorStop(1, '#0369a1');
+      g2.fillStyle = sea;
+      g2.fillRect(0, 210, 520, 130);
+      // 파도선
+      g2.strokeStyle = 'rgba(255,255,255,0.55)'; g2.lineWidth = 3;
+      for (let y = 235; y < 325; y += 26) {
+        g2.beginPath();
+        g2.moveTo(40 + (y % 40), y); g2.quadraticCurveTo(110, y - 8, 175, y);
+        g2.moveTo(270, y + 8); g2.quadraticCurveTo(350, y, 440, y + 8);
+        g2.stroke();
+      }
+      // 바위섬 + 빨간 등대
+      g2.fillStyle = '#475569';
+      g2.beginPath(); g2.ellipse(365, 228, 82, 26, 0, 0, Math.PI * 2); g2.fill();
+      g2.fillStyle = '#ef4444';
+      g2.fillRect(344, 118, 42, 102);
+      g2.fillStyle = '#ffffff';
+      g2.fillRect(344, 148, 42, 22);
+      g2.fillStyle = '#fef08a';
+      g2.fillRect(350, 96, 30, 22);
+      g2.fillStyle = '#b91c1c';
+      g2.beginPath(); g2.moveTo(338, 96); g2.lineTo(365, 72); g2.lineTo(392, 96); g2.closePath(); g2.fill();
+      // 제목 워터마크
+      g2.fillStyle = 'rgba(27,40,34,0.78)';
+      g2.fillRect(14, 14, 225, 34);
+      g2.fillStyle = '#ffffff';
+      g2.font = 'bold 16px Malgun Gothic, sans-serif';
+      g2.fillText('🌊 컴퓨터기초 실습 그림 2', 26, 37);
+      document.getElementById('sampleImg2').src = c2.toDataURL('image/png');
+    }
+
+    // =====================================================
+    // 6. 퀴즈 & 체크리스트 진행률
+    // =====================================================
+    function checkQuiz(btn, isCorrect, feedback) {
+      const card = btn.closest('.quiz-card');
+      const res = card.querySelector('.quiz-res');
+      res.textContent = (isCorrect ? '🎉 ' : '💡 ') + feedback;
+      res.className = 'quiz-res ' + (isCorrect ? 'ok' : 'no');
+    }
+
+    const checkboxes = Array.from(document.querySelectorAll('.checklist input[type="checkbox"]'));
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = checkboxes.filter(cb => cb.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${done} / ${total} 완료 (${pct}%)`;
+
+      const state = {};
+      checkboxes.forEach(cb => {
+        cb.closest('li').classList.toggle('done', cb.checked);
+        state[cb.dataset.id] = cb.checked;
+      });
+      try { localStorage.setItem('compbasic_261203_checks', JSON.stringify(state)); } catch (e) {}
+    }
+
+    function resetChecks() {
+      if (!confirm('모든 실습 체크 표시를 초기화할까요?')) return;
+      checkboxes.forEach(cb => cb.checked = false);
+      updateProgress();
+      showToast('체크리스트가 초기화되었습니다.');
+    }
+
+    (function init() {
+      initCanvasBg();
+      generateSampleImages();
+      try {
+        const savedFs = localStorage.getItem('compbasic_261203_fs');
+        if (savedFs) setFontSize(Number(savedFs));
+        const savedChecks = JSON.parse(localStorage.getItem('compbasic_261203_checks') || '{}');
+        checkboxes.forEach(cb => {
+          if (savedChecks[cb.dataset.id]) cb.checked = true;
+          cb.addEventListener('change', updateProgress);
+        });
+      } catch (e) {
+        checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+      }
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

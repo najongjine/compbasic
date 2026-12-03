@@ -1,0 +1,3083 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>컴퓨터 기초 5일차 교재 · Krita 투명배경·레이어·짤 합성·AI 스케치 변신 (3시간)</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --paper: #ffffff;
+      --ink: #1b2822;
+      --muted: #52635b;
+      --line: #dbe4dc;
+      --p1: #1b6b52;        /* 1교시 숲초록 */
+      --p1-soft: #e8f5ef;
+      --p2: #2457a7;        /* 2교시 신뢰파랑 */
+      --p2-soft: #eaf1fc;
+      --p3: #c25e00;        /* 3교시 활기오렌지 */
+      --p3-soft: #fff3e4;
+      --good: #0f7b4f;
+      --good-bg: #e7f8ef;
+      --bad: #c53030;
+      --bad-bg: #fdecec;
+      --tip: #6d28d9;
+      --tip-bg: #f3ecff;
+      --krita-dark: #282c34;
+      --krita-panel: #323741;
+      --krita-border: #4b5263;
+      --shadow: 0 10px 28px rgba(20, 42, 31, 0.07);
+      --radius: 20px;
+      --fs: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--fs);
+    }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    /* 상단 고정 내비게이션 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--line);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--p1);
+      text-decoration: none;
+    }
+    .brand-badge {
+      background: var(--p1);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f0f4f1;
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover { background: var(--p1); color: #fff; }
+    .nav-links a.n1:hover { background: var(--p1); }
+    .nav-links a.n2:hover { background: var(--p2); }
+    .nav-links a.n3:hover { background: var(--p3); }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool-btn {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tool-btn:hover { background: #eef3ef; border-color: var(--p1); }
+    .tool-btn.active { background: var(--p1); color: #fff; border-color: var(--p1); }
+
+    /* 진행률 바 */
+    .progress-strip {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #e5ece6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--p1), #34a87a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* 메인 컨테이너 */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 18px 80px;
+    }
+
+    /* 표지 (히어로) */
+    .hero {
+      background: linear-gradient(135deg, #165944 0%, #2457a7 52%, #b85600 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 36px 34px;
+      box-shadow: 0 16px 36px rgba(27, 68, 135, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.98rem;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 1.04rem;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 840px;
+    }
+    .hero-goals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .hero-goal {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+    .hero-goal strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #ffe899;
+    }
+
+    /* 시간표 카드 */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .sched-card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      border-top-width: 7px;
+    }
+    .sched-card.c1 { border-top-color: var(--p1); }
+    .sched-card.c2 { border-top-color: var(--p2); }
+    .sched-card.c3 { border-top-color: var(--p3); }
+    .sched-time {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .c1 .sched-time { background: var(--p1-soft); color: var(--p1); }
+    .c2 .sched-time { background: var(--p2-soft); color: var(--p2); }
+    .c3 .sched-time { background: var(--p3-soft); color: var(--p3); }
+    .sched-card h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .sched-card ul { margin: 0; padding-left: 20px; font-size: 0.93rem; color: var(--muted); }
+    .sched-card li { margin-bottom: 5px; }
+
+    /* 교시 배너 */
+    .period-banner {
+      margin: 44px 0 22px;
+      padding: 22px 26px;
+      border-radius: 22px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .period-banner.p1 { background: linear-gradient(120deg, #165944, #258767); }
+    .period-banner.p2 { background: linear-gradient(120deg, #1b4487, #326cc7); }
+    .period-banner.p3 { background: linear-gradient(120deg, #a64d00, #df7412); }
+    .period-banner .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .period-banner h2 { margin: 0; font-size: 1.52rem; }
+    .period-banner .time-box {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* 콘텐츠 카드 */
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--line);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #fff;
+      background: var(--p1);
+    }
+    .step-badge.b2 { background: var(--p2); }
+    .step-badge.b3 { background: var(--p3); }
+    .step-badge.b-purple { background: #6d28d9; }
+    .card-header h3 {
+      margin: 0;
+      font-size: 1.32rem;
+      flex: 1;
+    }
+    .min-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f0f4f1;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* 비유 / 팁 / 주의 박스 */
+    .analogy {
+      background: #fffbeb;
+      border: 2px solid #f5d061;
+      border-left: 8px solid #e6a817;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .analogy-title {
+      font-weight: 800;
+      color: #925800;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tip-box {
+      background: var(--tip-bg);
+      border: 1.5px solid #d6c2ff;
+      border-left: 7px solid var(--tip);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--bad-bg);
+      border: 1.5px solid #f6b8b8;
+      border-left: 7px solid var(--bad);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .good-box {
+      background: var(--good-bg);
+      border: 1.5px solid #96ddb9;
+      border-left: 7px solid var(--good);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    /* 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    /* 흐름도 스텝 */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .flow-step {
+      background: #f8faf8;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .flow-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--p1);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .flow-num.n2 { background: var(--p2); }
+    .flow-num.n3 { background: var(--p3); }
+    .flow-step strong { display: block; margin-bottom: 5px; font-size: 0.98rem; }
+    .flow-step p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* 시각 모형 래퍼 */
+    .visual-box {
+      background: #f8fafc;
+      border: 2px solid #dce5ef;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+    .visual-caption {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    /* 체크무늬 (투명 배경 표현) */
+    .checker-bg {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #d8dee6 25%, transparent 25%),
+        linear-gradient(-45deg, #d8dee6 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #d8dee6 75%),
+        linear-gradient(-45deg, transparent 75%, #d8dee6 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    }
+
+    /* 버튼 & URL 바 */
+    .url-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-family: Consolas, monospace;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      word-break: break-all;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { opacity: 0.93; transform: translateY(-1px); }
+    .btn-primary { background: var(--p1); color: #fff; }
+    .btn-blue { background: var(--p2); color: #fff; }
+    .btn-orange { background: var(--p3); color: #fff; }
+    .btn-purple { background: #6d28d9; color: #fff; }
+    .btn-dark { background: #1e293b; color: #fff; }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; }
+    .btn-ghost:hover { background: #f1f5f9; }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 9px; }
+
+    /* 키캡 & 경로 */
+    kbd {
+      display: inline-block;
+      padding: 3px 9px;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-size: 0.88em;
+      font-weight: 800;
+      color: #1e293b;
+      background: linear-gradient(180deg, #ffffff 0%, #e9eef4 100%);
+      border: 1.5px solid #94a3b8;
+      border-bottom-width: 4px;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .path-pill {
+      display: inline-block;
+      background: #1e293b;
+      color: #fde047;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+    code {
+      background: #eef2f6;
+      color: #1e3a8a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-weight: 700;
+      font-size: 0.9em;
+    }
+
+    /* 비교/기능 카드 */
+    .feature-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      border-top: 6px solid var(--p1);
+    }
+    .feature-card.fc-blue { border-top-color: var(--p2); }
+    .feature-card.fc-orange { border-top-color: var(--p3); }
+    .feature-card.fc-purple { border-top-color: #7c3aed; }
+    .feature-card.fc-red { border-top-color: #dc2626; }
+    .feature-card h4 { margin: 0 0 6px; font-size: 1.04rem; }
+    .feature-card p { margin: 0; font-size: 0.89rem; color: var(--muted); }
+
+    /* ===================================================== */
+    /* 1교시 인터랙티브 실험실: 그림판 vs Krita 레이어·투명 */
+    /* ===================================================== */
+    .layer-lab {
+      background: linear-gradient(180deg, #eef8f3 0%, #ffffff 100%);
+      border: 2.5px solid #6ec89b;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .mode-btn {
+      flex: 1;
+      min-width: 220px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .mode-btn.active-bad {
+      background: #fee2e2;
+      border-color: #dc2626;
+      color: #991b1b;
+      box-shadow: 0 4px 12px rgba(220, 38, 38, 0.18);
+    }
+    .mode-btn.active-good {
+      background: #dcfce7;
+      border-color: #15803d;
+      color: #14532d;
+      box-shadow: 0 4px 12px rgba(21, 128, 61, 0.18);
+    }
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 780px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+    .stage-box {
+      position: relative;
+      height: 310px;
+      border-radius: 16px;
+      border: 2.5px solid #475569;
+      overflow: hidden;
+      user-select: none;
+    }
+    .stage-layer {
+      position: absolute;
+      transition: all 0.25s ease;
+    }
+    .layer-panel {
+      background: #282c34;
+      color: #f1f5f9;
+      border-radius: 16px;
+      padding: 14px;
+      border: 2px solid #475569;
+    }
+    .layer-panel-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #fde047;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .layer-item {
+      background: #363c48;
+      border: 1.5px solid #4b5563;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .layer-item.selected {
+      background: #2563eb;
+      border-color: #93c5fd;
+      color: #fff;
+    }
+    .layer-item.locked-paint {
+      opacity: 0.65;
+      background: #47292b;
+      border-color: #f87171;
+    }
+    .layer-eye {
+      background: rgba(255,255,255,0.14);
+      border: none;
+      color: #fff;
+      border-radius: 7px;
+      padding: 3px 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .layer-eye:hover { background: rgba(255,255,255,0.28); }
+    .layer-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .layer-ctrl-btn {
+      flex: 1;
+      min-width: 72px;
+      background: #475569;
+      color: #fff;
+      border: 1px solid #64748b;
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .layer-ctrl-btn:hover { background: #64748b; }
+
+    /* ===================================================== */
+    /* 1교시 Krita 다크 스튜디오 클릭형 UI 지도 */
+    /* ===================================================== */
+    .krita-mock {
+      background: var(--krita-dark);
+      color: #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2.5px solid #4b5263;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
+    }
+    .krita-titlebar {
+      background: #1e222a;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #3e4451;
+    }
+    .krita-menubar {
+      background: #2c313c;
+      padding: 6px 14px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-bottom: 1px solid #3e4451;
+    }
+    .krita-body {
+      display: grid;
+      grid-template-columns: 165px 1fr 195px;
+      min-height: 295px;
+    }
+    @media (max-width: 780px) {
+      .krita-body { grid-template-columns: 1fr; }
+    }
+    .krita-left {
+      background: var(--krita-panel);
+      border-right: 1px solid var(--krita-border);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .krita-right {
+      background: var(--krita-panel);
+      border-left: 1px solid var(--krita-border);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .krita-center {
+      background: #1d2026;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      position: relative;
+    }
+    .k-tool {
+      background: #3e4451;
+      color: #f8fafc;
+      border: 1.5px solid #525a6a;
+      border-radius: 9px;
+      padding: 7px 9px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      transition: all 0.14s;
+    }
+    .k-tool:hover { background: #4d5566; border-color: #60a5fa; }
+    .k-tool.active {
+      background: #2563eb;
+      border-color: #93c5fd;
+      color: #fff;
+      box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.35);
+    }
+    .k-key {
+      background: rgba(0,0,0,0.35);
+      color: #fde047;
+      font-family: Consolas, monospace;
+      font-size: 0.72rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+    }
+    .krita-explain {
+      background: #14171d;
+      border-top: 2px solid #3b82f6;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+    .krita-explain-badge {
+      background: #fde047;
+      color: #111827;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      white-space: nowrap;
+    }
+
+    /* ===================================================== */
+    /* 2교시: 짤 레퍼런스 카드 & 미니 짜깁기 스튜디오 */
+    /* ===================================================== */
+    .meme-ref-card {
+      background: #fff;
+      border: 2.5px solid #93b8f7;
+      border-radius: 18px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 18px;
+      align-items: center;
+      margin: 16px 0;
+    }
+    @media (max-width: 680px) {
+      .meme-ref-card { grid-template-columns: 1fr; text-align: center; }
+    }
+    .meme-ref-img {
+      width: 100%;
+      max-width: 210px;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 3px solid #1e293b;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.16);
+      margin: 0 auto;
+      display: block;
+    }
+    .layer-stack-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+    }
+    .layer-stack-list li {
+      background: #f8fafc;
+      border: 1.5px solid #dce5ef;
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .l-tag {
+      background: var(--p2);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .l-tag.top { background: #d97706; }
+    .l-tag.bg { background: #475569; }
+
+    .collage-lab {
+      background: linear-gradient(180deg, #eff5ff 0%, #ffffff 100%);
+      border: 2.5px solid #60a5fa;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .collage-canvas-box {
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto;
+      aspect-ratio: 1 / 1;
+      border-radius: 16px;
+      border: 3px solid #1e293b;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+    }
+    #collageCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* ===================================================== */
+    /* 3교시: AI 스케치 연습장 & 프롬프트 복사 카드 */
+    /* ===================================================== */
+    .sketch-lab {
+      background: linear-gradient(180deg, #fff7ec 0%, #ffffff 100%);
+      border: 2.5px solid #f59e0b;
+      border-radius: 20px;
+      padding: 18px;
+      margin: 20px 0;
+    }
+    .sketch-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid #cbd5e1;
+      cursor: pointer;
+      transition: transform 0.12s;
+    }
+    .swatch:hover { transform: scale(1.12); }
+    .swatch.active { border-color: #111827; box-shadow: 0 0 0 3px rgba(194, 94, 0, 0.35); transform: scale(1.12); }
+    .p-tool {
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #1e293b;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .p-tool:hover { background: #fff3e4; border-color: var(--p3); }
+    .p-tool.active { background: var(--p3); color: #fff; border-color: var(--p3); }
+    .canvas-wrap {
+      background: #ffffff;
+      border: 2.5px solid #94a3b8;
+      border-radius: 14px;
+      overflow: hidden;
+      touch-action: none;
+      position: relative;
+    }
+    #sketchCanvas {
+      display: block;
+      width: 100%;
+      height: 330px;
+      cursor: crosshair;
+      background: #ffffff;
+    }
+
+    .prompt-card {
+      background: #fff;
+      border: 2px solid #fed7aa;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .prompt-text {
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: #334155;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    /* 검색어 복사 칩 */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 8px 0;
+    }
+    .copy-chip {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      color: #1e40af;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .copy-chip:hover { background: #2457a7; color: #fff; border-color: #2457a7; }
+
+    /* 실습 미션 박스 & 체크리스트 */
+    .practice-box {
+      background: linear-gradient(180deg, #f4fbf7 0%, #ffffff 100%);
+      border: 2.5px solid #86cfa9;
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-top: 20px;
+    }
+    .practice-box.blue {
+      background: linear-gradient(180deg, #f3f7ff 0%, #ffffff 100%);
+      border-color: #93b8f7;
+    }
+    .practice-box.orange {
+      background: linear-gradient(180deg, #fff8ef 0%, #ffffff 100%);
+      border-color: #f3b567;
+    }
+    .practice-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--p1);
+      margin-bottom: 12px;
+    }
+    .practice-box.blue .practice-title { color: var(--p2); }
+    .practice-box.orange .practice-title { color: var(--p3); }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .checklist li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .checklist li label:hover { border-color: var(--p1); background: #f9fdfb; }
+    .checklist input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--p1);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist li.done label {
+      background: #eef8f2;
+      border-color: #7cc9a1;
+      color: #3f5d4e;
+      text-decoration: line-through;
+    }
+
+    /* 표 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+    th, td {
+      border: 1.5px solid var(--line);
+      padding: 11px 14px;
+      text-align: left;
+    }
+    th { background: #eef4f0; font-weight: 800; }
+
+    /* 쉬는 시간 배너 */
+    .break-banner {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      border: 2px dashed #d97706;
+      border-radius: 20px;
+      padding: 18px 24px;
+      margin: 34px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #78350f;
+      font-weight: 800;
+    }
+
+    /* 미니 퀴즈 */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .quiz-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .quiz-q { font-weight: 800; margin-bottom: 10px; font-size: 0.94rem; }
+    .quiz-btns { display: flex; gap: 8px; }
+    .quiz-btns button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .quiz-btns button:hover { background: #e2e8f0; }
+    .quiz-res {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: none;
+    }
+    .quiz-res.ok { display: block; background: var(--good-bg); color: var(--good); }
+    .quiz-res.no { display: block; background: var(--bad-bg); color: var(--bad); }
+
+    /* 토스트 */
+    #toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1b2822;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .topbar, .tools, .btn-row button, .quiz-btns, .layer-lab, .collage-lab, .sketch-lab { display: none !important; }
+      body { background: #fff; }
+      .card, .hero, .period-banner { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 1.52rem; }
+      .card { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">컴퓨터 기초</span>
+        <span>2026년 12월 4일 수업 교재 (3시간)</span>
+      </a>
+      <nav class="nav-links" aria-label="교재 목차">
+        <a href="#schedule">시간표</a>
+        <a href="#period1" class="n1">1교시 Krita·레이어</a>
+        <a href="#period2" class="n2">2교시 짤 합성</a>
+        <a href="#period3" class="n3">3교시 스케치→AI</a>
+        <a href="#summary">마무리</a>
+      </nav>
+      <div class="tools" aria-label="화면 도구">
+        <button class="tool-btn" onclick="setFontSize(16)" id="fs16">작게</button>
+        <button class="tool-btn active" onclick="setFontSize(18)" id="fs18">보통</button>
+        <button class="tool-btn" onclick="setFontSize(21)" id="fs21">크게</button>
+        <button class="tool-btn" onclick="window.print()">🖨️ 인쇄</button>
+      </div>
+    </div>
+    <div class="progress-strip">
+      <span>🎯 오늘의 실습 진행률</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 / 0 완료</span>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- 표지 -->
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-pill">📅 2026년 12월 4일 (금) · 5일차</span>
+        <span class="hero-pill">⏰ 총 3시간 (50분 수업 × 3교시)</span>
+        <span class="hero-pill">🎨 쉬운 비유 + 짤 합성 + AI 마법 실습</span>
+      </div>
+      <h1>그림판을 넘어 무료 전문가 도구 Krita로!<br>웃긴 고양이·닥스훈트 짤 합성 &amp; 내 스케치 AI 명작 변신!</h1>
+      <p>
+        어제 그림판으로 기본기를 다졌다면, 오늘은 한 단계 업그레이드합니다!
+        <strong>투명 배경(PNG)과 레이어(투명 셀로판지)</strong>의 마법을 배우고, 무료 화가 도구 <strong>Krita(크리타)</strong>로
+        요즘 유행하는 <strong>‘왓더헬리!? 고양이’ · ‘귀찮다.... 닥스훈트’</strong> 짤을 직접 짜깁기해 봅니다.
+        마지막 3교시에는 내가 대충 그린 <strong>발그림(?) 스케치를 AI가 프로 일러스트로 변신</strong>시켜 주는 신기한 체험까지 완성합니다!
+      </p>
+      <div class="hero-goals">
+        <div class="hero-goal">
+          <strong>🌿 1교시 · 그림판 한계 &amp; Krita 입문</strong>
+          투명 배경·레이어 원리 체감, JPG vs PNG 차이, Krita 필수 버튼 8개 &amp; 레이어 3층 워밍업
+        </div>
+        <div class="hero-goal">
+          <strong>🔵 2교시 · 이미지 짜깁기(짤 합성)</strong>
+          3초 누끼 따기(remove.bg·Krita), <strong>왓더헬리 고양이</strong> &amp; <strong>귀찮다 닥스훈트</strong> 짤 완성!
+        </div>
+        <div class="hero-goal">
+          <strong>🟠 3교시 · 내 스케치 → AI 그림 변신</strong>
+          대충 그려도 OK! Krita 스케치 → ChatGPT·Gemini에 올려 5가지 화풍 명작 만들기
+        </div>
+      </div>
+    </section>
+
+    <!-- 3시간 수업 시간표 -->
+    <section class="card" id="schedule">
+      <div class="card-header">
+        <span class="step-badge">전체 흐름</span>
+        <h3>오늘 3시간 수업 시간표 (이론은 짧고 쉽게, 실습은 듬뿍!)</h3>
+        <span class="min-tag">총 180분</span>
+      </div>
+      <div class="schedule-grid">
+        <div class="sched-card c1">
+          <span class="sched-time">1교시 · 50분</span>
+          <h3>🌿 그림판 단점 &amp; Krita 첫 만남</h3>
+          <ul>
+            <li><strong>12분:</strong> 그림판의 2가지 단점(투명배경❌·레이어❌), 투명배경의 장점, JPG vs PNG</li>
+            <li><strong>18분:</strong> 무료 도구 Krita 소개·화면 지도(필수 8버튼) &amp; 초보자 응급처치 5가지</li>
+            <li><strong>20분:</strong> 교재 레이어 실험실 체험 + 진짜 Krita로 레이어 3층 워밍업!</li>
+          </ul>
+        </div>
+        <div class="sched-card c2">
+          <span class="sched-time">2교시 · 50분</span>
+          <h3>🔵 이미지 짜깁기(합성) 2대장</h3>
+          <ul>
+            <li><strong>12분:</strong> 합성 4단계 공식 + 배경 지우기(누끼) 2가지 비법 + 미니 조립 체험</li>
+            <li><strong>18분:</strong> 실습 A — <strong>🐱 왓더헬리!? 고양이 짤</strong> 6층 레이어로 완성하기</li>
+            <li><strong>20분:</strong> 실습 B — <strong>🐶 귀찮다.... 닥스훈트 짤</strong> 완성 + 내 문구로 개조!</li>
+          </ul>
+        </div>
+        <div class="sched-card c3">
+          <span class="sched-time">3교시 · 50분</span>
+          <h3>🟠 스케치 그린 다음 AI로 그림 그리기</h3>
+          <ul>
+            <li><strong>10분:</strong> 왜 글보다 ‘스케치+AI’가 최고일까? 스케치 3대 꿀팁 &amp; 프롬프트 공식</li>
+            <li><strong>15분:</strong> 손풀기 스케치 연습장 + Krita로 나만의 30초 대충 스케치 그리기</li>
+            <li><strong>25분:</strong> ChatGPT·Gemini에 스케치 올려 <strong>3단계 명작 변신 챌린지!</strong> + 복습 퀴즈</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box" style="margin-top:16px; margin-bottom:0;">
+        💡 <strong>오늘 저장 폴더 약속!</strong>
+        수업 중에 받는 고양이·강아지 사진과 완성한 짤·AI 작품은 모두
+        <span class="path-pill">D:\컴퓨터기초\2612\5일차</span> 폴더(또는 <code>바탕화면\5일차</code>)에 모아두세요!
+        어제 배운 <strong>폴더 만들기 + 이미지 다운로드 + 이메일 보내기</strong> 실력이 오늘 빛을 발합니다!
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 1교시 : 그림판의 단점 & Krita 소개 -->
+    <!-- ===================================================== -->
+    <div class="period-banner p1" id="period1">
+      <div>
+        <span class="tag">1교시 · 50분</span>
+        <h2>🌿 그림판의 한계 깨닫기 &amp; 무료 전문가 도구 ‘Krita’ 입문</h2>
+      </div>
+      <div class="time-box">⏱️ 이론 15분 + 체험 15분 + 실습 20분</div>
+    </div>
+
+    <!-- 1-1. 그림판의 2가지 단점 & 투명배경의 장점 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-1</span>
+        <h3>어제 배운 그림판, 왜 사진 합성에는 아쉬울까요? (단점 딱 2가지!)</h3>
+        <span class="min-tag">약 12분</span>
+      </div>
+
+      <p>
+        어제 배운 윈도우 <strong>그림판(Paint)</strong>은 간단한 낙서, 사진 자르기, 빨간 동그라미 치기에는 정말 빠르고 좋습니다.
+        그런데 <strong>여러 사진을 겹쳐서 웃긴 짤을 만들거나, 멋진 포스터를 꾸미려고 하면</strong> 금방 딱 <strong>2가지 벽</strong>에 부딪힙니다!
+      </p>
+
+      <div class="grid-2">
+        <div class="feature-card fc-red">
+          <h4>❌ 단점 ① 투명 배경이 안 된다! (하얀 네모 벽지의 저주)</h4>
+          <p style="margin-bottom:10px;">
+            그림판 도화지는 항상 <strong>불투명한 하얀 종이</strong>입니다.
+            고양이 사진만 오려서 파란 하늘에 붙이고 싶어도, 고양이 주변의 <strong>하얀 네모 배경까지 통째로</strong> 붙어버려 뒤 하늘을 다 가립니다!
+          </p>
+          <div style="background:#fef2f2; border-radius:10px; padding:9px 12px; font-size:0.84rem; color:#991b1b; font-weight:700;">
+            📌 비유: 투명 스티커가 아니라 <strong>하얀 네모 종이째로 풀칠해서</strong> 붙이는 꼴!
+          </div>
+        </div>
+
+        <div class="feature-card fc-red">
+          <h4>❌ 단점 ② 레이어(Layer)가 없다! (도화지 한 장의 비극)</h4>
+          <p style="margin-bottom:10px;">
+            그림판은 <strong>도화지가 딱 1장</strong>뿐입니다.
+            하늘 위에 고양이를 그리고 글씨를 쓴 순간, 모든 게 한 장에 <strong>본드로 딱 붙어버립니다!</strong>
+            나중에 “고양이만 오른쪽으로 살짝 옮길래!”가 불가능하고, 지우개로 지우면 뒤 하늘까지 하얗게 구멍이 뚫립니다.
+          </p>
+          <div style="background:#fef2f2; border-radius:10px; padding:9px 12px; font-size:0.84rem; color:#991b1b; font-weight:700;">
+            📌 비유: 스케치북 1장에 유성매직으로 겹쳐 그려서 <strong>수정 불가!</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 시각 비교 SVG: 그림판(1장) vs Krita(투명 셀로판지 여러 장) -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 250" width="100%" style="max-height:260px; display:block; margin:0 auto;" role="img" aria-label="그림판 단점과 Krita 레이어 투명배경 비교 그림">
+          <!-- 왼쪽: 그림판 -->
+          <rect x="14" y="12" width="405" height="226" rx="16" fill="#fff5f5" stroke="#fca5a5" stroke-width="2.5"/>
+          <text x="216" y="40" text-anchor="middle" font-size="16" font-weight="800" fill="#b91c1c">❌ 그림판 (도화지 1장 · 투명 배경 안됨)</text>
+          <!-- 하늘 배경 -->
+          <rect x="44" y="56" width="345" height="132" rx="10" fill="#60a5fa" stroke="#3b82f6" stroke-width="2"/>
+          <circle cx="96" cy="92" r="20" fill="#fde047"/>
+          <ellipse cx="325" cy="88" rx="34" ry="15" fill="#ffffff" opacity="0.9"/>
+          <!-- 흰 네모에 갇힌 고양이 -->
+          <rect x="142" y="78" width="140" height="96" fill="#ffffff" stroke="#ef4444" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <text x="212" y="133" text-anchor="middle" font-size="44">🐱</text>
+          <text x="212" y="164" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">하얀 네모가 하늘을 가림!</text>
+          <text x="216" y="212" text-anchor="middle" font-size="13" font-weight="800" fill="#991b1b">붙이는 순간 본드처럼 합쳐짐 → 이동·수정 불가!</text>
+
+          <!-- 오른쪽: Krita 레이어 -->
+          <rect x="458" y="12" width="408" height="226" rx="16" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2.5"/>
+          <text x="662" y="40" text-anchor="middle" font-size="16" font-weight="800" fill="#047857">✅ Krita (투명 셀로판지 = 레이어 여러 장!)</text>
+
+          <!-- 3D 겹쳐진 레이어 도식 -->
+          <!-- 1층 배경 -->
+          <polygon points="505,172 645,146 725,174 585,200" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="488" y="182" text-anchor="end" font-size="12" font-weight="800" fill="#1d4ed8">1층 배경</text>
+          <!-- 2층 투명 고양이 -->
+          <polygon points="505,134 645,108 725,136 585,162" fill="rgba(255,255,255,0.68)" stroke="#10b981" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="612" y="144" text-anchor="middle" font-size="30">🐱</text>
+          <text x="488" y="144" text-anchor="end" font-size="12" font-weight="800" fill="#047857">2층 고양이</text>
+          <!-- 3층 투명 글씨 -->
+          <polygon points="505,96 645,70 725,98 585,124" fill="rgba(255,255,255,0.55)" stroke="#d97706" stroke-width="2" stroke-dasharray="5,3"/>
+          <text x="615" y="103" text-anchor="middle" font-size="14" font-weight="900" fill="#b45309">왓더헬리!?</text>
+          <text x="488" y="106" text-anchor="end" font-size="12" font-weight="800" fill="#b45309">3층 글씨</text>
+
+          <!-- 화살표와 결과 -->
+          <text x="737" y="140" font-size="22" font-weight="900" fill="#047857">➡</text>
+          <rect x="762" y="72" width="88" height="114" rx="10" fill="#60a5fa" stroke="#047857" stroke-width="2"/>
+          <text x="806" y="104" text-anchor="middle" font-size="13" font-weight="900" fill="#fde047" stroke="#1e293b" stroke-width="0.6">왓더헬리!</text>
+          <text x="806" y="158" text-anchor="middle" font-size="42">🐱</text>
+          <text x="662" y="218" text-anchor="middle" font-size="12.5" font-weight="800" fill="#065f46">투명 스티커처럼 쏙! 언제든 따로 옮기고 숨기고 교체 가능!</text>
+        </svg>
+        <div class="visual-caption">[그림 1] 그림판(도화지 1장) vs Krita(투명 셀로판지 = 레이어 여러 장)의 결정적 차이</div>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">✨ 투명 배경(누끼)의 4가지 엄청난 장점!</div>
+        <div class="grid-4" style="margin:10px 0 0;">
+          <div style="background:#fff; border-radius:12px; padding:11px; border:1.5px solid #f5d061;">
+            <strong>① 어디든 감쪽같이 합성!</strong><br>
+            <span style="font-size:0.86rem; color:var(--muted);">파란 하늘, 우주, 카페 사진 어디에 올려도 하얀 테두리 없이 자연스러워요.</span>
+          </div>
+          <div style="background:#fff; border-radius:12px; padding:11px; border:1.5px solid #f5d061;">
+            <strong>② 캐릭터 여러 마리 겹치기!</strong><br>
+            <span style="font-size:0.86rem; color:var(--muted);">고양이 4마리를 바글바글 겹쳐도 뒷고양이 얼굴이 하얗게 안 잘려요!</span>
+          </div>
+          <div style="background:#fff; border-radius:12px; padding:11px; border:1.5px solid #f5d061;">
+            <strong>③ 배경만 1초 만에 교체!</strong><br>
+            <span style="font-size:0.86rem; color:var(--muted);">배경이 마음에 안 들면 맨 아래층만 쓱 바꾸면 끝! 다시 그릴 필요 없어요.</span>
+          </div>
+          <div style="background:#fff; border-radius:12px; padding:11px; border:1.5px solid #f5d061;">
+            <strong>④ 평생 쓰는 나만의 스티커!</strong><br>
+            <span style="font-size:0.86rem; color:var(--muted);">PNG로 저장해두면 PPT, 한글 문서, 유튜브 썸네일 어디서든 재활용!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 보너스 필수 상식: JPG vs PNG + 가짜 체크무늬 주의! -->
+      <h4 style="margin:22px 0 10px; font-size:1.08rem; color:var(--p1);">🧠 초보자 필수 상식: 파일 이름 끝의 <code>.jpg</code> 와 <code>.png</code> 차이!</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:18%;">파일 형식</th>
+            <th style="width:22%;">투명 배경 가능?</th>
+            <th style="width:30%;">어디에 쓰나요?</th>
+            <th style="width:30%;">초보자 기억 공식</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong><code>.jpg</code> (JPEG)</strong></td>
+            <td style="color:#c53030; font-weight:800;">❌ 불가능 (항상 흰 배경)</td>
+            <td>일반 사진, 풍경 사진, 용량 줄일 때</td>
+            <td>📸 <strong>사진용!</strong> 투명하면 무조건 흰색으로 메꿔짐</td>
+          </tr>
+          <tr style="background:#f0fdf4;">
+            <td><strong><code>.png</code></strong></td>
+            <td style="color:#0f7b4f; font-weight:800;">✅ 가능! (회색 체크무늬)</td>
+            <td>스티커, 캐릭터 누끼, 로고, 짤 재료</td>
+            <td>🏷️ <strong>스티커용!</strong> 뒤가 뻥 뚫린 투명 배경 저장</td>
+          </tr>
+          <tr>
+            <td><strong><code>.kra</code></strong></td>
+            <td style="color:#2457a7; font-weight:800;">✅ 레이어까지 통째로!</td>
+            <td>Krita 작업 중간 저장 파일</td>
+            <td>📚 <strong>작업장용!</strong> 내일 이어서 수정할 때 (카톡 전송❌)</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="warn-box">
+        ⚠️ <strong>초보자 단골 함정! “회색 바둑판(체크무늬) = 투명”의 비밀과 가짜 체크무늬 주의!</strong><br>
+        컴퓨터에서 투명한 곳은 눈으로 보이라고 <strong>회색-흰색 바둑판 무늬</strong>로 표시합니다.
+        그런데 구글 이미지 검색에서 미리보기 화면부터 바둑판 무늬가 그려져 있는 사진은 <strong>진짜 투명이 아니라 바둑판 무늬가 그려진 가짜 JPG</strong>인 경우가 많습니다!
+        진짜 투명 PNG는 <strong>검색 목록에서는 흰색으로 보이다가, 클릭해서 크게 열었을 때 바둑판이 나타나는 이미지</strong>입니다!
+      </div>
+
+      <!-- ✨ 인터랙티브 체험 1: 투명 배경 & 레이어 실험실 -->
+      <div class="layer-lab">
+        <div style="font-weight:900; color:var(--p1); font-size:1.08rem; margin-bottom:6px;">
+          🧪 [교재 안 직접 체험 ①] 투명 배경 &amp; 레이어 실험실 — 10초 만에 원리 체감!
+        </div>
+        <p style="margin:0 0 12px; font-size:0.9rem; color:var(--muted);">
+          아래 두 버튼을 번갈아 눌러보고, <strong>Krita 방식</strong>에서 오른쪽 <strong>👁️ 눈 버튼·층 순서 바꾸기·위치 이동</strong>을 직접 만져보세요!
+        </p>
+
+        <div class="mode-switch">
+          <button class="mode-btn" id="btnModePaint" onclick="setLayerLabMode('paint')">
+            ❌ 그림판 방식 보기 (투명❌ · 레이어❌)
+          </button>
+          <button class="mode-btn active-good" id="btnModeKrita" onclick="setLayerLabMode('krita')">
+            ✅ Krita 방식 보기 (투명 PNG · 레이어 4층!)
+          </button>
+        </div>
+
+        <div class="lab-grid">
+          <!-- 왼쪽 무대 -->
+          <div>
+            <div class="stage-box" id="labStage">
+              <!-- JS로 렌더링 -->
+            </div>
+            <div class="btn-row" style="justify-content:center; margin-top:10px;">
+              <button class="btn btn-ghost btn-sm" onclick="cycleLabBg()">🖼️ 1층 배경만 1초 만에 바꾸기!</button>
+              <button class="btn btn-ghost btn-sm" onclick="nudgeLabLayer(-24, 0)">⬅️ 선택 층 왼쪽</button>
+              <button class="btn btn-ghost btn-sm" onclick="nudgeLabLayer(24, 0)">➡️ 선택 층 오른쪽</button>
+              <button class="btn btn-ghost btn-sm" onclick="resetLab()">🔄 처음 상태로</button>
+            </div>
+          </div>
+
+          <!-- 오른쪽 레이어 패널 -->
+          <div class="layer-panel">
+            <div class="layer-panel-title">
+              <span>📚 레이어 패널 (위가 앞쪽!)</span>
+              <span id="labModeBadge" style="background:#16a34a; color:#fff; padding:2px 8px; border-radius:999px; font-size:0.74rem;">Krita 모드</span>
+            </div>
+            <div id="labLayerList"></div>
+            <div class="layer-controls">
+              <button class="layer-ctrl-btn" onclick="moveLabLayerOrder(-1)">⬆️ 한 층 위로</button>
+              <button class="layer-ctrl-btn" onclick="moveLabLayerOrder(1)">⬇️ 한 층 아래로</button>
+            </div>
+            <div id="labStatusMsg" style="margin-top:10px; background:rgba(255,255,255,0.08); border-radius:9px; padding:9px 10px; font-size:0.8rem; color:#fde68a; line-height:1.45;">
+              💡 층을 클릭해서 고른 뒤, 눈(👁️)을 끄거나 [한 층 위로/아래로]를 눌러 고양이와 닥스훈트 앞뒤 순서를 바꿔보세요!
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1-2. Krita 소개 & 설치 & 화면 지도 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-2</span>
+        <h3>무료 전문가 화가 도구 ‘Krita(크리타)’ 소개 &amp; 꼭 알 버튼 딱 8개!</h3>
+        <span class="min-tag">약 18분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">🖌️ Krita(크리타)가 뭔가요? — “월 3만 원짜리 포토샵 부럽지 않은 100% 평생 무료 화실!”</div>
+        <strong>Krita</strong>는 전 세계 웹툰 작가, 일러스트레이터, 취미 화가들이 사랑하는 <strong>완전 무료(오픈소스)</strong> 그림·사진 합성 프로그램입니다.
+        가입도, 결제도, 광고도 전혀 없고! 오늘 배울 <strong>① 투명 배경(PNG)</strong>, <strong>② 레이어 합성(짤 만들기)</strong>, <strong>③ 스케치 그리기</strong>를 모두 완벽하게 해냅니다!
+      </div>
+
+      <!-- 다운로드 & 한국어 설정 안내 -->
+      <div class="grid-2">
+        <div class="feature-card">
+          <h4>⬇️ 1. Krita 공식 무료 다운로드 (강의실 PC에 이미 설치되어 있으면 바로 실행!)</h4>
+          <div class="url-bar" style="margin:8px 0;">https://krita.org/ko/</div>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href="https://krita.org/ko/" target="_blank" rel="noopener">🌐 Krita 공식 홈페이지 열기 ↗</a>
+            <button class="btn btn-ghost btn-sm" onclick="copyText('https://krita.org/ko/', 'Krita 주소를 복사했습니다!')">📋 주소 복사</button>
+          </div>
+          <p style="margin-top:8px;">
+            실행 방법: 화면 맨 아래 🔍 검색창 클릭 → <strong>krita</strong> 입력 → 🎨 물감 붓 아이콘 클릭!
+          </p>
+        </div>
+
+        <div class="feature-card fc-purple">
+          <h4>🇰🇷 2. 혹시 메뉴가 영어(English)로 나오나요? 10초 해결법!</h4>
+          <p style="margin-bottom:8px;">
+            보통 윈도우 언어에 맞춰 자동으로 한국어로 열리지만, 만약 영어라면:
+          </p>
+          <div style="background:#f5f3ff; border:1.5px solid #c4b5fd; border-radius:10px; padding:10px 12px; font-size:0.86rem; font-weight:700; color:#4c1d95;">
+            상단 메뉴 <code>Settings</code> → <code>Switch Application Language</code><br>
+            → <code>한국어 (Korean)</code> 선택 → OK → <strong>Krita 껐다가 다시 켜기!</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 인터랙티브 Krita 다크 UI 클릭형 지도 -->
+      <div class="visual-box" style="padding:14px;">
+        <div style="font-weight:800; color:var(--p1); margin-bottom:10px; font-size:0.96rem;">
+          👆 Krita는 버튼이 많아 보여도 <strong>오늘 쓸 버튼은 딱 8개!</strong> 아래 가상 Krita 화면에서 버튼을 하나씩 눌러보세요!
+        </div>
+
+        <div class="krita-mock">
+          <div class="krita-titlebar">
+            <span>🎨 Krita — 새문서.kra (초보자 필수 8대 도구 지도)</span>
+            <span style="color:#94a3b8; font-size:0.78rem;">─ &nbsp; □ &nbsp; ✕</span>
+          </div>
+          <div class="krita-menubar">
+            <span><strong>파일</strong> (새로만들기 · 열기 · <strong>내보내기</strong>)</span>
+            <span>편집 (되돌리기 Ctrl+Z)</span>
+            <span>이미지</span>
+            <span>레이어</span>
+            <span>선택 (해제 Ctrl+Shift+A)</span>
+          </div>
+          <div class="krita-body">
+            <!-- 왼쪽 도구함 -->
+            <div class="krita-left">
+              <div style="font-size:0.74rem; color:#94a3b8; font-weight:800; margin-bottom:2px;">🛠️ 왼쪽 도구함</div>
+              <button class="k-tool active" onclick="explainKritaTool(this, '🖌️ 자유 브러시 (단축키 B)', '연필·펜·붓으로 그림과 스케치를 그리는 기본 도구! 다른 도구를 쓰다가 다시 그리고 싶으면 키보드 B만 누르면 바로 돌아옵니다!')">
+                <span>🖌️ 자유 브러시</span><span class="k-key">B</span>
+              </button>
+              <button class="k-tool" onclick="explainKritaTool(this, '🧽 지우개 모드 전환 (단축키 E)', '⭐ Krita 핵심 꿀팁! 지우개 버튼이 따로 있는 게 아니라, 브러시 상태에서 키보드 E를 한 번 누르면 지우개로 변신! 다시 E를 누르면 원래 붓으로 돌아옵니다!')">
+                <span>🧽 지우개 전환</span><span class="k-key">E</span>
+              </button>
+              <button class="k-tool" onclick="explainKritaTool(this, '✋ 이동 도구 (단축키 T)', '오른쪽에서 선택한 레이어(고양이·강아지·글씨)를 마우스로 끌어서 원하는 위치로 쓱 옮깁니다!')">
+                <span>✋ 이동 도구</span><span class="k-key">T</span>
+              </button>
+              <button class="k-tool" onclick="explainKritaTool(this, '📐 변형 도구 (단축키 Ctrl+T)', '캐릭터 크기를 키우거나 줄이고, 삐딱하게 회전할 때 씁니다! 모서리 네모를 잡을 때 Shift 키를 누르면 찌그러지지 않고 예쁘게 줄어들어요. 다 조절했으면 Enter!')">
+                <span>📐 크기·회전</span><span class="k-key">Ctrl+T</span>
+              </button>
+              <button class="k-tool" onclick="explainKritaTool(this, '🪄 인접 선택 (마술봉)', '비슷한 색깔의 배경을 클릭 한 번으로 쫙 잡아줍니다! 잡힌 뒤 키보드 Delete 키를 누르면 배경이 투명하게 뻥 뚫려요!')">
+                <span>🪄 마술봉</span><span class="k-key">선택</span>
+              </button>
+              <button class="k-tool" onclick="explainKritaTool(this, '✂️ 자유 선택 (올가미)', '가위로 오리듯 고양이 얼굴 테두리를 마우스로 빙 둘러서 잡을 때 씁니다! 다 잡은 뒤 선택 해제할 때는 Ctrl+Shift+A!')">
+                <span>✂️ 올가미 선택</span><span class="k-key">선택</span>
+              </button>
+              <button class="k-tool" onclick="explainKritaTool(this, '🔤 텍스트 도구 (T 모양)', '짤 위에 “왓더헬리!?”, “귀찮다....” 같은 굵고 멋진 글씨를 씁니다! 도화지를 드래그하면 글자 편집창이 뿅 떠요!')">
+                <span>🔤 텍스트(글씨)</span><span class="k-key">SVG</span>
+              </button>
+              <button class="k-tool" onclick="explainKritaTool(this, '🪣 채우기 도구 (단축키 F)', '배경 레이어에 색을 한 번에 쫙 부어 채울 때 씁니다!')">
+                <span>🪣 색 채우기</span><span class="k-key">F</span>
+              </button>
+            </div>
+
+            <!-- 중앙 도화지 -->
+            <div class="krita-center">
+              <div class="checker-bg" style="width:210px; height:210px; border:2px solid #94a3b8; border-radius:6px; display:flex; flex-direction:column; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(0,0,0,0.4);">
+                <div style="font-size:0.78rem; font-weight:900; background:rgba(15,23,42,0.8); color:#fde047; padding:3px 9px; border-radius:999px; margin-bottom:8px;">중앙 도화지 (캔버스)</div>
+                <div style="font-size:3rem; line-height:1;">🐱</div>
+                <div style="font-size:0.74rem; font-weight:800; color:#1e293b; background:rgba(255,255,255,0.85); padding:2px 8px; border-radius:6px; margin-top:8px;">바둑판 = 투명 배경!</div>
+              </div>
+              <div style="margin-top:10px; font-size:0.76rem; color:#94a3b8; text-align:center;">
+                🖱️ 휠: 확대/축소 &nbsp;|&nbsp; <kbd style="font-size:0.72rem; padding:1px 5px;">Space</kbd>+드래그: 화면 이동 &nbsp;|&nbsp; <kbd style="font-size:0.72rem; padding:1px 5px;">1</kbd>: 원래 크기
+              </div>
+            </div>
+
+            <!-- 오른쪽 도커(레이어 & 색) -->
+            <div class="krita-right">
+              <div style="font-size:0.74rem; color:#94a3b8; font-weight:800;">🎨 오른쪽 필수 창</div>
+              <button class="k-tool" onclick="explainKritaTool(this, '🎨 고급 색상 선택기', '바깥 둥근 고리에서 무지개 색을 고르고, 안쪽 삼각형에서 밝기(진함/연함)를 고릅니다!')" style="flex-direction:column; align-items:flex-start;">
+                <span>🎨 색상 선택기</span>
+                <span style="width:100%; height:14px; border-radius:6px; background:linear-gradient(90deg,#ef4444,#facc15,#22c55e,#3b82f6,#a855f7); margin-top:4px;"></span>
+              </button>
+              <button class="k-tool" onclick="explainKritaTool(this, '📚 레이어 패널 (오늘의 주인공!)', '오른쪽 아래 [+] 버튼으로 새 투명 층을 추가하고, 눈(👁️)을 눌러 숨기거나 보입니다! 꼭 작업하려는 층을 클릭해서 파랗게 선택한 뒤 작업하세요!')" style="flex-direction:column; align-items:flex-start; gap:5px;">
+                <span>📚 레이어 패널</span>
+                <span style="width:100%; background:#1e293b; padding:4px 7px; border-radius:5px; font-size:0.72rem;">👁️ 3층: 글씨</span>
+                <span style="width:100%; background:#1d4ed8; padding:4px 7px; border-radius:5px; font-size:0.72rem;">👁️ 2층: 고양이 (선택됨)</span>
+                <span style="width:100%; background:#1e293b; padding:4px 7px; border-radius:5px; font-size:0.72rem;">👁️ 1층: 배경</span>
+              </button>
+              <button class="k-tool" onclick="explainKritaTool(this, '🖍️ 브러시 프리셋 (붓 종류)', '연필, 깔끔한 검은 펜(Ink), 수채화 붓, 에어브러시(스프레이) 등 수십 가지 붓을 골라 쓸 수 있어요! 3교시 스케치 때 굵은 검은 펜을 고르면 최고!')">
+                <span>🖍️ 붓 종류 고르기</span><span class="k-key">프리셋</span>
+              </button>
+            </div>
+          </div>
+          <div class="krita-explain" id="kritaToolExplain">
+            <span class="krita-explain-badge">🖌️ 자유 브러시 (단축키 B)</span>
+            <span>연필·펜·붓으로 그림과 스케치를 그리는 기본 도구! 다른 도구를 쓰다가 다시 그리고 싶으면 키보드 B만 누르면 바로 돌아옵니다!</span>
+          </div>
+        </div>
+        <div class="visual-caption">[그림 2] Krita 화면 지도 — 버튼이 100개여도 오늘 필요한 건 딱 8개뿐입니다!</div>
+      </div>
+
+      <!-- 초보자 100% 당황하는 Krita 5대 응급처치! -->
+      <h4 style="margin:22px 0 10px; font-size:1.1rem; color:var(--p1);">🚑 초보자가 수업 중 100% 물어보는 “Krita 5대 응급처치” (미리 보면 천재!)</h4>
+      <div class="grid-3">
+        <div class="feature-card">
+          <h4>1️⃣ “선생님! 붓이 안 그려져요!”</h4>
+          <p>
+            99% 아래 셋 중 하나입니다:<br>
+            ① 키보드 <kbd>B</kbd>를 눌러 브러시로 바꾸기!<br>
+            ② 오른쪽 레이어 눈(👁️)이 꺼져있거나 배경이 잠겨있음!<br>
+            ③ 어딘가 점선 선택 영역이 남아있음 → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd> 누르면 해결!
+          </p>
+        </div>
+        <div class="feature-card fc-blue">
+          <h4>2️⃣ “지우개 아이콘이 안 보여요!”</h4>
+          <p>
+            Krita는 지우개 아이콘을 찾는 대신, 브러시를 든 채로 <strong>키보드 <kbd>E</kbd> 한 번</strong> 누르면 바로 지우개가 됩니다!
+            다시 그리려면 <strong><kbd>E</kbd>를 한 번 더!</strong> (상단 지우개 아이콘도 켜졌다 꺼져요!)
+          </p>
+        </div>
+        <div class="feature-card fc-orange">
+          <h4>3️⃣ “저장했는데 카톡·AI에 안 올라가요!”</h4>
+          <p>
+            <kbd>Ctrl</kbd>+<kbd>S</kbd>로 저장하면 레이어 작업 파일(<code>.kra</code>)이 됩니다!
+            남에게 보내거나 AI에 올릴 땐 반드시 <strong>[파일] → [내보내기(Export)]</strong>를 눌러 <strong><code>.png</code></strong>로 저장하세요!
+          </p>
+        </div>
+        <div class="feature-card fc-purple">
+          <h4>4️⃣ “그림이 너무 커졌거나 사라졌어요!”</h4>
+          <p>
+            당황하지 마세요! 키보드 숫자 <kbd>1</kbd> 또는 <kbd>Ctrl</kbd>+<kbd>0</kbd>을 누르면 도화지가 화면 정중앙에 예쁘게 돌아옵니다!
+            화면 이동은 <kbd>Space</kbd>를 누른 채 마우스 드래그!
+          </p>
+        </div>
+        <div class="feature-card fc-red">
+          <h4>5️⃣ “오른쪽 레이어 창을 실수로 닫았어요!”</h4>
+          <p>
+            맨 오른쪽 위 <strong>작업공간(네모 4개 아이콘)</strong> 클릭 → <strong><code>Default</code></strong>를 누르면 처음 깨끗한 화면 배치로 1초 만에 복구됩니다!
+          </p>
+        </div>
+        <div class="feature-card">
+          <h4>6️⃣ “브러시 크기를 빨리 키우고 싶어요!”</h4>
+          <p>
+            키보드 <kbd>Shift</kbd>를 누른 채로 도화지 위에서 마우스를 좌우로 끌거나,
+            대괄호 <kbd>[</kbd> (작게) / <kbd>]</kbd> (크게) 키를 톡톡 눌러보세요!
+          </p>
+        </div>
+      </div>
+
+      <!-- 1교시 워밍업 실습 -->
+      <div class="practice-box">
+        <div class="practice-title">✅ [1교시 실습] Krita 처음 열고 ‘레이어 3층’ 내 손으로 만들어 보기! (약 20분)</div>
+        <p style="margin:0 0 12px; font-size:0.92rem; color:var(--muted);">
+          본격적인 짤 합성에 들어가기 전, Krita와 친해지는 5단계 손풀기입니다. 한 단계 끝낼 때마다 체크해 보세요!
+        </p>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p1_1"><span><strong>1단계 (새 도화지 만들기):</strong> Krita 실행 → <code>[새 파일]</code> → 너비 <code>1080</code>, 높이 <code>1080</code> 입력 → <strong>[만들기]</strong> 클릭! (인스타·카톡 짤 국룰 정사각형 크기!)</span></label></li>
+          <li><label><input type="checkbox" data-id="p1_2"><span><strong>2단계 (1층 배경 칠하기):</strong> 오른쪽 레이어 창에서 <code>Background</code>(또는 맨 아래층) 클릭 → 파란색 고르고 <code>🪣 채우기(F)</code>로 하늘색 꽉 채우기!</span></label></li>
+          <li><label><input type="checkbox" data-id="p1_3"><span><strong>3단계 (2층·3층 따로 그리기):</strong> 레이어 창 맨 아래 <strong><code>+</code> 버튼</strong> 클릭 → 2층에 노란 해님 ☀️ 그리기 → 다시 <strong><code>+</code> 버튼</strong> 클릭 → 3층에 하얀 구름 ☁️ 그리기!</span></label></li>
+          <li><label><input type="checkbox" data-id="p1_4"><span><strong>4단계 (레이어 마법 체험!):</strong> 3층(구름)을 선택하고 <code>✋ 이동 도구(T)</code>로 구름을 해님 앞으로 쓱 옮겨보기! → 3층 <strong>👁️ 눈</strong>을 껐다 켜보고, 3층을 마우스로 끌어서 2층 아래로 내려 <strong>해님이 구름 위로</strong> 나오게 바꿔보기!</span></label></li>
+          <li><label><input type="checkbox" data-id="p1_5"><span><strong>5단계 (지우개 &amp; 되돌리기 &amp; 내보내기):</strong> 브러시(<kbd>B</kbd>) → <kbd>E</kbd> 눌러 구름 살짝 지워보기 → <kbd>Ctrl</kbd>+<kbd>Z</kbd>로 살리기 → <code>[파일] → [내보내기]</code> → <span class="path-pill">5일차</span> 폴더에 <code>연습_하늘.png</code>로 저장!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 쉬는 시간 1 -->
+    <div class="break-banner">
+      <span>☕ 1교시 끝! 10분 쉬는 시간 — 손목 털고 먼 곳을 바라보며 눈을 쉬어주세요!</span>
+      <span>🔜 2교시 예고: ‘왓더헬리!? 고양이’ &amp; ‘귀찮다.... 닥스훈트’ 진짜 짤 짜깁기!</span>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 2교시 : 이미지 짜깁기(합성) — 왓더헬리 고양이 & 귀찮다 닥스훈트 -->
+    <!-- ===================================================== -->
+    <div class="period-banner p2" id="period2">
+      <div>
+        <span class="tag">2교시 · 50분</span>
+        <h2>🔵 이미지 짜깁기(합성) 마스터! — 왓더헬리 고양이 &amp; 귀찮다 닥스훈트</h2>
+      </div>
+      <div class="time-box">⏱️ 공식 12분 + 실습A 18분 + 실습B 20분</div>
+    </div>
+
+    <!-- 2-1. 이미지 짜깁기 4단계 공식 & 투명 배경(누끼) 2가지 방법 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-1</span>
+        <h3>이미지 짜깁기(합성) 4단계 황금 공식 &amp; 3초 누끼 따기 비법!</h3>
+        <span class="min-tag">약 12분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">✂️ ‘이미지 짜깁기(합성)’란? — “잡지에서 웃긴 고양이 얼굴만 싹둑 오려 색종이 위에 겹쳐 붙이기!”</div>
+        카카오톡이나 유튜브에서 보는 웃긴 짤(밈)들은 사실 그림을 잘 그려서 만든 게 아닙니다!
+        인터넷에서 <strong>웃긴 동물 사진 3~4장</strong>을 찾아 배경만 투명하게 지운 뒤(<strong>누끼 따기</strong>),
+        Krita에서 <strong>배경 + 동물 4마리 + 굵은 글씨</strong>를 층층이(레이어) 쌓아 올리면 누구나 10분 만에 대박 짤을 만들 수 있어요!
+      </div>
+
+      <!-- 4단계 흐름도 -->
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num n2">1</div>
+          <strong>🔍 재료 사진 모으기</strong>
+          <p>구글 이미지 검색으로 배경 1장 + 웃긴 고양이·강아지 사진 3~4장을 <code>5일차</code> 폴더에 저장!</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num n2">2</div>
+          <strong>✂️ 배경 지우기 (누끼)</strong>
+          <p>동물 얼굴만 남기고 뒤 배경을 투명한 <strong>PNG 스티커</strong>로 변신!</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num n2">3</div>
+          <strong>📚 Krita 층층이 쌓기</strong>
+          <p>파일을 Krita로 <strong>끌어다 놓기</strong> → <code>Ctrl+T</code>로 크기 맞추고 겹치기 → 큰 글씨 쓰기!</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num n2">4</div>
+          <strong>💾 내보내기 (PNG/JPG)</strong>
+          <p><code>[파일] → [내보내기]</code>로 완성 이미지 저장! 카톡·이메일로 바로 자랑!</p>
+        </div>
+      </div>
+
+      <!-- 배경 지우기(누끼 따기) 2가지 방법 비교 -->
+      <h4 style="margin:22px 0 10px; font-size:1.1rem; color:var(--p2);">🪄 초보자도 100% 성공하는 “배경 투명하게 만들기(누끼)” 2가지 방법!</h4>
+
+      <div class="grid-2">
+        <div class="feature-card fc-blue" style="background:#f5f9ff;">
+          <h4>⚡ 방법 A (강력 추천 · 3초 자동!) — 무료 사이트 <code>remove.bg</code></h4>
+          <p style="margin-bottom:8px;">
+            손으로 일일이 오릴 필요 없이 <strong>AI가 3초 만에 고양이·강아지만 깔끔하게 오려주는</strong> 무료 웹사이트입니다! (로그인 없어도 무료 다운로드 OK!)
+          </p>
+          <div class="url-bar" style="margin:6px 0;">https://www.remove.bg/ko</div>
+          <div class="btn-row" style="margin-bottom:10px;">
+            <a class="btn btn-blue btn-sm" href="https://www.remove.bg/ko" target="_blank" rel="noopener">🪄 remove.bg 바로 열기 ↗</a>
+            <button class="btn btn-ghost btn-sm" onclick="copyText('https://www.remove.bg/ko', 'remove.bg 주소를 복사했습니다!')">📋 주소 복사</button>
+          </div>
+          <div style="background:#fff; border:1.5px solid #bfdbfe; border-radius:10px; padding:10px 12px; font-size:0.85rem; line-height:1.6;">
+            <strong>사용법 3단계:</strong><br>
+            ① <strong>[이미지 업로드]</strong> 클릭 (또는 사진 파일을 화면에 끌어다 놓기!)<br>
+            ② 3초 기다리면 뒤가 바둑판(투명)으로 짠!<br>
+            ③ 파란색 <strong>[다운로드]</strong> 버튼 클릭 → 투명 <code>.png</code> 파일 완성!
+          </div>
+        </div>
+
+        <div class="feature-card fc-purple" style="background:#faf7ff;">
+          <h4>✂️ 방법 B (Krita 안에서 직접 따기!) — 올가미 &amp; 지우개</h4>
+          <p style="margin-bottom:8px;">
+            인터넷 없이도, 혹은 내 마음대로 얼굴만 쏙 오리고 싶을 때 Krita 안에서 직접 배경을 지우는 방법입니다!
+          </p>
+          <div style="background:#fff; border:1.5px solid #d8b4fe; border-radius:10px; padding:10px 12px; font-size:0.85rem; line-height:1.65;">
+            <strong>① 단색 배경일 때 (마술봉):</strong><br>
+            <code>🪄 인접 선택(마술봉)</code>으로 배경 클릭 → 키보드 <kbd>Delete</kbd>!<br>
+            <strong>② 복잡한 배경일 때 (올가미):</strong><br>
+            <code>✂️ 자유 선택(올가미)</code>으로 고양이 얼굴 테두리를 빙 둘러 그리기 → <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>I</kbd>(바깥쪽 선택 반전!) → <kbd>Delete</kbd>!<br>
+            <strong>③ 마무리 다듬기:</strong><br>
+            <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>(선택 해제) → <code>부드러운 브러시</code> + <kbd>E</kbd>(지우개)로 경계선 쓱쓱 다듬기!
+          </div>
+        </div>
+      </div>
+
+      <div class="good-box">
+        🌟 <strong>Krita에 사진 여러 장 넣는 초간단 꿀팁! (파일 끌어다 놓기!)</strong><br>
+        폴더에 모아둔 사진 파일(배경, 고양이1, 고양이2...)을 마우스로 잡아서 <strong>Krita 중앙 도화지 위로 그대로 끌어다 놓으세요(드래그 앤 드롭)!</strong><br>
+        작은 팝업 메뉴가 뜨면 반드시 👉 <strong><code>새 레이어로 삽입 (Insert as New Layer)</code></strong>을 클릭하세요!
+        그러면 자동으로 새 층이 짠! 하고 생깁니다!
+      </div>
+
+      <!-- ✨ 인터랙티브 체험 2: 미니 짤 짜깁기(레이어 조립) 스튜디오 -->
+      <div class="collage-lab">
+        <div style="font-weight:900; color:var(--p2); font-size:1.08rem; margin-bottom:6px;">
+          🎬 [교재 안 직접 체험 ②] 미니 짤 짜깁기 조립 체험장 — “6개 레이어가 합쳐지면 이렇게 됩니다!”
+        </div>
+        <p style="margin:0 0 12px; font-size:0.9rem; color:var(--muted);">
+          진짜 Krita에서 만들기 전에, 아래에서 <strong>1층부터 6층까지 체크박스를 하나씩 켜보면서</strong> 짤이 어떻게 완성되는지 눈으로 미리 조립해 보세요! 글씨도 내 마음대로 바꿔볼 수 있어요!
+        </p>
+
+        <div class="btn-row" style="margin-bottom:14px;">
+          <button class="btn btn-blue btn-sm" id="btnPresetWth" onclick="setCollagePreset('wth')">🐱 왓더헬리!? 고양이 모드</button>
+          <button class="btn btn-ghost btn-sm" id="btnPresetLazy" onclick="setCollagePreset('lazy')">🐶 귀찮다.... 닥스훈트 모드</button>
+          <button class="btn btn-ghost btn-sm" onclick="toggleAllCollageLayers(true)">👁️ 모든 층 다 켜기</button>
+          <button class="btn btn-ghost btn-sm" onclick="toggleAllCollageLayers(false)">🙈 전부 끄고 1층부터 조립!</button>
+        </div>
+
+        <div class="lab-grid">
+          <div style="text-align:center;">
+            <div class="collage-canvas-box checker-bg">
+              <canvas id="collageCanvas" width="420" height="420"></canvas>
+            </div>
+            <div class="btn-row" style="justify-content:center; margin-top:10px;">
+              <button class="btn btn-primary btn-sm" onclick="downloadCollagePreview()">💾 이 연습 짤 PNG 저장</button>
+            </div>
+          </div>
+
+          <div class="layer-panel" style="background:#1e293b;">
+            <div class="layer-panel-title">
+              <span>📚 짤 6층 레이어 조립 스위치</span>
+              <span style="font-size:0.74rem; color:#93c5fd;">아래→위 순서로 켜보세요!</span>
+            </div>
+            <div id="collageLayerControls"></div>
+            <div style="margin-top:12px; padding-top:10px; border-top:1px dashed #475569;">
+              <label for="collageTextInput" style="display:block; font-size:0.8rem; color:#fde047; font-weight:800; margin-bottom:5px;">
+                ✏️ 6층(맨 위) 글씨 내 마음대로 바꿔보기:
+              </label>
+              <input id="collageTextInput" type="text" value="왓더헬리!?" oninput="updateCollageText(this.value)"
+                style="width:100%; padding:8px 11px; border-radius:9px; border:1.5px solid #60a5fa; font-family:inherit; font-size:0.92rem; font-weight:800;" />
+              <div style="margin-top:6px; display:flex; flex-wrap:wrap; gap:5px;">
+                <button class="layer-ctrl-btn" style="flex:none;" onclick="setCollageQuickText('왓더헬리!?')">왓더헬리!?</button>
+                <button class="layer-ctrl-btn" style="flex:none;" onclick="setCollageQuickText('귀찮다....')">귀찮다....</button>
+                <button class="layer-ctrl-btn" style="flex:none;" onclick="setCollageQuickText('월요일이라니!?')">월요일이라니!?</button>
+                <button class="layer-ctrl-btn" style="flex:none;" onclick="setCollageQuickText('집에 갈래....')">집에 갈래....</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2-2. 실습 A: 왓더헬리 고양이 만들기 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-2 · 실습 A</span>
+        <h3>🐱 이미지 짜깁기 1탄: ‘왓더헬리!? 고양이’ 짤 만들기!</h3>
+        <span class="min-tag">약 18분</span>
+      </div>
+
+      <!-- 실제 완성 목표 이미지 + 6층 분해도 -->
+      <div class="meme-ref-card">
+        <div>
+          <img class="meme-ref-img" src="data:image/jpeg;base64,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" alt="완성 목표: 왓더헬리 고양이 짤 예시" />
+          <div style="text-align:center; font-size:0.82rem; font-weight:800; color:var(--p2); margin-top:7px;">🎯 오늘의 목표 작품 #1</div>
+        </div>
+        <div>
+          <h4 style="margin:0 0 8px; font-size:1.08rem; color:#1e3a8a;">🔍 완성본 해부하기 — 이 짤은 사실 딱 6층짜리 샌드위치입니다!</h4>
+          <ul class="layer-stack-list">
+            <li><span class="l-tag top">6층 (맨 위)</span> <strong>노란 굵은 글씨 “왓더헬리!?”</strong> (검정 그림자를 뒤에 깔아 또렷하게!)</li>
+            <li><span class="l-tag">5층 (앞줄 우)</span> <strong>정면 응시 치즈 고양이</strong> (오른쪽 아래에 크게 겹치기!)</li>
+            <li><span class="l-tag">4층 (앞줄 좌)</span> <strong>눈 동그란 회색 고양이</strong> (왼쪽 아래에 겹치기!)</li>
+            <li><span class="l-tag">3층 (뒷줄 우)</span> <strong>입 벌리고 놀란 고양이</strong> (오른쪽 가운데, 앞 고양이 뒤로!)</li>
+            <li><span class="l-tag">2층 (뒷줄 좌)</span> <strong>우는 하얀 고양이</strong> (왼쪽 가운데, 제일 억울한 표정!)</li>
+            <li><span class="l-tag bg">1층 (맨 아래)</span> <strong>어두운 검붉은 커튼/방 배경</strong> (긴장감·충격 분위기 업!)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 원클릭 복사 검색어 -->
+      <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:14px 16px; margin:14px 0;">
+        <div style="font-weight:800; font-size:0.93rem; color:#1e3a8a; margin-bottom:6px;">
+          🔎 구글 이미지 검색 꿀검색어 (클릭하면 자동 복사! 어제 배운 구글 [이미지] 탭에 붙여넣으세요!)
+        </div>
+        <div class="chip-row">
+          <button class="copy-chip" onclick="copyText('어두운 빨간 커튼 배경', '검색어를 복사했습니다!')">📋 어두운 빨간 커튼 배경</button>
+          <button class="copy-chip" onclick="copyText('우는 고양이 짤', '검색어를 복사했습니다!')">📋 우는 고양이 짤</button>
+          <button class="copy-chip" onclick="copyText('놀란 고양이 짤', '검색어를 복사했습니다!')">📋 놀란 고양이 짤</button>
+          <button class="copy-chip" onclick="copyText('눈 큰 고양이 정면', '검색어를 복사했습니다!')">📋 눈 큰 고양이 정면</button>
+          <button class="copy-chip" onclick="copyText('치즈 고양이 정면 짤', '검색어를 복사했습니다!')">📋 치즈 고양이 정면 짤</button>
+          <button class="copy-chip" onclick="copyText('crying cat meme', '검색어를 복사했습니다!')">📋 crying cat meme</button>
+          <button class="copy-chip" onclick="copyText('shocked cat meme', '검색어를 복사했습니다!')">📋 shocked cat meme</button>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-blue btn-sm" href="https://www.google.com/imghp?hl=ko" target="_blank" rel="noopener">🔍 구글 이미지 검색 열기 ↗</a>
+          <a class="btn btn-purple btn-sm" href="https://www.remove.bg/ko" target="_blank" rel="noopener">🪄 remove.bg(누끼) 열기 ↗</a>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        ✨ <strong>프로 디자이너처럼 글씨에 ‘검은 그림자(입체감)’ 넣는 5초 비법!</strong><br>
+        ① <code>🔤 텍스트 도구</code>로 노란색 굵은 글씨(예: <code>맑은 고딕 Bold</code> 또는 <code>궁서/굴림 굵게</code>) <strong>“왓더헬리!?”</strong>를 씁니다.<br>
+        ② 오른쪽 레이어 창에서 글씨 레이어를 클릭 → <kbd>Ctrl</kbd>+<kbd>J</kbd> (레이어 복제! 똑같은 글씨가 2개 됨!)<br>
+        ③ <strong>아래쪽 글씨 레이어</strong>를 더블클릭해 색을 <strong>검정색</strong>으로 바꾸고, <code>✋ 이동 도구(T)</code>로 오른쪽 아래로 살짝만 밀어주면 <strong>TV 예능 자막 같은 입체 글씨</strong> 완성!
+      </div>
+
+      <div class="practice-box blue">
+        <div class="practice-title">✅ [2교시 실습 A] ‘왓더헬리!? 고양이 짤’ 단계별 완성 체크리스트</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p2a_1"><span><strong>1단계 (재료 모으기):</strong> 구글 이미지에서 어두운 배경 1장 + 웃긴 표정 고양이 3~4장을 <span class="path-pill">5일차</span> 폴더에 다운로드! (강사님이 나눠준 사진이 있으면 그걸 써도 OK!)</span></label></li>
+          <li><label><input type="checkbox" data-id="p2a_2"><span><strong>2단계 (투명 배경 PNG 만들기):</strong> 고양이 사진들을 <strong>remove.bg</strong>에 올려 배경을 투명하게 지운 뒤 PNG로 다운로드! (또는 Krita에서 올가미·지우개로 직접 따기!)</span></label></li>
+          <li><label><input type="checkbox" data-id="p2a_3"><span><strong>3단계 (도화지 &amp; 배경 깔기):</strong> Krita <code>[새 파일]</code> → <code>1080 × 1080</code> 만들기 → 1층에 어두운 붉은 배경 사진 끌어다 놓고 <code>Ctrl+T</code>로 꽉 채운 뒤 <kbd>Enter</kbd>!</span></label></li>
+          <li><label><input type="checkbox" data-id="p2a_4"><span><strong>4단계 (고양이 4마리 층층이 배치!):</strong> 투명 고양이 PNG를 한 장씩 끌어다 놓기(<strong>새 레이어로 삽입</strong>) → <code>Ctrl+T</code>로 크기 조절 &amp; <code>T</code>로 자리 잡기! 앞줄 고양이가 뒷줄 고양이 턱을 살짝 가리게 겹치면 리얼함 200%!</span></label></li>
+          <li><label><input type="checkbox" data-id="p2a_5"><span><strong>5단계 (큰 글씨 &amp; 최종 저장):</strong> 맨 위층에 노란 굵은 글씨 <strong>“왓더헬리!?”</strong> 입력 → <code>[파일] → [내보내기]</code> → <code>왓더헬리_내이름.png</code> 저장!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 2-3. 실습 B: 귀찮다 닥스훈트 만들기 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-3 · 실습 B</span>
+        <h3>🐶 이미지 짜깁기 2탄: ‘귀찮다.... 닥스훈트’ 짤 만들기 (+ 나만의 문구!)</h3>
+        <span class="min-tag">약 20분</span>
+      </div>
+
+      <!-- 실제 완성 목표 이미지 + 6층 분해도 -->
+      <div class="meme-ref-card" style="border-color:#7dd3fc;">
+        <div>
+          <img class="meme-ref-img" src="data:image/jpeg;base64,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" alt="완성 목표: 귀찮다 닥스훈트 짤 예시" />
+          <div style="text-align:center; font-size:0.82rem; font-weight:800; color:#0284c7; margin-top:7px;">🎯 오늘의 목표 작품 #2</div>
+        </div>
+        <div>
+          <h4 style="margin:0 0 8px; font-size:1.08rem; color:#0369a1;">🔍 완성본 해부하기 — 분위기가 확 달라지죠? 배경과 표정이 핵심!</h4>
+          <ul class="layer-stack-list">
+            <li><span class="l-tag top">6층 (맨 위)</span> <strong>길쭉한 노란 글씨 “귀찮다....”</strong> (하늘 위쪽에 큼직하게!)</li>
+            <li><span class="l-tag">5층 (앞줄 우)</span> <strong>이불 덮고 누운 고양이</strong> (오른쪽 아래에 쏙!)</li>
+            <li><span class="l-tag">4층 (앞줄 좌)</span> <strong>실눈 뜬 졸린 고양이</strong> (왼쪽 아래에 겹치기!)</li>
+            <li><span class="l-tag">3층 (뒷줄 좌)</span> <strong>만세하고 누운 아기 고양이</strong> (왼쪽 중간!)</li>
+            <li><span class="l-tag">2층 (주인공!)</span> <strong>눈 게슴츠레한 닥스훈트</strong> (정가운데에 당당하게!)</li>
+            <li><span class="l-tag bg">1층 (맨 아래)</span> <strong>뭉게구름 가득한 파란 하늘 배경</strong> (평화롭고 나른한 분위기!)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 원클릭 복사 검색어 -->
+      <div style="background:#f0f9ff; border:1.5px solid #bae6fd; border-radius:14px; padding:14px 16px; margin:14px 0;">
+        <div style="font-weight:800; font-size:0.93rem; color:#0369a1; margin-bottom:6px;">
+          🔎 ‘귀찮다 닥스훈트’ 재료 꿀검색어 (클릭해서 복사!)
+        </div>
+        <div class="chip-row">
+          <button class="copy-chip" onclick="copyText('파란 하늘 뭉게구름 배경', '검색어를 복사했습니다!')">📋 파란 하늘 뭉게구름 배경</button>
+          <button class="copy-chip" onclick="copyText('졸린 닥스훈트', '검색어를 복사했습니다!')">📋 졸린 닥스훈트</button>
+          <button class="copy-chip" onclick="copyText('sleepy dachshund', '검색어를 복사했습니다!')">📋 sleepy dachshund</button>
+          <button class="copy-chip" onclick="copyText('귀찮은 고양이 짤', '검색어를 복사했습니다!')">📋 귀찮은 고양이 짤</button>
+          <button class="copy-chip" onclick="copyText('이불 속 졸린 고양이', '검색어를 복사했습니다!')">📋 이불 속 졸린 고양이</button>
+          <button class="copy-chip" onclick="copyText('졸린 아기 고양이', '검색어를 복사했습니다!')">📋 졸린 아기 고양이</button>
+        </div>
+      </div>
+
+      <div class="good-box">
+        💡 <strong>실습 B만의 추가 기술 2가지! (이거 쓰면 진짜 프로 느낌!)</strong><br>
+        ① <strong>불투명도(Opacity) 슬라이더:</strong> 오른쪽 레이어 패널 맨 위의 <strong><code>불투명도 100%</code></strong>를 <code>85%</code> 정도로 살짝 내려보면, 동물들이 구름 속에 아련하게 녹아들어 더 웃깁니다!<br>
+        ② <strong>나만의 카톡 짤로 개조하기:</strong> 글씨를 꼭 “귀찮다....”만 쓰지 말고, <strong>“밥하기 귀찮다....”</strong>, <strong>“오늘 산책 패스....”</strong>, <strong>“퇴근시켜줘....”</strong>처럼 가족 단톡방에 바로 쓸 문구로 바꿔서 1장 더 내보내기 해보세요!
+      </div>
+
+      <div class="practice-box blue">
+        <div class="practice-title">✅ [2교시 실습 B] ‘귀찮다.... 닥스훈트 짤’ 완성 &amp; 나만의 변형 미션</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p2b_1"><span><strong>1단계 (하늘 배경 + 닥스훈트 준비):</strong> 파란 하늘 구름 배경 1장 + 졸린 닥스훈트 1장 + 졸린 고양이(또는 강아지) 2~3장을 찾아 누끼(투명 PNG) 따기!</span></label></li>
+          <li><label><input type="checkbox" data-id="p2b_2"><span><strong>2단계 (구름 하늘 위에 주인공 닥스훈트 배치):</strong> Krita 새 도화지(<code>1080×1080</code>)에 1층 하늘 배경 깔기 → 2층에 주인공 닥스훈트를 정가운데에 멋지게 배치!</span></label></li>
+          <li><label><input type="checkbox" data-id="p2b_3"><span><strong>3단계 (나머지 졸린 친구들 겹치기 &amp; 순서 조절):</strong> 나머지 동물들을 3~5층에 넣고, 오른쪽 레이어 창에서 층을 위아래로 끌어 <strong>닥스훈트가 잘 보이도록 앞뒤 순서 정리!</strong></span></label></li>
+          <li><label><input type="checkbox" data-id="p2b_4"><span><strong>4단계 (글씨 넣고 완성 내보내기):</strong> 맨 위층에 <strong>“귀찮다....”</strong> (또는 나만의 웃긴 문구!) 크게 적기 → <code>[파일] → [내보내기]</code> → <code>귀찮다_내이름.png</code> 저장!</span></label></li>
+          <li><label><input type="checkbox" data-id="p2b_5"><span><strong>5단계 (보너스! 레이어 원본도 저장해 보기):</strong> 나중에 글씨만 또 바꾸고 싶다면 <code>[파일] → [저장]</code>으로 <code>귀찮다_원본.kra</code> 파일도 같이 저장해 두기! (<code>.kra</code> = 수정 가능, <code>.png</code> = 완성 사진!)</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 쉬는 시간 2 -->
+    <div class="break-banner">
+      <span>☕ 2교시 끝! 10분 쉬는 시간 — 옆 짝꿍이 만든 고양이·닥스훈트 짤 구경하고 한바탕 웃어보세요! 😆</span>
+      <span>🔜 3교시 예고: 내 30초 발그림(?) 스케치가 AI 마법으로 프로급 명작이 되는 시간!</span>
+    </div>
+
+    <!-- ===================================================== -->
+    <!-- 3교시 : 스케치 그린 다음 AI로 그림 그리기 -->
+    <!-- ===================================================== -->
+    <div class="period-banner p3" id="period3">
+      <div>
+        <span class="tag">3교시 · 50분</span>
+        <h2>🟠 내 손 스케치 → AI로 프로급 명작 그림 변신시키기!</h2>
+      </div>
+      <div class="time-box">⏱️ 원리 10분 + 스케치 15분 + AI 변신 25분</div>
+    </div>
+
+    <!-- 3-1. 왜 스케치 + AI일까? + 스케치 3대 꿀팁 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-1</span>
+        <h3>“저 그림 못 그리는데요…” 걱정 마세요! 발그림(?)일수록 더 재밌습니다!</h3>
+        <span class="min-tag">약 10분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">🏗️ 아주 쉬운 비유 — “말로만 집 지어달라고 하기 vs 대충이라도 설계도 그려주기!”</div>
+        1일차에 ChatGPT와 Gemini에게 <strong>글로만</strong> “고양이 그려줘”라고 시켜봤죠? 그때는 AI가 자기 마음대로 자세와 위치를 정합니다.
+        그런데 <strong>내가 Krita로 30초 만에 대충 그린 스케치(설계도)</strong>를 올려주면, AI가
+        <strong>“아! 왼쪽에 해님, 가운데에 빨간 지붕 집, 오른쪽에 웃는 고양이를 원하시는구나!”</strong> 하고 <strong>내 구도 그대로 프로 화가 실력으로</strong> 완성해 줍니다!
+      </div>
+
+      <!-- 시각 SVG: 대충 스케치 + 주문서 = 명작 4종 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 220" width="100%" style="max-height:230px; display:block; margin:0 auto;" role="img" aria-label="대충 그린 스케치에 AI 주문서를 합쳐 프로 일러스트로 변신하는 과정 그림">
+          <!-- 1단계: 대충 스케치 -->
+          <rect x="16" y="18" width="210" height="184" rx="16" fill="#ffffff" stroke="#94a3b8" stroke-width="2.5"/>
+          <text x="121" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#334155">① 내 30초 대충 스케치</text>
+          <!-- 삐뚤빼뚤 집과 고양이 스케치 -->
+          <circle cx="62" cy="78" r="14" fill="none" stroke="#eab308" stroke-width="3"/>
+          <path d="M90 155 L90 112 L135 80 L180 112 L180 155 Z" fill="none" stroke="#1e293b" stroke-width="3.2" stroke-linejoin="round"/>
+          <rect x="122" y="126" width="24" height="29" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+          <!-- 대충 고양이 -->
+          <circle cx="60" cy="142" r="16" fill="none" stroke="#1e293b" stroke-width="3"/>
+          <path d="M48 130 L46 116 L57 126 M72 130 L74 116 L63 126" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+          <circle cx="55" cy="140" r="2" fill="#1e293b"/>
+          <circle cx="65" cy="140" r="2" fill="#1e293b"/>
+          <text x="121" y="186" text-anchor="middle" font-size="11.5" font-weight="700" fill="#64748b">동그라미·세모만 그려도 OK!</text>
+
+          <!-- + 기호 -->
+          <text x="255" y="118" text-anchor="middle" font-size="30" font-weight="900" fill="#c25e00">+</text>
+
+          <!-- 2단계: 화풍 주문서 -->
+          <rect x="284" y="34" width="230" height="152" rx="16" fill="#fffbeb" stroke="#f59e0b" stroke-width="2.5"/>
+          <text x="399" y="64" text-anchor="middle" font-size="14" font-weight="800" fill="#92400e">② 한 줄 화풍 주문서</text>
+          <rect x="302" y="78" width="194" height="58" rx="10" fill="#ffffff" stroke="#fcd34d" stroke-width="1.5"/>
+          <text x="399" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#1e293b">“이 스케치 구도 그대로,</text>
+          <text x="399" y="122" text-anchor="middle" font-size="12" font-weight="800" fill="#c25e00">따뜻한 지브리 수채화로!”</text>
+          <text x="399" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">ChatGPT · Gemini에 사진 첨부!</text>
+
+          <!-- = 화살표 -->
+          <text x="546" y="118" text-anchor="middle" font-size="30" font-weight="900" fill="#0f7b4f">➡</text>
+
+          <!-- 3단계: AI 프로 명작 -->
+          <rect x="576" y="18" width="288" height="184" rx="16" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+          <text x="720" y="42" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0369a1">③ AI가 구도 그대로 프로 명작 완성!</text>
+          <!-- 완성 일러스트 느낌 -->
+          <rect x="596" y="54" width="248" height="114" rx="10" fill="#7dd3fc"/>
+          <circle cx="640" cy="82" r="18" fill="#fef08a"/>
+          <rect x="596" y="136" width="248" height="32" rx="4" fill="#22c55e"/>
+          <polygon points="695,108 748,74 801,108" fill="#ef4444"/>
+          <rect x="706" y="108" width="84" height="44" fill="#fef3c7"/>
+          <rect x="738" y="124" width="20" height="28" fill="#92400e"/>
+          <rect x="714" y="116" width="16" height="14" fill="#38bdf8"/>
+          <text x="646" y="152" font-size="34">🐱</text>
+          <text x="822" y="142" font-size="28">🌳</text>
+          <text x="720" y="188" text-anchor="middle" font-size="12" font-weight="800" fill="#0f7b4f">✨ 내 배치 그대로! 수채화·3D·실사 모두 가능!</text>
+        </svg>
+        <div class="visual-caption">[그림 3] AI는 그림 실력이 아니라 ‘어디에 무엇이 있는지(구도·자세·색 힌트)’를 읽고 마법처럼 그려줍니다!</div>
+      </div>
+
+      <!-- AI가 찰떡같이 알아듣는 스케치 3대 꿀팁 -->
+      <h4 style="margin:20px 0 10px; font-size:1.08rem; color:var(--p3);">✏️ AI가 100% 찰떡같이 알아듣는 “초간단 스케치 3대 꿀팁”</h4>
+      <div class="grid-3">
+        <div class="feature-card fc-orange">
+          <h4>1️⃣ 검은 선은 진하고 굵게!</h4>
+          <p>
+            연한 회색 연필보다 <strong>진한 검은색 굵은 펜</strong>으로 큼직하게 그리면 AI가 윤곽을 훨씬 정확하게 읽습니다!
+          </p>
+        </div>
+        <div class="feature-card fc-blue">
+          <h4>2️⃣ 색깔 힌트를 대충 쓱쓱!</h4>
+          <p>
+            지붕에 빨간색, 바다에 파란색, 고양이에 노란색을 <strong>삐져나가도 되니 대충 쓱쓱</strong> 칠해두면 AI가 색깔까지 똑같이 맞춰줍니다!
+          </p>
+        </div>
+        <div class="feature-card">
+          <h4>3️⃣ 꼭 하얀 배경 + PNG 저장!</h4>
+          <p>
+            투명 배경(바둑판) 그대로 AI에 올리면 검은색으로 변할 수 있어요! <strong>맨 아래층은 꼭 하얀 종이</strong>를 깔고 <code>내보내기(.png)</code> 하세요!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-2. 교재 내장 미니 스케치 연습장 + 화풍 프롬프트 생성기 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-2</span>
+        <h3>🎨 30초 손풀기 스케치 연습장 &amp; 원클릭 AI 화풍 주문서!</h3>
+        <span class="min-tag">약 15분</span>
+      </div>
+
+      <p>
+        Krita로 스케치를 그려도 좋고, 바로 아래 <strong>교재 속 미니 스케치 연습장</strong>에서 연습해 볼 수도 있습니다!
+        그림 그리기가 막막한 분들을 위해 <strong>연한 점선 따라 그리기 밑그림 가이드</strong>도 준비했어요!
+        다 그린 뒤 <strong>[💾 내 스케치 PNG 저장]</strong>을 누르면 바로 AI에 올릴 수 있는 그림 파일이 저장됩니다!
+      </p>
+
+      <!-- ✨ 인터랙티브 체험 3: 미니 AI 스케치 연습장 (밑그림 가이드 + PNG 저장!) -->
+      <div class="sketch-lab">
+        <div style="font-weight:900; color:var(--p3); font-size:1.06rem; margin-bottom:8px;">
+          ✏️ [교재 안 직접 체험 ③] 미니 AI 스케치 연습장 — 대충 30초 그려서 PNG로 바로 저장!
+        </div>
+
+        <div class="sketch-controls">
+          <span style="font-size:0.82rem; font-weight:800; color:var(--muted);">도구:</span>
+          <button class="p-tool active" data-stool="pen" onclick="setSketchTool('pen', this)">🖊️ 검은 펜</button>
+          <button class="p-tool" data-stool="brush" onclick="setSketchTool('brush', this)">🖌️ 색칠 붓(굵게)</button>
+          <button class="p-tool" data-stool="eraser" onclick="setSketchTool('eraser', this)">🧽 지우개</button>
+
+          <span style="font-size:0.82rem; font-weight:800; color:var(--muted); margin-left:6px;">색깔:</span>
+          <button class="swatch active" style="background:#111827;" onclick="setSketchColor('#111827', this)" title="검정"></button>
+          <button class="swatch" style="background:#ef4444;" onclick="setSketchColor('#ef4444', this)" title="빨강"></button>
+          <button class="swatch" style="background:#f59e0b;" onclick="setSketchColor('#f59e0b', this)" title="노랑/주황"></button>
+          <button class="swatch" style="background:#22c55e;" onclick="setSketchColor('#22c55e', this)" title="초록"></button>
+          <button class="swatch" style="background:#3b82f6;" onclick="setSketchColor('#3b82f6', this)" title="파랑"></button>
+          <button class="swatch" style="background:#a855f7;" onclick="setSketchColor('#a855f7', this)" title="보라"></button>
+          <button class="swatch" style="background:#92400e;" onclick="setSketchColor('#92400e', this)" title="갈색"></button>
+
+          <button class="p-tool" style="margin-left:auto;" onclick="undoSketch()">↩️ 되돌리기</button>
+          <button class="p-tool" onclick="clearSketch()">🗑️ 싹 지우기</button>
+        </div>
+
+        <!-- 따라 그리기 밑그림 가이드 선택 -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:10px; font-size:0.84rem;">
+          <strong style="color:#92400e;">✨ 따라 그리기 가이드(저장할 땐 사라져요!):</strong>
+          <button class="p-tool active" id="guide_none" onclick="setSketchGuide('none')">없음 (자유롭게)</button>
+          <button class="p-tool" id="guide_cat" onclick="setSketchGuide('cat')">🐱 웃는 고양이</button>
+          <button class="p-tool" id="guide_house" onclick="setSketchGuide('house')">🏡 바닷가 꿈의 집</button>
+          <button class="p-tool" id="guide_rocket" onclick="setSketchGuide('rocket')">🚀 우주선과 달님</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="sketchCanvas" width="840" height="440"></canvas>
+          <svg id="sketchGuideOverlay" viewBox="0 0 840 440" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0.35;"></svg>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:12px;">
+          <span id="sketchStatus" style="font-size:0.86rem; font-weight:800; color:#92400e;">
+            🖊️ 검은 펜으로 큼직하게 윤곽을 그린 뒤, 색칠 붓으로 색깔 힌트를 대충 쓱쓱 칠해보세요!
+          </span>
+          <button class="btn btn-orange" onclick="downloadSketchPng()">💾 내 스케치 PNG로 저장하기</button>
+        </div>
+      </div>
+
+      <!-- 마법의 AI 주문서(프롬프트) 생성기 -->
+      <h4 style="margin:24px 0 8px; font-size:1.1rem; color:var(--p3);">🪄 클릭 한 번으로 복사! ‘인기 화풍 5종’ AI 주문서 (프롬프트)</h4>
+      <p style="margin:0 0 12px; font-size:0.92rem; color:var(--muted);">
+        아래 칸에 <strong>내가 스케치한 내용</strong>(예: <code>꽃밭에서 웃는 고양이</code>, <code>빨간 지붕 바닷가 집</code>)을 적으면, 아래 5개 주문서가 자동으로 완성됩니다! 마음에 드는 화풍의 <strong>[📋 주문서 복사]</strong> 버튼을 눌러 AI에 붙여넣으세요!
+      </p>
+
+      <div style="background:#fff7ed; border:2px solid #fdba74; border-radius:14px; padding:12px 16px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+        <label for="sketchSubjectInput" style="font-weight:800; color:#9a3412; font-size:0.94rem;">✏️ 내가 그린 스케치 내용:</label>
+        <input id="sketchSubjectInput" type="text" value="화창한 날 꽃밭에서 웃고 있는 귀여운 고양이" oninput="renderPrompts()"
+          style="flex:1; min-width:240px; padding:9px 13px; border-radius:10px; border:2px solid #f59e0b; font-family:inherit; font-size:0.95rem; font-weight:800;" />
+        <div style="display:flex; flex-wrap:wrap; gap:5px;">
+          <button class="btn btn-ghost btn-sm" onclick="setPromptSubject('화창한 날 꽃밭에서 웃고 있는 귀여운 고양이')">🐱 고양이</button>
+          <button class="btn btn-ghost btn-sm" onclick="setPromptSubject('파란 바다와 해님이 보이는 빨간 지붕 꿈의 집')">🏡 꿈의 집</button>
+          <button class="btn btn-ghost btn-sm" onclick="setPromptSubject('반짝이는 별과 달을 향해 날아가는 우주선')">🚀 우주선</button>
+        </div>
+      </div>
+
+      <div class="grid-3" id="promptCardsContainer">
+        <!-- JS로 동적 생성 -->
+      </div>
+    </section>
+
+    <!-- 3-3. 본격 실습: ChatGPT & Gemini에 스케치 올려 변신시키기! -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-3 · 실전 챌린지</span>
+        <h3>🚀 Krita 스케치 → ChatGPT &amp; Gemini에 올려 명작 완성하기! (3단계 미션)</h3>
+        <span class="min-tag">약 25분</span>
+      </div>
+
+      <!-- 바로가기 버튼 -->
+      <div class="grid-2" style="margin-top:4px;">
+        <div class="feature-card" style="background:#f2fbf6; border-top-color:#10a37f;">
+          <h4>🟢 ChatGPT (챗지피티)에서 변신시키기</h4>
+          <div class="url-bar" style="margin:6px 0;">https://chatgpt.com</div>
+          <div class="btn-row">
+            <a class="btn btn-primary btn-sm" href="https://chatgpt.com" target="_blank" rel="noopener">🟢 ChatGPT 열기 ↗</a>
+            <button class="btn btn-ghost btn-sm" onclick="copyText('https://chatgpt.com', 'ChatGPT 주소를 복사했습니다!')">📋 주소 복사</button>
+          </div>
+          <p style="margin-top:8px;">구글 로그인 → 입력창 왼쪽 <strong><code>+</code> (사진 및 파일 추가)</strong> 클릭 → 스케치 PNG 선택 → 주문서 붙여넣기 → <strong>전송!</strong></p>
+        </div>
+
+        <div class="feature-card fc-blue" style="background:#f2f6ff;">
+          <h4>🔵 Gemini (제미나이)에서 변신시키기</h4>
+          <div class="url-bar" style="margin:6px 0;">https://gemini.google.com</div>
+          <div class="btn-row">
+            <a class="btn btn-blue btn-sm" href="https://gemini.google.com" target="_blank" rel="noopener">🔵 Gemini 열기 ↗</a>
+            <button class="btn btn-ghost btn-sm" onclick="copyText('https://gemini.google.com', 'Gemini 주소를 복사했습니다!')">📋 주소 복사</button>
+          </div>
+          <p style="margin-top:8px;">구글 로그인 → 입력창 왼쪽 <strong><code>+</code> (파일 업로드)</strong> 클릭 → 스케치 PNG 선택 → 주문서 붙여넣기 → <strong>전송!</strong></p>
+        </div>
+      </div>
+
+      <!-- 올리는 순서 4단계 시각 흐름 -->
+      <div class="flow-steps">
+        <div class="flow-step">
+          <div class="flow-num n3">1</div>
+          <strong>Krita 스케치 내보내기</strong>
+          <p>하얀 배경 위에 굵은 펜+색 힌트로 대충 그린 뒤 <code>내보내기(.png)</code>!</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num n3">2</div>
+          <strong>AI 입력창 <code>+</code> 클릭</strong>
+          <p>ChatGPT 또는 Gemini 입력창 왼쪽 <strong><code>+</code></strong> 버튼으로 스케치 파일 첨부!</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num n3">3</div>
+          <strong>주문서 붙여넣기</strong>
+          <p>위에서 복사한 화풍 주문서를 <kbd>Ctrl</kbd>+<kbd>V</kbd>로 붙여넣고 <kbd>Enter</kbd>!</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num n3">4</div>
+          <strong>완성 그림 저장 &amp; 비교!</strong>
+          <p>30초 뒤 그림이 나오면 <strong>다운로드(⬇️)</strong>! 같은 스케치로 다른 화풍도 도전!</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        💬 <strong>AI가 한 번에 100% 마음에 안 들 때? 대화하듯 수정하세요!</strong><br>
+        예: <em>“고양이가 너무 무서워 보여! 조금 더 동글동글 귀엽게 웃는 얼굴로 바꿔줘!”</em><br>
+        예: <em>“배경 하늘을 저녁 노을색으로 바꾸고, 꽃을 더 풍성하게 넣어줘!”</em><br>
+        👉 (1일차 복습!) 완전히 <strong>다른 그림</strong>을 새로 시작할 때는 왼쪽 위 <strong>[새 채팅]</strong>을 눌러 깔끔한 새 대화창에서 시작하세요!
+      </div>
+
+      <div class="practice-box orange">
+        <div class="practice-title">✅ [3교시 실전 챌린지] 스케치 → AI 명작 변신 3단계 (+ 보너스 최종 미션!)</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p3_1"><span><strong>미션 1 (기초 · 동물 캐릭터):</strong> Krita(또는 위 연습장)에서 <strong>웃는 고양이·강아지</strong>를 30초 만에 대충 스케치 → <code>스케치1.png</code> 저장 → AI에 올려 <strong>[🧸 3D 픽사 애니메이션]</strong> 스타일로 변신시키고 다운로드!</span></label></li>
+          <li><label><input type="checkbox" data-id="p3_2"><span><strong>미션 2 (응용 · 내가 살고 싶은 풍경):</strong> Krita로 <strong>꿈의 집 / 바닷가 / 꽃밭</strong>(태양·집·나무 + 색깔 힌트 쓱쓱!) 스케치 → AI에 올려 <strong>[🎨 따뜻한 지브리 수채화]</strong> 스타일로 완성!</span></label></li>
+          <li><label><input type="checkbox" data-id="p3_3"><span><strong>미션 3 (비교 체험 · 같은 스케치, 다른 화풍!):</strong> 방금 그린 스케치를 <strong>똑같이 한 번 더</strong> 올려서 이번엔 <strong>[🖼️ 반 고흐 유화]</strong> 또는 <strong>[🇰🇷 한국 전통 민화]</strong>로 바꿔 두 그림을 나란히 비교해 보기!</span></label></li>
+          <li><label><input type="checkbox" data-id="p3_4"><span><strong>🔥 꿀잼 최종 보스 (2교시 + 3교시 합체!):</strong> 2교시에 내가 만든 <strong>왓더헬리 / 귀찮다 짤</strong>을 AI에 올리고, <em>“이 짤의 구도와 표정 그대로 귀여운 3D 피규어/영화 포스터 스타일로 다시 그려줘!”</em> 시켜보기! 😆</span></label></li>
+          <li><label><input type="checkbox" data-id="p3_5"><span><strong>🌟 보너스 (어제 배운 이메일·Krita 총동원!):</strong> AI가 완성한 내 최고 작품을 Krita로 열어 오른쪽 아래에 <strong>내 이름(서명)</strong>을 멋지게 넣고, 어제 배운 <strong>네이버 메일 또는 Gmail</strong>로 나 자신(또는 가족)에게 첨부해 보내기!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 마무리 : 복습 퀴즈 & Krita 필수 단축키 표 -->
+    <!-- ===================================================== -->
+    <section class="card" id="summary">
+      <div class="card-header">
+        <span class="step-badge b-purple">오늘의 마무리</span>
+        <h3>🏆 5일차 핵심 정리 &amp; OX 복습 퀴즈 (6문제)</h3>
+        <span class="min-tag">약 5분</span>
+      </div>
+
+      <h4 style="margin:0 0 10px; font-size:1.05rem; color:var(--p1);">🧠 재미로 푸는 오늘의 OX 퀴즈! (버튼을 눌러 정답 확인)</h4>
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <div class="quiz-q">Q1. JPG 파일은 투명 배경(뒤가 뚫린 스티커)을 그대로 저장할 수 있다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, false, '땡! JPG는 항상 불투명한 흰 배경으로 채워져요. 투명 스티커는 반드시 PNG로 저장해야 합니다!')">⭕ O</button>
+            <button onclick="checkQuiz(this, true, '정답! 투명 배경을 살려 저장하려면 반드시 PNG 파일 형식을 써야 합니다!')">❌ X</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q2. Krita의 ‘레이어(Layer)’는 투명 셀로판지처럼 층을 나누어, 나중에 배경이나 캐릭터를 따로 옮기고 수정할 수 있다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '정답! 레이어가 있어서 고양이 4마리를 겹쳐도 순서와 위치를 언제든 바꿀 수 있어요!')">⭕ O</button>
+            <button onclick="checkQuiz(this, false, '아쉬워요! 레이어 덕분에 그림판과 달리 배경과 캐릭터를 따로따로 자유롭게 다룰 수 있답니다!')">❌ X</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q3. Krita에서 브러시로 그리다가 지우개로 바꿀 때 키보드 [E] 키를 누르면 바로 지우개 모드가 된다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '정답! E 키 한 번이면 지우개, 다시 E 키를 누르면 원래 브러시로 돌아옵니다!')">⭕ O</button>
+            <button onclick="checkQuiz(this, false, '기억해 두세요! Krita의 핵심 꿀팁: 키보드 E 키로 브러시 ↔ 지우개를 1초 만에 전환합니다!')">❌ X</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q4. Krita에서 Ctrl+S로 저장한 ‘.kra’ 파일을 카카오톡이나 ChatGPT에 바로 올리면 이미지로 잘 보인다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, false, '땡! .kra는 Krita 전용 작업 파일이에요. 남에게 보내거나 AI에 올릴 땐 반드시 [파일→내보내기→.png]를 쓰세요!')">⭕ O</button>
+            <button onclick="checkQuiz(this, true, '정답! .kra는 레이어 보관용이고, 완성 그림 공유·업로드는 꼭 [파일→내보내기→PNG/JPG]로 해야 해요!')">❌ X</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q5. Krita에서 사진 크기를 키우거나 줄이는 변형 도구(Ctrl+T)를 쓴 뒤에는 Enter 키를 눌러 확정해야 한다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '정답! 모서리를 Shift 누른 채 당겨 크기를 맞춘 뒤 Enter를 톡 눌러 확정하면 끝!')">⭕ O</button>
+            <button onclick="checkQuiz(this, false, '아쉬워요! 변형 도구(Ctrl+T)로 크기·각도를 맞춘 뒤에는 꼭 Enter 키로 확정해야 합니다!')">❌ X</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q6. 스케치를 AI에 올려 그림을 그릴 때는 화가처럼 완벽하게 그려야만 AI가 멋지게 그려준다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, false, '땡! 동그라미·세모로 대충 30초 그린 발그림(?)이어도 AI가 구도와 색 힌트를 읽고 프로처럼 그려줍니다!')">⭕ O</button>
+            <button onclick="checkQuiz(this, true, '정답! 스케치는 실력이 아니라 구도(위치·자세·색 힌트)를 알려주는 설계도라서 대충 그려도 대성공!')">❌ X</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+      </div>
+
+      <!-- Krita 필수 단축키 치트시트 -->
+      <h4 style="margin:26px 0 10px; font-size:1.05rem; color:var(--p1);">⌨️ 오늘 배운 Krita &amp; 합성 필수 단축키 한 장 요약</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:26%;">단축키 / 메뉴</th>
+            <th style="width:34%;">무슨 기능?</th>
+            <th style="width:40%;">언제 쓰나요?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><kbd>B</kbd></td>
+            <td><strong>자유 브러시 (붓)</strong></td>
+            <td>스케치하거나 그림 그릴 때 기본으로 돌아오기</td>
+          </tr>
+          <tr>
+            <td><kbd>E</kbd></td>
+            <td><strong>지우개 모드 켜기/끄기</strong></td>
+            <td>그리다가 틀린 부분 지울 때 (다시 E 누르면 붓!)</td>
+          </tr>
+          <tr>
+            <td><kbd>T</kbd></td>
+            <td><strong>이동 도구</strong></td>
+            <td>선택한 레이어(고양이·닥스훈트·글씨) 위치 옮기기</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>T</kbd> → <kbd>Enter</kbd></td>
+            <td><strong>크기 조절 &amp; 회전 (변형)</strong></td>
+            <td>사진 크기 맞추기 (<kbd>Shift</kbd> 누르면 비율 유지!)</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td>
+            <td><strong>되돌리기 (실수 취소!)</strong></td>
+            <td>방금 한 작업이 마음에 안 들 때 1초 만에 취소!</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>A</kbd></td>
+            <td><strong>선택 영역 해제</strong></td>
+            <td>점선이 남아서 붓이 안 그려질 때 응급처치!</td>
+          </tr>
+          <tr>
+            <td><kbd>Space</kbd> + 드래그 / <kbd>1</kbd></td>
+            <td><strong>화면 이동 / 원래 크기</strong></td>
+            <td>확대된 도화지 이동하거나 화면 중앙으로 복구!</td>
+          </tr>
+          <tr style="background:#f0fdf4;">
+            <td><code>[파일] → [내보내기]</code></td>
+            <td><strong>PNG / JPG 완성 저장!</strong></td>
+            <td>카톡·이메일·ChatGPT·Gemini에 올릴 진짜 이미지 만들기!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="good-box" style="margin-top:20px; text-align:center;">
+        <div style="font-size:1.15rem; font-weight:900; color:var(--good); margin-bottom:6px;">
+          🎉 오늘도 3시간 동안 정말 수고 많으셨습니다!
+        </div>
+        <p style="margin:0 0 14px; font-size:0.95rem;">
+          오늘 만드신 <strong>왓더헬리 고양이 짤</strong>, <strong>귀찮다 닥스훈트 짤</strong>, 그리고 <strong>내 스케치 AI 명작</strong>은<br>
+          가족·친구 단톡방에 꼭 한 장 보내서 <strong>“이거 내가 직접 만든 거야!”</strong> 하고 자랑해 보세요!
+        </p>
+        <div class="btn-row" style="justify-content:center;">
+          <a class="btn btn-ghost" href="20261203_교재.html">⬅️ 4일차 교재 (그림판·웹·이메일)</a>
+          <a class="btn btn-primary" href="링크모음.html">🔗 수업 링크 모음 열기</a>
+          <button class="btn btn-ghost" onclick="resetChecks()">🔄 체크리스트 초기화</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" role="status" aria-live="polite">알림</div>
+
+  <script>
+    // =====================================================
+    // 1. 글자 크기 조절 & 토스트 & 클립보드 복사
+    // =====================================================
+    function setFontSize(px) {
+      document.documentElement.style.setProperty('--fs', px + 'px');
+      ['fs16', 'fs18', 'fs21'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', id === 'fs' + px);
+      });
+      try { localStorage.setItem('compbasic_261204_fs', String(px)); } catch (e) {}
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('✅ ' + msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('✅ ' + msg); } catch (e) { showToast('복사에 실패했습니다.'); }
+      document.body.removeChild(ta);
+    }
+
+    // =====================================================
+    // 2. 1교시 인터랙티브 실험실 ①: 그림판 vs Krita 레이어·투명
+    // =====================================================
+    const labBgs = [
+      { name: '파란 구름 하늘', css: 'linear-gradient(180deg, #38bdf8 0%, #bae6fd 100%)', deco: '☁️' },
+      { name: '노을 지는 바닷가', css: 'linear-gradient(180deg, #fb923c 0%, #f472b6 55%, #0284c7 100%)', deco: '🌅' },
+      { name: '반짝이는 별밤 우주', css: 'linear-gradient(180deg, #0f172a 0%, #312e81 100%)', deco: '✨' }
+    ];
+
+    let labMode = 'krita';
+    let labBgIdx = 0;
+    let labSelectedId = 'cat';
+    let labLayers = [];
+
+    function initLabLayers() {
+      labLayers = [
+        { id: 'text', name: '4층: 글씨 “왓더헬리!?”', visible: true, x: 0, y: 0 },
+        { id: 'cat', name: '3층: 놀란 고양이 스티커', visible: true, x: 0, y: 0 },
+        { id: 'dog', name: '2층: 졸린 닥스훈트 스티커', visible: true, x: 0, y: 0 },
+        { id: 'bg', name: '1층: 배경 사진', visible: true, x: 0, y: 0 }
+      ];
+    }
+
+    function setLayerLabMode(mode) {
+      labMode = mode;
+      document.getElementById('btnModePaint').className = 'mode-btn' + (mode === 'paint' ? ' active-bad' : '');
+      document.getElementById('btnModeKrita').className = 'mode-btn' + (mode === 'krita' ? ' active-good' : '');
+      const badge = document.getElementById('labModeBadge');
+      if (mode === 'paint') {
+        badge.textContent = '그림판 모드 (불편!)';
+        badge.style.background = '#dc2626';
+        document.getElementById('labStatusMsg').innerHTML =
+          '❌ <strong>그림판 상태:</strong> 고양이·강아지 주변에 <strong>하얀 네모 벽지</strong>가 배경을 가리고, 모든 게 도화지 1장에 본드처럼 붙어 층을 숨기거나 순서를 바꿀 수 없어요!';
+      } else {
+        badge.textContent = 'Krita 모드 (편리!)';
+        badge.style.background = '#16a34a';
+        document.getElementById('labStatusMsg').innerHTML =
+          '✅ <strong>Krita 상태:</strong> 투명 배경이라 배경이 쏙 비치고! 오른쪽에서 층을 골라 <strong>👁️ 숨기기·순서 바꾸기·좌우 이동</strong>을 마음대로 해보세요!';
+      }
+      renderLab();
+    }
+
+    function renderLab() {
+      const stage = document.getElementById('labStage');
+      const bgInfo = labBgs[labBgIdx];
+      stage.className = 'stage-box checker-bg';
+
+      // 역순(맨 아래층부터 맨 위층 순서)으로 화면에 그림
+      const drawOrder = [...labLayers].reverse();
+      let html = '';
+
+      drawOrder.forEach((layer, idx) => {
+        if (!layer.visible && labMode === 'krita') return;
+        const z = idx + 1;
+        if (layer.id === 'bg') {
+          html += `<div class="stage-layer" style="inset:0; z-index:${z}; background:${bgInfo.css};">
+            <div style="position:absolute; top:14px; left:16px; font-size:1.8rem; opacity:0.85;">${bgInfo.deco}</div>
+            <div style="position:absolute; top:20px; right:22px; font-size:1.5rem; opacity:0.75;">${bgInfo.deco}</div>
+            <div style="position:absolute; bottom:10px; right:12px; background:rgba(0,0,0,0.45); color:#fff; font-size:0.75rem; font-weight:800; padding:3px 9px; border-radius:999px;">배경: ${bgInfo.name}</div>
+          </div>`;
+        } else if (layer.id === 'dog') {
+          const isPaint = labMode === 'paint';
+          html += `<div class="stage-layer" style="z-index:${z}; left:calc(50% - 120px + ${layer.x}px); bottom:${18 - layer.y}px; width:155px; height:145px; display:flex; flex-direction:column; align-items:center; justify-content:center; ${isPaint ? 'background:#ffffff; border:2.5px dashed #ef4444; box-shadow:0 4px 10px rgba(0,0,0,0.2);' : ''}">
+            <div style="font-size:4.4rem; line-height:1; filter:drop-shadow(0 5px 6px rgba(0,0,0,0.28));">🐶</div>
+            <span style="font-size:0.72rem; font-weight:900; background:${isPaint ? '#fee2e2' : 'rgba(15,23,42,0.72)'}; color:${isPaint ? '#b91c1c' : '#fff'}; padding:2px 8px; border-radius:999px; margin-top:4px;">${isPaint ? '흰 네모(JPG)' : '닥스훈트 PNG'}</span>
+          </div>`;
+        } else if (layer.id === 'cat') {
+          const isPaint = labMode === 'paint';
+          html += `<div class="stage-layer" style="z-index:${z}; left:calc(50% - 10px + ${layer.x}px); bottom:${14 - layer.y}px; width:155px; height:145px; display:flex; flex-direction:column; align-items:center; justify-content:center; ${isPaint ? 'background:#ffffff; border:2.5px dashed #ef4444; box-shadow:0 4px 10px rgba(0,0,0,0.2);' : ''}">
+            <div style="font-size:4.6rem; line-height:1; filter:drop-shadow(0 5px 6px rgba(0,0,0,0.28));">🙀</div>
+            <span style="font-size:0.72rem; font-weight:900; background:${isPaint ? '#fee2e2' : 'rgba(15,23,42,0.72)'}; color:${isPaint ? '#b91c1c' : '#fff'}; padding:2px 8px; border-radius:999px; margin-top:4px;">${isPaint ? '흰 네모(JPG)' : '고양이 PNG'}</span>
+          </div>`;
+        } else if (layer.id === 'text') {
+          const isPaint = labMode === 'paint';
+          html += `<div class="stage-layer" style="z-index:${z}; top:${22 + layer.y}px; left:calc(50% + ${layer.x}px); transform:translateX(-50%); white-space:nowrap; font-size:2.05rem; font-weight:900; color:#fde047; text-shadow:3px 3px 0 #111827, -2px -2px 0 #111827, 2px -2px 0 #111827, -2px 2px 0 #111827; padding:2px 12px; ${isPaint ? 'background:#ffffff; border:2px dashed #ef4444;' : ''}">
+            왓더헬리!?
+          </div>`;
+        }
+      });
+
+      stage.innerHTML = html;
+
+      // 레이어 목록 렌더링
+      const list = document.getElementById('labLayerList');
+      if (labMode === 'paint') {
+        list.innerHTML = `
+          <div class="layer-item locked-paint">
+            <span>🔒 도화지 1장 (모두 합쳐짐 · 수정 불가!)</span>
+            <span>❌</span>
+          </div>
+          <div style="font-size:0.78rem; color:#fca5a5; padding:4px 2px;">
+            그림판에는 레이어 패널이 없습니다! 고양이만 따로 숨기거나 뒤 배경만 바꿀 수 없어요.
+          </div>
+        `;
+      } else {
+        list.innerHTML = labLayers.map(layer => `
+          <div class="layer-item ${layer.id === labSelectedId ? 'selected' : ''}" onclick="selectLabLayer('${layer.id}')">
+            <span>${layer.name}</span>
+            <button class="layer-eye" onclick="toggleLabEye(event, '${layer.id}')" title="숨기기/보이기">
+              ${layer.visible ? '👁️' : '🙈'}
+            </button>
+          </div>
+        `).join('');
+      }
+    }
+
+    function selectLabLayer(id) {
+      if (labMode === 'paint') { showToast('그림판 모드에서는 층을 고를 수 없어요! Krita 모드로 바꿔보세요.'); return; }
+      labSelectedId = id;
+      renderLab();
+    }
+
+    function toggleLabEye(e, id) {
+      e.stopPropagation();
+      const target = labLayers.find(l => l.id === id);
+      if (target) {
+        target.visible = !target.visible;
+        renderLab();
+        showToast(target.visible ? `👁️ [${target.name}] 다시 보이기!` : `🙈 [${target.name}] 잠깐 숨기기! (지워진 게 아니에요!)`);
+      }
+    }
+
+    function moveLabLayerOrder(dir) {
+      if (labMode === 'paint') { showToast('❌ 그림판은 레이어가 1장뿐이라 순서를 못 바꿔요! Krita 모드를 눌러보세요!'); return; }
+      const idx = labLayers.findIndex(l => l.id === labSelectedId);
+      const nextIdx = idx + dir;
+      if (nextIdx < 0 || nextIdx >= labLayers.length) {
+        showToast('더 이상 이동할 수 없는 끝 층이에요!');
+        return;
+      }
+      const temp = labLayers[idx];
+      labLayers[idx] = labLayers[nextIdx];
+      labLayers[nextIdx] = temp;
+      renderLab();
+      showToast('📚 레이어 앞뒤 순서를 바꿨습니다! 무대 위가 바뀌었는지 확인해 보세요!');
+    }
+
+    function nudgeLabLayer(dx, dy) {
+      if (labMode === 'paint') { showToast('❌ 그림판은 본드처럼 붙어서 고양이만 따로 못 옮겨요!'); return; }
+      const target = labLayers.find(l => l.id === labSelectedId);
+      if (!target || target.id === 'bg') {
+        showToast('고양이·닥스훈트·글씨 층을 먼저 클릭한 뒤 움직여 보세요!');
+        return;
+      }
+      target.x = Math.max(-110, Math.min(110, target.x + dx));
+      target.y = Math.max(-40, Math.min(40, target.y + dy));
+      renderLab();
+    }
+
+    function cycleLabBg() {
+      if (labMode === 'paint') {
+        showToast('❌ 그림판에서는 배경만 쏙 바꿀 수 없어요! Krita 모드로 바꿔서 눌러보세요!');
+        return;
+      }
+      labBgIdx = (labBgIdx + 1) % labBgs.length;
+      renderLab();
+      showToast(`🖼️ 1층 배경만 [${labBgs[labBgIdx].name}](으)로 1초 만에 교체!`);
+    }
+
+    function resetLab() {
+      labBgIdx = 0;
+      labSelectedId = 'cat';
+      initLabLayers();
+      setLayerLabMode('krita');
+      showToast('🔄 실험실을 처음 상태로 되돌렸습니다!');
+    }
+
+    // =====================================================
+    // 3. 1교시 Krita 다크 UI 클릭형 도구 설명
+    // =====================================================
+    function explainKritaTool(btn, title, desc) {
+      btn.closest('.krita-mock').querySelectorAll('.k-tool').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('kritaToolExplain').innerHTML =
+        `<span class="krita-explain-badge">${title}</span><span>${desc}</span>`;
+    }
+
+    // =====================================================
+    // 4. 2교시 미니 짤 짜깁기 조립 체험장 (Canvas)
+    // =====================================================
+    const collagePresets = {
+      wth: {
+        caption: '왓더헬리!?',
+        bgTop: '#450a0a',
+        bgBottom: '#1c1917',
+        bgStyle: 'curtain',
+        layers: [
+          { key: 'l6', label: '6층: 노란 큰 글씨 (맨 위)', on: true },
+          { key: 'l5', label: '5층: 앞줄 오른쪽 — 정면 치즈 고양이', on: true },
+          { key: 'l4', label: '4층: 앞줄 왼쪽 — 눈 동그란 회색 고양이', on: true },
+          { key: 'l3', label: '3층: 뒷줄 오른쪽 — 입 벌린 놀란 고양이', on: true },
+          { key: 'l2', label: '2층: 뒷줄 왼쪽 — 우는 하얀 고양이', on: true },
+          { key: 'l1', label: '1층: 어두운 검붉은 커튼 배경 (맨 아래)', on: true }
+        ]
+      },
+      lazy: {
+        caption: '귀찮다....',
+        bgTop: '#38bdf8',
+        bgBottom: '#e0f2fe',
+        bgStyle: 'clouds',
+        layers: [
+          { key: 'l6', label: '6층: 길쭉한 노란 글씨 (맨 위)', on: true },
+          { key: 'l5', label: '5층: 앞줄 오른쪽 — 이불 덮은 고양이', on: true },
+          { key: 'l4', label: '4층: 앞줄 왼쪽 — 실눈 뜬 고양이', on: true },
+          { key: 'l3', label: '3층: 뒷줄 왼쪽 — 누운 아기 고양이', on: true },
+          { key: 'l2', label: '2층: 가운데 주인공 — 졸린 닥스훈트', on: true },
+          { key: 'l1', label: '1층: 뭉게구름 파란 하늘 배경 (맨 아래)', on: true }
+        ]
+      }
+    };
+
+    let currentCollageMode = 'wth';
+    let collageState = {};
+    let collageCustomText = '왓더헬리!?';
+
+    function setCollagePreset(mode) {
+      currentCollageMode = mode;
+      const p = collagePresets[mode];
+      collageCustomText = p.caption;
+      document.getElementById('collageTextInput').value = p.caption;
+      collageState = {};
+      p.layers.forEach(l => { collageState[l.key] = true; });
+      document.getElementById('btnPresetWth').className = mode === 'wth' ? 'btn btn-blue btn-sm' : 'btn btn-ghost btn-sm';
+      document.getElementById('btnPresetLazy').className = mode === 'lazy' ? 'btn btn-blue btn-sm' : 'btn btn-ghost btn-sm';
+      renderCollageControls();
+      drawCollageCanvas();
+    }
+
+    function renderCollageControls() {
+      const p = collagePresets[currentCollageMode];
+      const box = document.getElementById('collageLayerControls');
+      box.innerHTML = p.layers.map(l => `
+        <label class="layer-item" style="margin-bottom:6px; cursor:pointer; background:${collageState[l.key] ? '#263448' : '#1f242d'}; border-color:${collageState[l.key] ? '#60a5fa' : '#374151'};">
+          <span style="display:flex; align-items:center; gap:8px;">
+            <input type="checkbox" ${collageState[l.key] ? 'checked' : ''} onchange="toggleSingleCollageLayer('${l.key}', this.checked)" style="width:18px; height:18px; accent-color:#3b82f6;">
+            <span>${l.label}</span>
+          </span>
+          <span>${collageState[l.key] ? '👁️' : '🙈'}</span>
+        </label>
+      `).join('');
+    }
+
+    function toggleSingleCollageLayer(key, val) {
+      collageState[key] = val;
+      renderCollageControls();
+      drawCollageCanvas();
+    }
+
+    function toggleAllCollageLayers(val) {
+      Object.keys(collageState).forEach(k => collageState[k] = val);
+      renderCollageControls();
+      drawCollageCanvas();
+      showToast(val ? '👁️ 모든 6개 레이어를 다 켰습니다!' : '🙈 모두 껐습니다! 1층 배경부터 차례로 켜보세요!');
+    }
+
+    function updateCollageText(val) {
+      collageCustomText = val;
+      drawCollageCanvas();
+    }
+
+    function setCollageQuickText(val) {
+      document.getElementById('collageTextInput').value = val;
+      collageCustomText = val;
+      collageState.l6 = true;
+      renderCollageControls();
+      drawCollageCanvas();
+    }
+
+    function drawAnimalFace(g, x, y, r, bodyColor, earColor, type) {
+      g.save();
+      g.translate(x, y);
+      // 부드러운 그림자
+      g.shadowColor = 'rgba(0,0,0,0.38)';
+      g.shadowBlur = 12;
+
+      if (type === 'dachshund') {
+        // 닥스훈트 긴 귀
+        g.fillStyle = '#5c2d0c';
+        g.beginPath(); g.ellipse(-r * 0.85, r * 0.15, r * 0.34, r * 0.68, 0.25, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.ellipse(r * 0.85, r * 0.15, r * 0.34, r * 0.68, -0.25, 0, Math.PI * 2); g.fill();
+        // 얼굴
+        g.fillStyle = bodyColor;
+        g.beginPath(); g.ellipse(0, 0, r * 0.78, r * 0.82, 0, 0, Math.PI * 2); g.fill();
+        // 주둥이
+        g.fillStyle = '#d98a4c';
+        g.beginPath(); g.ellipse(0, r * 0.22, r * 0.42, r * 0.34, 0, 0, Math.PI * 2); g.fill();
+        // 코
+        g.fillStyle = '#1c1917';
+        g.beginPath(); g.ellipse(0, r * 0.08, r * 0.18, r * 0.13, 0, 0, Math.PI * 2); g.fill();
+        // 게슴츠레 졸린 눈
+        g.strokeStyle = '#1c1917'; g.lineWidth = 5; g.lineCap = 'round';
+        g.beginPath(); g.moveTo(-r * 0.42, -r * 0.16); g.lineTo(-r * 0.16, -r * 0.12); g.stroke();
+        g.beginPath(); g.moveTo(r * 0.16, -r * 0.12); g.lineTo(r * 0.42, -r * 0.16); g.stroke();
+        // 무표정 입
+        g.lineWidth = 3.5;
+        g.beginPath(); g.moveTo(-r * 0.15, r * 0.36); g.lineTo(r * 0.15, r * 0.36); g.stroke();
+      } else {
+        // 고양이 귀
+        g.fillStyle = earColor;
+        g.beginPath(); g.moveTo(-r * 0.75, -r * 0.25); g.lineTo(-r * 0.82, -r * 1.05); g.lineTo(-r * 0.15, -r * 0.68); g.closePath(); g.fill();
+        g.beginPath(); g.moveTo(r * 0.75, -r * 0.25); g.lineTo(r * 0.82, -r * 1.05); g.lineTo(r * 0.15, -r * 0.68); g.closePath(); g.fill();
+        // 얼굴
+        g.fillStyle = bodyColor;
+        g.beginPath(); g.ellipse(0, 0, r * 0.92, r * 0.78, 0, 0, Math.PI * 2); g.fill();
+        g.shadowBlur = 0;
+
+        if (type === 'cry') {
+          // 눈물 고인 울상 눈
+          g.fillStyle = '#111827';
+          g.beginPath(); g.arc(-r * 0.32, -r * 0.08, r * 0.15, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(r * 0.32, -r * 0.08, r * 0.15, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#ffffff';
+          g.beginPath(); g.arc(-r * 0.36, -r * 0.13, r * 0.06, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(r * 0.28, -r * 0.13, r * 0.06, 0, Math.PI * 2); g.fill();
+          // 빨간 코 & 억울한 입
+          g.fillStyle = '#f43f5e';
+          g.beginPath(); g.arc(0, r * 0.12, r * 0.12, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#7f1d1d';
+          g.beginPath(); g.ellipse(0, r * 0.42, r * 0.24, r * 0.14, 0, 0, Math.PI * 2); g.fill();
+        } else if (type === 'shock') {
+          // 납작 놀란 고양이
+          g.fillStyle = '#111827';
+          g.beginPath(); g.ellipse(-r * 0.35, -r * 0.12, r * 0.16, r * 0.11, 0, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.ellipse(r * 0.35, -r * 0.12, r * 0.16, r * 0.11, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#111827';
+          g.beginPath(); g.ellipse(0, r * 0.26, r * 0.28, r * 0.22, 0, 0, Math.PI * 2); g.fill();
+        } else if (type === 'wide') {
+          // 왕눈이 정면 고양이
+          g.fillStyle = '#fef08a';
+          g.beginPath(); g.arc(-r * 0.34, -r * 0.06, r * 0.24, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(r * 0.34, -r * 0.06, r * 0.24, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#0f172a';
+          g.beginPath(); g.arc(-r * 0.34, -r * 0.06, r * 0.16, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(r * 0.34, -r * 0.06, r * 0.16, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#fff';
+          g.beginPath(); g.arc(-r * 0.39, -r * 0.12, r * 0.05, 0, Math.PI * 2); g.fill();
+          g.beginPath(); g.arc(r * 0.29, -r * 0.12, r * 0.05, 0, Math.PI * 2); g.fill();
+          g.fillStyle = '#fb7185';
+          g.beginPath(); g.arc(0, r * 0.22, r * 0.09, 0, Math.PI * 2); g.fill();
+        } else {
+          // 졸린 실눈 고양이
+          g.strokeStyle = '#1f2937'; g.lineWidth = 4.5; g.lineCap = 'round';
+          g.beginPath(); g.moveTo(-r * 0.45, -r * 0.05); g.lineTo(-r * 0.15, 0); g.stroke();
+          g.beginPath(); g.moveTo(r * 0.15, 0); g.lineTo(r * 0.45, -r * 0.05); g.stroke();
+          g.fillStyle = '#fda4af';
+          g.beginPath(); g.arc(0, r * 0.18, r * 0.08, 0, Math.PI * 2); g.fill();
+        }
+      }
+      g.restore();
+    }
+
+    function drawCollageCanvas() {
+      const c = document.getElementById('collageCanvas');
+      const g = c.getContext('2d');
+      const w = c.width, h = c.height;
+      g.clearRect(0, 0, w, h);
+      const p = collagePresets[currentCollageMode];
+
+      // 1층: 배경
+      if (collageState.l1) {
+        const grad = g.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, p.bgTop);
+        grad.addColorStop(1, p.bgBottom);
+        g.fillStyle = grad;
+        g.fillRect(0, 0, w, h);
+
+        if (p.bgStyle === 'curtain') {
+          g.fillStyle = 'rgba(0,0,0,0.22)';
+          for (let x = 0; x < w; x += 48) g.fillRect(x, 0, 20, h);
+        } else {
+          // 뭉게구름
+          g.fillStyle = 'rgba(255,255,255,0.82)';
+          [[75, 110, 56], [135, 95, 68], [210, 125, 58], [320, 95, 65], [370, 145, 52], [90, 250, 75], [290, 235, 85]].forEach(([cx, cy, r]) => {
+            g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+          });
+        }
+      }
+
+      if (currentCollageMode === 'wth') {
+        // 2층: 우는 흰 고양이
+        if (collageState.l2) drawAnimalFace(g, 118, 226, 74, '#f8fafc', '#e2e8f0', 'cry');
+        // 3층: 입 벌린 놀란 고양이
+        if (collageState.l3) drawAnimalFace(g, 315, 224, 78, '#cbd5e1', '#94a3b8', 'shock');
+        // 4층: 앞줄 회색 왕눈이
+        if (collageState.l4) drawAnimalFace(g, 102, 358, 92, '#d1d5db', '#9ca3af', 'wide');
+        // 5층: 앞줄 치즈 왕눈이
+        if (collageState.l5) drawAnimalFace(g, 304, 355, 96, '#d97706', '#b45309', 'wide');
+      } else {
+        // 2층: 가운데 졸린 닥스훈트
+        if (collageState.l2) drawAnimalFace(g, 212, 265, 82, '#9a4e1c', '#5c2d0c', 'dachshund');
+        // 3층: 왼쪽 졸린 아기 고양이
+        if (collageState.l3) drawAnimalFace(g, 76, 268, 56, '#e5d3b3', '#c8b08a', 'sleepy');
+        // 4층: 앞줄 왼쪽 실눈 고양이
+        if (collageState.l4) drawAnimalFace(g, 108, 378, 86, '#cbd5e1', '#94a3b8', 'sleepy');
+        // 5층: 앞줄 오른쪽 이불 고양이
+        if (collageState.l5) {
+          drawAnimalFace(g, 326, 368, 82, '#a8a29e', '#78716c', 'sleepy');
+          g.fillStyle = 'rgba(255,255,255,0.88)';
+          g.beginPath(); g.ellipse(340, 412, 96, 36, -0.1, 0, Math.PI * 2); g.fill();
+        }
+      }
+
+      // 6층: 맨 위 노란 큰 글씨
+      if (collageState.l6 && collageCustomText.trim()) {
+        g.save();
+        g.textAlign = 'center';
+        g.textBaseline = 'top';
+        const fontSize = collageCustomText.length > 7 ? 56 : 74;
+        g.font = `900 ${fontSize}px "Malgun Gothic", sans-serif`;
+        const textGrad = g.createLinearGradient(0, 26, 0, 128);
+        textGrad.addColorStop(0, '#ffffff');
+        textGrad.addColorStop(0.45, '#fef08a');
+        textGrad.addColorStop(1, '#f59e0b');
+        g.lineWidth = 10;
+        g.strokeStyle = 'rgba(15, 23, 42, 0.85)';
+        g.lineJoin = 'round';
+        g.strokeText(collageCustomText, w / 2, 28, w - 28);
+        g.fillStyle = textGrad;
+        g.fillText(collageCustomText, w / 2, 28, w - 28);
+        g.restore();
+      }
+    }
+
+    function downloadCollagePreview() {
+      const link = document.createElement('a');
+      link.download = (currentCollageMode === 'wth' ? '왓더헬리_연습짤.png' : '귀찮다_연습짤.png');
+      link.href = document.getElementById('collageCanvas').toDataURL('image/png');
+      link.click();
+      showToast('💾 미니 조립 짤을 PNG 파일로 저장했습니다!');
+    }
+
+    // =====================================================
+    // 5. 3교시 인터랙티브 체험 ③: 미니 AI 스케치 연습장 + 프롬프트 생성기
+    // =====================================================
+    const sCanvas = document.getElementById('sketchCanvas');
+    const sCtx = sCanvas.getContext('2d');
+    let sTool = 'pen';
+    let sColor = '#111827';
+    let sDrawing = false;
+    const sUndoStack = [];
+
+    function initSketchCanvas() {
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+      saveSketchUndo();
+    }
+
+    function saveSketchUndo() {
+      if (sUndoStack.length >= 25) sUndoStack.shift();
+      sUndoStack.push(sCtx.getImageData(0, 0, sCanvas.width, sCanvas.height));
+    }
+
+    function getSketchPos(e) {
+      const rect = sCanvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (cx - rect.left) * (sCanvas.width / rect.width),
+        y: (cy - rect.top) * (sCanvas.height / rect.height)
+      };
+    }
+
+    function setSketchTool(tool, btn) {
+      sTool = tool;
+      btn.closest('.sketch-controls').querySelectorAll('.p-tool[data-stool]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const labels = {
+        pen: '🖊️ 검은 펜: 큼직하고 진하게 윤곽선을 그려보세요!',
+        brush: '🖌️ 색칠 붓: 삐져나가도 괜찮아요! 색깔 힌트를 대충 쓱쓱 칠해 보세요!',
+        eraser: '🧽 지우개: 지우고 싶은 부분을 문질러 주세요!'
+      };
+      document.getElementById('sketchStatus').textContent = labels[tool] || '';
+    }
+
+    function setSketchColor(hex, btn) {
+      sColor = hex;
+      btn.parentElement.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      if (sTool === 'eraser') {
+        const penBtn = document.querySelector('[data-stool="pen"]');
+        if (penBtn) setSketchTool('pen', penBtn);
+      }
+    }
+
+    function startSketch(e) {
+      e.preventDefault();
+      sDrawing = true;
+      const pos = getSketchPos(e);
+      sCtx.beginPath();
+      sCtx.moveTo(pos.x, pos.y);
+      sCtx.lineCap = 'round';
+      sCtx.lineJoin = 'round';
+      sCtx.strokeStyle = sTool === 'eraser' ? '#ffffff' : sColor;
+      sCtx.lineWidth = sTool === 'pen' ? 6 : (sTool === 'brush' ? 22 : 28);
+    }
+
+    function moveSketch(e) {
+      if (!sDrawing) return;
+      e.preventDefault();
+      const pos = getSketchPos(e);
+      sCtx.lineTo(pos.x, pos.y);
+      sCtx.stroke();
+    }
+
+    function endSketch() {
+      if (!sDrawing) return;
+      sDrawing = false;
+      sCtx.closePath();
+      saveSketchUndo();
+    }
+
+    sCanvas.addEventListener('mousedown', startSketch);
+    sCanvas.addEventListener('mousemove', moveSketch);
+    window.addEventListener('mouseup', endSketch);
+    sCanvas.addEventListener('touchstart', startSketch, { passive: false });
+    sCanvas.addEventListener('touchmove', moveSketch, { passive: false });
+    window.addEventListener('touchend', endSketch);
+
+    function undoSketch() {
+      if (sUndoStack.length <= 1) { showToast('더 이상 되돌릴 기록이 없어요!'); return; }
+      sUndoStack.pop();
+      sCtx.putImageData(sUndoStack[sUndoStack.length - 1], 0, 0);
+      showToast('↩️ 방금 그린 선을 되돌렸습니다!');
+    }
+
+    function clearSketch() {
+      sCtx.fillStyle = '#ffffff';
+      sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+      saveSketchUndo();
+      showToast('🗑️ 스케치북을 깨끗하게 비웠습니다!');
+    }
+
+    function setSketchGuide(type) {
+      ['none', 'cat', 'house', 'rocket'].forEach(t => {
+        document.getElementById('guide_' + t).classList.toggle('active', t === type);
+      });
+      const svg = document.getElementById('sketchGuideOverlay');
+      if (type === 'none') {
+        svg.innerHTML = '';
+      } else if (type === 'cat') {
+        svg.innerHTML = `
+          <g fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="10,8">
+            <circle cx="420" cy="215" r="105"/>
+            <path d="M335 150 L325 75 L390 120"/>
+            <path d="M505 150 L515 75 L450 120"/>
+            <circle cx="380" cy="200" r="14"/>
+            <circle cx="460" cy="200" r="14"/>
+            <path d="M405 235 Q420 250 435 235"/>
+            <path d="M310 215 L250 205 M310 235 L250 245"/>
+            <path d="M530 215 L590 205 M530 235 L590 245"/>
+            <ellipse cx="420" cy="365" rx="95" ry="62"/>
+          </g>`;
+      } else if (type === 'house') {
+        svg.innerHTML = `
+          <g fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="10,8">
+            <circle cx="145" cy="95" r="45"/>
+            <path d="M280 215 L440 95 L600 215 Z"/>
+            <rect x="315" y="215" width="250" height="165"/>
+            <rect x="405" y="285" width="70" height="95"/>
+            <rect x="340" y="245" width="48" height="48"/>
+            <rect x="492" y="245" width="48" height="48"/>
+            <path d="M50 385 Q240 360 440 385 T810 380"/>
+            <circle cx="700" cy="240" r="52"/>
+            <line x1="700" y1="292" x2="700" y2="380"/>
+          </g>`;
+      } else if (type === 'rocket') {
+        svg.innerHTML = `
+          <g fill="none" stroke="#2563eb" stroke-width="5" stroke-dasharray="10,8">
+            <path d="M420 65 Q485 145 480 285 L360 285 Q355 145 420 65 Z"/>
+            <circle cx="420" cy="175" r="32"/>
+            <path d="M360 245 L305 315 L360 285"/>
+            <path d="M480 245 L535 315 L480 285"/>
+            <path d="M385 285 L420 385 L455 285"/>
+            <circle cx="185" cy="135" r="52"/>
+            <circle cx="675" cy="145" r="38"/>
+            <ellipse cx="675" cy="145" rx="78" ry="18"/>
+          </g>`;
+      }
+      showToast(type === 'none' ? '밑그림 가이드를 껐습니다.' : '✨ 점선을 따라 대충 그려보세요! (저장할 땐 점선이 자동으로 사라져요!)');
+    }
+
+    function downloadSketchPng() {
+      const link = document.createElement('a');
+      link.download = '내스케치_AI변신용.png';
+      link.href = sCanvas.toDataURL('image/png');
+      link.click();
+      showToast('💾 내스케치_AI변신용.png 저장 완료! 이제 ChatGPT나 Gemini에 올려보세요!');
+    }
+
+    // 5가지 AI 화풍 프롬프트 카드 렌더링
+    const styleTemplates = [
+      {
+        title: '🎨 1. 지브리 감성 수채화 동화',
+        badge: '가장 인기!',
+        make: subj => `내가 첨부한 스케치의 구도와 위치, 색감을 그대로 유지해서 "${subj}"을(를) 그려줘. 화풍은 따뜻한 스튜디오 지브리 느낌의 손그림 수채화 동화 일러스트로, 부드러운 햇살과 포근한 분위기로 고화질 완성해 줘.`
+      },
+      {
+        title: '🧸 2. 귀여운 3D 픽사 애니메이션',
+        badge: '캐릭터 추천!',
+        make: subj => `첨부한 스케치의 구도와 표정, 색 배치를 그대로 살려서 "${subj}"을(를) 귀여운 3D 픽사(Pixar) 애니메이션 영화 스틸컷 스타일로 그려줘. 복슬복슬한 질감과 부드러운 영화관 조명, 생동감 넘치는 모습으로 만들어 줘.`
+      },
+      {
+        title: '📸 3. 진짜 카메라 고화질 실사 사진',
+        badge: '깜짝 놀람!',
+        make: subj => `첨부한 스케치의 구도와 색감을 바탕으로 "${subj}"을(를) 실제 고급 카메라로 촬영한 것처럼 매우 사실적인 고화질 실사 사진으로 바꿔줘. 자연스러운 햇빛과 선명한 초점, 진짜 현실 같은 느낌으로 그려줘.`
+      },
+      {
+        title: '🖼️ 4. 반 고흐 스타일 유화 명화',
+        badge: '예술 작품!',
+        make: subj => `첨부한 스케치의 구도를 그대로 유지해서 "${subj}"을(를) 반 고흐 스타일의 유화 명화로 완성해 줘. 두꺼운 붓터치와 풍부하고 감동적인 색채, 미술관에 걸린 캔버스 그림 같은 느낌으로 그려줘.`
+      },
+      {
+        title: '🇰🇷 5. 고급 한국 전통 민화·수묵화',
+        badge: '선물용 최고!',
+        make: subj => `첨부한 스케치의 배치를 그대로 살려서 "${subj}"을(를) 아름다운 한국 전통 민화와 수묵담채화 스타일로 그려줘. 은은한 한지 질감과 단아하고 고급스러운 한국 전통 색채를 사용해 줘.`
+      }
+    ];
+
+    function setPromptSubject(text) {
+      document.getElementById('sketchSubjectInput').value = text;
+      renderPrompts();
+      showToast('✏️ 스케치 주제를 바꿨습니다! 아래 주문서를 복사해 보세요!');
+    }
+
+    function renderPrompts() {
+      const subj = document.getElementById('sketchSubjectInput').value.trim() || '내가 그린 스케치 속 주인공';
+      const box = document.getElementById('promptCardsContainer');
+      box.innerHTML = styleTemplates.map((st, idx) => {
+        const text = st.make(subj);
+        return `
+          <div class="prompt-card">
+            <div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:8px;">
+                <strong style="font-size:0.96rem; color:#9a3412;">${st.title}</strong>
+                <span style="background:#ffedd5; color:#c2410c; font-size:0.72rem; font-weight:800; padding:2px 8px; border-radius:999px; white-space:nowrap;">${st.badge}</span>
+              </div>
+              <div class="prompt-text" id="promptText_${idx}">${text}</div>
+            </div>
+            <button class="btn btn-orange btn-sm" onclick="copyPromptById(${idx}, '${st.title}')">📋 이 주문서 복사하기</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyPromptById(idx, title) {
+      const txt = document.getElementById('promptText_' + idx).textContent;
+      copyText(txt, `[${title}] 주문서를 복사했습니다! AI 입력창에 Ctrl+V 하세요!`);
+    }
+
+    // =====================================================
+    // 6. OX 퀴즈 & 체크리스트 진행률 (localStorage 저장)
+    // =====================================================
+    function checkQuiz(btn, isCorrect, feedback) {
+      const card = btn.closest('.quiz-card');
+      const res = card.querySelector('.quiz-res');
+      res.textContent = (isCorrect ? '🎉 ' : '💡 ') + feedback;
+      res.className = 'quiz-res ' + (isCorrect ? 'ok' : 'no');
+    }
+
+    const checkboxes = Array.from(document.querySelectorAll('.checklist input[type="checkbox"]'));
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = checkboxes.filter(cb => cb.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${done} / ${total} 완료 (${pct}%)`;
+
+      const state = {};
+      checkboxes.forEach(cb => {
+        cb.closest('li').classList.toggle('done', cb.checked);
+        state[cb.dataset.id] = cb.checked;
+      });
+      try { localStorage.setItem('compbasic_261204_checks', JSON.stringify(state)); } catch (e) {}
+    }
+
+    function resetChecks() {
+      if (!confirm('모든 실습 체크 표시를 초기화할까요?')) return;
+      checkboxes.forEach(cb => cb.checked = false);
+      updateProgress();
+      showToast('체크리스트가 초기화되었습니다.');
+    }
+
+    (function init() {
+      initLabLayers();
+      setLayerLabMode('krita');
+      setCollagePreset('wth');
+      initSketchCanvas();
+      renderPrompts();
+
+      try {
+        const savedFs = localStorage.getItem('compbasic_261204_fs');
+        if (savedFs) setFontSize(Number(savedFs));
+        const savedChecks = JSON.parse(localStorage.getItem('compbasic_261204_checks') || '{}');
+        checkboxes.forEach(cb => {
+          if (savedChecks[cb.dataset.id]) cb.checked = true;
+          cb.addEventListener('change', updateProgress);
+        });
+      } catch (e) {
+        checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+      }
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

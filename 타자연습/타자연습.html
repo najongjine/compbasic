@@ -2738,6 +2738,12 @@
     }
 
     function drawKeyboard() {
+      keyboard.replaceChildren();
+      keyElements.clear();
+      jamoButtons.length = 0;
+      highlightedKeys = [];
+      hintsByCharacter.clear();
+      hintsByCharacter.set(" ", { key: "Space", label: "Space", shifted: false });
       for (const keys of keyboardRows) {
         const row = document.createElement("div");
         row.className = "key-row";

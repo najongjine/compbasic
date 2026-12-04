@@ -1,0 +1,2870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>컴퓨터 기초 7일차 교재 · 한글 2022 실무 정복 (특수문자·한자·세무/데이터 표·찾아 바꾸기)</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --paper: #ffffff;
+      --ink: #1b2822;
+      --muted: #52635b;
+      --line: #dbe4dc;
+      --p1: #1b6b52;        /* 1교시 숲초록 */
+      --p1-soft: #e8f5ef;
+      --p2: #2457a7;        /* 2교시 신뢰파랑 */
+      --p2-soft: #eaf1fc;
+      --p3: #c25e00;        /* 3교시 활기오렌지 */
+      --p3-soft: #fff3e4;
+      --hwp-blue: #1e64b4;  /* 한글 2022 대표 하늘파랑 */
+      --good: #0f7b4f;
+      --good-bg: #e7f8ef;
+      --bad: #c53030;
+      --bad-bg: #fdecec;
+      --tip: #6d28d9;
+      --tip-bg: #f3ecff;
+      --shadow: 0 10px 28px rgba(20, 42, 31, 0.07);
+      --radius: 20px;
+      --fs: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--fs);
+    }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    /* 상단 고정 내비게이션 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--line);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--p1);
+      text-decoration: none;
+    }
+    .brand-badge {
+      background: var(--p1);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f0f4f1;
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover { background: var(--p1); color: #fff; }
+    .nav-links a.n1:hover { background: var(--p1); }
+    .nav-links a.n2:hover { background: var(--p2); }
+    .nav-links a.n3:hover { background: var(--p3); }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool-btn {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tool-btn:hover { background: #eef3ef; border-color: var(--p1); }
+    .tool-btn.active { background: var(--p1); color: #fff; border-color: var(--p1); }
+
+    /* 진행률 바 */
+    .progress-strip {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #e5ece6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--p1), #34a87a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* 메인 컨테이너 */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 18px 80px;
+    }
+
+    /* 표지 (히어로) */
+    .hero {
+      background: linear-gradient(135deg, #165944 0%, #1e64b4 52%, #b85600 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 36px 34px;
+      box-shadow: 0 16px 36px rgba(27, 68, 135, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.98rem;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 1.04rem;
+      color: rgba(255, 255, 255, 0.94);
+      max-width: 870px;
+    }
+    .hero-goals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .hero-goal {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+    .hero-goal strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #ffe899;
+    }
+
+    /* 시간표 카드 */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .sched-card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      border-top-width: 7px;
+    }
+    .sched-card.c1 { border-top-color: var(--p1); }
+    .sched-card.c2 { border-top-color: var(--p2); }
+    .sched-card.c3 { border-top-color: var(--p3); }
+    .sched-time {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .c1 .sched-time { background: var(--p1-soft); color: var(--p1); }
+    .c2 .sched-time { background: var(--p2-soft); color: var(--p2); }
+    .c3 .sched-time { background: var(--p3-soft); color: var(--p3); }
+    .sched-card h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .sched-card ul { margin: 0; padding-left: 20px; font-size: 0.93rem; color: var(--muted); }
+    .sched-card li { margin-bottom: 5px; }
+
+    /* 교시 배너 */
+    .period-banner {
+      margin: 44px 0 22px;
+      padding: 22px 26px;
+      border-radius: 22px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .period-banner.p1 { background: linear-gradient(120deg, #165944, #258767); }
+    .period-banner.p2 { background: linear-gradient(120deg, #1b4487, #326cc7); }
+    .period-banner.p3 { background: linear-gradient(120deg, #a64d00, #df7412); }
+    .period-banner .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .period-banner h2 { margin: 0; font-size: 1.52rem; }
+    .period-banner .time-box {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* 콘텐츠 카드 */
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--line);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #fff;
+      background: var(--p1);
+    }
+    .step-badge.b2 { background: var(--p2); }
+    .step-badge.b3 { background: var(--p3); }
+    .step-badge.b-purple { background: #6d28d9; }
+    .card-header h3 {
+      margin: 0;
+      font-size: 1.32rem;
+      flex: 1;
+    }
+    .min-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f0f4f1;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* 비유 / 팁 / 주의 / 칭찬 박스 */
+    .analogy {
+      background: #fffbeb;
+      border: 2px solid #f5d061;
+      border-left: 8px solid #e6a817;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .analogy-title {
+      font-weight: 800;
+      color: #925800;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tip-box {
+      background: var(--tip-bg);
+      border: 1.5px solid #d6c2ff;
+      border-left: 7px solid var(--tip);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--bad-bg);
+      border: 1.5px solid #f6b8b8;
+      border-left: 7px solid var(--bad);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .good-box {
+      background: var(--good-bg);
+      border: 1.5px solid #96ddb9;
+      border-left: 7px solid var(--good);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    /* 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    /* 흐름도 스텝 */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .flow-step {
+      background: #f8faf8;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .flow-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--p1);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .flow-num.n2 { background: var(--p2); }
+    .flow-num.n3 { background: var(--p3); }
+    .flow-step strong { display: block; margin-bottom: 5px; font-size: 0.98rem; }
+    .flow-step p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* 시각 모형 래퍼 */
+    .visual-box {
+      background: #f8fafc;
+      border: 2px solid #dce5ef;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+    .visual-caption {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    /* 버튼 */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { opacity: 0.93; transform: translateY(-1px); }
+    .btn-primary { background: var(--p1); color: #fff; }
+    .btn-blue { background: var(--p2); color: #fff; }
+    .btn-orange { background: var(--p3); color: #fff; }
+    .btn-purple { background: #6d28d9; color: #fff; }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; }
+    .btn-ghost:hover { background: #f1f5f9; }
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 9px; }
+
+    /* 키캡 & 경로 */
+    kbd {
+      display: inline-block;
+      padding: 3px 9px;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-size: 0.88em;
+      font-weight: 800;
+      color: #1e293b;
+      background: linear-gradient(180deg, #ffffff 0%, #e9eef4 100%);
+      border: 1.5px solid #94a3b8;
+      border-bottom-width: 4px;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .kbd-big {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 44px;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+      border: 2px solid #1e40af;
+      border-bottom-width: 5px;
+      border-radius: 12px;
+      margin-right: 8px;
+    }
+    .kbd-big.g { background: linear-gradient(180deg, #1b6b52 0%, #14523f 100%); border-color: #0f3f30; }
+    .kbd-big.o { background: linear-gradient(180deg, #d97706 0%, #b45309 100%); border-color: #92400e; }
+    .kbd-big.p { background: linear-gradient(180deg, #7c3aed 0%, #5b21b6 100%); border-color: #4c1d95; }
+
+    .path-pill {
+      display: inline-block;
+      background: #1e293b;
+      color: #fde047;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+    }
+    code {
+      background: #eef2f6;
+      color: #1e3a8a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-weight: 700;
+      font-size: 0.9em;
+    }
+
+    /* 기능 카드 */
+    .feature-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      border-top: 6px solid var(--p1);
+    }
+    .feature-card.fc-blue { border-top-color: var(--p2); }
+    .feature-card.fc-orange { border-top-color: var(--p3); }
+    .feature-card.fc-purple { border-top-color: #7c3aed; }
+    .feature-card.fc-red { border-top-color: #dc2626; }
+    .feature-card h4 { margin: 0 0 6px; font-size: 1.04rem; }
+    .feature-card p { margin: 0; font-size: 0.89rem; color: var(--muted); }
+
+    /* ===================================================== */
+    /* 인터랙티브 체험판 공통 프레임 */
+    /* ===================================================== */
+    .lab-box {
+      background: linear-gradient(180deg, #eff8f3 0%, #ffffff 100%);
+      border: 2.5px solid #6ec89b;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .lab-box.blue {
+      background: linear-gradient(180deg, #eef4ff 0%, #ffffff 100%);
+      border-color: #7aa7f5;
+    }
+    .lab-box.orange {
+      background: linear-gradient(180deg, #fff6ea 0%, #ffffff 100%);
+      border-color: #f3ae59;
+    }
+    .lab-title {
+      font-weight: 900;
+      font-size: 1.08rem;
+      color: var(--p1);
+      margin-bottom: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lab-box.blue .lab-title { color: var(--p2); }
+    .lab-box.orange .lab-title { color: var(--p3); }
+
+    /* 체험 1: 특수문자 자음+한자 자판기 */
+    .jamo-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .jamo-btn {
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 0.92rem;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.14s;
+    }
+    .jamo-btn:hover { border-color: var(--p1); background: var(--p1-soft); }
+    .jamo-btn.active { background: var(--p1); color: #fff; border-color: var(--p1); }
+    .sym-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .sym-key {
+      background: #fff;
+      border: 2px solid #cfe2d7;
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.12s;
+      font-family: inherit;
+    }
+    .sym-key:hover {
+      background: #dcfce7;
+      border-color: var(--p1);
+      transform: translateY(-2px);
+    }
+    .sym-char {
+      display: block;
+      font-size: 1.45rem;
+      line-height: 1.2;
+      color: #0f172a;
+    }
+    .sym-name {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 3px;
+    }
+    .scratch-input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #94a3b8;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #0f172a;
+      background: #fff;
+    }
+    .scratch-input:focus { outline: none; border-color: var(--p1); box-shadow: 0 0 0 3px rgba(27,107,82,0.18); }
+
+    /* 체험 2: 미니 한자 변환기 */
+    .hanja-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .hanja-chip {
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      color: #1e293b;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .hanja-chip:hover { border-color: var(--p1); background: #ecfdf5; }
+    .hanja-chip.active { background: var(--p1); color: #fff; border-color: var(--p1); }
+    .hanja-popup {
+      background: #fff;
+      border: 2.5px solid #1e64b4;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(30, 100, 180, 0.14);
+    }
+    .hanja-popup-bar {
+      background: #1e64b4;
+      color: #fff;
+      padding: 7px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hanja-popup-body {
+      padding: 16px 18px;
+    }
+    .hanja-result-big {
+      background: #f8fafc;
+      border: 2px dashed #93c5fd;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #1e3a8a;
+      margin: 10px 0;
+    }
+
+    /* 체험 3: 미니 한글 표 조립·편집 실험실 */
+    .tbl-toolbar {
+      background: #fff;
+      border: 2px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .tbl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding-right: 10px;
+      border-right: 1.5px dashed #cbd5e1;
+    }
+    .tbl-group:last-child { border-right: none; padding-right: 0; }
+    .lab-table-wrap {
+      background: #fff;
+      border: 2px solid #94a3b8;
+      border-radius: 14px;
+      padding: 18px;
+      overflow-x: auto;
+    }
+    .lab-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0;
+      table-layout: fixed;
+    }
+    .lab-table td {
+      border: 1.5px solid #475569;
+      padding: 11px 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.12s, box-shadow 0.12s;
+      min-width: 82px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      user-select: none;
+    }
+    .lab-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .lab-table td:hover { filter: brightness(0.96); }
+    .lab-table td.sel {
+      outline: 3px solid #ef4444;
+      outline-offset: -3px;
+      box-shadow: inset 0 0 0 999px rgba(239, 68, 68, 0.12);
+    }
+    .lab-table.border-double { border-top: 4px double #1e3a8a; border-bottom: 4px double #1e3a8a; }
+    .lab-table.border-open td:first-child { border-left: none; }
+    .lab-table.border-open td:last-child { border-right: none; }
+    .lab-table.border-head tr:first-child td { border-bottom: 3.5px double #1d4ed8; }
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      cursor: pointer;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    .swatch:hover { transform: scale(1.14); }
+    .lab-status {
+      margin-top: 10px;
+      background: #172554;
+      color: #fde68a;
+      border-radius: 11px;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* 체험 4: 찾기 & 찾아 바꾸기 시뮬레이터 */
+    .fr-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .fr-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #9a3412;
+      margin-bottom: 4px;
+    }
+    .fr-field input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 2px solid #fdba74;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+    .fr-doc {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-size: 0.95rem;
+      line-height: 1.9;
+      white-space: pre-line;
+      color: #1e293b;
+      margin-top: 12px;
+    }
+    mark.hl-find {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 900;
+      border-bottom: 2px solid #eab308;
+    }
+    mark.hl-rep {
+      background: #bbf7d0;
+      color: #14532d;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 900;
+      border-bottom: 2px solid #16a34a;
+    }
+
+    /* 연습 소재 & 실전 A4 문서 */
+    .material-card {
+      background: #ffffff;
+      border: 2px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(36, 87, 167, 0.06);
+    }
+    .material-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px dashed #dbeafe;
+    }
+    .material-title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #1e3a8a;
+    }
+    .mission-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .m-tag {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .m-tag.hot { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .m-tag.green { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+    .sample-text-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      line-height: 1.85;
+      white-space: pre-line;
+      color: #1e293b;
+    }
+
+    .doc-sheet {
+      background: #ffffff;
+      border: 2.5px solid #94a3b8;
+      border-radius: 12px;
+      padding: 30px 32px;
+      margin: 16px 0;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.11);
+      position: relative;
+    }
+    .doc-sheet.history {
+      border: 2.5px solid #b45309;
+      background: linear-gradient(180deg, #fffdf8 0%, #ffffff 30%, #ffffff 100%);
+    }
+    .doc-sheet.office {
+      border: 2.5px solid #1e40af;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 25%, #ffffff 100%);
+    }
+    .spec-pill {
+      display: inline-block;
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-family: "Malgun Gothic", sans-serif;
+      font-style: normal;
+      text-decoration: none;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .hide-specs .spec-pill { display: none !important; }
+
+    /* 숫자 우측 정렬 테이블 보조 */
+    .t-num { text-align: right !important; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .t-ctr { text-align: center !important; }
+    .t-sum { background: #f1f5f9; font-weight: 900; color: #0f172a; }
+    .t-tot { background: #dbeafe; font-weight: 900; color: #1e3a8a; }
+
+    /* 결재란 미니 표 */
+    .sign-box {
+      width: auto;
+      min-width: 240px;
+      margin: 0 0 0 auto;
+      font-size: 0.8rem;
+    }
+    .sign-box th, .sign-box td {
+      padding: 5px 10px;
+      text-align: center;
+      border: 1.5px solid #475569;
+    }
+    .sign-box td.blank { height: 42px; color: #94a3b8; font-size: 0.75rem; }
+
+    /* 실습 미션 박스 & 체크리스트 */
+    .practice-box {
+      background: linear-gradient(180deg, #f4fbf7 0%, #ffffff 100%);
+      border: 2.5px solid #86cfa9;
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-top: 20px;
+    }
+    .practice-box.blue {
+      background: linear-gradient(180deg, #f3f7ff 0%, #ffffff 100%);
+      border-color: #93b8f7;
+    }
+    .practice-box.orange {
+      background: linear-gradient(180deg, #fff8ef 0%, #ffffff 100%);
+      border-color: #f3b567;
+    }
+    .practice-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--p1);
+      margin-bottom: 12px;
+    }
+    .practice-box.blue .practice-title { color: var(--p2); }
+    .practice-box.orange .practice-title { color: var(--p3); }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .checklist li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .checklist li label:hover { border-color: var(--p1); background: #f9fdfb; }
+    .checklist input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--p1);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist li.done label {
+      background: #eef8f2;
+      border-color: #7cc9a1;
+      color: #3f5d4e;
+      text-decoration: line-through;
+    }
+
+    /* 표 공통 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1.5px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: #eef4f0; font-weight: 800; }
+
+    /* 쉬는 시간 배너 */
+    .break-banner {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      border: 2px dashed #d97706;
+      border-radius: 20px;
+      padding: 18px 24px;
+      margin: 34px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #78350f;
+      font-weight: 800;
+    }
+
+    /* 미니 퀴즈 */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .quiz-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .quiz-q { font-weight: 800; margin-bottom: 10px; font-size: 0.94rem; }
+    .quiz-btns { display: flex; gap: 8px; }
+    .quiz-btns button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .quiz-btns button:hover { background: #e2e8f0; }
+    .quiz-res {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: none;
+    }
+    .quiz-res.ok { display: block; background: var(--good-bg); color: var(--good); }
+    .quiz-res.no { display: block; background: var(--bad-bg); color: var(--bad); }
+
+    /* 토스트 */
+    #toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1b2822;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .topbar, .tools, .btn-row button, .quiz-btns, .lab-box { display: none !important; }
+      body { background: #fff; }
+      .card, .hero, .period-banner, .doc-sheet { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 1.52rem; }
+      .card { padding: 20px 16px; }
+      .doc-sheet { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">컴퓨터 기초</span>
+        <span>2026년 12월 8일 수업 교재 (3시간)</span>
+      </a>
+      <nav class="nav-links" aria-label="교재 목차">
+        <a href="#schedule">시간표</a>
+        <a href="#period1" class="n1">1교시 특수문자·한자</a>
+        <a href="#period2" class="n2">2교시 실무·세무 표</a>
+        <a href="#period3" class="n3">3교시 찾기·종합문서</a>
+        <a href="#summary">마무리</a>
+      </nav>
+      <div class="tools" aria-label="화면 도구">
+        <button class="tool-btn" onclick="setFontSize(16)" id="fs16">작게</button>
+        <button class="tool-btn active" onclick="setFontSize(18)" id="fs18">보통</button>
+        <button class="tool-btn" onclick="setFontSize(21)" id="fs21">크게</button>
+        <button class="tool-btn" onclick="window.print()">🖨️ 인쇄</button>
+      </div>
+    </div>
+    <div class="progress-strip">
+      <span>🎯 오늘의 실습 진행률</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 / 0 완료</span>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- 표지 -->
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-pill">📅 2026년 12월 8일 (화) · 7일차</span>
+        <span class="hero-pill">⏰ 총 3시간 (50분 수업 × 3교시)</span>
+        <span class="hero-pill">💼 한글 2022 실무 핵심 · 교양 역사 연재 + 세무·소비 정산 표!</span>
+      </div>
+      <h1>한글 2022 진짜 실무 역량 완성!<br>특수문자 · 한자 · 소비/세무 정산표 · 찾기/바꾸기</h1>
+      <p>
+        어제(6일차) 작성한 <strong>『세계사 산책 · 제1화』</strong>에 이어, 오늘은 <strong>제2화·제3화(실크로드의 개척과 동서양 무역 경제학)</strong>를 따라 치며 <strong>특수문자와 한자</strong>를 자연스럽게 익힙니다.
+        또한 실제 사무직과 일상 재무 관리에 바로 써먹는 <strong>월간 소비내역·연말정산 공제 분류표</strong>와 <strong>업무 경비 지출결의서(부가세 정산표)</strong>를 직접 만들고, <strong>찾기·바꾸기</strong>로 대량 문서를 1초 만에 수정하는 실전 스킬까지 정복합니다!
+      </p>
+      <div class="hero-goals">
+        <div class="hero-goal">
+          <strong>🌿 1교시 · 특수문자 &amp; 한자 변환</strong>
+          문자표(Ctrl+F10) · 자음+한자 키 · F9 한자 변환 익히고, <strong>『세계사 산책 제2화 · 장건(張騫)의 서역 개척』</strong> 이어 쓰기
+        </div>
+        <div class="hero-goal">
+          <strong>🔵 2교시 · 실무 데이터·세무 정산 표</strong>
+          줄/칸 원리 · 글자처럼 취급 · M/S/C/L 단축키로 <strong>월간 소비·연말정산 분류표</strong> &amp; <strong>부가세(VAT) 지출결의서</strong> 완성
+        </div>
+        <div class="hero-goal">
+          <strong>🟠 3교시 · 찾기/바꾸기 &amp; 종합 문서</strong>
+          Ctrl+F · Ctrl+H로 세금계산서 요청서 일괄 수정 + <strong>『세계사 산책 제3화 + 교역품 비교표』</strong> 및 <strong>연말 세무 결산 보고서</strong> 완성!
+        </div>
+      </div>
+    </section>
+
+    <!-- 3시간 수업 시간표 -->
+    <section class="card" id="schedule">
+      <div class="card-header">
+        <span class="step-badge">전체 흐름</span>
+        <h3>오늘 3시간 수업 시간표 (쉬운 이론 25% · 실전 교양·실무 실습 75%!)</h3>
+        <span class="min-tag">총 180분</span>
+      </div>
+      <div class="schedule-grid">
+        <div class="sched-card c1">
+          <span class="sched-time">1교시 · 50분</span>
+          <h3>🌿 특수문자 &amp; 한자 + 역사 연재 제2화</h3>
+          <ul>
+            <li><strong>14분:</strong> 문자표(<code>Ctrl+F10</code>) &amp; 초고속 <strong>‘자음+한자 키’</strong> + 교재 속 특수문자 자판기 체험</li>
+            <li><strong>12분:</strong> 한자 변환(<code>한자</code>/<code>F9</code>), <code>한글(한자)</code> 실무 표기법 + 미니 한자 변환기 체험</li>
+            <li><strong>24분:</strong> 6일차 이어 쓰기 — <strong>『세계사 산책 제2화: 장건(張騫)의 서역 13년』</strong> 직접 작성!</li>
+          </ul>
+        </div>
+        <div class="sched-card c2">
+          <span class="sched-time">2교시 · 50분</span>
+          <h3>🔵 실생활·사무직 데이터 &amp; 세무 정산표</h3>
+          <ul>
+            <li><strong>13분:</strong> 줄(행) vs 칸(열), <code>Ctrl+N, T</code>, 필수 <code>글자처럼 취급</code>, <code>Tab</code> 줄 추가 &amp; 숫자 우측 정렬 매너</li>
+            <li><strong>10분:</strong> 알파벳 4총사(<code>M</code>·<code>S</code>·<code>C</code>·<code>L</code>) + <strong>교재 속 소비·세무 정산표 실험실</strong> 체험</li>
+            <li><strong>27분:</strong> 실무 표 2종 제작 (① <strong>월간 소비·연말정산 공제 분류표</strong> ② <strong>업무 경비·부가세 지출결의서</strong>)!</li>
+          </ul>
+        </div>
+        <div class="sched-card c3">
+          <span class="sched-time">3교시 · 50분</span>
+          <h3>🟠 찾기/바꾸기 &amp; 종합 실전 문서 완성</h3>
+          <ul>
+            <li><strong>14분:</strong> <code>Ctrl+F</code> 찾기 · <code>Ctrl+H</code> 찾아 바꾸기 주의점 + <strong>세무 안내문 찾기/바꾸기 시뮬레이터</strong></li>
+            <li><strong>10분:</strong> 거래처 대금·세금계산서 요청서 초안을 <code>Ctrl+H</code>로 5단계 일괄 수정!</li>
+            <li><strong>26분:</strong> <strong>『세계사 산책 제3화 + 실크로드 교역 가치표』</strong> 또는 <strong>2026 연말 세무 결산 보고서</strong> 완성 + OX 퀴즈!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box" style="margin-bottom:0;">
+        💡 <strong>6일차 핵심 10초 복습!</strong>
+        ① 서식 변경은 무조건 <strong>블록 지정(드래그)</strong> 먼저!
+        ② 실수하면 즉시 <strong><kbd>Ctrl</kbd>+<kbd>Z</kbd> (되돌리기)</strong>!
+        ③ 단계마다 <strong><kbd>Ctrl</kbd>+<kbd>S</kbd> (저장)</strong>하는 습관이 프로의 기본입니다!
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- 1교시: 특수문자 & 한자 -->
+    <!-- =============================================================== -->
+    <div class="period-banner p1" id="period1">
+      <div>
+        <span class="tag">1교시 · 문서의 품격을 높이는 기호 &amp; 한자 병기</span>
+        <h2>🌿 특수문자(『 』 ▪ ※ ￦ ㎞) &amp; 한자(緋緞·貿易·精算) 정복</h2>
+      </div>
+      <div class="time-box">⏱️ 50분 (이론·체험 26분 + 실습 24분)</div>
+    </div>
+
+    <!-- Step 1-1: 특수문자 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-1</span>
+        <h3>특수문자 넣는 2가지 비법 (문자표 Ctrl+F10 vs 자음+한자 키)</h3>
+        <span class="min-tag">14분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">🧰 쉬운 비유 — 기본 공구함(키보드) vs 특수 기호 창고(문자표)</div>
+        일반 키보드에는 한글·영문·숫자만 나와 있지만, 실제 보고서·세무 정산서·칼럼 문서에는 <strong>겹낫표(『 』), 사각 불릿(▪ ▫), 참고 기호(※), 원화·달러(￦ ＄), 단위(㎡ ㎞ ℃), 원문자(① ② ③)</strong>가 빠짐없이 들어갑니다.<br>
+        키보드에 안 보인다고 포기하지 마세요! <strong>문자표(<kbd>Ctrl</kbd>+<kbd>F10</kbd>)</strong>나 <strong>자음 + <kbd>한자</kbd> 키</strong>면 1초 만에 소환됩니다.
+      </div>
+
+      <!-- 시각 도해: 특수문자 넣는 2가지 경로 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 265" style="width:100%; height:auto; display:block;" aria-label="특수문자 입력 2가지 방법 그림 비교">
+          <!-- 왼쪽 박스: 정석 코스 Ctrl+F10 -->
+          <rect x="12" y="12" width="416" height="240" rx="18" fill="#ffffff" stroke="#1b6b52" stroke-width="2.5"/>
+          <rect x="12" y="12" width="416" height="44" rx="16" fill="#1b6b52"/>
+          <rect x="12" y="40" width="416" height="16" fill="#1b6b52"/>
+          <text x="220" y="40" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">방법 ① 정석 코스 · 문자표 창 열기 (모든 기호 수록)</text>
+
+          <rect x="36" y="72" width="368" height="40" rx="10" fill="#e8f5ef" stroke="#86cfa9" stroke-width="1.5"/>
+          <text x="220" y="97" text-anchor="middle" fill="#14523f" font-size="15" font-weight="800">메뉴 [입력] → [문자표]  또는  단축키 Ctrl + F10</text>
+
+          <!-- 가짜 문자표 창 미니 일러스트 -->
+          <rect x="44" y="126" width="352" height="110" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="44" y="126" width="352" height="24" rx="8" fill="#1e64b4"/>
+          <text x="58" y="143" fill="#ffffff" font-size="12" font-weight="800">문자표 — [사용자 문자표] · [유니코드] · [최근 사용]</text>
+          <rect x="54" y="158" width="110" height="68" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="64" y="177" fill="#1e3a8a" font-size="12" font-weight="800">▶ 기호1 (■▪※)</text>
+          <text x="64" y="196" fill="#475569" font-size="12" font-weight="700">   기호2 (①②③)</text>
+          <text x="64" y="215" fill="#475569" font-size="12" font-weight="700">   단위 (￦㎡㎞)</text>
+          <rect x="174" y="158" width="144" height="68" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <text x="186" y="182" fill="#0f172a" font-size="17" font-weight="800">■ □ ▪ ※</text>
+          <text x="186" y="212" fill="#0f172a" font-size="17" font-weight="800">『 』 ￦ ㎞</text>
+          <rect x="326" y="164" width="60" height="28" rx="7" fill="#1b6b52"/>
+          <text x="356" y="183" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">넣기</text>
+          <text x="356" y="212" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">더블클릭OK!</text>
+
+          <!-- 오른쪽 박스: 초고속 꿀팁 자음+한자 -->
+          <rect x="452" y="12" width="416" height="240" rx="18" fill="#ffffff" stroke="#c25e00" stroke-width="2.5"/>
+          <rect x="452" y="12" width="416" height="44" rx="16" fill="#c25e00"/>
+          <rect x="452" y="40" width="416" height="16" fill="#c25e00"/>
+          <text x="660" y="40" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">방법 ② 사무직 1초 꿀팁 · 자음 1글자 + [한자] 키!</text>
+
+          <rect x="486" y="76" width="68" height="46" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2.5"/>
+          <text x="520" y="106" text-anchor="middle" fill="#9a3412" font-size="22" font-weight="900">ㅁ</text>
+          <text x="572" y="106" text-anchor="middle" fill="#ea580c" font-size="22" font-weight="900">+</text>
+          <rect x="592" y="76" width="96" height="46" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/>
+          <text x="640" y="105" text-anchor="middle" fill="#78350f" font-size="17" font-weight="900">한자 키</text>
+          <text x="712" y="106" text-anchor="middle" fill="#1b6b52" font-size="22" font-weight="900">→</text>
+          <rect x="734" y="76" width="112" height="46" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+          <text x="790" y="106" text-anchor="middle" fill="#14532d" font-size="17" font-weight="900">■ ※ ▶ ☎</text>
+
+          <rect x="476" y="138" width="368" height="96" rx="12" fill="#fffbeb" stroke="#f5d061" stroke-width="1.5"/>
+          <text x="492" y="164" fill="#92400e" font-size="14" font-weight="800">⭐ 실무에서 매일 쓰는 핵심 4종 세트!</text>
+          <text x="492" y="186" fill="#1e293b" font-size="13.5" font-weight="700">• <tspan font-weight="900" fill="#c25e00">ㅁ</tspan>+한자: ■ □ ◆ ▶ ※ ☎ ★ (보고서 항목 기호)</text>
+          <text x="492" y="206" fill="#1e293b" font-size="13.5" font-weight="700">• <tspan font-weight="900" fill="#c25e00">ㅇ</tspan>+한자: ① ② ③ ④ ㈜ (번호·주식회사 표기)</text>
+          <text x="492" y="226" fill="#1e293b" font-size="13.5" font-weight="700">• <tspan font-weight="900" fill="#c25e00">ㄴ</tspan> / <tspan font-weight="900" fill="#c25e00">ㄹ</tspan>+한자: 『 』 《 》 【 】 / ￦ ＄ ㎡ ㎞ ℃</text>
+        </svg>
+        <div class="visual-caption">▲ 정석(Ctrl+F10)은 다양한 기호를 찾을 때, 자음+한자는 문서 작성 중 손을 안 떼고 1초 만에 넣을 때 최고입니다!</div>
+      </div>
+
+      <div class="warn-box">
+        🚨 <strong>자음 + 한자 키가 안 열릴 때 체크할 2가지!</strong><br>
+        1) <code>ㅁ</code>을 친 뒤 <strong>띄어쓰기(Space)나 방향키를 누르면</strong> 안 열립니다! 자음 밑에 커서가 붙어 있는 <strong>바로 그 순간</strong>에 <kbd>한자</kbd> 키를 누르세요.<br>
+        2) <strong>한글 입력 상태(가)</strong>여야 합니다. 영어 상태(A)에서는 작동하지 않습니다.
+      </div>
+
+      <!-- 인터랙티브 체험 ①: 특수문자 자판기 -->
+      <div class="lab-box">
+        <div class="lab-title">
+          <span>🎮 [교재 속 체험 ①] 실무·교양 ‘자음 + 한자’ 특수문자 자판기</span>
+          <span style="font-size:0.8rem; color:var(--muted);">자음을 눌러 숨겨진 실무 기호를 확인하고 클릭해 조합해 보세요!</span>
+        </div>
+
+        <div class="jamo-tabs" role="tablist">
+          <button class="jamo-btn active" onclick="showJamo('m', this)">ㅁ + 한자 (■ ※ ▶ ☎)</button>
+          <button class="jamo-btn" onclick="showJamo('o', this)">ㅇ + 한자 (①②③ ㈜)</button>
+          <button class="jamo-btn" onclick="showJamo('n', this)">ㄴ + 한자 (『 』 《 》 【 】)</button>
+          <button class="jamo-btn" onclick="showJamo('d', this)">ㄷ + 한자 (＋×÷ ± ≈)</button>
+          <button class="jamo-btn" onclick="showJamo('r', this)">ㄹ + 한자 (￦ ＄ ㎡ ㎞ ℃)</button>
+        </div>
+
+        <div class="sym-grid" id="symGrid"></div>
+
+        <div style="margin-top:12px;">
+          <label for="symScratch" style="display:block; font-size:0.84rem; font-weight:800; color:var(--p1); margin-bottom:5px;">
+            ✏️ 클릭해서 조합해 보는 실무·교양 문장 연습 칸 (직접 입력 가능):
+          </label>
+          <input type="text" id="symScratch" class="scratch-input" value="『세계사 산책 · 제2화』 ▶ 거리 약 6,400㎞ ※ 부가세(VAT) 10％ · ㈜한국무역" />
+          <div class="btn-row">
+            <button class="btn btn-primary btn-sm" onclick="copyText(document.getElementById('symScratch').value, '특수문자 문장을 복사했습니다!')">📋 조합한 문장 복사</button>
+            <button class="btn btn-ghost btn-sm" onclick="document.getElementById('symScratch').value=''; document.getElementById('symScratch').focus();">🧹 칸 비우기</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-bottom:0;">
+        💡 <strong>실무 문서 꿀팁:</strong> 공식 보고서나 정산서에서는 화려한 컬러 이모지 대신 <strong><code>■</code>(대제목), <code>▪</code>/<code>○</code>(세부 항목), <code>※</code>(참고·주의), <code>㈜</code>(주식회사)</strong> 같은 단정한 흑백 특수문자를 쓰면 훨씬 전문적으로 보입니다!
+      </div>
+    </section>
+
+    <!-- Step 1-2: 한자 변환 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-2</span>
+        <h3>한자 변환 완벽 정복! (한자 키 / F9 &amp; 실무 표준 ‘한글(한자)’ 표기)</h3>
+        <span class="min-tag">12분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">📖 왜 요즘에도 한자 병기를 배워야 할까요?</div>
+        계약서·세무 정산서(<code>공제(控除)</code>, <code>정산(精算)</code>, <code>영수증(領收證)</code>)나 역사·인문학 글(<code>장건(張騫)</code>, <code>서역(西域)</code>, <code>비단(緋緞)</code>)에서는 동음이의어 혼동을 막고 글의 신뢰도를 높이기 위해 한자를 함께 표기합니다.<br>
+        직접 한자를 외워 쓸 필요 없이 <strong>한글로 먼저 입력한 뒤 <kbd>한자</kbd> 키 또는 <kbd>F9</kbd> 키</strong>만 누르면 뜻풀이와 함께 알맞은 한자가 자동으로 뜹니다!
+      </div>
+
+      <!-- 키보드 위치 SVG (한자 키 & F9 키) -->
+      <div class="visual-box">
+        <svg viewBox="0 0 860 155" style="width:100%; height:auto; display:block;" aria-label="키보드에서 F9 키와 한자 키 위치 안내">
+          <rect x="10" y="10" width="840" height="135" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+          <text x="30" y="34" fill="#64748b" font-size="12" font-weight="800">키보드 맨 윗줄 (노트북·미니키보드 필수 단축키!)</text>
+          <rect x="30" y="42" width="52" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="56" y="63" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">F5</text>
+          <rect x="90" y="42" width="52" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="116" y="63" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">F6</text>
+          <rect x="150" y="42" width="52" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="176" y="63" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">F7</text>
+          <rect x="210" y="42" width="52" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="236" y="63" text-anchor="middle" fill="#64748b" font-size="12" font-weight="700">F8</text>
+          <rect x="270" y="38" width="76" height="38" rx="8" fill="#1b6b52" stroke="#0f3f30" stroke-width="2.5"/>
+          <text x="308" y="63" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="900">F9 ★</text>
+          <text x="360" y="62" fill="#1b6b52" font-size="14" font-weight="800">← 한글 2022 표준 한자 변환 키! (노트북에 한자 키가 없어도 100% 작동)</text>
+
+          <text x="30" y="96" fill="#64748b" font-size="12" font-weight="800">키보드 맨 아랫줄 (일반 데스크톱 키보드)</text>
+          <rect x="30" y="102" width="70" height="34" rx="7" fill="#f1f5f9" stroke="#cbd5e1"/><text x="65" y="124" text-anchor="middle" fill="#475569" font-size="12" font-weight="800">Alt</text>
+          <rect x="108" y="102" width="230" height="34" rx="7" fill="#f8fafc" stroke="#94a3b8"/><text x="223" y="124" text-anchor="middle" fill="#475569" font-size="13" font-weight="800">Space (스페이스바)</text>
+          <rect x="346" y="102" width="72" height="34" rx="7" fill="#e0f2fe" stroke="#38bdf8"/><text x="382" y="124" text-anchor="middle" fill="#0369a1" font-size="12" font-weight="800">한/영</text>
+          <rect x="426" y="100" width="96" height="38" rx="8" fill="#ea580c" stroke="#9a3412" stroke-width="2.5"/>
+          <text x="474" y="124" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">한자 ★</text>
+          <text x="536" y="124" fill="#c25e00" font-size="14" font-weight="800">← 스페이스바 오른쪽! (오른쪽 Ctrl 옆)</text>
+        </svg>
+        <div class="visual-caption">▲ 2글자 이상 단어(예: 무역, 정산, 장건)는 단어 바로 뒤에서 [F9]만 눌러도 한글이 자동으로 단어 전체를 인식합니다!</div>
+      </div>
+
+      <!-- 입력 형식 3가지 비교 카드 -->
+      <div class="grid-3">
+        <div class="feature-card">
+          <h4>① 한자만 쓰기 · <code>貿易</code></h4>
+          <p>한글을 한자로 완전히 대체합니다. 경조사 봉투, 명패, 표 제목 강조 등에 쓰입니다.</p>
+        </div>
+        <div class="feature-card fc-blue">
+          <h4>② 한글(한자) · <code>무역(貿易)</code> ⭐실무 표준</h4>
+          <p><strong>공문서·칼럼·계약서에서 가장 많이 쓰는 형식!</strong> 가독성과 정확성을 동시에 잡습니다.</p>
+        </div>
+        <div class="feature-card fc-orange">
+          <h4>③ 한자(한글) · <code>貿易(무역)</code></h4>
+          <p>한자어를 강조하면서 괄호 안에 독음을 덧붙이는 학술·전문 자료 스타일입니다.</p>
+        </div>
+      </div>
+
+      <!-- 인터랙티브 체험 ②: 미니 한자 변환기 -->
+      <div class="lab-box">
+        <div class="lab-title">
+          <span>🎮 [교재 속 체험 ②] 실무·역사 한자 변환 시뮬레이터</span>
+          <span style="font-size:0.8rem; color:var(--muted);">역사 용어 4개 + 세무/사무 용어 4개를 눌러 변환 형식을 비교해 보세요!</span>
+        </div>
+
+        <div class="hanja-chips" id="hanjaChips">
+          <button class="hanja-chip active" onclick="pickHanja('장건', this)">장건 (역사)</button>
+          <button class="hanja-chip" onclick="pickHanja('서역', this)">서역 (역사)</button>
+          <button class="hanja-chip" onclick="pickHanja('비단', this)">비단 (역사)</button>
+          <button class="hanja-chip" onclick="pickHanja('무역', this)">무역 (역사)</button>
+          <button class="hanja-chip" onclick="pickHanja('정산', this)">정산 (세무)</button>
+          <button class="hanja-chip" onclick="pickHanja('공제', this)">공제 (세무)</button>
+          <button class="hanja-chip" onclick="pickHanja('부가세', this)">부가세 (세무)</button>
+          <button class="hanja-chip" onclick="pickHanja('영수증', this)">영수증 (세무)</button>
+        </div>
+
+        <div class="hanja-popup">
+          <div class="hanja-popup-bar">
+            <span>한자로 바꾸기 (단축키: 한자 키 또는 F9)</span>
+            <span id="hanjaMeaning" style="color:#fde047;">뜻: 한나라 무제 때 실크로드를 개척한 외교관</span>
+          </div>
+          <div class="hanja-popup-body">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin-bottom:10px; font-size:0.9rem; font-weight:800;">
+              <span style="color:#1e3a8a;">📌 입력 형식 선택:</span>
+              <label style="cursor:pointer;"><input type="radio" name="hanjaFmt" value="hanja" onchange="renderHanjaLab()"> 한자만 (<code>張騫</code>)</label>
+              <label style="cursor:pointer;"><input type="radio" name="hanjaFmt" value="ko_hj" checked onchange="renderHanjaLab()"> 한글(한자) ★실무표준 (<code>장건(張騫)</code>)</label>
+              <label style="cursor:pointer;"><input type="radio" name="hanjaFmt" value="hj_ko" onchange="renderHanjaLab()"> 한자(한글) (<code>張騫(장건)</code>)</label>
+            </div>
+            <div class="hanja-result-big" id="hanjaResult">장건(張騫)</div>
+            <div class="btn-row" style="justify-content:center;">
+              <button class="btn btn-primary btn-sm" onclick="copyText(document.getElementById('hanjaResult').textContent, '변환된 한자를 복사했습니다!')">📋 결과 복사하기</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box" style="margin-bottom:0;">
+        💡 <strong>실수로 다른 한자로 바뀌었을 때?</strong> 방금 바꿨다면 즉시 <strong><kbd>Ctrl</kbd>+<kbd>Z</kbd></strong>! 이미 시간이 지났더라도 <strong>한자 바로 뒤에 커서를 두고 <kbd>F9</kbd></strong>를 누르면 다시 한글로 되돌릴 수 있습니다.
+      </div>
+    </section>
+
+    <!-- Step 1-3: 1교시 집중 실습 — 역사 이야기 제2화 이어서 치기! -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-3 실습</span>
+        <h3>🏛️ 6일차 이어 쓰기: [세계사 산책 · 제2화 — 장건(張騫), 서역의 문을 열다]</h3>
+        <span class="min-tag">24분</span>
+      </div>
+
+      <p style="margin-top:0;">
+        어제(6일차) 로마 군단이 사막에서 처음 비단을 보고 충격을 받았던 <strong>제1화</strong> 기억하시죠?
+        도대체 그 비단은 어떻게 수천 킬로미터를 넘어 서양까지 갔을까요? 오늘은 그 비밀의 출발점인 <strong>제2화</strong>를 따라 치며 <strong>특수문자(『 』 · ▶ · ①~③ · ㎞ · ℃ · ※)와 한자(한글(한자) 형식)</strong>를 자연스럽게 익혀 봅니다!
+      </p>
+
+      <div class="doc-sheet history">
+        <div style="text-align:center; font-style:italic; color:#92400e; font-weight:800; font-size:0.94rem; margin-bottom:8px;">
+          『세계사 산책 · 제2화 : 동서양을 잇는 길의 탄생』
+          <span class="spec-pill">ㄴ+한자(『 』) · 가운데</span>
+        </div>
+
+        <div style="text-align:center; margin-bottom:20px;">
+          <span style="font-size:1.42rem; font-weight:900; color:#ffffff; background:#1b6b52; padding:6px 18px; border-radius:8px;">
+            13년의 사막 행군, 장건(張騫)이 연 서역(西域)의 문
+          </span>
+          <span class="spec-pill">F9 한자 2개 · 20pt · 가운데</span>
+        </div>
+
+        <div style="font-size:1.05rem; font-weight:900; color:#1b6b52; margin-bottom:10px;">
+          ▶ 기원전 138년, 장안(長安)을 떠난 100명의 사절단
+          <span class="spec-pill">ㅁ+한자(▶) · F9(長安)</span>
+        </div>
+
+        <div style="font-family:Batang, Georgia, serif; font-size:0.98rem; line-height:1.95; color:#1e293b;">
+          <p style="margin:0 0 14px;">
+            로마 군단이 카르하이 사막에서 비단 깃발을 보기 약 85년 전, 동양의 한나라 무제(武帝)에게는 북방 초원의 강국 흉노(匈奴)를 견제할 동맹이 절실했다.
+            기원전 138년, 젊은 관리 <strong>장건(張騫)</strong>은 100여 명의 수행원과 함께 수도 장안(長安)을 출발해 아무도 가보지 못한 서쪽 땅 <strong>서역(西域)</strong>으로 향했다.
+          </p>
+
+          <p style="margin:0 0 14px;">
+            그 여정은 상상을 초월하는 고난의 연속이었다. 낮 기온 45℃를 오르내리는 타클라마칸 사막과 해발 4,000ｍ가 넘는 파미르 고원을 넘어야 했고, 도중에 흉노에게 붙잡혀 무려 10년 넘게 억류되기까지 했다.
+            13년 만인 기원전 126년, 마침내 장안으로 살아서 돌아온 사람은 장건과 수행원 단 두 명뿐이었다.
+          </p>
+        </div>
+
+        <div style="background:#fffbeb; border:1.5px solid #f5d061; border-radius:12px; padding:14px 16px; margin:14px 0; font-size:0.94rem; line-height:1.95;">
+          <strong>■ 장건(張騫)의 서역 보고서가 바꾼 3가지 역사적 변화</strong><br>
+          ① <strong>지리 정보 확보</strong> : 중앙아시아·인도·페르시아까지 이어지는 약 6,400㎞ 교역로 확인<br>
+          ② <strong>동서 문물 교류</strong> : 동양의 비단(緋緞)·종이 ↔ 서역의 포도·호두·석류·한혈마(汗血馬)<br>
+          ③ <strong>국제 무역(貿易) 개막</strong> : 사막 오아시스를 잇는 거대한 육상 물류망 《실크로드》 탄생<br>
+          ※ 참고 : ‘실크로드(Seidenstraße)’라는 이름은 19세기 독일 지리학자 리히트호펜이 처음 붙였다.
+        </div>
+
+        <div style="text-align:right; font-weight:800; font-size:0.93rem; color:#475569; margin-top:12px;">
+          2026년 12월 8일 · 『세계사 산책』 제2화 필사 (작성자 : 내 이름)
+        </div>
+      </div>
+
+      <div class="practice-box">
+        <div class="practice-title">✅ 1교시 실습 체크리스트 (6일차 파일 이어 쓰기 또는 새 파일로 저장!)</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p1_1"><span><code>ㄴ</code>+한자(<code>『 』</code>, <code>《 》</code>), <code>ㅁ</code>+한자(<code>▶ ■ ※</code>), <code>ㅇ</code>+한자(<code>① ② ③</code>)를 직접 입력해 보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p1_2"><span><code>ㄹ</code>+한자 또는 <kbd>Ctrl</kbd>+<kbd>F10</kbd> 문자표에서 단위 기호(<code>℃</code>, <code>㎞</code>, <code>↔</code>)를 찾아 넣어 보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p1_3"><span><kbd>한자</kbd> 또는 <kbd>F9</kbd> 키로 <code>장건(張騫)</code>, <code>서역(西域)</code>, <code>비단(緋緞)</code>, <code>무역(貿易)</code>을 <strong>한글(한자)</strong> 형식으로 변환했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p1_4"><span><strong>[세계사 산책 제2화]</strong>를 완성해 <code>01_세계사산책2화_특수문자한자.hwpx</code>로 저장(<kbd>Ctrl</kbd>+<kbd>S</kbd>)했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 쉬는 시간 1 -->
+    <div class="break-banner">
+      <span>☕ 1교시 완료! 10분 쉬는 시간 — 잠깐 일어나서 눈과 손목을 풀어주세요!</span>
+      <span>다음 교시: 🔵 실생활·사무직 데이터 &amp; 세무 정산 표(Table) 만들기</span>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- 2교시: 실생활·사무직 데이터 & 세무 정산 표 만들기 -->
+    <!-- =============================================================== -->
+    <div class="period-banner p2" id="period2">
+      <div>
+        <span class="tag">2교시 · 실무·가계·세무 데이터 정리의 핵심</span>
+        <h2>🔵 한글 표(Table) 정복 — 소비내역 · 연말정산 · 부가세 정산표</h2>
+      </div>
+      <div class="time-box">⏱️ 50분 (이론·체험 23분 + 실전 표 2종 27분)</div>
+    </div>
+
+    <!-- Step 2-1: 줄(행) vs 칸(열) & 표 만들기 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-1</span>
+        <h3>줄(행) vs 칸(열) 한눈에 이해 &amp; 실무 표 작성 3대 원칙</h3>
+        <span class="min-tag">10분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">📊 왜 사무직과 재무 정산에서 ‘표’가 생명일까요?</div>
+        카드 소비내역, 연말정산 공제 자료, 거래처 지출결의서, 부가세 정산서처럼 <strong>항목과 금액이 반복되는 데이터</strong>는 줄글로 쓰면 한눈에 안 들어옵니다.<br>
+        • <strong>줄(행, 가로 ━)</strong> = 데이터의 <strong>건수(1건, 2건, 3건…)</strong> — 위에서 아래로 쌓입니다.<br>
+        • <strong>칸(열, 세로 ┃)</strong> = 정보의 <strong>항목(일자, 내역, 금액, 공제구분…)</strong> — 왼쪽에서 오른쪽으로 나뉩니다.<br>
+        • <strong>셀(Cell)</strong> = 줄과 칸이 만나 생기는 <strong>데이터 네모 칸 1개</strong>!
+      </div>
+
+      <!-- 시각 SVG: 소비·세무 정산표 구조 + 글자처럼 취급 필수 강조 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 280" style="width:100%; height:auto; display:block;" aria-label="3줄 4칸 소비·세무 정산표 구조 그림">
+          <!-- 왼쪽: 줄과 칸 다이어그램 -->
+          <rect x="10" y="10" width="494" height="260" rx="18" fill="#ffffff" stroke="#2457a7" stroke-width="2.5"/>
+          <text x="257" y="38" text-anchor="middle" fill="#1e3a8a" font-size="15.5" font-weight="900">📐 [3줄 × 4칸] 소비·세무 정산표 구조 한눈에 보기</text>
+
+          <!-- 칸(열) 화살표 -->
+          <line x1="118" y1="58" x2="478" y2="58" stroke="#ea580c" stroke-width="3"/>
+          <polygon points="478,58 468,52 468,64" fill="#ea580c"/>
+          <text x="298" y="53" text-anchor="middle" fill="#c25e00" font-size="13" font-weight="900">칸 (열 · 세로 4칸: 항목 / 결제수단 / 금액 / 공제구분)</text>
+
+          <!-- 줄(행) 화살표 -->
+          <line x1="60" y1="88" x2="60" y2="232" stroke="#1b6b52" stroke-width="3"/>
+          <polygon points="60,232 54,222 66,222" fill="#1b6b52"/>
+          <text x="32" y="150" text-anchor="middle" fill="#1b6b52" font-size="13" font-weight="900">줄</text>
+          <text x="32" y="168" text-anchor="middle" fill="#1b6b52" font-size="12" font-weight="800">(행)</text>
+          <text x="32" y="186" text-anchor="middle" fill="#1b6b52" font-size="12" font-weight="800">3줄</text>
+
+          <!-- 1줄(헤더) -->
+          <rect x="110" y="76" width="92" height="46" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+          <rect x="202" y="76" width="94" height="46" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+          <rect x="296" y="76" width="92" height="46" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+          <rect x="388" y="76" width="96" height="46" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+          <text x="156" y="104" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="900">지출 항목</text>
+          <text x="249" y="104" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="900">결제 수단</text>
+          <text x="342" y="104" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="900">금액(원)</text>
+          <text x="436" y="104" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="900">세무·공제</text>
+          <text x="88" y="104" text-anchor="middle" fill="#1b6b52" font-size="12" font-weight="900">1줄</text>
+
+          <!-- 2줄 -->
+          <rect x="110" y="122" width="92" height="48" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+          <rect x="202" y="122" width="94" height="48" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+          <rect x="296" y="122" width="92" height="48" fill="#fef08a" stroke="#d97706" stroke-width="2.5"/>
+          <rect x="388" y="122" width="96" height="48" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+          <text x="156" y="151" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">치과 진료</text>
+          <text x="249" y="151" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">체크카드</text>
+          <text x="378" y="146" text-anchor="end" fill="#92400e" font-size="12.5" font-weight="900">88,000</text>
+          <text x="342" y="162" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800">숫자=우측정렬!</text>
+          <text x="436" y="151" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">의료비 공제</text>
+          <text x="88" y="151" text-anchor="middle" fill="#1b6b52" font-size="12" font-weight="900">2줄</text>
+
+          <!-- 3줄 -->
+          <rect x="110" y="170" width="92" height="48" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+          <rect x="202" y="170" width="94" height="48" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+          <rect x="296" y="170" width="92" height="48" fill="#ffffff" stroke="#475569" stroke-width="1.8"/>
+          <rect x="388" y="170" width="96" height="48" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+          <text x="156" y="199" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">전통시장</text>
+          <text x="249" y="199" text-anchor="middle" fill="#334155" font-size="12.5" font-weight="700">현금영수증</text>
+          <text x="378" y="199" text-anchor="end" fill="#334155" font-size="12.5" font-weight="800">65,000</text>
+          <text x="436" y="193" text-anchor="middle" fill="#15803d" font-size="11" font-weight="900">여기서 Tab!</text>
+          <text x="436" y="209" text-anchor="middle" fill="#166534" font-size="10" font-weight="800">→ 새 내역 줄 추가</text>
+          <text x="88" y="199" text-anchor="middle" fill="#1b6b52" font-size="12" font-weight="900">3줄</text>
+
+          <text x="298" y="248" text-anchor="middle" fill="#475569" font-size="12.5" font-weight="800">💡 다음 칸: [Tab] · 이전 칸: [Shift+Tab] · 금액은 무조건 [오른쪽 정렬]!</text>
+
+          <!-- 오른쪽: 표 만들기 대화상자 & 글자처럼 취급 필수 강조 -->
+          <rect x="522" y="10" width="348" height="260" rx="18" fill="#ffffff" stroke="#dc2626" stroke-width="2.5"/>
+          <rect x="522" y="10" width="348" height="40" rx="16" fill="#dc2626"/>
+          <rect x="522" y="34" width="348" height="16" fill="#dc2626"/>
+          <text x="696" y="36" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="900">🚨 표 만들 때 필수 체크 1가지!</text>
+
+          <rect x="542" y="64" width="308" height="114" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="558" y="88" fill="#1e293b" font-size="13.5" font-weight="800">[입력] → [표]  또는  Ctrl + N, T</text>
+          <text x="558" y="114" fill="#334155" font-size="13" font-weight="700">• 줄 수 : [ 6 ]   • 칸 수 : [ 5 ]</text>
+
+          <rect x="554" y="128" width="284" height="38" rx="9" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+          <rect x="566" y="138" width="18" height="18" rx="4" fill="#dc2626"/>
+          <text x="575" y="152" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">✓</text>
+          <text x="594" y="152" fill="#b91c1c" font-size="14" font-weight="900">글자처럼 취급 (무조건 체크!)</text>
+
+          <text x="544" y="204" fill="#1e293b" font-size="13" font-weight="800">❓ 실무에서 왜 꼭 체크할까요?</text>
+          <text x="544" y="226" fill="#475569" font-size="12.5" font-weight="700">해제하면 본문을 수정할 때 표가 글자를 덮어버려요!</text>
+          <text x="544" y="248" fill="#0f7b4f" font-size="12.5" font-weight="800">체크하면 보고서 줄 흐름에 맞춰 표가 깔끔히 이동!</text>
+        </svg>
+        <div class="visual-caption">▲ 단축키 Ctrl+N, T는 [Ctrl을 누른 채 N을 눌렀다가 떼고, 바로 T를 누르기]!</div>
+      </div>
+
+      <div class="good-box" style="margin-bottom:0;">
+        💼 <strong>사무직이 한눈에 알아보는 ‘고수 표’의 3대 디테일!</strong><br>
+        ① <strong>제목 줄(헤더)</strong>: 가운데 정렬 + 굵게 + 연한 회색·파스텔 배경색 + 아래 선 이중선!<br>
+        ② <strong>금액·수량(숫자)</strong>: 무조건 <strong>오른쪽 정렬</strong> + 천 단위 쉼표(<code>145,000</code>) → 자릿수가 일렬로 딱 맞습니다!<br>
+        ③ <strong>합계 줄</strong>: 앞의 빈 칸들을 <strong><kbd>M</kbd>(셀 합치기)</strong>로 뭉치고 연한 음영색을 넣어 한눈에 띄게!
+      </div>
+    </section>
+
+    <!-- Step 2-2: 표 편집 알파벳 4총사 + 크기 조절 + 인터랙티브 실험실 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-2</span>
+        <h3>표 편집 마법 단축키 4총사 (F5 + M · S · C · L) &amp; 정산표 실험실</h3>
+        <span class="min-tag">13분</span>
+      </div>
+
+      <div class="tip-box" style="margin-top:0;">
+        🎯 <strong>셀 블록 잡기(<kbd>F5</kbd>):</strong> 마우스로 드래그하거나, 키보드 <kbd>F5</kbd>를 <strong>1번</strong>(한 칸 선택) · <strong>2번</strong>(방향키로 범위 확장) · <strong>3번</strong>(표 전체 선택) 누른 상태에서 아래 알파벳 1글자만 누르면 즉시 실행됩니다!
+      </div>
+
+      <!-- M, S, C, L 4총사 카드 -->
+      <div class="grid-4">
+        <div class="feature-card fc-blue">
+          <div style="display:flex; align-items:center; margin-bottom:8px;">
+            <span class="kbd-big">M</span>
+            <div>
+              <h4 style="margin:0;">셀 합치기</h4>
+              <small style="color:var(--muted); font-weight:700;">Merge (뭉치기)</small>
+            </div>
+          </div>
+          <p>합계 줄·소계 줄·상단 분류 제목처럼 여러 칸을 하나로 뭉칠 때 블록 잡고 <strong><kbd>M</kbd></strong>!</p>
+        </div>
+
+        <div class="feature-card fc-orange">
+          <div style="display:flex; align-items:center; margin-bottom:8px;">
+            <span class="kbd-big o">S</span>
+            <div>
+              <h4 style="margin:0;">셀 나누기</h4>
+              <small style="color:var(--muted); font-weight:700;">Split (쪼개기)</small>
+            </div>
+          </div>
+          <p>공급가액/부가세처럼 한 칸을 2칸으로 쪼개거나 결재란을 나눌 때 <strong><kbd>S</kbd></strong>!</p>
+        </div>
+
+        <div class="feature-card">
+          <div style="display:flex; align-items:center; margin-bottom:8px;">
+            <span class="kbd-big g">C</span>
+            <div>
+              <h4 style="margin:0;">셀 배경색</h4>
+              <small style="color:var(--muted); font-weight:700;">Color (채우기)</small>
+            </div>
+          </div>
+          <p>항목 제목 줄·총합계 줄에 연한 파스텔/회색 음영을 넣어 가독성을 높일 때 <strong><kbd>C</kbd></strong>!</p>
+        </div>
+
+        <div class="feature-card fc-purple">
+          <div style="display:flex; align-items:center; margin-bottom:8px;">
+            <span class="kbd-big p">L</span>
+            <div>
+              <h4 style="margin:0;">셀 테두리 선</h4>
+              <small style="color:var(--muted); font-weight:700;">Line (선 꾸미기)</small>
+            </div>
+          </div>
+          <p>공문서·정산서처럼 <strong>좌·우 바깥선 없애기</strong>, 제목 아래 <strong>이중선</strong>을 넣을 때 <strong><kbd>L</kbd></strong>!</p>
+        </div>
+      </div>
+
+      <!-- 크기 조절 & 줄 추가/삭제 표 -->
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%;">자주 쓰는 실무 표 다듬기</th>
+            <th style="width:32%;">단축키 (셀 블록 상태에서!)</th>
+            <th style="width:40%;">실무 활용 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>열 너비 / 행 높이 같게</strong></td>
+            <td><kbd>W</kbd> (너비) / <kbd>H</kbd> (높이)</td>
+            <td>들쭉날쭉한 열 너비와 줄 높이를 <strong>1초 만에 칼각 정렬!</strong></td>
+          </tr>
+          <tr>
+            <td><strong>줄 / 칸 추가 · 삭제</strong></td>
+            <td><kbd>Alt</kbd>+<kbd>Insert</kbd> / <kbd>Alt</kbd>+<kbd>Delete</kbd></td>
+            <td>정산 내역 중간에 빠진 지출 건을 끼워 넣거나 삭제할 때!</td>
+          </tr>
+          <tr>
+            <td><strong>칸 너비 미세 조절</strong></td>
+            <td><kbd>Alt</kbd>+방향키 / <kbd>Ctrl</kbd>+방향키</td>
+            <td><strong>Alt</strong>는 표 전체 폭을 유지하며 경계선만 이동 (공문서 여백 유지에 최고!)</td>
+          </tr>
+          <tr>
+            <td><strong>표 안 자동 합계 (보너스!)</strong></td>
+            <td>블록 후 우클릭 → <code>블록 계산식 → 블록 합계</code></td>
+            <td>한글 2022 표 안에서도 엑셀처럼 숫자 칸을 드래그해 <strong>자동 합계</strong>를 구할 수 있어요!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- 인터랙티브 체험 ③: 소비·세무 정산표 실험실 -->
+      <div class="lab-box blue">
+        <div class="lab-title">
+          <span>🎮 [교재 속 체험 ③] 미니 소비·세무 정산표 조립·편집 실험실</span>
+          <span style="font-size:0.8rem; color:var(--muted);">칸을 클릭해 선택한 뒤 M(합치기)·C(배경색)·L(공문서 테두리)를 직접 눌러보세요!</span>
+        </div>
+
+        <div class="tbl-toolbar">
+          <div class="tbl-group">
+            <span style="font-size:0.82rem; font-weight:800; color:#1e3a8a;">➕ 내역 줄:</span>
+            <button class="btn btn-ghost btn-sm" onclick="addLabRow()">+ 소비 내역 추가</button>
+            <button class="btn btn-ghost btn-sm" onclick="delLabRow()">- 마지막 줄 삭제</button>
+            <button class="btn btn-ghost btn-sm" onclick="selectLastRow()">마지막 줄 선택</button>
+          </div>
+          <div class="tbl-group">
+            <span style="font-size:0.82rem; font-weight:800; color:#1e3a8a;">✂️ 합치기:</span>
+            <button class="btn btn-blue btn-sm" onclick="mergeLabCells()">M 셀 합치기</button>
+          </div>
+          <div class="tbl-group">
+            <span style="font-size:0.82rem; font-weight:800; color:#1e3a8a;">🎨 C 배경색:</span>
+            <button class="swatch" style="background:#ffffff;" title="흰색" onclick="colorLabCells('#ffffff')"></button>
+            <button class="swatch" style="background:#f1f5f9;" title="사무용 연회색" onclick="colorLabCells('#f1f5f9')"></button>
+            <button class="swatch" style="background:#dbeafe;" title="연한 파랑" onclick="colorLabCells('#dbeafe')"></button>
+            <button class="swatch" style="background:#dcfce7;" title="연한 초록" onclick="colorLabCells('#dcfce7')"></button>
+            <button class="swatch" style="background:#fef3c7;" title="연한 노랑" onclick="colorLabCells('#fef3c7')"></button>
+          </div>
+          <div class="tbl-group">
+            <span style="font-size:0.82rem; font-weight:800; color:#1e3a8a;">📏 L 테두리:</span>
+            <select id="labBorderSel" class="btn btn-ghost btn-sm" onchange="applyLabBorder(this.value)" aria-label="테두리 스타일">
+              <option value="normal">기본 실선</option>
+              <option value="head">제목줄 아래 이중선 ★</option>
+              <option value="double">위·아래 이중선</option>
+              <option value="open">좌·우 바깥선 없음 (공문서·정산서형)</option>
+            </select>
+            <button class="btn btn-ghost btn-sm" onclick="resetLabTable()">🔄 초기화</button>
+          </div>
+        </div>
+
+        <div class="lab-table-wrap">
+          <table class="lab-table" id="labTable"></table>
+        </div>
+        <div class="lab-status" id="labTableStatus">
+          📌 안내: 표의 칸을 클릭해 빨간 테두리로 선택한 뒤, [M 셀 합치기]나 [L 테두리 → 좌·우 바깥선 없음]을 꼭 체험해 보세요!
+        </div>
+      </div>
+
+      <!-- 초보자 표 응급처치 3대장 -->
+      <div class="warn-box" style="margin-bottom:0;">
+        🚑 <strong>표 작업 중 자주 생기는 3가지 실수 응급처치</strong><br>
+        <strong>① 칸 높이가 갑자기 길어졌어요!</strong> → 칸 안에서 <kbd>Enter</kbd>를 친 경우입니다. <kbd>Backspace</kbd>로 바로 줄이세요.<br>
+        <strong>② <kbd>Delete</kbd>를 눌러도 표가 안 지워지고 글자만 지워져요!</strong> → 표 바깥쪽 테두리를 클릭(점 8개 표시)하거나, 표 바로 앞 커서에서 <kbd>Delete</kbd>를 누르면 표 전체가 삭제됩니다.<br>
+        <strong>③ 표 위에 제목 줄을 넣고 싶은데 커서가 안 올라가요!</strong> → 1줄 1칸 맨 앞에서 <kbd>←</kbd> 또는 <kbd>Enter</kbd>를 치거나, 미리 제목을 한 줄 써 두고 그 아래에 표를 만드세요!
+      </div>
+    </section>
+
+    <!-- Step 2-3: 2교시 실전 표 실습 2종 (소비·연말정산 & 업무 경비/부가세 정산) -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-3 실습</span>
+        <h3>2교시 실전 표 2종: ① 월간 소비·연말정산 분류표 ② 부가세(VAT) 지출결의서</h3>
+        <span class="min-tag">27분</span>
+      </div>
+
+      <!-- 실습 표 1: 월간 소비내역 및 연말정산 공제 분류표 -->
+      <div class="material-card">
+        <div class="material-top">
+          <span class="material-title">📊 실습 표 ① (실생활 재무·세무) · 2026년 11월 소비내역 및 연말정산 공제 분류표</span>
+          <span class="m-tag green">7줄 × 5칸 · 금액 우측 정렬 + 합계 줄 M 합치기!</span>
+        </div>
+        <div class="mission-tags">
+          <span class="m-tag">① Ctrl+N, T → 6줄 5칸 + [글자처럼 취급] 체크</span>
+          <span class="m-tag hot">② 마지막 칸에서 Tab 눌러 [합계] 7번째 줄 추가 → 앞 3칸 M(합치기)!</span>
+          <span class="m-tag">③ 금액 열은 블록 잡아 [오른쪽 정렬] + 헤더 C(연파랑) + L(이중선)</span>
+        </div>
+
+        <div class="doc-sheet office" style="padding:22px 24px; margin:10px 0;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; margin-bottom:10px; gap:8px;">
+            <div style="font-weight:900; font-size:1.15rem; color:#1e3a8a;">
+              ■ 2026년 11월 소비내역 및 연말정산(年末精算) 공제 분류표
+            </div>
+            <div style="font-size:0.82rem; font-weight:800; color:#64748b;">(단위 : 원)</div>
+          </div>
+          <table style="margin:0;">
+            <thead>
+              <tr style="border-bottom:3px double #1e40af;">
+                <th class="t-ctr" style="background:#dbeafe; color:#1e3a8a; width:14%;">일자</th>
+                <th class="t-ctr" style="background:#dbeafe; color:#1e3a8a; width:28%;">지출 내역</th>
+                <th class="t-ctr" style="background:#dbeafe; color:#1e3a8a; width:18%;">결제 수단</th>
+                <th class="t-ctr" style="background:#dbeafe; color:#1e3a8a; width:18%;">지출 금액</th>
+                <th class="t-ctr" style="background:#dbeafe; color:#1e3a8a; width:22%;">소득·세액 공제율</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="t-ctr">11/04</td>
+                <td>마트 식료품·생활용품</td>
+                <td class="t-ctr">체크카드</td>
+                <td class="t-num">184,500</td>
+                <td class="t-ctr">체크카드 (30%)</td>
+              </tr>
+              <tr>
+                <td class="t-ctr">11/10</td>
+                <td>치과 스케일링 및 약국</td>
+                <td class="t-ctr">신용카드</td>
+                <td class="t-num">92,000</td>
+                <td class="t-ctr">의료비 세액공제 (15%)</td>
+              </tr>
+              <tr>
+                <td class="t-ctr">11/15</td>
+                <td>전통시장 과일·반찬 구매</td>
+                <td class="t-ctr">현금영수증</td>
+                <td class="t-num">76,000</td>
+                <td class="t-ctr">전통시장 우대 (40%)</td>
+              </tr>
+              <tr>
+                <td class="t-ctr">11/21</td>
+                <td>KTX 기차표 및 지하철 충전</td>
+                <td class="t-ctr">신용카드</td>
+                <td class="t-num">118,500</td>
+                <td class="t-ctr">대중교통 우대 (40%)</td>
+              </tr>
+              <tr>
+                <td class="t-ctr">11/27</td>
+                <td>서점 교양도서 2권·전시회</td>
+                <td class="t-ctr">체크카드</td>
+                <td class="t-num">54,000</td>
+                <td class="t-ctr">도서·공연비 (30%)</td>
+              </tr>
+              <tr class="t-tot">
+                <td colspan="3" class="t-ctr">합 계 (총 5건 · 앞 3칸 합치기 M!)</td>
+                <td class="t-num">525,000</td>
+                <td class="t-ctr">연말정산 간소화 반영</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top:8px; font-size:0.82rem; color:#475569;">
+            ※ 신용카드(15%)보다 <strong>체크카드·현금영수증(30%)</strong>, <strong>전통시장·대중교통(40%)</strong>을 활용하면 연말정산 공제 혜택이 커집니다.
+          </div>
+        </div>
+      </div>
+
+      <!-- 실습 표 2: 사무직/개인사업자 경비 지출결의서 & 부가세(VAT) 정산표 -->
+      <div class="material-card" style="margin-bottom:0;">
+        <div class="material-top">
+          <span class="material-title">🧾 실습 표 ② (사무직·사업자 실무) · 업무 경비 지출결의서 및 부가세(VAT) 정산표</span>
+          <span class="m-tag hot">상단 결재란 + 공급가액·부가세(10%)·합계 실무 양식!</span>
+        </div>
+        <div class="mission-tags">
+          <span class="m-tag">① 본문 표 7줄 × 5칸 생성</span>
+          <span class="m-tag hot">② 하단 [소계] · [부가세(VAT 10%)] · [총 정산금액] 줄 → 앞 3칸 M(합치기)!</span>
+          <span class="m-tag">③ L(테두리)로 좌·우 바깥선 제거해 깔끔한 회계 양식 완성!</span>
+          <span class="m-tag green">④ (심화) 상단 우측 결재란 [담당·팀장·대표] 2줄×3칸 미니 표 도전!</span>
+        </div>
+
+        <div class="doc-sheet office" style="padding:22px 24px; margin:10px 0;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:14px; margin-bottom:14px;">
+            <div>
+              <div style="font-size:1.25rem; font-weight:900; color:#0f172a; letter-spacing:0.06em;">
+                지 출 결 의 서 (부가세 정산)
+              </div>
+              <div style="font-size:0.86rem; color:#475569; margin-top:4px;">
+                ▪ 작성일자 : 2026년 12월 8일 &nbsp;|&nbsp; ▪ 작성자 : (내 이름) &nbsp;|&nbsp; ▪ 귀속기간 : 2026년 4분기
+              </div>
+            </div>
+            <table class="sign-box">
+              <tr>
+                <th rowspan="2" style="width:28px; background:#f1f5f9;">결<br>재</th>
+                <th>담 당</th>
+                <th>팀 장</th>
+                <th>대 표</th>
+              </tr>
+              <tr>
+                <td class="blank">(서명)</td>
+                <td class="blank"></td>
+                <td class="blank"></td>
+              </tr>
+            </table>
+          </div>
+
+          <table style="margin:0;">
+            <thead>
+              <tr style="border-top:3px solid #1e3a8a; border-bottom:3px double #1e3a8a;">
+                <th class="t-ctr" style="background:#f1f5f9; width:15%;">거래처</th>
+                <th class="t-ctr" style="background:#f1f5f9; width:29%;">적요 (지출 내역)</th>
+                <th class="t-ctr" style="background:#f1f5f9; width:18%;">공급가액</th>
+                <th class="t-ctr" style="background:#f1f5f9; width:16%;">부가세(10%)</th>
+                <th class="t-ctr" style="background:#f1f5f9; width:22%;">증빙 구분</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="t-ctr">㈜오피스존</td>
+                <td>복사용지 A4(5박스) 및 토너</td>
+                <td class="t-num">150,000</td>
+                <td class="t-num">15,000</td>
+                <td class="t-ctr">전자세금계산서</td>
+              </tr>
+              <tr>
+                <td class="t-ctr">한빛인쇄</td>
+                <td>고객 안내 브로슈어 200부 인쇄</td>
+                <td class="t-num">220,000</td>
+                <td class="t-num">22,000</td>
+                <td class="t-ctr">법인카드 매출전표</td>
+              </tr>
+              <tr>
+                <td class="t-ctr">클라우드넷</td>
+                <td>업무용 화상회의·저장소 월 구독료</td>
+                <td class="t-num">80,000</td>
+                <td class="t-num">8,000</td>
+                <td class="t-ctr">현금영수증(지출증빙)</td>
+              </tr>
+              <tr class="t-sum">
+                <td colspan="2" class="t-ctr">공급가액 / 부가세 소계 (2칸 합치기 M)</td>
+                <td class="t-num">450,000</td>
+                <td class="t-num">45,000</td>
+                <td class="t-ctr">매입세액 공제 가능</td>
+              </tr>
+              <tr class="t-tot" style="border-bottom:3px solid #1e3a8a;">
+                <td colspan="2" class="t-ctr">총 정산 금액 (VAT 포함)</td>
+                <td colspan="2" class="t-num" style="font-size:1.05rem;">￦ 495,000 원</td>
+                <td class="t-ctr">계좌이체 정산</td>
+              </tr>
+            </tbody>
+          </table>
+          <div style="margin-top:8px; font-size:0.82rem; color:#475569;">
+            ※ 증빙 서류(세금계산서·카드전표·지출증빙 현금영수증)는 정산 마감일까지 회계 담당자에게 제출합니다.
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-box blue">
+        <div class="practice-title">✅ 2교시 실무 표 실습 체크리스트</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p2_1"><span>표 만들기(<kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>T</kbd>) 시 <strong>[글자처럼 취급]</strong>을 체크하고, 금액 열에 <strong>오른쪽 정렬</strong>을 적용했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p2_2"><span>소비내역 분류표에서 <strong><kbd>Tab</kbd></strong>으로 합계 줄을 추가하고, 앞 3칸을 <strong><kbd>M</kbd>(셀 합치기)</strong> + <strong><kbd>C</kbd>(배경색)</strong>으로 꾸몄다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p2_3"><span>지출결의서 표에서 공급가액·부가세 소계와 총 정산 금액 줄을 <strong><kbd>M</kbd>(합치기)</strong>하고 <strong><kbd>L</kbd>(이중선/굵은 선)</strong>을 적용했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p2_4"><span>완성한 실무 표 2종을 <code>02_소비내역_세무정산표.hwpx</code>로 저장(<kbd>Ctrl</kbd>+<kbd>S</kbd>)했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 쉬는 시간 2 -->
+    <div class="break-banner">
+      <span>☕ 2교시 완료! 10분 쉬는 시간 — 어깨와 목을 가볍게 풀어주고 3교시 준비해요!</span>
+      <span>다음 교시: 🟠 찾기·바꾸기 실무 훈련 &amp; 역사 제3화 + 세무 결산 보고서 완성!</span>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- 3교시: 찾기·바꾸기 & 종합 실전 문서 완성 -->
+    <!-- =============================================================== -->
+    <div class="period-banner p3" id="period3">
+      <div>
+        <span class="tag">3교시 · 대량 문서 1초 수정 + 오늘 4기능 총출동!</span>
+        <h2>🟠 찾기(Ctrl+F) · 찾아 바꾸기(Ctrl+H) &amp; 역사 3화·세무 보고서</h2>
+      </div>
+      <div class="time-box">⏱️ 50분 (이론·체험 14분 + 실전 실습 36분)</div>
+    </div>
+
+    <!-- Step 3-1: 찾기 & 찾아 바꾸기 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-1</span>
+        <h3>긴 문서에서 1초 만에 검색하고 일괄 수정하기 (Ctrl+F &amp; Ctrl+H)</h3>
+        <span class="min-tag">14분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">🔍 실무에서 퇴근 시간을 30분 앞당기는 마법 기능!</div>
+        작년에 써 둔 정산서나 계약서 양식을 재활용할 때 <code>2025년</code>을 <code>2026년</code>으로, 거래처 이름이나 담당자 연락처를 수십 군데 일일이 눈으로 고치면 꼭 한두 군데를 빠뜨려 실수가 납니다.<br>
+        • <strong>찾기 (<kbd>Ctrl</kbd>+<kbd>F</kbd>)</strong> = 수십 쪽 보고서에서 원하는 단어 위치를 0.1초 만에 점프하는 <strong>레이더 검색</strong><br>
+        • <strong>찾아 바꾸기 (<kbd>Ctrl</kbd>+<kbd>H</kbd>)</strong> = 문서 전체의 연도·상호·단위·기호·한자 병기까지 한 방에 교체하는 <strong>일괄 수정 엔진</strong>!
+      </div>
+
+      <!-- 시각 SVG: Ctrl+F vs Ctrl+H 비교 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 230" style="width:100%; height:auto; display:block;" aria-label="찾기 Ctrl+F와 찾아 바꾸기 Ctrl+H 비교 그림">
+          <!-- 왼쪽: Ctrl+F -->
+          <rect x="12" y="12" width="415" height="206" rx="18" fill="#ffffff" stroke="#2457a7" stroke-width="2.5"/>
+          <rect x="12" y="12" width="415" height="42" rx="16" fill="#2457a7"/>
+          <rect x="12" y="38" width="415" height="16" fill="#2457a7"/>
+          <text x="220" y="39" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">🔍 찾기 · Ctrl + F (Find)</text>
+
+          <rect x="34" y="70" width="370" height="40" rx="10" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="50" y="95" fill="#1e3a8a" font-size="14" font-weight="800">찾을 내용 : [ 부가세 ]   ▶ [다음 찾기]</text>
+
+          <text x="38" y="138" fill="#1e293b" font-size="13.5" font-weight="800">✔ 실무에서 언제 쓰나요?</text>
+          <text x="38" y="162" fill="#475569" font-size="13" font-weight="700">• 긴 약관·계약서에서 ‘환불’, ‘위약금’ 조항만 바로 찾을 때</text>
+          <text x="38" y="184" fill="#475569" font-size="13" font-weight="700">• 거래처 명단·정산표에서 특정 상호나 금액을 검산할 때</text>
+          <text x="38" y="206" fill="#1d4ed8" font-size="12.5" font-weight="800">💡 창 닫기는 [ESC] 키!</text>
+
+          <!-- 오른쪽: Ctrl+H -->
+          <rect x="453" y="12" width="415" height="206" rx="18" fill="#ffffff" stroke="#c25e00" stroke-width="2.5"/>
+          <rect x="453" y="12" width="415" height="42" rx="16" fill="#c25e00"/>
+          <rect x="453" y="38" width="415" height="16" fill="#c25e00"/>
+          <text x="660" y="39" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">✨ 찾아 바꾸기 · Ctrl + H (일괄 수정)</text>
+
+          <rect x="475" y="68" width="370" height="58" rx="10" fill="#fff7ed" stroke="#fdba74"/>
+          <text x="490" y="91" fill="#9a3412" font-size="13.5" font-weight="800">찾을 내용 : [ 2025년 귀속 ]</text>
+          <text x="490" y="114" fill="#15803d" font-size="13.5" font-weight="800">바꿀 내용 : [ 2026년 귀속 ]  ▶ [바꾸기] / [모두 바꾸기]</text>
+
+          <text x="478" y="150" fill="#1e293b" font-size="13.5" font-weight="800">✔ 사무직 4대 필수 활용!</text>
+          <text x="478" y="172" fill="#475569" font-size="13" font-weight="700">• 귀속연도(2025→2026) · 상호 · 담당자명 한 방에 교체</text>
+          <text x="478" y="193" fill="#475569" font-size="13" font-weight="700">• 기호 업그레이드(*→※) · 한자 병기(서역→서역(西域)) 일괄 적용!</text>
+        </svg>
+        <div class="visual-caption">▲ 메뉴로는 [편집] → [찾기] 또는 [찾아 바꾸기]! 영어 Find(찾기)의 앞 글자 Ctrl+F를 기억하세요!</div>
+      </div>
+
+      <div class="warn-box">
+        🚨 <strong>실무 대참사 주의보! ‘모두 바꾸기’ 전 반드시 1초 확인!</strong><br>
+        만약 정산서에서 1글자 <code>세</code>를 <code>금</code>으로 무턱대고 <strong>[모두 바꾸기]</strong> 하면 어떻게 될까요?<br>
+        문서 속 <strong>‘세무’ → ‘금무’</strong>, <strong>‘부가세’ → ‘부가금’</strong>, <strong>‘상세 내역’ → ‘상금 내역’</strong>으로 엉망이 되어 버립니다!<br>
+        ✅ <strong>안전 수칙</strong>: 단어는 가능한 한 <strong>구체적으로(예: <code>2025년 귀속</code>)</strong> 입력하고, <strong>[다음 찾기] → [바꾸기]</strong>로 1~2곳 먼저 눈으로 확인한 뒤 <strong>[모두 바꾸기]</strong>를 누르세요! (실수 시 즉시 <kbd>Ctrl</kbd>+<kbd>Z</kbd>!)
+      </div>
+
+      <!-- 인터랙티브 체험 ④: 세무·정산 안내문 찾기 & 찾아 바꾸기 시뮬레이터 -->
+      <div class="lab-box orange">
+        <div class="lab-title">
+          <span>🎮 [교재 속 체험 ④] 세무·정산 안내문 찾기 &amp; 찾아 바꾸기 시뮬레이터</span>
+          <span style="font-size:0.8rem; color:var(--muted);">실제 사무 초안을 버튼 한 번으로 일괄 수정하고, 대참사 실험도 해보세요!</span>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:10px;">
+          <span style="font-size:0.82rem; font-weight:900; color:#9a3412; align-self:center;">🎯 실무 미션 클릭:</span>
+          <button class="btn btn-ghost btn-sm" onclick="applyFrPreset('2025년','2026년')">① 2025년 → 2026년</button>
+          <button class="btn btn-ghost btn-sm" onclick="applyFrPreset('홍길동','박지성')">② 홍길동 → 박지성</button>
+          <button class="btn btn-ghost btn-sm" onclick="applyFrPreset('부가세별도','VAT 포함')">③ 부가세별도 → VAT 포함</button>
+          <button class="btn btn-ghost btn-sm" onclick="applyFrPreset('*','※')">④ * → ※ (참고기호)</button>
+          <button class="btn btn-ghost btn-sm" onclick="applyFrPreset('세','금')">⚠️ 대참사 실험(세→금)</button>
+        </div>
+
+        <div class="fr-controls">
+          <div class="fr-field">
+            <label for="frFind">🔍 찾을 내용 (Ctrl+F)</label>
+            <input type="text" id="frFind" value="2025년" placeholder="찾을 단어 입력" />
+          </div>
+          <div class="fr-field">
+            <label for="frReplace">✨ 바꿀 내용 (Ctrl+H)</label>
+            <input type="text" id="frReplace" value="2026년" placeholder="바꿀 단어 입력" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-blue btn-sm" onclick="runFind()">🔍 모두 찾기 (노란 표시)</button>
+          <button class="btn btn-orange btn-sm" onclick="runReplaceAll()">✨ 모두 바꾸기 (초록 교체)</button>
+          <button class="btn btn-ghost btn-sm" onclick="resetFrDoc()">🔄 원문 되돌리기</button>
+        </div>
+
+        <div class="fr-doc" id="frDocStage"></div>
+        <div class="lab-status" id="frStatus" style="background:#7c2d12;">
+          📌 안내: 위 [실무 미션] 버튼을 누르거나 직접 단어를 입력해 [모두 찾기] → [모두 바꾸기]를 체험해 보세요!
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3-2: 찾아 바꾸기 실전 연습 (복사 → 한글 2022) -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-2 실습</span>
+        <h3>찾아 바꾸기 실무 훈련: 작년 거래처 정산 요청서 1분 만에 갱신하기!</h3>
+        <span class="min-tag">10분</span>
+      </div>
+
+      <p style="margin-top:0;">
+        아래 <strong>[📋 실무 초안 복사]</strong> 버튼을 눌러 한글 2022 빈 문서에 <strong><kbd>Ctrl</kbd>+<kbd>V</kbd>(붙여넣기)</strong> 한 뒤,
+        <strong><kbd>Ctrl</kbd>+<kbd>H</kbd>(찾아 바꾸기)</strong>로 5개 항목을 빠짐없이 일괄 교체해 보세요!
+      </p>
+
+      <div class="material-card" style="border-color:#fdba74;">
+        <div class="material-top" style="border-bottom-color:#fed7aa;">
+          <span class="material-title" style="color:#9a3412;">📄 [실무 초안] 거래처 대금 정산 및 전자세금계산서 발행 요청서</span>
+          <button class="btn btn-orange btn-sm" onclick="copyById('fixSampleDoc', '실무 초안을 복사했습니다! 한글 2022에서 Ctrl+V로 붙여넣으세요!')">📋 실무 초안 복사</button>
+        </div>
+        <div class="mission-tags">
+          <span class="m-tag hot">미션① 2025년 → 2026년</span>
+          <span class="m-tag hot">미션② ㈜샘플상사 → 내가 정한 회사/상호</span>
+          <span class="m-tag hot">미션③ 홍길동 → 내 이름</span>
+          <span class="m-tag hot">미션④ 부가세별도 → VAT 포함</span>
+          <span class="m-tag green">미션⑤ * → ※ (또는 ▪)</span>
+        </div>
+        <div class="sample-text-box" id="fixSampleDoc">[2025년 4분기 거래처 대금 정산 및 전자세금계산서 발행 요청]
+
+수신 : ㈜샘플상사 회계 담당자 귀하
+발신 : 관리팀 담당자 홍길동
+
+안녕하십니까. 2025년 한 해 동안 협력해 주신 ㈜샘플상사 임직원 여러분께 감사드립니다.
+2025년 4분기 납품 및 용역 대금 정산을 위해 아래와 같이 전자세금계산서 발행을 요청드립니다.
+
+* 정산 대상 기간 : 2025년 10월 1일 ~ 2025년 12월 31일
+* 정산 금액 기준 : 계약서상 단가 적용 (부가세별도 → 정산 시 부가세별도 표기 확인)
+* 발행 마감 기한 : 2025년 12월 20일 오후 6시까지
+* 입금 예정 일자 : 세금계산서 수령 후 영업일 기준 5일 이내
+* 정산 및 세무 문의 : 담당자 홍길동 (010-1234-5678)
+
+세부 내역서와 사업자등록증 사본을 함께 첨부하오니 검토 후 회신 부탁드립니다.
+2025년 12월 8일 · ㈜샘플상사 담당자 홍길동 드림</div>
+      </div>
+    </section>
+
+    <!-- Step 3-3: 오늘의 종합 끝판왕 실전 문서 2종 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-3 종합실습</span>
+        <h3>오늘 4기능 총동원! 종합 실전 문서 2종 (역사 제3화+표 / 연말 세무 결산 보고서)</h3>
+        <span class="min-tag">26분</span>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <p style="margin:0; font-size:0.95rem;">
+          <strong>특수문자 + 한자 + 실무 표(합치기·배경색·이중선·우측 정렬) + 찾아 바꾸기</strong>를 모두 녹여낸 완성 문서입니다!
+          관심 있는 문서를 먼저 완성하고, 여유가 되면 2종 모두 도전해 보세요.
+        </p>
+        <button class="btn btn-purple btn-sm" id="btnToggleSpecs" onclick="toggleAllSpecs()">🏷️ 서식 설계도 숨기기 (완성본만 보기)</button>
+      </div>
+
+      <!-- 종합 문서 ①: 역사 이야기 제3화 + 실크로드 교역 가치표 -->
+      <h4 style="margin:18px 0 8px; color:#b45309; font-size:1.12rem;">
+        🏛️ 종합 문서 ① (교양·데이터 통합) · [세계사 산책 제3화 — 로마를 뒤흔든 비단의 경제학 + 교역품 비교표]
+      </h4>
+      <div class="doc-sheet history spec-target">
+        <div style="text-align:center; font-style:italic; color:#92400e; font-weight:800; font-size:0.94rem; margin-bottom:8px;">
+          『세계사 산책 · 제3화 : 동서양을 뒤흔든 사막의 경제학』
+          <span class="spec-pill">ㄴ+한자(『 』) · 기울임 · 가운데</span>
+        </div>
+
+        <div style="text-align:center; margin-bottom:20px;">
+          <span style="font-size:1.4rem; font-weight:900; color:#ffffff; background:#9a3412; padding:6px 18px; border-radius:8px;">
+            금화(金貨)와 맞바꾼 비단, 로마 원로원의 탄식
+          </span>
+          <span class="spec-pill">F9(金貨) · 20pt · 흰글자+갈색배경 · 가운데</span>
+        </div>
+
+        <div style="font-family:Batang, Georgia, serif; font-size:0.97rem; line-height:1.95; color:#1e293b;">
+          <p style="margin:0 0 14px;">
+            장건이 개척한 서역의 길을 따라 동양의 비단(緋緞)이 지중해까지 흘러들자, 로마 제국 상류층은 이 신비한 천에 열광했다.
+            문제는 가격이었다. 한나라 장안에서 출발한 비단이 타클라마칸 사막과 중계국 파르티아를 거칠 때마다 관세와 운송비가 눈덩이처럼 불어나, 로마 시장에 도착할 무렵에는 <strong>같은 무게의 황금</strong>과 맞먹는 값으로 치솟았다.
+          </p>
+
+          <p style="margin:0 0 16px;">
+            기원후 1세기 로마의 박물학자 <strong>플리니우스</strong>는 저서 《박물지》에서
+            <strong style="color:#b91c1c; background:#fef08a; padding:1px 6px;">“해마다 로마의 금화 1억 세스테르티우스가 인도·아라비아·동양의 비단과 사치품을 사는 데 빠져나간다”</strong>고 개탄했다.
+            당시 동양의 기술력이 서양의 거대한 자본을 빨아들이던, 인류 최초의 대규모 국제 무역 적자였던 셈이다.
+            <span class="spec-pill">강조 배경색 · 마지막에 Ctrl+H로 ‘서역’→‘서역(西域)’, ‘무역’→‘무역(貿易)’ 일괄 변환!</span>
+          </p>
+        </div>
+
+        <div style="font-weight:900; font-size:1rem; color:#1e3a8a; margin-bottom:6px;">
+          ▶ 실크로드 주요 교역품 및 동서양 경제 가치 비교 <span class="spec-pill">5줄×4칸 표 · 1줄 M합치기 · C배경색 · L이중선</span>
+        </div>
+        <table style="margin:0;">
+          <tbody>
+            <tr>
+              <td colspan="4" class="t-ctr" style="background:#ffedd5; color:#9a3412; font-weight:900;">
+                고대 동서양 실크로드 주요 교역(交易) 품목 현황 <span class="spec-pill">4칸 합치기(M) + C</span>
+              </td>
+            </tr>
+            <tr style="background:#fef9c3; border-bottom:3px double #b45309;">
+              <th class="t-ctr" style="background:#fef9c3; width:16%;">구분</th>
+              <th class="t-ctr" style="background:#fef9c3; width:24%;">주요 교역품</th>
+              <th class="t-ctr" style="background:#fef9c3; width:26%;">당시 거래 가치·특징</th>
+              <th class="t-ctr" style="background:#fef9c3; width:34%;">역사·경제적 파급 효과</th>
+            </tr>
+            <tr>
+              <td class="t-ctr" style="font-weight:800;">동양 → 서양</td>
+              <td>비단(緋緞) · 도자기</td>
+              <td>금(金)과 1:1 무게 교환</td>
+              <td>로마 귀족 사치 열풍 · 금화 대량 유출</td>
+            </tr>
+            <tr>
+              <td class="t-ctr" style="font-weight:800;">동양 → 서양</td>
+              <td>제지술(종이) · 차(茶)</td>
+              <td>양피지 대비 생산비 1/10</td>
+              <td>훗날 유럽 지식 혁명과 인쇄술의 토대</td>
+            </tr>
+            <tr>
+              <td class="t-ctr" style="font-weight:800;">서양 → 동양</td>
+              <td>유리 공예 · 금화 · 향신료</td>
+              <td>신라·한나라 왕실 진상품</td>
+              <td>경주 황남대총 로만 글라스 출토로 증명!</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:10px; font-size:0.86rem; color:#52635b;">
+          ※ 놀라운 사실 : 경북 경주의 신라 고분에서도 고대 로마 제국에서 만든 <strong>로만 글라스(유리잔)</strong>가 발견되어, 실크로드가 한반도까지 이어졌음을 보여줍니다!
+        </div>
+        <div style="text-align:right; font-weight:900; margin-top:10px; color:#1e293b;">
+          2026년 12월 8일 · 『세계사 산책』 제3화 완성 (작성자 : 내 이름)
+        </div>
+      </div>
+
+      <div class="good-box">
+        🎯 <strong>문서 ① 마무리 찾아 바꾸기(<kbd>Ctrl</kbd>+<kbd>H</kbd>) 미션!</strong><br>
+        위 제3화를 다 작성한 뒤 <strong><kbd>Ctrl</kbd>+<kbd>H</kbd></strong>를 눌러
+        ① <code>서역</code> → <code>서역(西域)</code>, ② <code>무역</code> → <code>무역(貿易)</code>으로 문서 전체에 한자 병기를 일괄 적용해 보세요! (긴 글에 한자를 한 번에 넣는 편집자·기자들의 고급 스킬입니다!)
+      </div>
+
+      <!-- 종합 문서 ②: 2026년 연말 가계·세무 결산 및 절세 점검 보고서 -->
+      <h4 style="margin:24px 0 8px; color:#1e40af; font-size:1.12rem;">
+        💼 종합 문서 ② (실무·재무 끝판왕) · [2026년 하반기 소비·세무 결산 및 절세 점검 보고서]
+      </h4>
+      <div class="doc-sheet office spec-target">
+        <div style="text-align:center; font-size:1.35rem; font-weight:900; color:#1e3a8a; margin-bottom:6px;">
+          【 2026년 하반기 소비·세무(稅務) 결산 및 절세 점검표 】
+          <span class="spec-pill">ㄴ+한자(【 】) · F9(稅務) · 가운데</span>
+        </div>
+        <div style="text-align:right; font-size:0.88rem; font-weight:800; color:#475569; margin-bottom:12px;">
+          기준일 : 2026년 12월 8일 &nbsp;|&nbsp; 작성자 : (내 이름) &nbsp;|&nbsp; (단위 : 원)
+        </div>
+
+        <div style="font-size:0.93rem; line-height:1.85; background:#f8fafc; border-left:5px solid #1e40af; padding:10px 14px; margin-bottom:14px;">
+          ▪ <strong>점검 목적</strong> : 2026년 연말정산(年末精算) 및 종합소득세 신고 전, 3분기·4분기 주요 지출 추이와 공제(控除) 누락 항목을 사전 점검함.
+        </div>
+
+        <table style="margin:0;">
+          <thead>
+            <tr style="border-top:3px solid #1e3a8a; border-bottom:3px double #1e3a8a;">
+              <th class="t-ctr" style="background:#dbeafe; color:#1e3a8a; width:20%;">지출 항목</th>
+              <th class="t-ctr" style="background:#dbeafe; color:#1e3a8a; width:19%;">3분기 실적</th>
+              <th class="t-ctr" style="background:#dbeafe; color:#1e3a8a; width:19%;">4분기 실적</th>
+              <th class="t-ctr" style="background:#dbeafe; color:#1e3a8a; width:18%;">증감액(±)</th>
+              <th class="t-ctr" style="background:#dbeafe; color:#1e3a8a; width:24%;">절세·증빙 체크</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="t-ctr" style="font-weight:800;">생활비·식료품</td>
+              <td class="t-num">1,420,000</td>
+              <td class="t-num">1,350,000</td>
+              <td class="t-num" style="color:#15803d; font-weight:800;">－70,000</td>
+              <td>체크카드 30% 유지</td>
+            </tr>
+            <tr>
+              <td class="t-ctr" style="font-weight:800;">의료·건강관리</td>
+              <td class="t-num">210,000</td>
+              <td class="t-num">340,000</td>
+              <td class="t-num" style="color:#b91c1c; font-weight:800;">＋130,000</td>
+              <td>안경·보청기 영수증 챙김</td>
+            </tr>
+            <tr>
+              <td class="t-ctr" style="font-weight:800;">교육·자기계발</td>
+              <td class="t-num">180,000</td>
+              <td class="t-num">250,000</td>
+              <td class="t-num" style="color:#b91c1c; font-weight:800;">＋70,000</td>
+              <td>도서·교육비 영수증 확인</td>
+            </tr>
+            <tr>
+              <td class="t-ctr" style="font-weight:800;">기부·사회공헌</td>
+              <td class="t-num">100,000</td>
+              <td class="t-num">200,000</td>
+              <td class="t-num" style="color:#b91c1c; font-weight:800;">＋100,000</td>
+              <td>기부금 영수증(領收證)</td>
+            </tr>
+            <tr class="t-tot" style="border-bottom:3px solid #1e3a8a;">
+              <td class="t-ctr">총 합 계</td>
+              <td class="t-num">1,910,000</td>
+              <td class="t-num">2,140,000</td>
+              <td class="t-num">＋230,000</td>
+              <td class="t-ctr">홈택스 간소화 대조</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="margin-top:10px; font-size:0.86rem; color:#475569; line-height:1.8;">
+          ※ <strong>연말 절세 체크포인트</strong> : ① 안경 구입비(연 50만 원 한도)는 홈택스에 누락되는 경우가 많아 영수증 별도 보관! ② 남은 12월 지출은 신용카드보다 <strong>체크카드·전통시장</strong> 우선 사용!
+        </div>
+      </div>
+
+      <div class="practice-box orange">
+        <div class="practice-title">✅ 3교시 종합 실습 체크리스트</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p3_1"><span>거래처 세금계산서 요청서 초안을 붙여넣고 <strong><kbd>Ctrl</kbd>+<kbd>H</kbd></strong>로 5개 항목을 한 방에 일괄 수정했다!</span></label></li>
+          <li><label><input type="checkbox" data-id="p3_2"><span><strong>[종합 문서 ① 세계사 산책 제3화 + 교역품 비교표]</strong>를 특수문자·한자·표 합치기(<kbd>M</kbd>)·이중선(<kbd>L</kbd>)까지 완성했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3_3"><span>문서 ① 완성 후 <strong><kbd>Ctrl</kbd>+<kbd>H</kbd></strong>로 본문의 <code>서역</code>→<code>서역(西域)</code>, <code>무역</code>→<code>무역(貿易)</code> 한자 병기를 일괄 적용했다!</span></label></li>
+          <li><label><input type="checkbox" data-id="p3_4"><span><strong>[종합 문서 ② 하반기 소비·세무 결산표]</strong>까지 도전(또는 선택 완성)하고 <code>03_세계사3화_세무결산_내이름.hwpx</code>로 저장했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- 마무리: OX 복습 퀴즈 & 오늘의 단축키 한 장 요약 -->
+    <!-- =============================================================== -->
+    <section class="card" id="summary">
+      <div class="card-header">
+        <span class="step-badge b-purple">마무리</span>
+        <h3>🎯 OX 복습 퀴즈 6문제 &amp; 책상 옆 한글 2022 실무 단축키 요약표</h3>
+        <span class="min-tag">복습</span>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <div class="quiz-q">Q1. 보고서 기호(■ ※ ▶ ￦ ㎞)를 넣을 때는 <code>Ctrl + F10</code> 문자표 또는 <code>자음(ㅁ·ㅇ·ㄴ·ㄹ) + 한자 키</code>를 쓴다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '정답! 정석은 Ctrl+F10 문자표, 1초 실무 꿀팁은 자음+한자 키입니다!')">⭕ O (맞다)</button>
+            <button onclick="checkQuiz(this, false, '맞는 설명이에요! 특히 ㅁ+한자(■※▶), ㅇ+한자(①②㈜), ㄹ+한자(￦㎞℃)는 실무 최애 단축키입니다!')">❌ X (틀리다)</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q2. 노트북 키보드에 [한자] 키가 없어도 키보드 맨 윗줄의 [F9] 키로 한자 변환을 할 수 있다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '정답! 한글 2022에서 F9는 모든 PC·노트북에서 100% 작동하는 표준 한자 변환 단축키입니다!')">⭕ O (맞다)</button>
+            <button onclick="checkQuiz(this, false, '할 수 있어요! [한자] 키가 안 보이면 무조건 [F9] 키를 누르세요!')">❌ X (틀리다)</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q3. 세무·소비 정산표에서 금액(숫자) 열은 천 단위 자릿수를 맞추기 위해 ‘오른쪽 정렬’을 하는 것이 실무 기본 매너다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '정답! 금액·수량은 오른쪽 정렬 + 천 단위 쉼표(,)를 써야 합계와 자릿수가 한눈에 비교됩니다!')">⭕ O (맞다)</button>
+            <button onclick="checkQuiz(this, false, '맞는 말이에요! 금액을 왼쪽이나 가운데로 두면 10,000원과 1,000,000원이 한눈에 구분되지 않습니다!')">❌ X (틀리다)</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q4. 표의 맨 마지막 칸에서 [Tab] 키를 누르면 아래에 새로운 데이터 줄이 자동으로 추가된다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '정답! 소비 내역이나 정산 항목이 늘어나도 마지막 칸에서 Tab 키 한 번이면 끝입니다!')">⭕ O (맞다)</button>
+            <button onclick="checkQuiz(this, false, '정말로 새 줄이 자동 추가됩니다! 한글 2022에서 가장 편리한 표 입력 단축키예요!')">❌ X (틀리다)</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q5. 표 셀 블록 상태에서 알파벳 [M]은 셀 합치기, [C]는 배경색, [L]은 테두리 선(이중선·좌우선 없애기) 단축키다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '정답! M(Merge 합치기), S(Split 나누기), C(Color 색칠), L(Line 테두리) 4총사 완벽 기억!')">⭕ O (맞다)</button>
+            <button onclick="checkQuiz(this, false, '맞습니다! 표 안 셀을 블록 잡은 뒤 알파벳 한 글자만 누르면 즉시 실행됩니다!')">❌ X (틀리다)</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q6. 찾아 바꾸기(Ctrl+H)에서 1글자 ‘세’를 ‘금’으로 무조건 [모두 바꾸기] 하면 ‘부가세’가 ‘부가금’으로 바뀌는 사고가 날 수 있다.</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '정답! 짧은 단어는 엉뚱한 글자까지 바뀔 수 있으므로 구체적인 단어로 찾고 [다음 찾기]로 먼저 확인하세요!')">⭕ O (맞다)</button>
+            <button onclick="checkQuiz(this, false, '진짜로 사고가 납니다! 세무→금무, 상세→상금으로 다 바뀌어요. 꼭 구체적 단어로 확인 후 바꾸세요!')">❌ X (틀리다)</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+      </div>
+
+      <h4 style="margin:26px 0 8px; font-size:1.12rem; color:var(--p1);">📌 책상 옆에 붙여두는 오늘의 한글 2022 실무 핵심 단축키 요약</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:28%;">단축키</th>
+            <th style="width:30%;">기능</th>
+            <th style="width:42%;">실무 활용 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><kbd>Ctrl</kbd>+<kbd>F10</kbd> / <code>ㅁ</code>+<kbd>한자</kbd></td>
+            <td><strong>특수문자(문자표)</strong></td>
+            <td>■ ※ ▶ ☎ ① ② ㈜ 『 』 ￦ ㎡ ㎞ ℃ 보고서 기호 입력</td>
+          </tr>
+          <tr>
+            <td><kbd>한자</kbd> 또는 <kbd>F9</kbd></td>
+            <td><strong>한자 변환</strong></td>
+            <td>한글 입력 후 바로 톡! 공문·칼럼 표준 <code>한글(한자)</code> 추천</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>T</kbd></td>
+            <td><strong>표 만들기</strong></td>
+            <td>줄(행)·칸(열) 지정 + <strong>[글자처럼 취급]</strong> 필수 체크</td>
+          </tr>
+          <tr>
+            <td><kbd>Tab</kbd> / <kbd>F5</kbd></td>
+            <td><strong>칸 이동·새 줄 / 셀 선택</strong></td>
+            <td>마지막 칸 <code>Tab</code> = 새 줄 추가 · <code>F5</code> 3번 = 표 전체 선택</td>
+          </tr>
+          <tr style="background:#eff6ff;">
+            <td><kbd>M</kbd> · <kbd>S</kbd> · <kbd>C</kbd> · <kbd>L</kbd></td>
+            <td><strong>합치기·나누기·색·선</strong></td>
+            <td>표 셀 블록 상태에서 알파벳 1글자 (<code>W</code> 너비·<code>H</code> 높이 같게)</td>
+          </tr>
+          <tr>
+            <td><kbd>Alt</kbd>+<kbd>Insert</kbd> / <kbd>Delete</kbd></td>
+            <td><strong>표 줄·칸 추가 / 삭제</strong></td>
+            <td>정산 내역 중간에 항목을 끼워 넣거나 뺄 때</td>
+          </tr>
+          <tr style="background:#fff7ed;">
+            <td><kbd>Ctrl</kbd>+<kbd>F</kbd> / <kbd>Ctrl</kbd>+<kbd>H</kbd></td>
+            <td><strong>찾기 / 찾아 바꾸기</strong></td>
+            <td>긴 문서 키워드 검색 &amp; 연도·상호·단위·한자 병기 일괄 수정</td>
+          </tr>
+          <tr style="background:#f0fdf4;">
+            <td><kbd>Ctrl</kbd>+<kbd>S</kbd> / <kbd>Ctrl</kbd>+<kbd>Z</kbd></td>
+            <td><strong>저장 / 되돌리기</strong></td>
+            <td>작업 중간 수시 저장, 실수해도 당황하지 않고 즉시 복구!</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="good-box" style="margin-top:20px; text-align:center;">
+        <div style="font-size:1.15rem; font-weight:900; color:var(--good); margin-bottom:6px;">
+          🎉 오늘 3시간 동안 한글 2022 핵심 실무 4대 기능 완벽 정복! 정말 수고 많으셨습니다!
+        </div>
+        <p style="margin:0 0 14px; font-size:0.95rem;">
+          6일차 <strong>『세계사 산책 제1화』</strong>부터 오늘 <strong>제2화·제3화</strong>, 그리고 <strong>월간 소비·연말정산 분류표와 부가세 지출결의서</strong>까지 직접 완성해 내셨습니다!<br>
+          집에서도 본인의 실제 이번 달 카드 내역이나 연말정산 항목을 넣어 나만의 정산표로 활용해 보세요!
+        </p>
+        <div class="btn-row" style="justify-content:center;">
+          <a class="btn btn-ghost" href="20261207_교재.html">⬅️ 6일차 교재 (한글 첫걸음·세계사 제1화)</a>
+          <a class="btn btn-primary" href="링크모음.html">🔗 수업 링크 모음 열기</a>
+          <button class="btn btn-ghost" onclick="resetChecks()">🔄 체크리스트 초기화</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" role="status" aria-live="polite">알림</div>
+
+  <script>
+    // =====================================================
+    // 1. 글자 크기 조절 & 토스트 & 클립보드 복사
+    // =====================================================
+    function setFontSize(px) {
+      document.documentElement.style.setProperty('--fs', px + 'px');
+      ['fs16', 'fs18', 'fs21'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', id === 'fs' + px);
+      });
+      try { localStorage.setItem('compbasic_261208_fs', String(px)); } catch (e) {}
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('✅ ' + msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('✅ ' + msg); } catch (e) { showToast('복사에 실패했습니다.'); }
+      document.body.removeChild(ta);
+    }
+    function copyById(id, msg) {
+      const el = document.getElementById(id);
+      if (el) copyText(el.textContent, msg);
+    }
+
+    // =====================================================
+    // 2. 1교시 체험 ①: 자음 + 한자 특수문자 자판기
+    // =====================================================
+    const JAMO_DATA = {
+      m: [
+        ['■', '대제목네모'], ['□', '빈네모'], ['▪', '작은사각'], ['◆', '마름모'],
+        ['▶', '진행화살'], ['※', '참고·주의'], ['☎', '전화기'], ['★', '강조별'],
+        ['●', '검은원'], ['○', '흰원'], ['☞', '포인트'], ['↔', '상호교류'],
+        ['→', '오른쪽'], ['↑', '상승'], ['↓', '하락'], ['§', '조항기호']
+      ],
+      o: [
+        ['①', '원문자1'], ['②', '원문자2'], ['③', '원문자3'], ['④', '원문자4'],
+        ['⑤', '원문자5'], ['⑥', '원문자6'], ['⑦', '원문자7'], ['⑧', '원문자8'],
+        ['㈜', '주식회사'], ['㈐', '괄호다'], ['№', '번호No'], ['™', '상표'],
+        ['ⓐ', '원문자a'], ['ⓑ', '원문자b'], ['㉠', '원문자ㄱ'], ['㉡', '원문자ㄴ']
+      ],
+      n: [
+        ['『', '겹낫표열기'], ['』', '겹낫표닫기'], ['「', '낫표열기'], ['」', '낫표닫기'],
+        ['《', '겹화살열'], ['》', '겹화살닫'], ['【', '굵은괄호'], ['】', '굵은닫기'],
+        ['〈', '홑화살열'], ['〉', '홑화살닫'], ['〔', '거북등열'], ['〕', '거북등닫']
+      ],
+      d: [
+        ['＋', '더하기'], ['－', '빼기'], ['×', '곱하기'], ['÷', '나누기'],
+        ['±', '증감·오차'], ['≠', '같지않음'], ['≤', '이하'], ['≥', '이상'],
+        ['≈', '약·근사'], ['‰', '퍼밀'], ['∴', '그러므로'], ['∵', '왜냐하면']
+      ],
+      r: [
+        ['￦', '원화'], ['＄', '달러'], ['€', '유로'], ['￥', '엔화'],
+        ['％', '퍼센트'], ['㎡', '제곱미터'], ['㎞', '킬로미터'], ['ｍ', '미터'],
+        ['㎏', '킬로그램'], ['℃', '섭씨온도'], ['㎖', '밀리리터'], ['㏊', '헥타르']
+      ]
+    };
+
+    function showJamo(key, btn) {
+      document.querySelectorAll('.jamo-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const grid = document.getElementById('symGrid');
+      grid.innerHTML = '';
+      (JAMO_DATA[key] || []).forEach(([ch, name]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'sym-key';
+        b.innerHTML = `<span class="sym-char">${ch}</span><span class="sym-name">${name}</span>`;
+        b.onclick = () => insertSym(ch, name);
+        grid.appendChild(b);
+      });
+    }
+
+    function insertSym(ch, name) {
+      const input = document.getElementById('symScratch');
+      input.value = (input.value ? input.value + ' ' : '') + ch;
+      showToast(`✨ [${ch} ${name}] 기호를 넣었습니다!`);
+    }
+
+    // =====================================================
+    // 3. 1교시 체험 ②: 실무·역사 한자 변환기
+    // =====================================================
+    const HANJA_DICT = {
+      '장건': { hj: '張騫', meaning: '한나라 무제 때 실크로드를 개척한 외교관' },
+      '서역': { hj: '西域', meaning: '고대 중국 서쪽의 중앙아시아·실크로드 지역' },
+      '비단': { hj: '緋緞', meaning: '누에고치 실로 짠 고급 견직물(실크)' },
+      '무역': { hj: '貿易', meaning: '나라와 나라 사이에 물품을 사고파는 거래' },
+      '정산': { hj: '精算', meaning: '금액을 정확히 따져 계산하고 마무리함' },
+      '공제': { hj: '控除', meaning: '세금 계산 시 일정 금액을 빼 주는 혜택' },
+      '부가세': { hj: '附加稅', meaning: '물건·서비스 거래 시 붙는 10% 부가가치세(VAT)' },
+      '영수증': { hj: '領收證', meaning: '돈을 받았다는 사실을 증명하는 세무 증빙 서류' }
+    };
+    let currentHanjaWord = '장건';
+
+    function pickHanja(word, btn) {
+      currentHanjaWord = word;
+      document.querySelectorAll('.hanja-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderHanjaLab();
+    }
+
+    function renderHanjaLab() {
+      const item = HANJA_DICT[currentHanjaWord];
+      const fmtEl = document.querySelector('input[name="hanjaFmt"]:checked');
+      const fmt = fmtEl ? fmtEl.value : 'ko_hj';
+      let out = item.hj;
+      if (fmt === 'ko_hj') out = `${currentHanjaWord}(${item.hj})`;
+      else if (fmt === 'hj_ko') out = `${item.hj}(${currentHanjaWord})`;
+      document.getElementById('hanjaMeaning').textContent = `뜻: ${item.meaning}`;
+      document.getElementById('hanjaResult').textContent = out;
+    }
+
+    // =====================================================
+    // 4. 2교시 체험 ③: 소비·세무 정산표 실험실
+    // =====================================================
+    let labRows = [];
+    let labBorderMode = 'normal';
+    const EXTRA_EXPENSES = [
+      ['교통·철도', 'KTX·지하철 충전', '118,500', '대중교통(40%)'],
+      ['도서·문화', '서점 도서·전시회', '54,000', '문화비(30%)'],
+      ['전통시장', '시장 장보기(현금)', '76,000', '전통시장(40%)']
+    ];
+    let extraIdx = 0;
+
+    function makeInitialLabRows() {
+      extraIdx = 0;
+      return [
+        [
+          { text: '지출 구분', bg: '#dbeafe', colspan: 1, sel: false, num: false },
+          { text: '상세 내역', bg: '#dbeafe', colspan: 1, sel: false, num: false },
+          { text: '금액(원)', bg: '#dbeafe', colspan: 1, sel: false, num: false },
+          { text: '세무·공제 구분', bg: '#dbeafe', colspan: 1, sel: false, num: false }
+        ],
+        [
+          { text: '식료품·생활', bg: '#ffffff', colspan: 1, sel: false, num: false },
+          { text: '마트 장보기(체크)', bg: '#ffffff', colspan: 1, sel: false, num: false },
+          { text: '184,500', bg: '#ffffff', colspan: 1, sel: false, num: true },
+          { text: '체크카드(30%)', bg: '#ffffff', colspan: 1, sel: false, num: false }
+        ],
+        [
+          { text: '의료·건강', bg: '#ffffff', colspan: 1, sel: false, num: false },
+          { text: '치과 진료 및 약국', bg: '#ffffff', colspan: 1, sel: false, num: false },
+          { text: '92,000', bg: '#ffffff', colspan: 1, sel: false, num: true },
+          { text: '의료비 공제(15%)', bg: '#ffffff', colspan: 1, sel: false, num: false }
+        ],
+        [
+          { text: '소계', bg: '#f1f5f9', colspan: 1, sel: false, num: false },
+          { text: '(앞 2칸 합쳐보세요!)', bg: '#f1f5f9', colspan: 1, sel: false, num: false },
+          { text: '276,500', bg: '#f1f5f9', colspan: 1, sel: false, num: true },
+          { text: '연말정산 반영', bg: '#f1f5f9', colspan: 1, sel: false, num: false }
+        ]
+      ];
+    }
+
+    function renderLabTable() {
+      const tbl = document.getElementById('labTable');
+      tbl.className = 'lab-table' +
+        (labBorderMode === 'double' ? ' border-double' : '') +
+        (labBorderMode === 'open' ? ' border-open' : '') +
+        (labBorderMode === 'head' ? ' border-head' : '');
+      tbl.innerHTML = '';
+
+      let selCount = 0;
+      labRows.forEach((row) => {
+        const tr = document.createElement('tr');
+        row.forEach((cell) => {
+          const td = document.createElement('td');
+          td.colSpan = cell.colspan;
+          td.style.background = cell.bg;
+          td.textContent = cell.text;
+          if (cell.num) td.classList.add('num');
+          if (cell.sel) {
+            td.classList.add('sel');
+            selCount++;
+          }
+          td.onclick = () => {
+            cell.sel = !cell.sel;
+            renderLabTable();
+          };
+          tr.appendChild(td);
+        });
+        tbl.appendChild(tr);
+      });
+
+      const status = document.getElementById('labTableStatus');
+      status.textContent = selCount > 0
+        ? `📌 현재 ${selCount}개 칸 선택됨 (총 ${labRows.length}줄) → [M 셀 합치기] 또는 [C 배경색] 버튼을 눌러 변화를 확인하세요!`
+        : `📌 현재 정산표: ${labRows.length}줄 · 마지막 줄의 [소계]와 오른쪽 칸을 클릭한 뒤 [M 셀 합치기]를 꼭 눌러보세요!`;
+    }
+
+    function addLabRow() {
+      if (labRows.length >= 7) { showToast('연습 표는 최대 7줄까지 추가할 수 있어요!'); return; }
+      const item = EXTRA_EXPENSES[extraIdx % EXTRA_EXPENSES.length];
+      extraIdx++;
+      const newRow = [
+        { text: item[0], bg: '#f0fdf4', colspan: 1, sel: false, num: false },
+        { text: item[1], bg: '#f0fdf4', colspan: 1, sel: false, num: false },
+        { text: item[2], bg: '#f0fdf4', colspan: 1, sel: false, num: true },
+        { text: item[3], bg: '#f0fdf4', colspan: 1, sel: false, num: false }
+      ];
+      labRows.splice(labRows.length - 1, 0, newRow);
+      renderLabTable();
+      showToast(`➕ [${item[1]}] 소비 내역 1줄을 추가했습니다!`);
+    }
+
+    function delLabRow() {
+      if (labRows.length <= 2) { showToast('최소 2줄은 남겨두어야 합니다!'); return; }
+      labRows.pop();
+      renderLabTable();
+      showToast('➖ 마지막 줄을 삭제했습니다!');
+    }
+
+    function selectLastRow() {
+      const lastIdx = labRows.length - 1;
+      labRows.forEach((row, r) => row.forEach(c => c.sel = (r === lastIdx)));
+      renderLabTable();
+      showToast('🔴 마지막(소계) 줄 전체를 선택했습니다! C(배경색)를 바꿔보세요!');
+    }
+
+    function mergeLabCells() {
+      let mergedAny = false;
+      for (let r = 0; r < labRows.length; r++) {
+        const row = labRows[r];
+        const indices = [];
+        row.forEach((c, idx) => { if (c.sel) indices.push(idx); });
+        if (indices.length >= 2) {
+          const first = indices[0];
+          const last = indices[indices.length - 1];
+          if (last - first + 1 !== indices.length) {
+            showToast('💡 옆에 딱 붙어 있는 이웃 칸들만 합칠 수 있어요!');
+            return;
+          }
+          const spanSum = indices.reduce((acc, idx) => acc + row[idx].colspan, 0);
+          const texts = indices.map(idx => row[idx].text).filter(t => t && !t.includes('합쳐보세요')).join(' · ');
+          const mergedCell = {
+            text: texts || '합 계',
+            bg: row[first].bg,
+            colspan: spanSum,
+            sel: true,
+            num: false
+          };
+          row.splice(first, indices.length, mergedCell);
+          mergedAny = true;
+        }
+      }
+      if (!mergedAny) {
+        showToast('💡 같은 줄에서 이웃한 2칸 이상을 먼저 클릭해서 선택해 주세요!');
+        return;
+      }
+      renderLabTable();
+      showToast('✨ [M] 선택한 칸들을 하나로 합쳤습니다!');
+    }
+
+    function colorLabCells(hex) {
+      let count = 0;
+      labRows.forEach(row => row.forEach(c => {
+        if (c.sel) { c.bg = hex; count++; }
+      }));
+      if (count === 0) {
+        showToast('💡 색칠할 칸을 먼저 클릭해 선택해 주세요!');
+        return;
+      }
+      renderLabTable();
+      showToast(`🎨 [C] 선택한 ${count}개 칸에 배경색을 칠했습니다!`);
+    }
+
+    function applyLabBorder(mode) {
+      labBorderMode = mode;
+      renderLabTable();
+      showToast('📏 [L] 정산표 테두리 스타일을 변경했습니다!');
+    }
+
+    function resetLabTable() {
+      labRows = makeInitialLabRows();
+      labBorderMode = 'normal';
+      document.getElementById('labBorderSel').value = 'normal';
+      renderLabTable();
+      showToast('🔄 정산표 실험실을 초기화했습니다!');
+    }
+
+    // =====================================================
+    // 5. 3교시 체험 ④: 세무·정산 안내문 찾기 & 찾아 바꾸기 시뮬레이터
+    // =====================================================
+    const FR_INITIAL_TEXT =
+`[2025년 귀속 연말정산 및 경비 정산 안내]
+
+수신 : 전 부서 및 협력 거래처 담당자
+발신 : 세무회계팀 홍길동
+
+2025년 귀속 업무 경비 정산 및 전자세금계산서 마감 일정을 안내드립니다.
+상세 내역과 영수증 원본을 기한 내 제출해 주시기 바랍니다.
+
+* 정산 대상 : 2025년 4분기 집행 경비 (계약 단가: 부가세별도 기준)
+* 마감 기한 : 2025년 12월 20일 오후 6시
+* 정산 문의 : 세무회계팀 홍길동 (010-1234-5678 / 부가세별도 항목 확인 필수)`;
+
+    let frCurrentText = FR_INITIAL_TEXT;
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function renderFrDoc(highlightWord, mode) {
+      const stage = document.getElementById('frDocStage');
+      if (!highlightWord) {
+        stage.textContent = frCurrentText;
+        return;
+      }
+      const cls = mode === 'rep' ? 'hl-rep' : 'hl-find';
+      const safe = escapeHtml(frCurrentText).replace(
+        new RegExp(escapeRegex(escapeHtml(highlightWord)), 'g'),
+        `<mark class="${cls}">${escapeHtml(highlightWord)}</mark>`
+      );
+      stage.innerHTML = safe;
+    }
+
+    function applyFrPreset(findVal, repVal) {
+      document.getElementById('frFind').value = findVal;
+      document.getElementById('frReplace').value = repVal;
+      runFind();
+    }
+
+    function runFind() {
+      const findVal = document.getElementById('frFind').value;
+      if (!findVal) { showToast('찾을 단어를 입력해 주세요!'); return; }
+      const matches = frCurrentText.match(new RegExp(escapeRegex(findVal), 'g'));
+      const count = matches ? matches.length : 0;
+      renderFrDoc(findVal, 'find');
+      document.getElementById('frStatus').textContent = count > 0
+        ? `🔍 [Ctrl+F 찾기 결과] "${findVal}" 단어를 총 ${count}곳 찾았습니다! (노란 형광펜 표시)`
+        : `🔍 "${findVal}" 단어는 현재 문서에 없습니다! (오타나 띄어쓰기를 확인해 보세요)`;
+    }
+
+    function runReplaceAll() {
+      const findVal = document.getElementById('frFind').value;
+      const repVal = document.getElementById('frReplace').value;
+      if (!findVal) { showToast('찾을 단어를 입력해 주세요!'); return; }
+      const rx = new RegExp(escapeRegex(findVal), 'g');
+      const matches = frCurrentText.match(rx);
+      const count = matches ? matches.length : 0;
+      if (count === 0) {
+        showToast(`"${findVal}" 단어를 찾지 못했습니다!`);
+        return;
+      }
+      frCurrentText = frCurrentText.replace(rx, repVal);
+      renderFrDoc(repVal, 'rep');
+      const extraWarn = (findVal === '세' && repVal === '금')
+        ? ' ⚠️ 보세요! [세무→금무], [부가세→부가금], [상세→상금]으로 망가졌어요! [원문 되돌리기]를 눌러 복구하세요!'
+        : '';
+      document.getElementById('frStatus').textContent =
+        `✨ [Ctrl+H 모두 바꾸기 완료] "${findVal}" → "${repVal}" 총 ${count}곳을 1초 만에 일괄 수정했습니다!${extraWarn}`;
+      showToast(`✨ 총 ${count}곳을 한 방에 교체했습니다!`);
+    }
+
+    function resetFrDoc() {
+      frCurrentText = FR_INITIAL_TEXT;
+      renderFrDoc('', '');
+      document.getElementById('frStatus').textContent =
+        '🔄 원문으로 깔끔하게 되돌렸습니다! (한글 2022에서는 Ctrl+Z로 즉시 복구합니다!)';
+      showToast('🔄 실무 초안을 원문으로 되돌렸습니다!');
+    }
+
+    // =====================================================
+    // 6. 3교시 서식 설계도 보이기/숨기기 토글
+    // =====================================================
+    let specsVisible = true;
+    function toggleAllSpecs() {
+      specsVisible = !specsVisible;
+      document.querySelectorAll('.spec-target').forEach(el => {
+        el.classList.toggle('hide-specs', !specsVisible);
+      });
+      document.getElementById('btnToggleSpecs').textContent = specsVisible
+        ? '🏷️ 서식 설계도 숨기기 (완성본만 보기)'
+        : '🔍 서식 설계도 다시 보이기';
+      showToast(specsVisible ? '🔍 서식 설계도를 다시 표시합니다!' : '📄 완성된 A4 문서 모습만 깔끔하게 봅니다!');
+    }
+
+    // =====================================================
+    // 7. OX 퀴즈 & 체크리스트 진행률 (localStorage 저장)
+    // =====================================================
+    function checkQuiz(btn, isCorrect, feedback) {
+      const card = btn.closest('.quiz-card');
+      const res = card.querySelector('.quiz-res');
+      res.textContent = (isCorrect ? '🎉 ' : '💡 ') + feedback;
+      res.className = 'quiz-res ' + (isCorrect ? 'ok' : 'no');
+    }
+
+    const checkboxes = Array.from(document.querySelectorAll('.checklist input[type="checkbox"]'));
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = checkboxes.filter(cb => cb.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${done} / ${total} 완료 (${pct}%)`;
+
+      const state = {};
+      checkboxes.forEach(cb => {
+        cb.closest('li').classList.toggle('done', cb.checked);
+        state[cb.dataset.id] = cb.checked;
+      });
+      try { localStorage.setItem('compbasic_261208_checks', JSON.stringify(state)); } catch (e) {}
+    }
+
+    function resetChecks() {
+      if (!confirm('모든 실습 체크 표시를 초기화할까요?')) return;
+      checkboxes.forEach(cb => cb.checked = false);
+      updateProgress();
+      showToast('체크리스트가 초기화되었습니다.');
+    }
+
+    (function init() {
+      showJamo('m', document.querySelector('.jamo-btn'));
+      renderHanjaLab();
+      labRows = makeInitialLabRows();
+      renderLabTable();
+      renderFrDoc('', '');
+
+      try {
+        const savedFs = localStorage.getItem('compbasic_261208_fs');
+        if (savedFs) setFontSize(Number(savedFs));
+        const savedChecks = JSON.parse(localStorage.getItem('compbasic_261208_checks') || '{}');
+        checkboxes.forEach(cb => {
+          if (savedChecks[cb.dataset.id]) cb.checked = true;
+          cb.addEventListener('change', updateProgress);
+        });
+      } catch (e) {
+        checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+      }
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

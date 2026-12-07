@@ -1,0 +1,3411 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>컴퓨터 기초 8일차 교재 · 한글 2022 레이아웃 완성 (이미지·페이지 설정·들여쓰기/내어쓰기)</title>
+  <style>
+    :root {
+      --bg: #f4f7f2;
+      --paper: #ffffff;
+      --ink: #1b2822;
+      --muted: #52635b;
+      --line: #dbe4dc;
+      --p1: #1b6b52;        /* 1교시 숲초록 */
+      --p1-soft: #e8f5ef;
+      --p2: #2457a7;        /* 2교시 신뢰파랑 */
+      --p2-soft: #eaf1fc;
+      --p3: #c25e00;        /* 3교시 활기오렌지 */
+      --p3-soft: #fff3e4;
+      --hwp-blue: #1e64b4;
+      --good: #0f7b4f;
+      --good-bg: #e7f8ef;
+      --bad: #c53030;
+      --bad-bg: #fdecec;
+      --tip: #6d28d9;
+      --tip-bg: #f3ecff;
+      --shadow: 0 10px 28px rgba(20, 42, 31, 0.07);
+      --radius: 20px;
+      --fs: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--fs);
+    }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    /* 상단 고정 내비게이션 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--line);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--p1);
+      text-decoration: none;
+    }
+    .brand-badge {
+      background: var(--p1);
+      color: #fff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f0f4f1;
+      transition: all 0.15s ease;
+    }
+    .nav-links a:hover { background: var(--p1); color: #fff; }
+    .nav-links a.n1:hover { background: var(--p1); }
+    .nav-links a.n2:hover { background: var(--p2); }
+    .nav-links a.n3:hover { background: var(--p3); }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tool-btn {
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 5px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tool-btn:hover { background: #eef3ef; border-color: var(--p1); }
+    .tool-btn.active { background: var(--p1); color: #fff; border-color: var(--p1); }
+
+    /* 진행률 바 */
+    .progress-strip {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .progress-track {
+      flex: 1;
+      height: 10px;
+      background: #e5ece6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--p1), #34a87a);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* 메인 컨테이너 */
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 26px 18px 80px;
+    }
+
+    /* 표지 (히어로) */
+    .hero {
+      background: linear-gradient(135deg, #145943 0%, #1d5ca8 54%, #b55400 100%);
+      color: #fff;
+      border-radius: 28px;
+      padding: 36px 34px;
+      box-shadow: 0 16px 36px rgba(27, 68, 135, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -50px;
+      top: -50px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .hero h1 {
+      margin: 0 0 12px;
+      font-size: 1.98rem;
+      line-height: 1.32;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 22px;
+      font-size: 1.04rem;
+      color: rgba(255, 255, 255, 0.95);
+      max-width: 890px;
+    }
+    .hero-goals {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .hero-goal {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+    }
+    .hero-goal strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: #ffe899;
+    }
+
+    /* 시간표 카드 */
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .sched-card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+      border-top-width: 7px;
+    }
+    .sched-card.c1 { border-top-color: var(--p1); }
+    .sched-card.c2 { border-top-color: var(--p2); }
+    .sched-card.c3 { border-top-color: var(--p3); }
+    .sched-time {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .c1 .sched-time { background: var(--p1-soft); color: var(--p1); }
+    .c2 .sched-time { background: var(--p2-soft); color: var(--p2); }
+    .c3 .sched-time { background: var(--p3-soft); color: var(--p3); }
+    .sched-card h3 { margin: 0 0 10px; font-size: 1.13rem; }
+    .sched-card ul { margin: 0; padding-left: 20px; font-size: 0.93rem; color: var(--muted); }
+    .sched-card li { margin-bottom: 5px; }
+
+    /* 교시 배너 */
+    .period-banner {
+      margin: 44px 0 22px;
+      padding: 22px 26px;
+      border-radius: 22px;
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .period-banner.p1 { background: linear-gradient(120deg, #165944, #258767); }
+    .period-banner.p2 { background: linear-gradient(120deg, #1b4487, #326cc7); }
+    .period-banner.p3 { background: linear-gradient(120deg, #a64d00, #df7412); }
+    .period-banner .tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .period-banner h2 { margin: 0; font-size: 1.52rem; }
+    .period-banner .time-box {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* 콘텐츠 카드 */
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 2px dashed var(--line);
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      color: #fff;
+      background: var(--p1);
+    }
+    .step-badge.b2 { background: var(--p2); }
+    .step-badge.b3 { background: var(--p3); }
+    .step-badge.b-purple { background: #6d28d9; }
+    .card-header h3 {
+      margin: 0;
+      font-size: 1.32rem;
+      flex: 1;
+    }
+    .min-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: #f0f4f1;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    /* 비유 / 팁 / 주의 / 칭찬 박스 */
+    .analogy {
+      background: #fffbeb;
+      border: 2px solid #f5d061;
+      border-left: 8px solid #e6a817;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 16px 0;
+    }
+    .analogy-title {
+      font-weight: 800;
+      color: #925800;
+      font-size: 1rem;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .tip-box {
+      background: var(--tip-bg);
+      border: 1.5px solid #d6c2ff;
+      border-left: 7px solid var(--tip);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .warn-box {
+      background: var(--bad-bg);
+      border: 1.5px solid #f6b8b8;
+      border-left: 7px solid var(--bad);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .good-box {
+      background: var(--good-bg);
+      border: 1.5px solid #96ddb9;
+      border-left: 7px solid var(--good);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+
+    /* 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    /* 흐름도 스텝 */
+    .flow-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .flow-step {
+      background: #f8faf8;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+    .flow-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--p1);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+    }
+    .flow-num.n2 { background: var(--p2); }
+    .flow-num.n3 { background: var(--p3); }
+    .flow-step strong { display: block; margin-bottom: 5px; font-size: 0.98rem; }
+    .flow-step p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* 시각 모형 래퍼 */
+    .visual-box {
+      background: #f8fafc;
+      border: 2px solid #dce5ef;
+      border-radius: 18px;
+      padding: 18px;
+      margin: 18px 0;
+      overflow-x: auto;
+    }
+    .visual-caption {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    /* 버튼 */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .btn:hover { opacity: 0.93; transform: translateY(-1px); }
+    .btn-primary { background: var(--p1); color: #fff; }
+    .btn-blue { background: var(--p2); color: #fff; }
+    .btn-orange { background: var(--p3); color: #fff; }
+    .btn-purple { background: #6d28d9; color: #fff; }
+    .btn-ghost { background: #fff; color: var(--ink); border: 1.5px solid #cbd5e1; }
+    .btn-ghost:hover { background: #f1f5f9; }
+    .btn-sm { padding: 6px 12px; font-size: 0.83rem; border-radius: 9px; }
+    .btn.active-mode { background: #1e293b; color: #fde047; border-color: #1e293b; }
+
+    /* 키캡 & 경로 */
+    kbd {
+      display: inline-block;
+      padding: 3px 9px;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-size: 0.88em;
+      font-weight: 800;
+      color: #1e293b;
+      background: linear-gradient(180deg, #ffffff 0%, #e9eef4 100%);
+      border: 1.5px solid #94a3b8;
+      border-bottom-width: 4px;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+      vertical-align: middle;
+      margin: 0 2px;
+    }
+    .path-pill {
+      display: inline-block;
+      background: #1e293b;
+      color: #fde047;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+    }
+    code {
+      background: #eef2f6;
+      color: #1e3a8a;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: Consolas, "Malgun Gothic", monospace;
+      font-weight: 700;
+      font-size: 0.9em;
+    }
+
+    /* 기능 카드 */
+    .feature-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      border-top: 6px solid var(--p1);
+    }
+    .feature-card.fc-blue { border-top-color: var(--p2); }
+    .feature-card.fc-orange { border-top-color: var(--p3); }
+    .feature-card.fc-purple { border-top-color: #7c3aed; }
+    .feature-card.fc-red { border-top-color: #dc2626; }
+    .feature-card h4 { margin: 0 0 6px; font-size: 1.04rem; }
+    .feature-card p { margin: 0; font-size: 0.89rem; color: var(--muted); }
+
+    /* 인터랙티브 체험판 공통 */
+    .lab-box {
+      background: linear-gradient(180deg, #eff8f3 0%, #ffffff 100%);
+      border: 2.5px solid #6ec89b;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    .lab-box.blue {
+      background: linear-gradient(180deg, #eef4ff 0%, #ffffff 100%);
+      border-color: #7aa7f5;
+    }
+    .lab-box.orange {
+      background: linear-gradient(180deg, #fff6ea 0%, #ffffff 100%);
+      border-color: #f3ae59;
+    }
+    .lab-title {
+      font-weight: 900;
+      font-size: 1.08rem;
+      color: var(--p1);
+      margin-bottom: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lab-box.blue .lab-title { color: var(--p2); }
+    .lab-box.orange .lab-title { color: var(--p3); }
+    .lab-status {
+      margin-top: 12px;
+      background: #14532d;
+      color: #fde68a;
+      border-radius: 11px;
+      padding: 10px 14px;
+      font-size: 0.87rem;
+      font-weight: 800;
+    }
+    .lab-status.blue { background: #172554; }
+    .lab-status.orange { background: #7c2d12; }
+
+    /* ===================================================== */
+    /* 체험 ①: 그림(이미지) 배치 시뮬레이터 */
+    /* ===================================================== */
+    .img-lab-controls {
+      background: #fff;
+      border: 2px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .ctrl-label {
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: #166534;
+      min-width: 112px;
+    }
+    .img-paper-stage {
+      background: #fff;
+      border: 2.5px solid #94a3b8;
+      border-radius: 12px;
+      padding: 24px 26px;
+      min-height: 290px;
+      position: relative;
+      overflow: hidden;
+      font-size: 0.94rem;
+      line-height: 1.85;
+      color: #1e293b;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+    .sim-photo-wrap {
+      transition: all 0.25s ease;
+      text-align: center;
+    }
+    .sim-photo-card {
+      border-radius: 8px;
+      overflow: hidden;
+      background: #fff;
+      border: 2px solid #1b6b52;
+      transition: all 0.2s ease;
+    }
+    .sim-photo-card.styled {
+      border: 4px solid #ffffff;
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.24);
+      border-radius: 14px;
+    }
+    .sim-photo-caption {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #475569;
+      margin-top: 5px;
+      display: none;
+    }
+    .sim-photo-caption.show { display: block; }
+
+    /* 배치 모드별 스타일 */
+    .img-paper-stage.mode-square-left .sim-photo-wrap {
+      float: left;
+      margin: 4px var(--img-gap, 16px) 10px 0;
+    }
+    .img-paper-stage.mode-square-right .sim-photo-wrap {
+      float: right;
+      margin: 4px 0 10px var(--img-gap, 16px);
+    }
+    .img-paper-stage.mode-topbottom .sim-photo-wrap {
+      float: none;
+      margin: 0 auto 14px auto;
+      display: table;
+    }
+    .img-paper-stage.mode-behind .sim-photo-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      opacity: 0.24;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .img-paper-stage.mode-behind .sim-text-layer {
+      position: relative;
+      z-index: 2;
+    }
+    .img-paper-stage.mode-front .sim-photo-wrap {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 5;
+      box-shadow: 0 10px 24px rgba(197, 48, 48, 0.28);
+    }
+
+    /* 내장 실습 이미지 다운로드 카드 */
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .asset-card {
+      background: #fff;
+      border: 2px solid #a7f3d0;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(27, 107, 82, 0.06);
+    }
+    .asset-preview {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 148px;
+    }
+    .asset-card h4 { margin: 0 0 4px; font-size: 0.98rem; color: #14532d; }
+    .asset-card p { margin: 0; font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+
+    /* ===================================================== */
+    /* 체험 ②: 편집 용지(F7) 시뮬레이터 */
+    /* ===================================================== */
+    .page-sim-grid {
+      display: grid;
+      grid-template-columns: minmax(270px, 1fr) minmax(300px, 1.15fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 760px) {
+      .page-sim-grid { grid-template-columns: 1fr; }
+    }
+    .page-controls-panel {
+      background: #fff;
+      border: 2px solid #bfdbfe;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .slider-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+    .slider-item-top {
+      display: flex;
+      justify-content: space-between;
+    }
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--p2);
+      cursor: pointer;
+    }
+    .a4-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      background: #e2e8f0;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px;
+      min-height: 390px;
+      justify-content: center;
+    }
+    .a4-mock {
+      background: #ffffff;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.18);
+      position: relative;
+      transition: width 0.25s ease, height 0.25s ease;
+      overflow: hidden;
+      border: 1px solid #94a3b8;
+    }
+    .a4-mock.portrait { width: 256px; height: 362px; }
+    .a4-mock.landscape { width: 356px; height: 252px; }
+    .a4-margin-guide {
+      position: absolute;
+      border: 1.5px dashed #60a5fa;
+      background: #ffffff;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 8px;
+      overflow: hidden;
+    }
+    .a4-margin-guide.framed {
+      border: 4px double #1e40af;
+      box-shadow: inset 0 0 0 2px #bfdbfe;
+    }
+    .a4-header-bar {
+      font-size: 0.62rem;
+      color: #64748b;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 2px;
+      text-align: right;
+      font-weight: 700;
+      display: none;
+    }
+    .a4-header-bar.show { display: block; }
+    .a4-body-lines {
+      flex: 1;
+      font-size: 0.64rem;
+      line-height: 1.55;
+      color: #1e293b;
+      overflow: hidden;
+      margin: 4px 0;
+    }
+    .a4-footer-bar {
+      font-size: 0.66rem;
+      color: #334155;
+      text-align: center;
+      font-weight: 800;
+      display: none;
+    }
+    .a4-footer-bar.show { display: block; }
+    .a4-overflow-badge {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 900;
+    }
+    .a4-overflow-badge.fit { background: #dcfce7; color: #166534; border: 1.5px solid #86efac; }
+    .a4-overflow-badge.over { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+
+    /* ===================================================== */
+    /* 체험 ③: 들여쓰기 & 내어쓰기 + 눈금자 시뮬레이터 */
+    /* ===================================================== */
+    .ruler-bar {
+      background: #f1f5f9;
+      border: 2px solid #94a3b8;
+      border-bottom: none;
+      border-radius: 12px 12px 0 0;
+      padding: 10px 22px 18px;
+      position: relative;
+      user-select: none;
+    }
+    .ruler-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-family: Consolas, monospace;
+      font-weight: 800;
+      color: #475569;
+      border-bottom: 2px solid #64748b;
+      padding-bottom: 4px;
+      position: relative;
+    }
+    .ruler-track {
+      position: relative;
+      height: 24px;
+      margin-top: 2px;
+    }
+    .tri-first, .tri-rest {
+      position: absolute;
+      font-size: 0.95rem;
+      font-weight: 900;
+      transition: left 0.2s ease;
+      transform: translateX(-50%);
+      line-height: 1;
+    }
+    .tri-first { top: 0; color: #dc2626; }
+    .tri-rest { top: 12px; color: #2563eb; }
+    .indent-paper {
+      background: #ffffff;
+      border: 2px solid #94a3b8;
+      border-radius: 0 0 12px 12px;
+      padding: 20px 22px;
+      line-height: 1.85;
+      color: #0f172a;
+      transition: font-size 0.2s ease;
+    }
+    .indent-para {
+      margin: 0 0 12px;
+      transition: all 0.2s ease;
+    }
+    .indent-para:last-child { margin-bottom: 0; }
+    .bad-space-mark {
+      background: #fee2e2;
+      color: #b91c1c;
+      border-radius: 4px;
+      padding: 0 2px;
+      font-family: Consolas, monospace;
+      font-size: 0.82em;
+    }
+
+    /* 연습 소재 & 실전 A4 문서 */
+    .material-card {
+      background: #ffffff;
+      border: 2px solid #bfdbfe;
+      border-radius: 18px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(36, 87, 167, 0.06);
+    }
+    .material-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1.5px dashed #dbeafe;
+    }
+    .material-title {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: #1e3a8a;
+    }
+    .mission-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .m-tag {
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .m-tag.hot { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .m-tag.green { background: #ecfdf5; border-color: #6ee7b7; color: #047857; }
+    .sample-text-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.93rem;
+      line-height: 1.85;
+      white-space: pre-line;
+      color: #1e293b;
+    }
+
+    .doc-sheet {
+      background: #ffffff;
+      border: 2.5px solid #94a3b8;
+      border-radius: 12px;
+      padding: 30px 32px;
+      margin: 16px 0;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.11);
+      position: relative;
+    }
+    .doc-sheet.history {
+      border: 2.5px solid #b45309;
+      background: linear-gradient(180deg, #fffdf8 0%, #ffffff 30%, #ffffff 100%);
+    }
+    .doc-sheet.notice {
+      border: 5px double #1e40af;
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 22%, #ffffff 100%);
+    }
+    .spec-pill {
+      display: inline-block;
+      background: #ede9fe;
+      color: #5b21b6;
+      border: 1px solid #c4b5fd;
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      font-family: "Malgun Gothic", sans-serif;
+      font-style: normal;
+      text-decoration: none;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .hide-specs .spec-pill { display: none !important; }
+
+    /* 실습 미션 박스 & 체크리스트 */
+    .practice-box {
+      background: linear-gradient(180deg, #f4fbf7 0%, #ffffff 100%);
+      border: 2.5px solid #86cfa9;
+      border-radius: 20px;
+      padding: 22px 24px;
+      margin-top: 20px;
+    }
+    .practice-box.blue {
+      background: linear-gradient(180deg, #f3f7ff 0%, #ffffff 100%);
+      border-color: #93b8f7;
+    }
+    .practice-box.orange {
+      background: linear-gradient(180deg, #fff8ef 0%, #ffffff 100%);
+      border-color: #f3b567;
+    }
+    .practice-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--p1);
+      margin-bottom: 12px;
+    }
+    .practice-box.blue .practice-title { color: var(--p2); }
+    .practice-box.orange .practice-title { color: var(--p3); }
+
+    .checklist {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .checklist li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 13px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .checklist li label:hover { border-color: var(--p1); background: #f9fdfb; }
+    .checklist input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--p1);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .checklist li.done label {
+      background: #eef8f2;
+      border-color: #7cc9a1;
+      color: #3f5d4e;
+      text-decoration: line-through;
+    }
+
+    /* 표 공통 */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1.5px solid var(--line);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: #eef4f0; font-weight: 800; }
+
+    /* 쉬는 시간 배너 */
+    .break-banner {
+      background: linear-gradient(90deg, #fef3c7, #fde68a);
+      border: 2px dashed #d97706;
+      border-radius: 20px;
+      padding: 18px 24px;
+      margin: 34px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: #78350f;
+      font-weight: 800;
+    }
+
+    /* 미니 퀴즈 */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .quiz-card {
+      background: #fff;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .quiz-q { font-weight: 800; margin-bottom: 10px; font-size: 0.94rem; }
+    .quiz-btns { display: flex; gap: 8px; }
+    .quiz-btns button {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .quiz-btns button:hover { background: #e2e8f0; }
+    .quiz-res {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: none;
+    }
+    .quiz-res.ok { display: block; background: var(--good-bg); color: var(--good); }
+    .quiz-res.no { display: block; background: var(--bad-bg); color: var(--bad); }
+
+    /* ===================================================== */
+    /* 체험 ③(2교시): 문단·쪽 테두리/배경 조합 실험실 */
+    /* ===================================================== */
+    .border-lab-panel {
+      background: #fff;
+      border: 2px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .border-stage-wrap {
+      background: #e2e8f0;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .border-doc-sheet {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 24px 26px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+      transition: all 0.2s ease;
+    }
+    .border-doc-sheet.page-framed {
+      border: 6px double #1e3a8a;
+      box-shadow: inset 0 0 0 3px #dbeafe, 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+    .border-preview-para {
+      margin: 0;
+      padding: 12px 16px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #1e293b;
+      transition: all 0.2s ease;
+    }
+    .border-preview-para.split-gap {
+      margin-bottom: 10px;
+    }
+    .b-swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #94a3b8;
+      cursor: pointer;
+      display: inline-block;
+      vertical-align: middle;
+      transition: transform 0.12s;
+    }
+    .b-swatch:hover { transform: scale(1.15); }
+
+    /* 토스트 */
+    #toast {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1b2822;
+      color: #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+      opacity: 0;
+      transition: all 0.25s ease;
+      z-index: 999;
+      pointer-events: none;
+    }
+    #toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .topbar, .tools, .btn-row button, .quiz-btns, .lab-box { display: none !important; }
+      body { background: #fff; }
+      .card, .hero, .period-banner, .doc-sheet { box-shadow: none; break-inside: avoid; }
+    }
+    @media (max-width: 640px) {
+      .hero { padding: 24px 20px; }
+      .hero h1 { font-size: 1.52rem; }
+      .card { padding: 20px 16px; }
+      .doc-sheet { padding: 20px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-badge">컴퓨터 기초</span>
+        <span>2026년 12월 9일 수업 교재 (3시간)</span>
+      </a>
+      <nav class="nav-links" aria-label="교재 목차">
+        <a href="#schedule">시간표</a>
+        <a href="#period1" class="n1">1교시 이미지(그림)</a>
+        <a href="#period2" class="n2">2교시 페이지·테두리</a>
+        <a href="#period3" class="n3">3교시 들여·내어쓰기</a>
+        <a href="#summary">마무리</a>
+      </nav>
+      <div class="tools" aria-label="화면 도구">
+        <button class="tool-btn" onclick="setFontSize(16)" id="fs16">작게</button>
+        <button class="tool-btn active" onclick="setFontSize(18)" id="fs18">보통</button>
+        <button class="tool-btn" onclick="setFontSize(21)" id="fs21">크게</button>
+        <button class="tool-btn" onclick="window.print()">🖨️ 인쇄</button>
+      </div>
+    </div>
+    <div class="progress-strip">
+      <span>🎯 오늘의 실습 진행률</span>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <span id="progressText">0 / 0 완료</span>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- 표지 -->
+    <section class="hero">
+      <div class="hero-top">
+        <span class="hero-pill">📅 2026년 12월 9일 (수) · 8일차</span>
+        <span class="hero-pill">⏰ 총 3시간 (50분 수업 × 3교시)</span>
+        <span class="hero-pill">🎨 한글 2022 문서 디자인 완성편 · 사진·용지·줄맞춤 끝판왕!</span>
+      </div>
+      <h1>한글 2022 진짜 예쁜 문서 만들기!<br>이미지(그림) · 페이지 설정(F7) · 테두리 · 들여쓰기 &amp; 내어쓰기</h1>
+      <p>
+        글자만 빽빽한 문서는 이제 그만! 오늘은 문서에 <strong>사진·낙관을 깔끔하게 배치</strong>하는 비법,
+        2장으로 살짝 넘어간 문서를 <strong>1장에 쏙 맞추고 쪽·문단·그림 테두리로 품격을 높이는 페이지 &amp; 테두리 설정</strong>,
+        그리고 스페이스바 노가다에서 영원히 해방시켜 주는 <strong>들여쓰기·내어쓰기(Shift+Tab) 칼정렬 마법</strong>을 3시간 동안 몸에 착 붙도록 연습합니다!
+      </p>
+      <div class="hero-goals">
+        <div class="hero-goal">
+          <strong>🌿 1교시 · 이미지(그림) 자유자재 다루기</strong>
+          그림 넣기(Ctrl+N,I) · 비율 안 깨지는 크기 조절 · 자르기 · 본문 배치 4대 모드(어울림/자리차지/글뒤로/글앞으로) · 바깥 여백 &amp; 캡션!
+        </div>
+        <div class="hero-goal">
+          <strong>🔵 2교시 · 페이지 설정(F7) &amp; 테두리 완전 정복</strong>
+          편집 용지 여백 6종 · 가로/세로 · <strong>쪽/문단/그림 테두리·배경 &amp; 테두리 연결</strong> · 쪽 나누기(Ctrl+Enter) · 머리말/쪽 번호 · PDF 저장!
+        </div>
+        <div class="hero-goal">
+          <strong>🟠 3교시 · 들여쓰기·내어쓰기 &amp; 종합 작품</strong>
+          스페이스바 탈출! Shift+Tab 1초 내어쓰기 · Alt+T 문단 모양 · 눈금자 삼각형 활용 + <strong>『세계사 제4화(금속활자)』</strong> &amp; <strong>『대항해시대·고전 명언집』</strong> 완성!
+        </div>
+      </div>
+    </section>
+
+    <!-- 3시간 수업 시간표 -->
+    <section class="card" id="schedule">
+      <div class="card-header">
+        <span class="step-badge">전체 흐름</span>
+        <h3>오늘 3시간 수업 시간표 (쉬운 그림 설명 25% · 손으로 익히는 실습 75%!)</h3>
+        <span class="min-tag">총 180분</span>
+      </div>
+      <div class="schedule-grid">
+        <div class="sched-card c1">
+          <span class="sched-time">1교시 · 50분</span>
+          <h3>🌿 이미지(그림) 삽입 &amp; 본문 배치 정복</h3>
+          <ul>
+            <li><strong>14분:</strong> 그림 넣기 3방법(<code>Ctrl+N,I</code> · 복사붙여넣기 · 드래그), 모서리 비율 유지, 자르기·캡션</li>
+            <li><strong>10분:</strong> 개체 속성(<code>P</code>) <strong>4대 배치 모드 + 바깥 여백</strong> + 교재 속 그림 배치 시뮬레이터 체험</li>
+            <li><strong>26분:</strong> 내장 <strong>역사 삽화·항해 배너·전각 낙관(장서인) PNG 3장</strong> 다운로드 → 한글 2022 배치 집중 실습!</li>
+          </ul>
+        </div>
+        <div class="sched-card c2">
+          <span class="sched-time">2교시 · 50분</span>
+          <h3>🔵 페이지 설정(F7) &amp; 테두리 완전 정복</h3>
+          <ul>
+            <li><strong>12분:</strong> <code>F7</code> 편집 용지(A4·세로/가로·여백 6종) + 황금 여백 공식 + 용지 시뮬레이터 체험</li>
+            <li><strong>14분:</strong> <strong>테두리 3대 영역(쪽·문단·그림 테두리/배경)</strong> + 설정 3단계 절대 순서 + <strong>테두리 실험실</strong> 체험</li>
+            <li><strong>24분:</strong> 쪽 나누기·쪽 번호·PDF + 실습 2종(① <strong>『대피라미드』 1장 맞추기+문단 테두리</strong> ② <strong>가로 액자 명언 북카드</strong>)!</li>
+          </ul>
+        </div>
+        <div class="sched-card c3">
+          <span class="sched-time">3교시 · 50분</span>
+          <h3>🟠 들여쓰기·내어쓰기 &amp; 종합 실전 문서</h3>
+          <ul>
+            <li><strong>14분:</strong> 들여쓰기 vs 내어쓰기 원리, <strong>1초 컷 <code>Shift+Tab</code></strong>, <code>Alt+T</code>, 눈금자 삼각형 + 실험실 체험</li>
+            <li><strong>10분:</strong> 동서양 고전 명언과 해설 4선 → <code>Shift+Tab</code>으로 30초 만에 칼정렬 고치기 실습!</li>
+            <li><strong>26분:</strong> 오늘 3기능 총출동! <strong>『세계사 산책 제4화(금속활자)』</strong> &amp; <strong>『대항해시대·고전 명언집』</strong> 완성 + OX 퀴즈!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tip-box" style="margin-bottom:0;">
+        💡 <strong>어제(7일차) 배운 내용과 이렇게 연결됩니다!</strong>
+        어제 표에서 배운 <strong>[글자처럼 취급]</strong> 개념이 오늘 <strong>1교시 그림 배치</strong>에 그대로 등장하고,
+        어제 만든 긴 정산표와 보고서를 종이 1장에 예쁘게 담는 비법이 바로 <strong>2교시 페이지 설정(F7)</strong>입니다!
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- 1교시: 이미지(그림) 넣기 & 배치 마스터 -->
+    <!-- =============================================================== -->
+    <div class="period-banner p1" id="period1">
+      <div>
+        <span class="tag">1교시 · 글자 사이에 사진·도장 예쁘게 넣기!</span>
+        <h2>🌿 한글 2022 이미지(그림) 넣기 · 크기 조절 · 4대 배치 모드</h2>
+      </div>
+      <div class="time-box">⏱️ 50분 (이론·체험 24분 + 실습 26분)</div>
+    </div>
+
+    <!-- Step 1-1: 그림 넣는 3가지 방법 & 함정 주의 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-1</span>
+        <h3>문서에 그림(사진) 넣는 3가지 방법 &amp; 초보자 필수 체크 2가지</h3>
+        <span class="min-tag">10분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">🖼️ 비유로 이해하기: 그림은 ‘글자’가 아니라 종이 위에 올려놓는 ‘사진 액자’!</div>
+        한글에서 글자를 칠 때는 줄에 맞춰 차곡차곡 쌓이지만, <strong>그림(사진)</strong>은 종이 위에 따로 얹어두는 <strong>액자(개체)</strong>입니다.<br>
+        그래서 그림을 넣은 뒤 <strong>① 크기 조절하는 법</strong>과 <strong>② 글자들과 어떻게 사이좋게 지낼지(배치)</strong>만 알면 더 이상 글자가 도망가거나 엉키지 않습니다!
+      </div>
+
+      <div class="grid-3">
+        <div class="feature-card">
+          <h4>📂 방법 ① 파일에서 불러오기 (정석)</h4>
+          <p>
+            메뉴 <span class="path-pill">입력 → 그림</span> 또는 단축키 <kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>I</kbd><br>
+            (영어 <strong>I</strong>mage의 첫 글자 <strong>I</strong>!)<br>
+            내 컴퓨터의 <code>다운로드</code>나 <code>사진</code> 폴더에서 이미지를 골라 <strong>[열기]</strong>를 누릅니다.
+          </p>
+        </div>
+        <div class="feature-card fc-blue">
+          <h4>📋 방법 ② 복사해서 바로 붙여넣기 (초고속)</h4>
+          <p>
+            인터넷 사진 우클릭 → <strong>[이미지 복사]</strong> 또는 화면 캡처(<kbd>Win</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>) 후,<br>
+            한글 문서에서 <kbd>Ctrl</kbd>+<kbd>V</kbd>!<br>
+            파일 저장 없이 1초 만에 쏙 들어갑니다.
+          </p>
+        </div>
+        <div class="feature-card fc-orange">
+          <h4>🖱️ 방법 ③ 탐색기에서 끌어서 놓기</h4>
+          <p>
+            내 컴퓨터 폴더 창을 옆에 띄워두고, 원하는 사진 파일을 마우스로 <strong>꾹 누른 채 한글 문서 위로 드래그(끌기)</strong>해서 놓으면 끝!<br>
+            여러 장 넣을 때 특히 편합니다.
+          </p>
+        </div>
+      </div>
+
+      <!-- 시각 SVG: 그림 넣기 창 하단 체크옵션 + 크기 조절 비율 유지 비교 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 255" style="width:100%; height:auto; display:block;" aria-label="그림 넣기 필수 체크사항과 모서리 크기 조절 원리">
+          <!-- 왼쪽: 그림 넣기 창 하단 체크 2개 -->
+          <rect x="10" y="10" width="420" height="235" rx="18" fill="#ffffff" stroke="#1b6b52" stroke-width="2.5"/>
+          <rect x="10" y="10" width="420" height="40" rx="16" fill="#1b6b52"/>
+          <rect x="10" y="34" width="420" height="16" fill="#1b6b52"/>
+          <text x="220" y="36" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="900">📂 [그림 넣기] 창 아래쪽 필수 체크 2가지!</text>
+
+          <rect x="28" y="66" width="384" height="72" rx="12" fill="#e8f5ef" stroke="#6ec89b" stroke-width="2"/>
+          <rect x="44" y="82" width="22" height="22" rx="5" fill="#1b6b52"/>
+          <text x="55" y="99" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="900">✓</text>
+          <text x="78" y="96" fill="#14532d" font-size="14.5" font-weight="900">문서에 포함 (반드시 켜져 있어야 함!)</text>
+          <text x="78" y="120" fill="#334155" font-size="12.5" font-weight="700">꺼져 있으면 메일·카톡으로 보낼 때 사진이 ❌ 엑스박스로 깨짐!</text>
+
+          <rect x="28" y="152" width="384" height="76" rx="12" fill="#fffbeb" stroke="#f5d061" stroke-width="2"/>
+          <rect x="44" y="168" width="22" height="22" rx="5" fill="#d97706"/>
+          <text x="55" y="185" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="900">✓</text>
+          <text x="78" y="182" fill="#92400e" font-size="14.5" font-weight="900">마우스로 크기 지정 (추천!)</text>
+          <text x="78" y="204" fill="#475569" font-size="12.5" font-weight="700">켜면: 십자(+) 커서로 원하는 크기만큼 쓱~ 드래그해서 넣기</text>
+          <text x="78" y="221" fill="#475569" font-size="12.5" font-weight="700">끄면: 원본 크기 그대로 왕창 크게 들어옴 (당황 금지!)</text>
+
+          <!-- 오른쪽: 크기 조절 O vs X -->
+          <rect x="450" y="10" width="420" height="235" rx="18" fill="#ffffff" stroke="#2457a7" stroke-width="2.5"/>
+          <rect x="450" y="10" width="420" height="40" rx="16" fill="#2457a7"/>
+          <rect x="450" y="34" width="420" height="16" fill="#2457a7"/>
+          <text x="660" y="36" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="900">📐 사진 크기 조절 황금 법칙 (찌그러짐 금지!)</text>
+
+          <!-- 정상(모서리) -->
+          <rect x="472" y="68" width="176" height="158" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+          <text x="560" y="90" text-anchor="middle" fill="#047857" font-size="13.5" font-weight="900">⭕ 모서리 대각선 끌기</text>
+          <rect x="515" y="104" width="90" height="72" rx="6" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+          <circle cx="560" cy="136" r="21" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="553" cy="132" r="2.8" fill="#1e293b"/>
+          <circle cx="567" cy="132" r="2.8" fill="#1e293b"/>
+          <path d="M551 143 Q560 151 569 143" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- 모서리 핸들 강조 -->
+          <rect x="509" y="98" width="12" height="12" fill="#059669"/>
+          <rect x="599" y="98" width="12" height="12" fill="#059669"/>
+          <rect x="509" y="170" width="12" height="12" fill="#059669"/>
+          <rect x="599" y="170" width="12" height="12" fill="#dc2626"/>
+          <text x="618" y="190" fill="#dc2626" font-size="14" font-weight="900">↘</text>
+          <text x="560" y="206" text-anchor="middle" fill="#065f46" font-size="12" font-weight="800">동그란 얼굴 그대로! 비율 유지!</text>
+
+          <!-- 잘못(옆면) -->
+          <rect x="670" y="68" width="180" height="158" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+          <text x="760" y="90" text-anchor="middle" fill="#b91c1c" font-size="13.5" font-weight="900">❌ 위·아래·옆 점 끌기</text>
+          <rect x="726" y="104" width="68" height="74" rx="6" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+          <ellipse cx="760" cy="140" rx="13" ry="26" fill="#fde047" stroke="#ca8a04" stroke-width="2"/>
+          <circle cx="755" cy="133" r="2.3" fill="#1e293b"/>
+          <circle cx="765" cy="133" r="2.3" fill="#1e293b"/>
+          <path d="M754 148 Q760 154 766 148" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+          <!-- 옆 핸들 강조 -->
+          <rect x="789" y="135" width="11" height="11" fill="#dc2626"/>
+          <text x="807" y="145" fill="#dc2626" font-size="13" font-weight="900">←</text>
+          <text x="760" y="206" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">오이처럼 홀쭉·납작 찌그러짐!</text>
+        </svg>
+        <div class="visual-caption">▲ 크기 조절할 때는 무조건 네 귀퉁이(모서리) 흰 네모점을 잡고 대각선으로 끌어야 비율이 깨지지 않습니다!</div>
+      </div>
+
+      <div class="tip-box">
+        ✂️ <strong>사진의 필요 없는 부분만 싹둑! [자르기(Crop)] &amp; [캡션(사진 설명)] 꿀팁</strong><br>
+        • <strong>자르기</strong>: 그림 클릭 → 상단 <span class="path-pill">그림 탭 → 자르기</span> 클릭 → 사진 테두리에 <strong>검은 굵은 꺾쇠(┏ ┓ ┗ ┛)</strong>가 생기면 안쪽으로 쓱 밀어 불필요한 여백 제거!<br>
+        • <strong>캡션(사진 설명 달기)</strong>: 그림 우클릭 → <span class="path-pill">캡션 넣기</span> → 아래에 <code>그림 1. 실크로드 낙타 상단</code>처럼 깔끔한 제목을 붙이면 사진이 움직여도 설명이 딱 붙어 따라다닙니다!<br>
+        • <strong>사진 되돌리기</strong>: 자르기나 색상을 잘못 건드렸을 땐 <kbd>Ctrl</kbd>+<kbd>Z</kbd>, 혹은 <span class="path-pill">그림 탭 → 원래 그림으로</span> 클릭!
+      </div>
+    </section>
+
+    <!-- Step 1-2: 본문과의 배치 4대 모드 + 바깥 여백 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-2 핵심</span>
+        <h3>글자와 사진이 싸우지 않게! [본문과의 배치] 4대 모드 &amp; 바깥 여백</h3>
+        <span class="min-tag">14분</span>
+      </div>
+
+      <p style="margin-top:0;">
+        사진을 클릭하고 <strong>키보드 <kbd>P</kbd></strong>(또는 사진 <strong>더블클릭</strong>)를 누르면 <strong>[개체 속성]</strong> 창이 열립니다.
+        여기서 딱 2가지만 기억하면 한글 그림 배치의 고수가 됩니다: <strong>① 본문과의 배치</strong> + <strong>② 여백/캡션(바깥 여백)</strong>!
+      </p>
+
+      <!-- 시각 SVG: 본문과의 배치 4대 모드 비교 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 230" style="width:100%; height:auto; display:block;" aria-label="한글 2022 본문과의 배치 4가지 모드 비교 그림">
+          <!-- 1. 어울림 -->
+          <rect x="10" y="10" width="204" height="210" rx="16" fill="#ffffff" stroke="#1b6b52" stroke-width="2.5"/>
+          <rect x="10" y="10" width="204" height="36" rx="14" fill="#1b6b52"/>
+          <rect x="10" y="32" width="204" height="14" fill="#1b6b52"/>
+          <text x="112" y="34" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">① 어울림 ★최다사용</text>
+          <rect x="26" y="62" width="68" height="58" rx="8" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+          <text x="60" y="96" text-anchor="middle" fill="#14532d" font-size="12" font-weight="900">사진</text>
+          <line x1="104" y1="68" x2="196" y2="68" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="104" y1="84" x2="196" y2="84" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="104" y1="100" x2="196" y2="100" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="104" y1="116" x2="196" y2="116" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="26" y1="136" x2="196" y2="136" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="26" y1="152" x2="180" y2="152" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <text x="112" y="182" text-anchor="middle" fill="#14532d" font-size="12.5" font-weight="900">신문·잡지처럼 글이 감쌈</text>
+          <text x="112" y="202" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="700">칼럼 · 안내문 · 소식지</text>
+
+          <!-- 2. 자리 차지 -->
+          <rect x="228" y="10" width="204" height="210" rx="16" fill="#ffffff" stroke="#2457a7" stroke-width="2.5"/>
+          <rect x="228" y="10" width="204" height="36" rx="14" fill="#2457a7"/>
+          <rect x="228" y="32" width="204" height="14" fill="#2457a7"/>
+          <text x="330" y="34" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">② 자리 차지 (독립)</text>
+          <line x1="246" y1="64" x2="414" y2="64" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <rect x="282" y="78" width="96" height="52" rx="8" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
+          <text x="330" y="109" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="900">큰 사진/도표</text>
+          <line x1="246" y1="146" x2="414" y2="146" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <line x1="246" y1="160" x2="395" y2="160" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+          <text x="330" y="184" text-anchor="middle" fill="#1e3a8a" font-size="12.5" font-weight="900">옆은 비우고 위·아래만 글</text>
+          <text x="330" y="202" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="700">보고서 차트 · 포스터</text>
+
+          <!-- 3. 글 뒤로 -->
+          <rect x="446" y="10" width="204" height="210" rx="16" fill="#ffffff" stroke="#6d28d9" stroke-width="2.5"/>
+          <rect x="446" y="10" width="204" height="36" rx="14" fill="#6d28d9"/>
+          <rect x="446" y="32" width="204" height="14" fill="#6d28d9"/>
+          <text x="548" y="34" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">③ 글 뒤로 (배경)</text>
+          <rect x="492" y="66" width="112" height="84" rx="10" fill="#e9d5ff" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="4 3"/>
+          <line x1="464" y1="78" x2="632" y2="78" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+          <line x1="464" y1="98" x2="632" y2="98" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+          <line x1="464" y1="118" x2="632" y2="118" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+          <line x1="464" y1="138" x2="616" y2="138" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+          <text x="548" y="182" text-anchor="middle" fill="#5b21b6" font-size="12.5" font-weight="900">그림은 배경·글은 위에!</text>
+          <text x="548" y="202" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="700">워터마크 · 상장 배경</text>
+
+          <!-- 4. 글 앞으로 -->
+          <rect x="664" y="10" width="206" height="210" rx="16" fill="#ffffff" stroke="#c25e00" stroke-width="2.5"/>
+          <rect x="664" y="10" width="206" height="36" rx="14" fill="#c25e00"/>
+          <rect x="664" y="32" width="206" height="14" fill="#c25e00"/>
+          <text x="767" y="34" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">④ 글 앞으로 (도장)</text>
+          <line x1="684" y1="78" x2="850" y2="78" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <line x1="684" y1="98" x2="850" y2="98" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <line x1="684" y1="118" x2="850" y2="118" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <line x1="684" y1="138" x2="835" y2="138" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="792" cy="108" r="30" fill="#fee2e2" stroke="#dc2626" stroke-width="3"/>
+          <text x="792" y="113" text-anchor="middle" fill="#b91c1c" font-size="13" font-weight="900">도장印</text>
+          <text x="767" y="182" text-anchor="middle" fill="#9a3412" font-size="12.5" font-weight="900">글 위를 덮는 스티커!</text>
+          <text x="767" y="202" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="700">서명 · 직인(도장) 얹기</text>
+        </svg>
+        <div class="visual-caption">▲ ➕ 보너스: [글자처럼 취급]을 체크하면 사진이 ‘왕 큰 글자 1개’처럼 움직여 표 안에 넣거나 가운데 정렬할 때 아주 편합니다!</div>
+      </div>
+
+      <div class="warn-box">
+        🚨 <strong>초보자 단골 실수 2가지 &amp; 1초 해결법!</strong><br>
+        1️⃣ <strong>글자가 사진 테두리에 딱 달라붙어 답답할 때</strong> → 사진 선택 후 <kbd>P</kbd> → <strong>[여백/캡션]</strong> 탭 → <strong>바깥 여백(왼쪽·오른쪽·위·아래)을 <code>4mm</code></strong>로 설정! 사진 주변에 숨 쉴 공간이 생겨 잡지처럼 세련돼집니다.<br>
+        2️⃣ <strong>‘글 뒤로’로 보낸 그림이 다시 클릭이 안 될 때</strong> → 당황하지 마세요! <kbd>Ctrl</kbd> 키를 누른 채 그림을 클릭하거나, 메뉴 <span class="path-pill">편집 → 개체 선택</span>으로 쏙 집어낼 수 있습니다!
+      </div>
+
+      <!-- 인터랙티브 체험 ①: 그림 배치·크기·바깥 여백 시뮬레이터 -->
+      <div class="lab-box">
+        <div class="lab-title">
+          <span>🎮 [교재 속 체험 ①] 한글 2022 그림 배치 &amp; 바깥 여백 실시간 시뮬레이터</span>
+          <span style="font-size:0.8rem; color:var(--muted);">버튼을 눌러 4대 배치 모드와 바깥 여백의 차이를 눈으로 확인해 보세요!</span>
+        </div>
+
+        <div class="img-lab-controls">
+          <div class="ctrl-row">
+            <span class="ctrl-label">📌 본문과의 배치:</span>
+            <button class="btn btn-primary btn-sm img-mode-btn active-mode" onclick="setImgMode('square-left', this)">① 어울림 (왼쪽)</button>
+            <button class="btn btn-ghost btn-sm img-mode-btn" onclick="setImgMode('square-right', this)">① 어울림 (오른쪽)</button>
+            <button class="btn btn-ghost btn-sm img-mode-btn" onclick="setImgMode('topbottom', this)">② 자리 차지</button>
+            <button class="btn btn-ghost btn-sm img-mode-btn" onclick="setImgMode('behind', this)">③ 글 뒤로 (배경)</button>
+            <button class="btn btn-ghost btn-sm img-mode-btn" onclick="setImgMode('front', this)">④ 글 앞으로 (도장)</button>
+          </div>
+          <div class="ctrl-row">
+            <span class="ctrl-label">📏 그림 크기:</span>
+            <input type="range" id="simImgSize" min="110" max="240" value="165" oninput="updateImgSim()" style="width:160px; accent-color:var(--p1); cursor:pointer;">
+            <span id="simImgSizeVal" style="font-size:0.85rem; font-weight:800; color:var(--p1); min-width:54px;">165px</span>
+            <button class="btn btn-ghost btn-sm" id="btnImgGap" onclick="toggleImgGap()">↔️ 바깥 여백: 4mm (켜짐)</button>
+            <button class="btn btn-ghost btn-sm" id="btnImgStyle" onclick="toggleImgStyle()">✨ 그림자 액자: 꺼짐</button>
+            <button class="btn btn-ghost btn-sm" id="btnImgCap" onclick="toggleImgCap()">🏷️ 캡션 달기: 켜짐</button>
+          </div>
+        </div>
+
+        <div class="img-paper-stage mode-square-left" id="imgPaperStage" style="--img-gap: 18px;">
+          <div class="sim-photo-wrap" id="simPhotoWrap" style="width:165px;">
+            <div class="sim-photo-card" id="simPhotoCard">
+              <svg viewBox="0 0 240 160" style="width:100%; height:auto; display:block;">
+                <defs>
+                  <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f59e0b"/>
+                    <stop offset="55%" stop-color="#fde68a"/>
+                    <stop offset="100%" stop-color="#fef3c7"/>
+                  </linearGradient>
+                </defs>
+                <rect width="240" height="160" fill="url(#sky1)"/>
+                <circle cx="192" cy="40" r="22" fill="#fff7ed" opacity="0.9"/>
+                <path d="M0 112 Q65 82 135 110 T240 105 L240 160 L0 160 Z" fill="#d97706"/>
+                <path d="M0 128 Q90 108 175 130 T240 122 L240 160 L0 160 Z" fill="#b45309"/>
+                <text x="120" y="76" text-anchor="middle" font-size="36">🐪🐪</text>
+                <text x="120" y="148" text-anchor="middle" fill="#fffbeb" font-size="13" font-weight="900">실크로드 낙타 상단</text>
+              </svg>
+            </div>
+            <div class="sim-photo-caption show" id="simPhotoCaption">그림 1. 사막을 건너는 비단길 상단</div>
+          </div>
+          <div class="sim-text-layer">
+            <strong style="font-size:1.05rem; color:#14532d;">■ 사진 하나만 잘 배치해도 문서가 잡지처럼 살아납니다!</strong><br>
+            한글 2022에서 사진을 문서에 넣으면 처음에는 글자들이 어색하게 떨어져 보일 수 있습니다.
+            이때 사진을 클릭하고 단축키 <strong>[P](개체 속성)</strong>를 눌러 <strong>‘어울림’</strong>을 선택하면, 신문 기사나 백과사전처럼 본문 글자가 사진 옆을 자연스럽게 감싸며 흘러내립니다.
+            여기에 <strong>[바깥 여백]</strong>을 3~5mm 정도 주면 글자가 사진에 딱 달라붙지 않아 눈이 훨씬 편안해지고,
+            표나 큰 도표처럼 독립적으로 보여주고 싶을 때는 <strong>‘자리 차지’</strong>를, 도장이나 서명을 글자 위에 얹을 때는 <strong>‘글 앞으로’</strong>를 선택하면 완벽합니다!
+          </div>
+        </div>
+        <div class="lab-status" id="imgLabStatus">
+          📌 현재 모드: [① 어울림 - 왼쪽] · 사진 옆으로 글자가 자연스럽게 감싸고 있습니다. [바깥 여백] 버튼을 꺼서 0mm일 때 얼마나 답답한지도 꼭 비교해 보세요!
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 1-3: 내장 실습용 이미지 3종 원클릭 다운로드 & 1교시 실습 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge">1-3 실습</span>
+        <h3>실습용 이미지 3장 바로 내려받아 한글 2022에서 배치 연습하기!</h3>
+        <span class="min-tag">26분</span>
+      </div>
+
+      <p style="margin-top:0;">
+        “선생님, 연습할 사진이 컴퓨터에 없어요!” 걱정 마세요!
+        아래 버튼만 누르면 <strong>오늘 수업 전용 고화질 PNG 이미지 3장</strong>이 내 컴퓨터의 <code>다운로드</code> 폴더에 바로 저장됩니다.
+        저장한 3장을 한글 2022에서 <kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>I</kbd>로 직접 불러와 배치해 봅시다!
+      </p>
+
+      <div class="asset-grid">
+        <!-- 이미지 1: 구텐베르크 인쇄기 일러스트 -->
+        <div class="asset-card">
+          <div>
+            <div class="asset-preview">
+              <svg viewBox="0 0 300 180" style="width:100%; height:100%;">
+                <rect width="300" height="180" fill="#fef3c7"/>
+                <rect x="14" y="14" width="272" height="152" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="3"/>
+                <rect x="44" y="42" width="110" height="96" rx="8" fill="#78350f"/>
+                <rect x="56" y="54" width="86" height="58" rx="4" fill="#fef3c7"/>
+                <line x1="68" y1="68" x2="130" y2="68" stroke="#92400e" stroke-width="4"/>
+                <line x1="68" y1="82" x2="130" y2="82" stroke="#92400e" stroke-width="4"/>
+                <line x1="68" y1="96" x2="115" y2="96" stroke="#92400e" stroke-width="4"/>
+                <text x="218" y="84" text-anchor="middle" font-size="38">📜</text>
+                <text x="218" y="114" text-anchor="middle" fill="#92400e" font-size="14" font-weight="900">1455년</text>
+                <text x="218" y="134" text-anchor="middle" fill="#78350f" font-size="13" font-weight="800">금속활자 혁명</text>
+                <text x="150" y="156" text-anchor="middle" fill="#b45309" font-size="12" font-weight="900">세계사 산책 제4화 삽화</text>
+              </svg>
+            </div>
+            <h4 style="margin-top:10px;">① 구텐베르크 인쇄술 삽화</h4>
+            <p>3교시 『세계사 산책 제4화』에서 <strong>어울림 + 바깥 여백 + 캡션</strong>으로 넣을 역사 삽화입니다.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="downloadPracticePng('history')">⬇️ 01_금속활자_삽화.png 저장</button>
+        </div>
+
+        <!-- 이미지 2: 대항해시대 향신료 항로 배너 -->
+        <div class="asset-card">
+          <div>
+            <div class="asset-preview">
+              <svg viewBox="0 0 300 180" style="width:100%; height:100%;">
+                <defs>
+                  <linearGradient id="voyageBg" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0f2942"/>
+                    <stop offset="100%" stop-color="#1e4e79"/>
+                  </linearGradient>
+                </defs>
+                <rect width="300" height="180" fill="url(#voyageBg)"/>
+                <rect x="10" y="10" width="280" height="160" rx="8" fill="none" stroke="#d4a359" stroke-width="2" stroke-dasharray="6 4"/>
+                <path d="M25 130 Q95 95 160 120 T275 88" fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 4"/>
+                <circle cx="52" cy="120" r="5" fill="#fde047"/>
+                <circle cx="252" cy="94" r="5" fill="#fde047"/>
+                <text x="150" y="54" text-anchor="middle" fill="#fde68a" font-size="18" font-weight="900">15세기 대항해시대</text>
+                <text x="150" y="80" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="800">후추 한 줌이 바꾼 세계 지도 · 희망봉 항로</text>
+                <text x="150" y="152" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="800">🧭 리스본 ━━━ 희망봉 ━━━ 인도 캘리컷 ⛵</text>
+              </svg>
+            </div>
+            <h4 style="margin-top:10px;">② 대항해시대 항로 배너</h4>
+            <p>1·3교시 역사 칼럼과 명언집 상단에 <strong>자리 차지 + 자르기 + 테두리</strong>로 넣는 고지도 감성 배너입니다.</p>
+          </div>
+          <button class="btn btn-blue btn-sm" onclick="downloadPracticePng('voyage')">⬇️ 02_대항해시대_배너.png 저장</button>
+        </div>
+
+        <!-- 이미지 3: 투명 배경 전각 낙관(장서인) -->
+        <div class="asset-card">
+          <div>
+            <div class="asset-preview" style="background:repeating-conic-gradient(#e2e8f0 0% 25%, #ffffff 0% 50%) 50% / 16px 16px;">
+              <svg viewBox="0 0 180 180" style="width:136px; height:136px;">
+                <rect x="22" y="22" width="136" height="136" rx="10" fill="none" stroke="#b91c1c" stroke-width="8"/>
+                <rect x="34" y="34" width="112" height="112" rx="5" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
+                <text x="90" y="82" text-anchor="middle" fill="#b91c1c" font-size="30" font-weight="900" font-family="Batang, serif">讀書</text>
+                <text x="90" y="124" text-anchor="middle" fill="#b91c1c" font-size="28" font-weight="900" font-family="Batang, serif">藏書印</text>
+              </svg>
+            </div>
+            <h4 style="margin-top:10px;">③ 투명 배경 전각 낙관(장서인)</h4>
+            <p>좋은 글귀나 칼럼 끝 서명 옆에 <strong>‘글 앞으로’</strong> 모드로 낙관을 찍어 문집처럼 완성하는 투명 도장입니다.</p>
+          </div>
+          <button class="btn btn-orange btn-sm" onclick="downloadPracticePng('stamp')">⬇️ 03_장서인_낙관도장.png 저장</button>
+        </div>
+      </div>
+
+      <!-- 1교시 보고 따라 만들기 완성 시안 -->
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:20px 0 10px;">
+        <h4 style="margin:0; color:#14532d; font-size:1.1rem;">📄 [보고 따라 만들기 ①] 아래 완성 모양 그대로 한글 2022에서 만들어 보세요</h4>
+        <div class="btn-row" style="margin:0;">
+          <button class="btn btn-primary btn-sm" onclick="copyById('imgPracticeText', '1교시 원문을 복사했습니다! 한글에서 Ctrl+V 후 아래 완성본과 똑같이 배치해 보세요.')">📋 원문 복사</button>
+          <button class="btn btn-purple btn-sm spec-toggle-btn" onclick="toggleAllSpecs()">🏷️ 설정값 숨기기</button>
+        </div>
+      </div>
+
+      <div class="doc-sheet spec-target" style="border:2px solid #1b6b52; padding:26px 28px;">
+        <!-- 상단 배너: 자리 차지 -->
+        <div style="text-align:center; margin-bottom:14px;">
+          <div style="max-width:460px; margin:0 auto; border-radius:8px; overflow:hidden; border:2px solid #1e3a8a;">
+            <svg viewBox="0 0 360 108" style="width:100%; height:auto; display:block;">
+              <defs>
+                <linearGradient id="p1BannerBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f2942"/>
+                  <stop offset="100%" stop-color="#1e4e79"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="108" fill="url(#p1BannerBg)"/>
+              <rect x="8" y="8" width="344" height="92" rx="6" fill="none" stroke="#d4a359" stroke-width="1.5" stroke-dasharray="5 3"/>
+              <text x="180" y="46" text-anchor="middle" fill="#fde68a" font-size="19" font-weight="900">15세기 대항해시대 · 향신료 항로</text>
+              <text x="180" y="76" text-anchor="middle" fill="#e2e8f0" font-size="12" font-weight="800">리스본 ━━━ 희망봉 ━━━ 인도 캘리컷</text>
+            </svg>
+          </div>
+          <span class="spec-pill" style="margin-top:6px;">02_대항해시대_배너.png · P: 자리 차지 + 가운데 정렬</span>
+        </div>
+
+        <div style="font-size:1.22rem; font-weight:900; color:#0f172a; text-align:center; margin-bottom:14px; padding-bottom:8px; border-bottom:2px solid #1b6b52;">
+          [세계사 단신] 후추 한 줌이 세계 지도를 다시 그리다
+          <span class="spec-pill">15pt · 굵게 · 가운데</span>
+        </div>
+
+        <!-- 본문 + 왼쪽 어울림 삽화 -->
+        <div style="overflow:hidden; font-size:0.94rem; line-height:1.9; color:#1e293b;">
+          <p style="margin:0 0 12px;">
+            1453년 오스만 제국이 동서양의 관문 콘스탄티노폴리스를 점령하자, 육로로 들어오던 동양의 향신료 공급이 뚝 끊겼다. 냉장고가 없던 중세 유럽에서 고기의 부패를 막고 잡내를 잡아주던 후추는 사치품을 넘어 생존 필수품이었고, 가격이 폭등하자 후추 한 줌이 같은 무게의 황금과 맞먹는 ‘검은 황금’으로 불렸다.
+          </p>
+
+          <div style="float:left; width:200px; margin:4px 18px 8px 0; text-align:center;">
+            <div style="border:2px solid #b45309; border-radius:6px; overflow:hidden; background:#fef3c7;">
+              <svg viewBox="0 0 300 180" style="width:100%; height:auto; display:block;">
+                <rect width="300" height="180" fill="#fef3c7"/>
+                <rect x="14" y="14" width="272" height="152" rx="10" fill="#fffbeb" stroke="#b45309" stroke-width="3"/>
+                <rect x="44" y="42" width="106" height="92" rx="6" fill="#78350f"/>
+                <rect x="56" y="54" width="82" height="54" rx="4" fill="#fef3c7"/>
+                <text x="214" y="92" text-anchor="middle" font-size="34">📜</text>
+                <text x="214" y="124" text-anchor="middle" fill="#92400e" font-size="13" font-weight="900">1455년 혁명</text>
+              </svg>
+            </div>
+            <div style="font-size:0.76rem; font-weight:800; color:#78350f; margin-top:4px;">그림 1. 01_금속활자_삽화.png</div>
+            <span class="spec-pill" style="margin:3px 0 0;">P: 어울림 + 바깥여백 4mm + 캡션</span>
+          </div>
+
+          <p style="margin:0 0 12px;">
+            이 위기를 돌파하려 바다로 눈을 돌린 포르투갈의 바스쿠 다 가마는 아프리카 최남단 희망봉을 돌아 1498년 마침내 인도 캘리컷에 닿았다. 당시 그가 싣고 돌아온 후추와 계피는 원정 비용의 무려 60배에 달하는 수익을 안겨 주었고, 스페인 역시 서쪽으로 항로를 개척하다 아메리카 신대륙을 마주하게 된다. 오늘날 우리가 식탁에서 흔히 뿌리는 작은 향신료 알갱이 하나가 인류의 지도를 완전히 새로 쓴 셈이다.
+          </p>
+        </div>
+
+        <!-- 하단 서명 + 투명 전각 낙관 (글 앞으로) -->
+        <div style="text-align:right; margin-top:16px; padding-top:10px; border-top:1px dashed #cbd5e1;">
+          <div style="font-size:0.86rem; color:#475569;">2026년 12월 9일</div>
+          <div style="font-size:1.05rem; font-weight:900; color:#0f172a; display:inline-block; margin-top:4px;">
+            인문학 서재 기록 · (내 이름)
+            <span style="display:inline-flex; align-items:center; justify-content:center; width:48px; height:48px; border:3px solid #b91c1c; border-radius:6px; color:#b91c1c; font-size:0.72rem; font-weight:900; line-height:1.1; vertical-align:middle; margin-left:-10px; background:rgba(255,255,255,0.4); transform:rotate(-3deg);">讀書<br>藏書印</span>
+          </div>
+          <span class="spec-pill">03_장서인_낙관도장.png · P: 글 앞으로</span>
+        </div>
+
+        <div id="imgPracticeText" style="display:none;">[세계사 단신] 후추 한 줌이 세계 지도를 다시 그리다
+
+1453년 오스만 제국이 동서양의 관문 콘스탄티노폴리스를 점령하자, 육로로 들어오던 동양의 향신료 공급이 뚝 끊겼다. 냉장고가 없던 중세 유럽에서 고기의 부패를 막고 잡내를 잡아주던 후추는 사치품을 넘어 생존 필수품이었고, 가격이 폭등하자 후추 한 줌이 같은 무게의 황금과 맞먹는 ‘검은 황금’으로 불렸다.
+
+이 위기를 돌파하려 바다로 눈을 돌린 포르투갈의 바스쿠 다 가마는 아프리카 최남단 희망봉을 돌아 1498년 마침내 인도 캘리컷에 닿았다. 당시 그가 싣고 돌아온 후추와 계피는 원정 비용의 무려 60배에 달하는 수익을 안겨 주었고, 스페인 역시 서쪽으로 항로를 개척하다 아메리카 신대륙을 마주하게 된다. 오늘날 우리가 식탁에서 흔히 뿌리는 작은 향신료 알갱이 하나가 인류의 지도를 완전히 새로 쓴 셈이다.
+
+2026년 12월 9일
+인문학 서재 기록 · (내 이름)   (인)</div>
+      </div>
+
+      <div class="practice-box">
+        <div class="practice-title">✅ 1교시 이미지(그림) 실습 체크리스트</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p1_1"><span>실습용 PNG 이미지 3장(<code>금속활자 삽화</code>·<code>대항해시대 배너</code>·<code>전각 낙관</code>)을 다운로드하고, <kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>I</kbd>로 한글 문서에 넣었다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p1_2"><span>사진 크기를 <strong>모서리(대각선)</strong>로 조절해 비율을 유지하고, <strong>[그림 탭 → 자르기]</strong>도 한 번 체험해 보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p1_3"><span>삽화 선택 후 <kbd>P</kbd>(개체 속성)에서 <strong>[어울림]</strong> + <strong>[바깥 여백 4mm]</strong> + <strong>[캡션 넣기]</strong>를 모두 적용했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p1_4"><span>투명 전각 낙관을 <strong>[글 앞으로]</strong> 설정해 서명 옆에 품격 있게 얹어두고 <code>01_대항해시대_그림배치.hwpx</code>로 저장했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 쉬는 시간 1 -->
+    <div class="break-banner">
+      <span>☕ 1교시 완료! 10분 쉬는 시간 — 손목 털어주고, 멀리 바라보며 눈도 쉬어 주세요!</span>
+      <span>다음 교시: 🔵 페이지 설정(F7) · 여백 6종 · 가로 문서 · 쪽 번호 &amp; PDF 저장!</span>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- 2교시: 페이지 설정 (편집 용지 F7) & 쪽 꾸미기 -->
+    <!-- =============================================================== -->
+    <div class="period-banner p2" id="period2">
+      <div>
+        <span class="tag">2교시 · 문서의 땅 크기와 고급 테두리·액자를 완성하는 핵심 기술!</span>
+        <h2>🔵 페이지 설정(F7) · 쪽/문단/그림 테두리 · 쪽 나누기 &amp; 쪽 번호</h2>
+      </div>
+      <div class="time-box">⏱️ 50분 (이론·체험 26분 + 실습 24분)</div>
+    </div>
+
+    <!-- Step 2-1: 편집 용지(F7) 완전 정복 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-1</span>
+        <h3>한글의 필수 단축키 [F7] 편집 용지 — 용지 방향과 여백 6가지 원리</h3>
+        <span class="min-tag">14분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">🏡 비유로 이해하기: 편집 용지는 집을 짓기 전 ‘땅 크기와 담장 간격’ 정하기!</div>
+        아무리 글씨를 예쁘게 꾸며도 <strong>종이 방향(세로/가로)</strong>과 <strong>여백(가장자리 빈 공간)</strong>이 엉성하면 문서가 2쪽으로 삐져나가거나 표가 잘려 버립니다.<br>
+        한글에서 새 문서를 열면 딱 <strong><kbd>F7</kbd></strong> 한 번 눌러서 용지 방향과 여백을 먼저 잡는 것이 <strong>사무직 고수들의 1번 습관</strong>입니다!
+      </div>
+
+      <!-- 시각 SVG: A4 용지 6대 여백 구조도 & 한글 기본값 vs 실무 추천값 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 300" style="width:100%; height:auto; display:block;" aria-label="한글 2022 편집 용지 F7 여백 6가지 구조도">
+          <!-- 왼쪽: A4 여백 6종 해부도 -->
+          <rect x="14" y="10" width="420" height="280" rx="18" fill="#ffffff" stroke="#2457a7" stroke-width="2.5"/>
+          <text x="224" y="36" text-anchor="middle" fill="#1e3a8a" font-size="15.5" font-weight="900">📄 A4 용지(210 × 297mm) 여백 6종 한눈에 보기</text>
+
+          <!-- A4 외곽선 -->
+          <rect x="86" y="48" width="276" height="226" rx="4" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+          <!-- 위쪽 여백 영역 -->
+          <rect x="87" y="49" width="274" height="24" fill="#fef3c7"/>
+          <text x="224" y="65" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="900">① 위쪽 여백 (기본 20mm)</text>
+          <!-- 머리말 영역 -->
+          <rect x="128" y="73" width="192" height="22" fill="#fde68a" stroke="#d97706" stroke-dasharray="3 2"/>
+          <text x="224" y="88" text-anchor="middle" fill="#78350f" font-size="11" font-weight="900">② 머리말 영역 (기본 15mm)</text>
+
+          <!-- 본문 영역 -->
+          <rect x="128" y="95" width="192" height="132" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+          <text x="224" y="144" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="900">실제 글·표·사진이</text>
+          <text x="224" y="166" text-anchor="middle" fill="#1e3a8a" font-size="15" font-weight="900">들어가는 본문 공간</text>
+          <text x="224" y="192" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="700">(여백이 줄수록 본문이 넓어짐!)</text>
+
+          <!-- 왼쪽/오른쪽 여백 라벨 -->
+          <text x="107" y="156" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="900">③왼쪽</text>
+          <text x="107" y="172" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800">(30mm)</text>
+          <text x="341" y="156" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="900">④오른쪽</text>
+          <text x="341" y="172" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="800">(30mm)</text>
+
+          <!-- 꼬리말 영역 -->
+          <rect x="128" y="227" width="192" height="22" fill="#fde68a" stroke="#d97706" stroke-dasharray="3 2"/>
+          <text x="224" y="242" text-anchor="middle" fill="#78350f" font-size="11" font-weight="900">⑤ 꼬리말 / 쪽 번호 (기본 15mm)</text>
+          <!-- 아래쪽 여백 영역 -->
+          <rect x="87" y="249" width="274" height="24" fill="#fef3c7"/>
+          <text x="224" y="265" text-anchor="middle" fill="#92400e" font-size="11.5" font-weight="900">⑥ 아래쪽 여백 (기본 15mm)</text>
+
+          <!-- 오른쪽: 실무 핵심 공식 & 가로/세로 -->
+          <rect x="454" y="10" width="412" height="280" rx="18" fill="#ffffff" stroke="#1b6b52" stroke-width="2.5"/>
+          <rect x="454" y="10" width="412" height="40" rx="16" fill="#1b6b52"/>
+          <rect x="454" y="34" width="412" height="16" fill="#1b6b52"/>
+          <text x="660" y="36" text-anchor="middle" fill="#ffffff" font-size="15.5" font-weight="900">⭐ 실무에서 가장 많이 쓰는 황금 여백 공식</text>
+
+          <rect x="474" y="64" width="372" height="92" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+          <text x="490" y="88" fill="#14532d" font-size="14" font-weight="900">💡 왜 한글 위쪽은 유독 넓어 보일까요?</text>
+          <text x="490" y="112" fill="#334155" font-size="13" font-weight="700">실제 위 빈칸 = [위쪽 20mm] + [머리말 15mm] = 35mm!</text>
+          <text x="490" y="136" fill="#047857" font-size="13" font-weight="900">👉 추천 공식: 위·아래 15 / 좌·우 20 / 머리·꼬리 10</text>
+
+          <!-- 세로 vs 가로 아이콘 -->
+          <rect x="474" y="170" width="178" height="104" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+          <rect x="542" y="182" width="42" height="56" rx="4" fill="#ffffff" stroke="#2457a7" stroke-width="2.5"/>
+          <line x1="550" y1="196" x2="576" y2="196" stroke="#2457a7" stroke-width="2.5"/>
+          <line x1="550" y1="208" x2="576" y2="208" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="550" y1="220" x2="568" y2="220" stroke="#94a3b8" stroke-width="2.5"/>
+          <text x="563" y="256" text-anchor="middle" fill="#1e3a8a" font-size="13" font-weight="900">세로 (좁게)</text>
+          <text x="563" y="270" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">안내문·공문·이력서</text>
+
+          <rect x="668" y="170" width="178" height="104" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+          <rect x="724" y="188" width="66" height="46" rx="4" fill="#ffffff" stroke="#c25e00" stroke-width="2.5"/>
+          <line x1="734" y1="202" x2="780" y2="202" stroke="#c25e00" stroke-width="2.5"/>
+          <line x1="734" y1="214" x2="780" y2="214" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="734" y1="224" x2="766" y2="224" stroke="#94a3b8" stroke-width="2.5"/>
+          <text x="757" y="256" text-anchor="middle" fill="#9a3412" font-size="13" font-weight="900">가로 (넓게)</text>
+          <text x="757" y="270" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">넓은 표·시간표·상장</text>
+        </svg>
+        <div class="visual-caption">▲ 단축키 F7을 누르면 [편집 용지] 창이 바로 뜹니다! 숫자를 고친 뒤 [Enter]를 치면 즉시 적용됩니다.</div>
+      </div>
+
+      <!-- 인터랙티브 체험 ②: 편집 용지(F7) 실시간 시뮬레이터 -->
+      <div class="lab-box blue">
+        <div class="lab-title">
+          <span>🎮 [교재 속 체험 ②] 한글 2022 편집 용지(F7) &amp; 여백·방향 실시간 시뮬레이터</span>
+          <span style="font-size:0.8rem; color:var(--muted);">여백을 줄여서 ‘2쪽 넘침’ 문서를 1장에 딱 맞춰 보세요!</span>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:12px;">
+          <span style="font-size:0.82rem; font-weight:900; color:#1e3a8a; align-self:center;">🎯 프리셋 클릭:</span>
+          <button class="btn btn-ghost btn-sm" onclick="applyPagePreset('default')">① 한글 기본값 (2쪽 넘침!)</button>
+          <button class="btn btn-blue btn-sm" onclick="applyPagePreset('office')">② 실무 황금 여백 (1장 쏙!)</button>
+          <button class="btn btn-ghost btn-sm" onclick="applyPagePreset('tight')">③ 좁은 여백 (여유 넉넉)</button>
+          <button class="btn btn-orange btn-sm" onclick="applyPagePreset('award')">④ 가로 방향 + 액자 명언 카드</button>
+        </div>
+
+        <div class="page-sim-grid">
+          <div class="page-controls-panel">
+            <div class="ctrl-row">
+              <span class="ctrl-label" style="color:#1e3a8a; min-width:80px;">용지 방향:</span>
+              <button class="btn btn-blue btn-sm" id="btnDirPort" onclick="setPageDir('portrait')">📄 세로 (좁게)</button>
+              <button class="btn btn-ghost btn-sm" id="btnDirLand" onclick="setPageDir('landscape')">🖼️ 가로 (넓게)</button>
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-item-top">
+                <span>⬆️ 위쪽 + 머리말 합계</span>
+                <span id="valTopMargin">35mm (위20 + 머리15)</span>
+              </div>
+              <input type="range" id="rngTop" min="15" max="42" value="35" oninput="updatePageSim()">
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-item-top">
+                <span>↔️ 왼쪽·오른쪽 여백</span>
+                <span id="valSideMargin">각 30mm</span>
+              </div>
+              <input type="range" id="rngSide" min="10" max="35" value="30" oninput="updatePageSim()">
+            </div>
+
+            <div class="slider-item">
+              <div class="slider-item-top">
+                <span>⬇️ 아래쪽 + 꼬리말 합계</span>
+                <span id="valBotMargin">30mm (아래15 + 꼬리15)</span>
+              </div>
+              <input type="range" id="rngBot" min="15" max="40" value="30" oninput="updatePageSim()">
+            </div>
+
+            <div class="btn-row">
+              <button class="btn btn-ghost btn-sm" id="btnPageHeader" onclick="togglePageOpt('header')">📌 머리말: 꺼짐</button>
+              <button class="btn btn-ghost btn-sm" id="btnPageNum" onclick="togglePageOpt('pagenum')">🔢 쪽 번호: 꺼짐</button>
+              <button class="btn btn-ghost btn-sm" id="btnPageFrame" onclick="togglePageOpt('frame')">🖼️ 쪽 테두리: 꺼짐</button>
+            </div>
+          </div>
+
+          <div class="a4-stage-wrap">
+            <div class="a4-overflow-badge over" id="pageFitBadge">⚠️ 현재 2쪽으로 3줄이 넘어갔습니다! 여백을 줄여보세요!</div>
+            <div class="a4-mock portrait" id="a4Mock">
+              <div class="a4-margin-guide" id="a4MarginGuide">
+                <div class="a4-header-bar" id="a4HeaderBar">인문학 서재 · 동서양 고전 명언 8선</div>
+                <div class="a4-body-lines" id="a4BodyLines">
+                  <strong style="color:#1e3a8a; font-size:0.74rem;">■ 삶을 단단하게 만드는 고전 한 문장</strong><br>
+                  1. 시간이 부족한 것이 아니라 낭비할 뿐이다. (세네카)<br>
+                  2. 행복은 네 생각의 질에 달려 있다. (아우렐리우스)<br>
+                  3. 천 리 길도 한 걸음부터 시작된다. (노자)<br>
+                  4. 모르는 것을 안다고 하지 않는 것이 앎이다. (공자)<br>
+                  5. 자극과 반응 사이에는 선택의 공간이 있다. (프랭클)<br>
+                  6. 역사를 잊은 민족에게 미래는 없다. (처칠)<br>
+                  7. 배움은 나이가 아니라 태도의 문제다. (다산 정약용)<br>
+                  8. 단순함은 궁극의 정교함이다. (레오나르도 다빈치)<br>
+                  <span style="color:#0f7b4f; font-weight:800;">※ 마지막 줄: 생각은 글로 남길 때 비로소 지혜가 된다.</span>
+                </div>
+                <div class="a4-footer-bar" id="a4FooterBar">- 1 -</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="lab-status blue" id="pageLabStatus">
+          📌 현재 상태: 한글 기본 여백(좌우 30mm · 위+머리 35mm) → 본문 공간이 좁아 아깝게 2장으로 넘어갑니다. [② 실무 황금 여백]을 눌러 비교해 보세요!
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2-2: 한글 2022 테두리 3대 영역 완전 정복 -->
+    <section class="card" id="borders">
+      <div class="card-header">
+        <span class="step-badge b2">2-2 핵심 추가</span>
+        <h3>문서의 품격을 확 올리는 [테두리 &amp; 배경] 3대 영역 완전 정복!</h3>
+        <span class="min-tag">14분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">🖼️ 비유로 이해하기: 테두리는 표를 안 만들고도 글에 ‘밑줄·인용 상자·액자’를 입히는 마법!</div>
+        초보자들은 제목 아래에 선을 긋거나 명언 박스를 만들려고 굳이 <strong>1칸짜리 표</strong>를 만들곤 합니다.
+        하지만 한글 2022의 <strong>[테두리/배경]</strong> 기능을 알면 표 없이도 <strong>① 종이 전체 액자(쪽 테두리)</strong>, <strong>② 제목 밑줄·명언 인용 상자(문단 테두리)</strong>, <strong>③ 사진 액자(그림 테두리)</strong>를 3초 만에 전문가처럼 꾸밀 수 있습니다!
+      </div>
+
+      <!-- 시각 SVG: 한글 테두리 4대 영역 비교 & 절대 순서 3단계 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 285" style="width:100%; height:auto; display:block;" aria-label="한글 2022 테두리 4대 영역 비교 및 설정 3단계 절대 순서">
+          <!-- 상단 4개 테두리 영역 카드 -->
+          <!-- 1. 쪽 테두리 -->
+          <rect x="10" y="10" width="204" height="175" rx="16" fill="#ffffff" stroke="#2457a7" stroke-width="2.5"/>
+          <rect x="10" y="10" width="204" height="34" rx="14" fill="#2457a7"/>
+          <rect x="10" y="30" width="204" height="14" fill="#2457a7"/>
+          <text x="112" y="33" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900">① 쪽 테두리 (종이 액자)</text>
+          <rect x="64" y="56" width="96" height="72" rx="4" fill="#ffffff" stroke="#1e40af" stroke-width="4"/>
+          <rect x="70" y="62" width="84" height="60" rx="2" fill="#eff6ff" stroke="#1e40af" stroke-width="1.2"/>
+          <line x1="82" y1="80" x2="142" y2="80" stroke="#64748b" stroke-width="3"/>
+          <line x1="82" y1="94" x2="142" y2="94" stroke="#64748b" stroke-width="3"/>
+          <line x1="82" y1="108" x2="124" y2="108" stroke="#64748b" stroke-width="3"/>
+          <text x="112" y="150" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="900">쪽 → 쪽 테두리/배경</text>
+          <text x="112" y="170" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">표지 · 북카드 · 첫 쪽만 가능</text>
+
+          <!-- 2. 문단 테두리 -->
+          <rect x="228" y="10" width="204" height="175" rx="16" fill="#ffffff" stroke="#1b6b52" stroke-width="2.5"/>
+          <rect x="228" y="10" width="204" height="34" rx="14" fill="#1b6b52"/>
+          <rect x="228" y="30" width="204" height="14" fill="#1b6b52"/>
+          <text x="330" y="33" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900">② 문단 테두리 ★실무꿀팁</text>
+          <!-- 제목 밑줄 예시 -->
+          <text x="252" y="72" fill="#14532d" font-size="12" font-weight="900">제목 아래 굵은 밑줄</text>
+          <line x1="250" y1="79" x2="410" y2="79" stroke="#1b6b52" stroke-width="3.5"/>
+          <!-- 인용구 왼쪽선 박스 -->
+          <rect x="250" y="92" width="160" height="36" fill="#ecfdf5"/>
+          <line x1="250" y1="92" x2="250" y2="128" stroke="#1b6b52" stroke-width="6"/>
+          <text x="262" y="114" fill="#065f46" font-size="11.5" font-weight="800">명언·요약 인용 상자</text>
+          <text x="330" y="150" text-anchor="middle" fill="#14532d" font-size="12" font-weight="900">Alt+T → [테두리/배경] 탭</text>
+          <text x="330" y="170" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">제목 밑줄 · 명언 박스</text>
+
+          <!-- 3. 그림 테두리 -->
+          <rect x="446" y="10" width="204" height="175" rx="16" fill="#ffffff" stroke="#c25e00" stroke-width="2.5"/>
+          <rect x="446" y="10" width="204" height="34" rx="14" fill="#c25e00"/>
+          <rect x="446" y="30" width="204" height="14" fill="#c25e00"/>
+          <text x="548" y="33" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900">③ 그림 테두리 (사진 선)</text>
+          <rect x="494" y="58" width="108" height="68" rx="4" fill="#fef3c7" stroke="#92400e" stroke-width="4"/>
+          <text x="548" y="98" text-anchor="middle" fill="#92400e" font-size="13" font-weight="900">🖼️ 삽화·사진</text>
+          <text x="548" y="150" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="900">그림 선택 → P → [선] 탭</text>
+          <text x="548" y="170" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">흰 배경 사진 경계 뚜렷하게!</text>
+
+          <!-- 4. 표 테두리(어제 복습) -->
+          <rect x="664" y="10" width="206" height="175" rx="16" fill="#f8fafc" stroke="#64748b" stroke-width="2" stroke-dasharray="5 3"/>
+          <rect x="664" y="10" width="206" height="34" rx="14" fill="#475569"/>
+          <rect x="664" y="30" width="206" height="14" fill="#475569"/>
+          <text x="767" y="33" text-anchor="middle" fill="#ffffff" font-size="13.5" font-weight="900">④ 표 테두리 (7일차 복습)</text>
+          <rect x="708" y="60" width="118" height="64" fill="#ffffff" stroke="#334155" stroke-width="2"/>
+          <line x1="708" y1="82" x2="826" y2="82" stroke="#1e40af" stroke-width="3.5"/>
+          <line x1="767" y1="60" x2="767" y2="124" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="767" y="150" text-anchor="middle" fill="#334155" font-size="12" font-weight="900">표 블록 → 키보드 [L]</text>
+          <text x="767" y="170" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">표 외곽선 · 머리글 이중선</text>
+
+          <!-- 하단: 테두리 설정 3단계 절대 순서 배너 -->
+          <rect x="10" y="200" width="860" height="75" rx="16" fill="#fffbeb" stroke="#e6a817" stroke-width="2.5"/>
+          <text x="30" y="227" fill="#92400e" font-size="14.5" font-weight="900">🔑 한글 테두리 설정 절대 순서 (쪽 · 문단 · 표 테두리 모두 100% 똑같습니다!)</text>
+          <text x="30" y="256" fill="#1e293b" font-size="13.5" font-weight="900">① 선 종류 · 굵기 · 색 먼저 고르기</text>
+          <text x="302" y="256" fill="#dc2626" font-size="16" font-weight="900">➜</text>
+          <text x="330" y="256" fill="#1d4ed8" font-size="13.5" font-weight="900">② 적용 위치 클릭 (모두 / 아래 / 왼쪽 등)</text>
+          <text x="668" y="256" fill="#dc2626" font-size="16" font-weight="900">➜</text>
+          <text x="696" y="256" fill="#047857" font-size="13.5" font-weight="900">③ [설정] 누르면 완성!</text>
+        </svg>
+        <div class="visual-caption">▲ 어디서 테두리를 넣든 [① 선 종류·굵기·색 선택 ➜ ② 위치 버튼 클릭 ➜ ③ 설정] 3단계 순서는 100% 동일합니다!</div>
+      </div>
+
+      <div class="warn-box">
+        🚨 <strong>초보자 99%가 겪는 테두리 함정 3가지 &amp; 1초 해결법!</strong><br>
+        1️⃣ <strong>“[모두] 눌렀는데 왜 선이 안 바뀌어요?”</strong> → 순서를 거꾸로 했기 때문입니다! <strong>선 종류·굵기·색을 먼저 고른 뒤</strong>, 마지막에 <strong>[모두]</strong>(또는 아래·왼쪽 버튼)를 눌러야 반영됩니다.<br>
+        2️⃣ <strong>“문단 2줄에 박스를 넣었더니 상자가 2개로 갈라졌어요!”</strong> → <kbd>Alt</kbd>+<kbd>T</kbd> → <strong>[테두리/배경]</strong> 탭 아래쪽 <strong><code>[✓ 테두리 연결]</code></strong>을 체크하세요! 여러 문단이 하나의 멋진 큰 상자로 매끈하게 합쳐집니다.<br>
+        3️⃣ <strong>“글자가 테두리 선에 딱 달라붙어 답답해요!”</strong> → 같은 창 아래쪽 <strong>[간격]</strong>(안쪽 여백: 위·아래·좌·우 <code>3~5mm</code>)을 주면 출판사 책 속 명언 박스처럼 여유로워집니다! (쪽 테두리에서 표지만 액자 넣으려면 <strong>[적용 쪽: 첫 쪽만]</strong> 선택!)
+      </div>
+
+      <!-- 인터랙티브 체험: 한글 2022 문단·쪽 테두리 & 배경 조합 실험실 -->
+      <div class="lab-box blue">
+        <div class="lab-title">
+          <span>🎮 [교재 속 체험 ③] 한글 2022 문단·쪽 테두리 &amp; 배경 조합 실험실</span>
+          <span style="font-size:0.8rem; color:var(--muted);">프리셋을 눌러보고 [테두리 연결]을 껐다 켜며 상자가 합쳐지는 원리를 확인해 보세요!</span>
+        </div>
+
+        <div class="border-lab-panel">
+          <div class="ctrl-row">
+            <span class="ctrl-label" style="color:#1e3a8a;">🎯 실무 프리셋:</span>
+            <button class="btn btn-blue btn-sm" onclick="applyBorderPreset('quote')">① 명언 인용 박스 (왼쪽 굵은선+배경)</button>
+            <button class="btn btn-ghost btn-sm" onclick="applyBorderPreset('title')">② 칼럼 제목 밑줄 (아래 이중선)</button>
+            <button class="btn btn-ghost btn-sm" onclick="applyBorderPreset('box')">③ 핵심 요약 사방 박스</button>
+            <button class="btn btn-orange btn-sm" onclick="applyBorderPreset('page')">④ 쪽 테두리 종이 액자</button>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="ctrl-label" style="color:#1e3a8a;">① 선 종류·위치:</span>
+            <button class="btn btn-ghost btn-sm" onclick="setBorderStyle('solid')">실선</button>
+            <button class="btn btn-ghost btn-sm" onclick="setBorderStyle('double')">이중실선</button>
+            <button class="btn btn-ghost btn-sm" onclick="setBorderStyle('dashed')">파선(점선)</button>
+            <span style="color:#cbd5e1;">|</span>
+            <button class="btn btn-ghost btn-sm" onclick="setBorderPos('all')">사방 모두</button>
+            <button class="btn btn-ghost btn-sm" onclick="setBorderPos('bottom')">아래만</button>
+            <button class="btn btn-ghost btn-sm" onclick="setBorderPos('left')">왼쪽만</button>
+            <button class="btn btn-ghost btn-sm" onclick="setBorderPos('topbottom')">위·아래만</button>
+          </div>
+
+          <div class="ctrl-row">
+            <span class="ctrl-label" style="color:#1e3a8a;">🎨 선색 · 배경색:</span>
+            <span style="font-size:0.8rem; font-weight:800; color:#475569;">선:</span>
+            <span class="b-swatch" style="background:#1e3a8a;" title="남색 선" onclick="setBorderColor('#1e3a8a')"></span>
+            <span class="b-swatch" style="background:#1b6b52;" title="초록 선" onclick="setBorderColor('#1b6b52')"></span>
+            <span class="b-swatch" style="background:#b45309;" title="갈색 선" onclick="setBorderColor('#b45309')"></span>
+            <span class="b-swatch" style="background:#b91c1c;" title="붉은 선" onclick="setBorderColor('#b91c1c')"></span>
+            <span style="font-size:0.8rem; font-weight:800; color:#475569; margin-left:8px;">배경:</span>
+            <span class="b-swatch" style="background:#ffffff;" title="흰 배경(없음)" onclick="setBorderBg('#ffffff')"></span>
+            <span class="b-swatch" style="background:#fffbeb;" title="연한 미색" onclick="setBorderBg('#fffbeb')"></span>
+            <span class="b-swatch" style="background:#eff6ff;" title="연한 하늘" onclick="setBorderBg('#eff6ff')"></span>
+            <span class="b-swatch" style="background:#ecfdf5;" title="연한 민트" onclick="setBorderBg('#ecfdf5')"></span>
+            <button class="btn btn-primary btn-sm" id="btnBorderConnect" style="margin-left:auto;" onclick="toggleBorderConnect()">🔗 테두리 연결: 켜짐</button>
+          </div>
+        </div>
+
+        <div class="border-stage-wrap">
+          <div class="border-doc-sheet" id="borderDocSheet">
+            <div id="borderConnectedWrap">
+              <p class="border-preview-para" id="borderPara1">
+                <strong>“시간이 부족한 것이 아니라, 우리가 그중 너무 많은 시간을 허비할 뿐이다.”</strong>
+              </p>
+              <p class="border-preview-para" id="borderPara2">
+                — 로마의 철학자 세네카(Seneca), 『인생의 짧음에 대하여』 중에서
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lab-status blue" id="borderLabStatus">
+          📌 현재 스타일: [① 명언 인용 박스] · 왼쪽에만 두꺼운 포인트 선 + 연한 배경색 + [테두리 연결] 켜짐! [테두리 연결] 버튼을 꺼서 두 문단이 갈라지는 차이도 꼭 확인해 보세요!
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2-3: 페이지 설정의 단짝 친구 4총사 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-3 필수 추가</span>
+        <h3>페이지 설정과 꼭 함께 배우는 실무 단짝 4총사!</h3>
+        <span class="min-tag">10분</span>
+      </div>
+
+      <p style="margin-top:0;">
+        여백(<code>F7</code>)과 테두리를 익혔다면, 아래 <strong>4가지 페이지 관리 기능</strong>까지 챙겨두세요! 2쪽 이상 긴 보고서나 인문 문집을 만들 때도 당황할 일이 전혀 없습니다.
+      </p>
+
+      <div class="grid-2">
+        <div class="feature-card fc-red">
+          <h4>🚫 엔터 20번 금지! 강제 쪽 나누기 (<kbd>Ctrl</kbd>+<kbd>Enter</kbd>)</h4>
+          <p>
+            다음 페이지로 넘어가려고 <kbd>Enter</kbd>를 다다다다 누르면, 나중에 1쪽에 글 2줄만 추가해도 2쪽 제목이 아래로 쭉 밀려 망가집니다!<br>
+            👉 다음 쪽을 시작하고 싶은 곳에서 <strong><kbd>Ctrl</kbd>+<kbd>Enter</kbd></strong> 한 방! 앞 페이지가 아무리 늘어나도 다음 페이지는 항상 맨 위에서 깔끔하게 시작합니다.
+          </p>
+        </div>
+
+        <div class="feature-card fc-blue">
+          <h4>🔢 쪽 번호 매기기 (<kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>P</kbd>)</h4>
+          <p>
+            메뉴 <span class="path-pill">쪽 → 쪽 번호 매기기</span>!<br>
+            2장 이상 문서를 인쇄해서 바닥에 떨어뜨려도 순서를 바로 찾을 수 있는 필수 매너입니다. <strong>[번호 위치: 아래 가운데]</strong> + <strong>[줄표 넣기: - 1 -]</strong>가 가장 깔끔해요!<br>
+            💡 표지(1쪽)만 번호 숨기기: 1쪽에서 <kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>S</kbd> (현재 쪽만 감추기)!
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <h4>📌 머리말 / 꼬리말 (<kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>H</kbd>)</h4>
+          <p>
+            메뉴 <span class="path-pill">쪽 → 머리말/꼬리말</span> → <strong>[만들기]</strong>!<br>
+            모든 페이지 맨 위(또는 아래)에 문서 제목이나 연재 이름을 자동으로 반복해서 넣어줍니다.<br>
+            💡 입력이 끝난 뒤 본문으로 나올 때는 <strong><kbd>Shift</kbd>+<kbd>Esc</kbd></strong> 또는 상단 <strong>[닫기]</strong> 버튼!
+          </p>
+        </div>
+
+        <div class="feature-card fc-purple">
+          <h4>🖨️ 출력 전 필수: 미리보기 &amp; PDF 저장</h4>
+          <p>
+            • <span class="path-pill">파일 → 미리보기</span>: 마지막에 빈 페이지가 생기지 않았는지 3초 확인!<br>
+            • <span class="path-pill">파일 → PDF로 저장하기</span>: 상대방 컴퓨터에 한글 프로그램이나 내 글꼴이 없어도 <strong>스마트폰·PC 어디서나 100% 똑같이</strong> 열립니다!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2-4: 2교시 보고 따라 만들기 실전 시안 2종 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b2">2-4 실습</span>
+        <h3>보고 그대로 따라 만들기 — 페이지 설정(F7) &amp; 테두리 완성 시안 2종</h3>
+        <span class="min-tag">24분</span>
+      </div>
+
+      <!-- 완성 시안 ①: 대피라미드의 원래 모습 (1쪽 안착 + 제목 이중선 + 인용구 박스) -->
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+        <h4 style="margin:0; color:#1e3a8a; font-size:1.08rem;">🏛️ [보고 따라 만들기 ②] 1쪽 안에 맞추기 + 제목 밑줄 + 하단 인용 박스</h4>
+        <div class="btn-row" style="margin:0;">
+          <button class="btn btn-blue btn-sm" onclick="copyById('overflowSample', '대피라미드 원문을 복사했습니다! 한글에서 Ctrl+V 후 글자 12pt → F7 여백·테두리로 아래 모양대로 만들어 보세요.')">📋 피라미드 원문 복사</button>
+          <button class="btn btn-purple btn-sm spec-toggle-btn" onclick="toggleAllSpecs()">🏷️ 설정값 숨기기</button>
+        </div>
+      </div>
+
+      <div class="doc-sheet spec-target" style="border:2px solid #2457a7; padding:26px 30px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:#475569; margin-bottom:12px;">
+          <span>세계사 아카이브 · A4 세로 (총 1쪽)</span>
+          <span class="spec-pill" style="margin:0;">F7 여백: 위·아래 15 / 좌·우 20 / 머리·꼬리 10</span>
+        </div>
+
+        <!-- 제목 + 아래쪽 이중선 문단 테두리 -->
+        <div style="font-size:1.25rem; font-weight:900; color:#0f172a; padding-bottom:10px; margin-bottom:16px; border-bottom:5px double #1e3a8a;">
+          [세계사 미스터리 비화] 이집트 대피라미드의 원래 모습은 황토색이 아니었다
+          <span class="spec-pill">Alt+T [테두리/배경] → 이중실선 · 아래쪽만</span>
+        </div>
+
+        <div style="font-size:0.92rem; line-height:1.82; color:#1e293b;">
+          <p style="margin:0 0 10px;">
+            <strong style="color:#1e3a8a;">1. 우리가 보는 피라미드는 ‘뼈대’일 뿐이다</strong><br>
+            오늘날 사진으로 보는 이집트 기자(Giza)의 쿠푸왕 대피라미드는 거칠고 투박한 황토색 계단 모양의 돌무더기처럼 보인다. 하지만 약 4,500년 전 완공 당시의 피라미드는 지금과 완전히 다른 모습이었다. 고대 이집트 장인들은 거대한 사암 블록을 쌓아 올린 뒤, 그 겉면 전체를 나일강 건너 투라(Tura) 채석장에서 캐낸 눈부신 <strong>‘순백색 석회암(케이싱 스톤)’</strong>으로 매끈하게 덮어 마감했다.
+          </p>
+
+          <p style="margin:0 0 10px;">
+            <strong style="color:#1e3a8a;">2. 사막 한가운데서 태양처럼 빛나던 황금 꼭대기</strong><br>
+            매끈하게 연마된 하얀 외벽은 면도날 하나 들어갈 틈 없이 정교하게 맞물려 있었고, 피라미드의 맨 꼭대기(피라미디온)에는 금과 은의 합금인 <strong>‘일렉트럼(Electrum)’</strong>이 씌워져 있었다. 맑은 날 이집트 태양이 내리쬐면 대피라미드는 거대한 거울처럼 빛을 반사해, 수십 킬로미터 떨어진 사막 너머에서도 땅 위에 내려앉은 작은 태양처럼 찬란하게 빛났다고 전해진다.
+          </p>
+
+          <p style="margin:0 0 12px;">
+            <strong style="color:#1e3a8a;">3. 그렇다면 찬란했던 하얀 외벽은 어디로 사라졌을까?</strong><br>
+            - 결정적 사건 : 서기 1303년 지중해 동부를 강타한 대지진으로 매끈한 석회암 외벽 상당수가 느슨해져 무너져 내렸다.<br>
+            - 재활용의 역사 : 이후 카이로 도심을 재건하던 맘루크 왕조의 술탄들이 바닥에 쏟아진 최고급 하얀 석회암을 가져다 카이로의 성벽과 모스크를 짓는 건축 자재로 사용해 버렸다.<br>
+            - 오늘날의 흔적 : 지금도 카프레 피라미드 꼭대기 일부와 대피라미드 바닥 구석에는 4,500년 전의 매끈했던 하얀 석회암 조각이 선명하게 남아 옛 영광을 증언하고 있다.
+          </p>
+
+          <!-- 4. 역사가 건네는 통찰: 왼쪽 포인트 선 + 연한 배경 + 테두리 연결 -->
+          <div style="border-left:6px solid #b45309; background:#fffbeb; padding:12px 16px; margin-top:12px;">
+            <div style="font-weight:900; color:#92400e; margin-bottom:4px;">
+              4. 역사가 건네는 통찰
+              <span class="spec-pill">Alt+T [테두리/배경] → 왼쪽만(굵은 실선) + 연한 배경 + [✓ 테두리 연결]</span>
+            </div>
+            <div style="color:#334155;">
+              눈앞에 보이는 낡은 모습만 보고 과거 전체를 짐작하기 쉽지만, 역사는 언제나 겉면 너머에 훨씬 놀라운 진실을 품고 있다. 우리가 오늘 보는 황토색 돌계단은 사실 4,500년 전 인류가 사막 위에 세운 가장 눈부신 순백의 빛의 건축물이었던 것이다.
+            </div>
+          </div>
+
+          <div style="text-align:right; font-size:0.82rem; color:#64748b; margin-top:12px;">
+            기록일 : 2026년 12월 9일 · 세계사 아카이브 노트
+          </div>
+        </div>
+
+        <div id="overflowSample" style="display:none;">[세계사 미스터리 비화] 이집트 대피라미드의 원래 모습은 황토색이 아니었다
+
+1. 우리가 보는 피라미드는 ‘뼈대’일 뿐이다
+오늘날 사진으로 보는 이집트 기자(Giza)의 쿠푸왕 대피라미드는 거칠고 투박한 황토색 계단 모양의 돌무더기처럼 보인다. 하지만 약 4,500년 전 완공 당시의 피라미드는 지금과 완전히 다른 모습이었다. 고대 이집트 장인들은 거대한 사암 블록을 쌓아 올린 뒤, 그 겉면 전체를 나일강 건너 투라(Tura) 채석장에서 캐낸 눈부신 ‘순백색 석회암(케이싱 스톤)’으로 매끈하게 덮어 마감했다.
+
+2. 사막 한가운데서 태양처럼 빛나던 황금 꼭대기
+매끈하게 연마된 하얀 외벽은 면도날 하나 들어갈 틈 없이 정교하게 맞물려 있었고, 피라미드의 맨 꼭대기(피라미디온)에는 금과 은의 합금인 ‘일렉트럼(Electrum)’이 씌워져 있었다. 맑은 날 이집트 태양이 내리쬐면 대피라미드는 거대한 거울처럼 빛을 반사해, 수십 킬로미터 떨어진 사막 너머에서도 땅 위에 내려앉은 작은 태양처럼 찬란하게 빛났다고 전해진다.
+
+3. 그렇다면 찬란했던 하얀 외벽은 어디로 사라졌을까?
+- 결정적 사건 : 서기 1303년 지중해 동부를 강타한 대지진으로 매끈한 석회암 외벽 상당수가 느슨해져 무너져 내렸다.
+- 재활용의 역사 : 이후 카이로 도심을 재건하던 맘루크 왕조의 술탄들이 바닥에 쏟아진 최고급 하얀 석회암을 가져다 카이로의 성벽과 모스크를 짓는 건축 자재로 사용해 버렸다.
+- 오늘날의 흔적 : 지금도 카프레 피라미드 꼭대기 일부와 대피라미드 바닥 구석에는 4,500년 전의 매끈했던 하얀 석회암 조각이 선명하게 남아 옛 영광을 증언하고 있다.
+
+4. 역사가 건네는 통찰
+눈앞에 보이는 낡은 모습만 보고 과거 전체를 짐작하기 쉽지만, 역사는 언제나 겉면 너머에 훨씬 놀라운 진실을 품고 있다. 우리가 오늘 보는 황토색 돌계단은 사실 4,500년 전 인류가 사막 위에 세운 가장 눈부신 순백의 빛의 건축물이었던 것이다.
+
+기록일 : 2026년 12월 9일 · 세계사 아카이브 노트</div>
+      </div>
+
+      <!-- 완성 시안 ②: 가로 방향 + 쪽 테두리 이중선 액자 명언 북카드 (1쪽 + 2쪽 미리보기) -->
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin:26px 0 10px;">
+        <h4 style="margin:0; color:#5b21b6; font-size:1.08rem;">📖 [보고 따라 만들기 ③] 가로(넓게) + 쪽 테두리 이중선 액자 명언 북카드 (2쪽 구성)</h4>
+        <button class="btn btn-purple btn-sm" onclick="copyById('bookCardCopy', '명언 북카드 1·2쪽 원문을 복사했습니다! 한글에서 F7 가로(넓게) 설정 후 그대로 만들어 보세요.')">📋 북카드 원문 복사</button>
+      </div>
+
+      <div class="spec-target" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; margin-bottom:14px;">
+        <!-- 1쪽: 가로 액자 표지 -->
+        <div style="background:#fffdf9; border:7px double #1e3a8a; box-shadow:inset 0 0 0 3px #dbeafe, 0 10px 24px rgba(15,23,42,0.12); border-radius:6px; padding:26px 24px; display:flex; flex-direction:column; justify-content:space-between; min-height:245px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.74rem; color:#64748b;">
+            <span><strong>[1쪽 · 가로 A4]</strong></span>
+            <span class="spec-pill" style="margin:0;">F7: 가로(넓게) · 쪽 테두리: 이중실선 [모두]</span>
+          </div>
+          <div style="text-align:center; padding:14px 8px; font-family:Batang, Georgia, serif;">
+            <div style="font-size:1.22rem; font-weight:900; color:#0f172a; line-height:1.65;">
+              “우리에게 주어진 시간이 짧은 것이 아니다.<br>우리가 그중 너무 많은 시간을 허비할 뿐이다.”
+            </div>
+            <div style="font-size:0.9rem; color:#475569; margin-top:10px; font-weight:700;">
+              — 세네카(Seneca), 『인생의 짧음에 대하여』
+            </div>
+            <span class="spec-pill" style="margin-top:6px;">바탕체 22pt · 가운데 정렬</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+            <span style="font-size:0.76rem; color:#64748b;">2026년 12월 9일 · 필사</span>
+            <div>
+              <span style="font-family:Batang, serif; font-weight:900; font-size:0.92rem; color:#0f172a;">(내 이름)</span>
+              <span style="display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border:2.5px solid #b91c1c; border-radius:5px; color:#b91c1c; font-size:0.62rem; font-weight:900; line-height:1.1; vertical-align:middle; margin-left:-6px; background:rgba(255,255,255,0.45);">讀書<br>藏書印</span>
+              <span class="spec-pill">낙관: 글 앞으로</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2쪽: Ctrl+Enter로 나눈 2쪽 메모 + 머리말 + 쪽 번호 -->
+        <div style="background:#ffffff; border:2px solid #94a3b8; box-shadow:0 10px 24px rgba(15,23,42,0.09); border-radius:6px; padding:20px 24px; display:flex; flex-direction:column; justify-content:space-between; min-height:245px;">
+          <div style="font-size:0.74rem; color:#475569; border-bottom:1px solid #cbd5e1; padding-bottom:5px; display:flex; justify-content:space-between;">
+            <span><strong>[2쪽 · Ctrl+Enter로 페이지 나누기]</strong></span>
+            <span>인문학 필사 노트 <span class="spec-pill">Ctrl+N,H 머리말</span></span>
+          </div>
+          <div style="padding:12px 0; font-size:0.88rem; line-height:1.8; color:#1e293b;">
+            <div style="font-weight:900; color:#1e3a8a; margin-bottom:6px; border-bottom:2px solid #2457a7; padding-bottom:4px;">
+              ■ 세네카의 한 문장에 붙이는 나의 생각
+            </div>
+            로마 제국의 정치가이자 스토아 철학자였던 세네카는 2,000년 전에도 사람들이 늘 “시간이 없다”고 말하면서도 정작 중요한 일에는 마음을 쓰지 못하는 모습을 꿰뚫어 보았다. 오늘 하루 중 내가 온전히 집중해서 보낸 시간은 몇 시간인지 조용히 돌아보게 만드는 문장이다.
+          </div>
+          <div style="text-align:center; font-size:0.82rem; font-weight:800; color:#475569; border-top:1px dashed #e2e8f0; padding-top:6px;">
+            - 2 - <span class="spec-pill">Ctrl+N,P 쪽 번호 (1쪽은 Ctrl+N,S 숨기기 가능) · 완료 후 PDF 저장</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="bookCardCopy" style="display:none;">[1쪽 내용]
+“우리에게 주어진 시간이 짧은 것이 아니다.
+우리가 그중 너무 많은 시간을 허비할 뿐이다.”
+— 세네카(Seneca), 『인생의 짧음에 대하여』
+2026년 12월 9일 · (내 이름)
+
+[여기서 Ctrl+Enter 눌러 2쪽으로 나누세요!]
+
+■ 세네카의 한 문장에 붙이는 나의 생각
+로마 제국의 정치가이자 스토아 철학자였던 세네카는 2,000년 전에도 사람들이 늘 “시간이 없다”고 말하면서도 정작 중요한 일에는 마음을 쓰지 못하는 모습을 꿰뚫어 보았다. 오늘 하루 중 내가 온전히 집중해서 보낸 시간은 몇 시간인지 조용히 돌아보게 만드는 문장이다.</div>
+
+      <div class="practice-box blue">
+        <div class="practice-title">✅ 2교시 페이지 설정 &amp; 테두리 실습 체크리스트</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p2_1"><span>단축키 <kbd>F7</kbd>을 눌러 <strong>실무 황금 여백(위·아래 15 / 좌·우 20 / 머리·꼬리 10)</strong>으로 『대피라미드의 원래 모습』을 <strong>1장에 딱</strong> 맞췄다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p2_2"><span><strong><kbd>Alt</kbd>+<kbd>T</kbd> → [테두리/배경]</strong> 탭에서 ① 제목 아래 이중선 밑줄과 ② 인용구 왼쪽 굵은 선 + 배경색 + <strong>[테두리 연결]</strong>을 적용해 보았다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p2_3"><span>새 문서에서 <kbd>F7</kbd> → <strong>가로(넓게)</strong> + <strong>[쪽 테두리/배경]</strong> 이중선 액자를 적용해 나만의 명언 북카드를 꾸몄다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p2_4"><span><strong><kbd>Ctrl</kbd>+<kbd>Enter</kbd></strong>로 2쪽을 나누고 <strong>머리말·쪽 번호</strong>를 넣은 뒤 <code>02_페이지설정_테두리.hwpx</code>와 <strong>PDF 파일</strong>로 모두 저장했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 쉬는 시간 2 -->
+    <div class="break-banner">
+      <span>☕ 2교시 완료! 10분 쉬는 시간 — 물 한 잔 마시고 마지막 3교시 ‘줄 맞춤의 마법’을 배우러 가요!</span>
+      <span>다음 교시: 🟠 들여쓰기·내어쓰기(Shift+Tab) + 오늘 3기능 총출동 종합 실전 문서 완성!</span>
+    </div>
+
+    <!-- =============================================================== -->
+    <!-- 3교시: 들여쓰기 & 내어쓰기 완벽 정복 + 종합 실전 문서 완성 -->
+    <!-- =============================================================== -->
+    <div class="period-banner p3" id="period3">
+      <div>
+        <span class="tag">3교시 · 스페이스바 노가다 탈출! 공문서 칼정렬의 비밀!</span>
+        <h2>🟠 들여쓰기 · 내어쓰기 (Shift+Tab · Alt+T · 눈금자) &amp; 종합 문서</h2>
+      </div>
+      <div class="time-box">⏱️ 50분 (이론·체험 14분 + 실전 실습 36분)</div>
+    </div>
+
+    <!-- Step 3-1: 들여쓰기 vs 내어쓰기 원리 & 3가지 방법 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-1</span>
+        <h3>들여쓰기 vs 내어쓰기 한 방에 구분하기 &amp; 1초 컷 [Shift+Tab] 마법!</h3>
+        <span class="min-tag">14분</span>
+      </div>
+
+      <div class="analogy">
+        <div class="analogy-title">🎩 비유로 3초 만에 구분하기: 첫 줄이 ‘들어가느냐’, ‘튀어나오느냐’!</div>
+        • <strong>▶ 들여쓰기 (첫 줄만 안으로 쏙!)</strong> = 책·소설·칼럼에서 새 문단이 시작할 때 첫 줄만 1칸 쏙 들어가는 예의 바른 인사!<br>
+        • <strong>◀ 내어쓰기 (첫 줄만 밖으로 쏙!)</strong> = <code>1.</code>, <code>①</code>, <code>※</code>, <code>-</code> 같은 <strong>번호·기호만 왼쪽에 쏙 나오고</strong>, 둘째 줄부터는 글자 시작선에 <strong>칼같이 줄을 맞추는 공문서·안내문 필수 기술!</strong>
+      </div>
+
+      <!-- 시각 SVG: 스페이스바 대참사 vs 들여쓰기 vs 내어쓰기 + 눈금자 삼각형 3개 -->
+      <div class="visual-box">
+        <svg viewBox="0 0 880 285" style="width:100%; height:auto; display:block;" aria-label="들여쓰기, 내어쓰기, 스페이스바 실수 및 눈금자 삼각형 비교 그림">
+          <!-- 1. 들여쓰기 -->
+          <rect x="10" y="10" width="278" height="175" rx="16" fill="#ffffff" stroke="#1b6b52" stroke-width="2.5"/>
+          <rect x="10" y="10" width="278" height="36" rx="14" fill="#1b6b52"/>
+          <rect x="10" y="32" width="278" height="14" fill="#1b6b52"/>
+          <text x="149" y="34" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">▶ 들여쓰기 (책 · 칼럼 본문)</text>
+          <rect x="26" y="64" width="28" height="16" rx="4" fill="#bbf7d0" stroke="#16a34a" stroke-dasharray="3 2"/>
+          <text x="40" y="76" text-anchor="middle" fill="#166534" font-size="10" font-weight="900">쏙!</text>
+          <line x1="60" y1="72" x2="268" y2="72" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="26" y1="96" x2="268" y2="96" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="26" y1="120" x2="268" y2="120" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="26" y1="144" x2="210" y2="144" stroke="#64748b" stroke-width="5" stroke-linecap="round"/>
+          <text x="149" y="172" text-anchor="middle" fill="#14532d" font-size="12.5" font-weight="900">첫 줄만 오른쪽으로 1칸(10pt) 들어감!</text>
+
+          <!-- 2. 내어쓰기 -->
+          <rect x="301" y="10" width="278" height="175" rx="16" fill="#ffffff" stroke="#c25e00" stroke-width="2.5"/>
+          <rect x="301" y="10" width="278" height="36" rx="14" fill="#c25e00"/>
+          <rect x="301" y="32" width="278" height="14" fill="#c25e00"/>
+          <text x="440" y="34" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">◀ 내어쓰기 ★공문·안내문 필수!</text>
+          <text x="318" y="77" fill="#c25e00" font-size="14" font-weight="900">※</text>
+          <line x1="344" y1="72" x2="560" y2="72" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+          <line x1="344" y1="96" x2="560" y2="96" stroke="#c25e00" stroke-width="5" stroke-linecap="round"/>
+          <line x1="344" y1="120" x2="560" y2="120" stroke="#c25e00" stroke-width="5" stroke-linecap="round"/>
+          <line x1="344" y1="144" x2="510" y2="144" stroke="#c25e00" stroke-width="5" stroke-linecap="round"/>
+          <!-- 세로 칼정렬 점선 -->
+          <line x1="340" y1="58" x2="340" y2="152" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="440" y="172" text-anchor="middle" fill="#9a3412" font-size="12.5" font-weight="900">둘째 줄부터 기호 옆에 칼같이 정렬!</text>
+
+          <!-- 3. 스페이스바 금지 -->
+          <rect x="592" y="10" width="278" height="175" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+          <rect x="592" y="10" width="278" height="36" rx="14" fill="#dc2626"/>
+          <rect x="592" y="32" width="278" height="14" fill="#dc2626"/>
+          <text x="731" y="34" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">❌ 스페이스바로 맞추면 대참사!</text>
+          <text x="608" y="77" fill="#dc2626" font-size="14" font-weight="900">※</text>
+          <line x1="632" y1="72" x2="852" y2="72" stroke="#334155" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="610" y="100" fill="#dc2626" font-size="12" font-weight="900">· · · ·</text>
+          <line x1="658" y1="96" x2="845" y2="96" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="608" y1="120" x2="770" y2="120" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+          <text x="731" y="150" text-anchor="middle" fill="#991b1b" font-size="12" font-weight="800">글자 크기·단어 하나만 고쳐도</text>
+          <text x="731" y="170" text-anchor="middle" fill="#991b1b" font-size="12.5" font-weight="900">공백이 가운데로 밀려 지그재그 붕괴!</text>
+
+          <!-- 하단: 눈금자 모래시계 삼각형 해부 -->
+          <rect x="10" y="200" width="860" height="75" rx="16" fill="#eff6ff" stroke="#2457a7" stroke-width="2"/>
+          <text x="30" y="227" fill="#1e3a8a" font-size="14" font-weight="900">📏 한글 상단 [가로 눈금자]의 모래시계 삼각형 2개만 기억하세요! (메뉴: 보기 → 가로 눈금자)</text>
+          <text x="30" y="256" fill="#dc2626" font-size="13.5" font-weight="900">▼ 위쪽 역삼각형 = 첫 줄 시작 위치 (들여쓰기)</text>
+          <text x="360" y="256" fill="#2563eb" font-size="13.5" font-weight="900">▲ 아래쪽 삼각형 = 둘째 줄~ 시작 위치 (내어쓰기)</text>
+          <text x="718" y="256" fill="#14532d" font-size="13" font-weight="900">■ 네모 = 문단 전체 이동</text>
+        </svg>
+        <div class="visual-caption">▲ 기호(1., ①, ※, -) 뒤의 줄 맞춤은 무조건 스페이스바 금지 → 내어쓰기(Shift+Tab)를 쓰세요!</div>
+      </div>
+
+      <!-- 실행하는 3가지 초간단 방법 -->
+      <div class="grid-3">
+        <div class="feature-card fc-orange">
+          <h4>⚡ 방법 ① 실무 최강 1초 컷: <kbd>Shift</kbd>+<kbd>Tab</kbd></h4>
+          <p>
+            <code>1. </code> 또는 <code>※ </code> 바로 뒤, <strong>본문 첫 글자 앞에 커서</strong>를 두고 <kbd>Shift</kbd>+<kbd>Tab</kbd>을 한 번만 톡!<br>
+            커서가 있는 딱 그 위치에 맞춰 둘째 줄부터 자동 내어쓰기 됩니다!<br>
+            💡 <strong>표 안에서</strong> 내어쓰기할 때는 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd>!
+          </p>
+        </div>
+        <div class="feature-card fc-blue">
+          <h4>📐 방법 ② 가장 정확한 표준: <kbd>Alt</kbd>+<kbd>T</kbd></h4>
+          <p>
+            문단(들)을 드래그로 선택한 뒤 <strong><kbd>Alt</kbd>+<kbd>T</kbd></strong>(문단 모양)!<br>
+            <strong>[첫 줄]</strong>에서 <code>보통</code> · <code>들여쓰기(10pt)</code> · <code>내어쓰기(15pt)</code> 중 선택!<br>
+            같은 창에서 <strong>왼쪽 여백</strong>과 <strong>문단 아래 간격(5~8pt)</strong>도 한 번에 조절할 수 있습니다!
+          </p>
+        </div>
+        <div class="feature-card">
+          <h4>⌨️ 방법 ③ 키보드 미세 조절 &amp; 눈금자</h4>
+          <p>
+            • <kbd>Ctrl</kbd>+<kbd>F5</kbd>: 첫 줄 내어쓰기 (누를수록 깊어짐)<br>
+            • <kbd>Ctrl</kbd>+<kbd>F6</kbd>: 첫 줄 들여쓰기 (누를수록 깊어짐)<br>
+            • 상단 <strong>눈금자 ▼(첫 줄) / ▲(둘째 줄)</strong>을 마우스로 끌어서 눈으로 보며 맞추기!
+          </p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        👀 <strong>프로의 숨은 비법! [문단 부호(¶) / 조판 부호] 켜고 확인하기</strong><br>
+        왜 내 문서 줄이 자꾸 안 맞는지 답답할 때는 <span class="path-pill">보기 → 표시/숨기기 → 문단 부호</span>를 체크해 보세요!
+        스페이스바(<code>·</code>)와 엔터(<code>↵</code>)가 눈에 보이므로, 쓸데없는 공백을 한눈에 찾아 깔끔하게 지울 수 있습니다.
+      </div>
+
+      <!-- 인터랙티브 체험 ③: 들여쓰기·내어쓰기 + 눈금자 & 스페이스바 붕괴 실험실 -->
+      <div class="lab-box orange">
+        <div class="lab-title">
+          <span>🎮 [교재 속 체험 ④] 들여쓰기 · 내어쓰기 &amp; 눈금자 삼각형 마법 실험실</span>
+          <span style="font-size:0.8rem; color:var(--muted);">‘스페이스바 실수’를 누른 뒤 글자 크기를 키워보면 왜 쓰면 안 되는지 바로 느껴집니다!</span>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:10px;">
+          <button class="btn btn-ghost btn-sm indent-mode-btn" onclick="setIndentPreset('bad', this)">❌ 스페이스바 실수 보기</button>
+          <button class="btn btn-ghost btn-sm indent-mode-btn" onclick="setIndentPreset('normal', this)">📄 보통 (정렬 없음)</button>
+          <button class="btn btn-primary btn-sm indent-mode-btn" onclick="setIndentPreset('indent', this)">▶ 들여쓰기 (책·칼럼)</button>
+          <button class="btn btn-orange btn-sm indent-mode-btn active-mode" onclick="setIndentPreset('outdent', this)">◀ 내어쓰기 (Shift+Tab 칼정렬!)</button>
+          <button class="btn btn-blue btn-sm indent-mode-btn" onclick="setIndentPreset('leftpad', this)">📐 왼쪽 여백 (하위 항목)</button>
+        </div>
+
+        <div class="ctrl-row" style="background:#fff; border:1.5px solid #fed7aa; border-radius:12px; padding:10px 14px; margin-bottom:12px;">
+          <span style="font-size:0.84rem; font-weight:900; color:#9a3412;">🔍 글자 크기 테스트:</span>
+          <button class="btn btn-ghost btn-sm" onclick="setIndentFont(15)">작게 (10pt)</button>
+          <button class="btn btn-ghost btn-sm" onclick="setIndentFont(18)">보통 (12pt)</button>
+          <button class="btn btn-ghost btn-sm" onclick="setIndentFont(21)">크게 (14pt · 줄바꿈 변화!)</button>
+          <span style="font-size:0.8rem; color:var(--muted); font-weight:700;">← 글자 크기를 바꿔도 내어쓰기는 절대 안 무너집니다!</span>
+        </div>
+
+        <!-- 모형 눈금자 -->
+        <div class="ruler-bar">
+          <div class="ruler-ticks">
+            <span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+          </div>
+          <div class="ruler-track">
+            <span class="tri-first" id="triFirst" style="left: 0%;" title="▼ 첫 줄 시작 위치">▼</span>
+            <span class="tri-rest" id="triRest" style="left: 10%;" title="▲ 둘째 줄 이후 시작 위치">▲</span>
+          </div>
+        </div>
+
+        <!-- 모형 문서 -->
+        <div class="indent-paper" id="indentPaper" style="font-size:18px;">
+          <p class="indent-para" id="indentP1"></p>
+          <p class="indent-para" id="indentP2"></p>
+        </div>
+
+        <div class="lab-status orange" id="indentLabStatus">
+          📌 현재 모드: [◀ 내어쓰기 (Shift+Tab)] · 빨간 삼각형(▼ 첫 줄)은 0에, 파란 삼각형(▲ 둘째 줄)은 오른쪽에 자리 잡아 글자 크기를 바꿔도 줄이 칼같이 맞습니다!
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3-2: 보고 따라 만들기 — 고전 명언 4선 칼정렬 비교 시안 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-2 실습</span>
+        <h3>[보고 따라 만들기 ④] 동서양 고전 명언 4선 — Shift+Tab 내어쓰기 &amp; 들여쓰기 완성 시안</h3>
+        <span class="min-tag">10분</span>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <span style="font-size:0.93rem; color:var(--muted); font-weight:700;">
+          원문을 한글에 붙여넣으면 왼쪽(적용 전)처럼 들쭉날쭉합니다. <code>1.</code> <code>2.</code> <code>※</code> <code>-</code> 뒤에서 <kbd>Shift</kbd>+<kbd>Tab</kbd>을 눌러 오른쪽 완성본처럼 맞춰 보세요.
+        </span>
+        <div class="btn-row" style="margin:0;">
+          <button class="btn btn-orange btn-sm" onclick="copyById('indentDrillDoc', '동서양 고전 명언 4선 원문을 복사했습니다! 한글에서 Ctrl+V 후 오른쪽 완성본처럼 정렬해 보세요.')">📋 원문 복사</button>
+          <button class="btn btn-purple btn-sm spec-toggle-btn" onclick="toggleAllSpecs()">🏷️ 설정값 숨기기</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="align-items:stretch;">
+        <!-- 적용 전 -->
+        <div style="background:#fef2f2; border:2px dashed #f87171; border-radius:14px; padding:18px 20px;">
+          <div style="font-weight:900; color:#b91c1c; font-size:0.92rem; margin-bottom:10px;">
+            ❌ 적용 전 (한글에 붙여넣은 직후)
+          </div>
+          <div style="background:#fff; border:1px solid #fecaca; border-radius:10px; padding:14px 16px; font-size:0.86rem; line-height:1.8; color:#475569;">
+            <p style="margin:0 0 8px;">1. 세네카 (『인생의 짧음에 대하여』) : 우리에게 주어진 시간이 짧은 것이 아니다. 우리가 그중 너무 많은 시간을 허비할 뿐이다.</p>
+            <p style="margin:0 0 8px;">2. 마르쿠스 아우렐리우스 (『명상록』) : 당신이 통제할 수 있는 것은 오직 자신의 마음뿐이며, 바깥에서 일어나는 사건 자체가 아니다.</p>
+            <p style="margin:0 0 8px;">※ 다산 정약용 (『유배지에서 보낸 편지』) : 독서란 눈으로 글자만 훑고 지나가는 일이 아니라, 마음에 와닿는 구절을 직접 베껴 적고 스스로 질문하는 대화다.</p>
+            <p style="margin:0;">인생의 후반부가 아름다워지는 까닭은 모든 답을 다 알아서가 아니라, 무엇이 정말 소중한지 분별할 줄 알게 되기 때문이다.</p>
+          </div>
+          <div style="font-size:0.8rem; color:#991b1b; font-weight:800; margin-top:8px;">
+            → 둘째 줄이 번호(1., 2., ※) 아래로 파고들어 지저분해 보임
+          </div>
+        </div>
+
+        <!-- 완성 목표 (보고 따라 만들기) -->
+        <div class="spec-target" style="background:#fffbeb; border:2.5px solid #c25e00; border-radius:14px; padding:18px 20px;">
+          <div style="font-weight:900; color:#9a3412; font-size:0.92rem; margin-bottom:10px;">
+            ✅ 완성 목표 (이 모양 그대로 만들어 보세요!)
+          </div>
+          <div style="background:#fff; border:1.5px solid #fdba74; border-radius:10px; padding:16px 18px; font-size:0.86rem; line-height:1.85; color:#1e293b;">
+            <div style="font-weight:900; color:#0f172a; padding-bottom:6px; margin-bottom:10px; border-bottom:3px double #c25e00;">
+              [인문학 필사 노트] 삶의 중심을 잡아주는 동서양 고전 명언 4선
+            </div>
+            <p style="margin:0 0 8px; padding-left:1.5em; text-indent:-1.5em;">
+              1. <strong>세네카</strong> (『인생의 짧음에 대하여』) : 우리에게 주어진 시간이 짧은 것이 아니다. 우리가 그중 너무 많은 시간을 허비할 뿐이다. 인생은 어떻게 쓰느냐에 따라 충분히 길고 깊어질 수 있다.
+              <span class="spec-pill">Shift+Tab</span>
+            </p>
+            <p style="margin:0 0 8px; padding-left:1.5em; text-indent:-1.5em;">
+              2. <strong>마르쿠스 아우렐리우스</strong> (『명상록』) : 당신이 통제할 수 있는 것은 오직 자신의 마음뿐이며, 바깥에서 일어나는 사건 자체가 아니다. 이 단순한 진실을 깨닫는 순간 비로소 흔들리지 않는 힘을 얻게 된다.
+              <span class="spec-pill">Shift+Tab</span>
+            </p>
+            <p style="margin:0 0 8px; padding-left:1.5em; text-indent:-1.5em;">
+              ※ <strong>다산 정약용</strong> (『유배지에서 보낸 편지』) : 독서란 눈으로 글자만 훑고 지나가는 일이 아니라, 마음에 와닿는 구절을 직접 베껴 적고 스스로 질문을 던지며 내 생각으로 녹여 내는 치열한 대화다.
+              <span class="spec-pill">Shift+Tab</span>
+            </p>
+            <p style="margin:0 0 10px; padding-left:1.5em; text-indent:-1.5em;">
+              - <strong>빅터 프랭클</strong> (『죽음의 수용소에서』) : 자극과 반응 사이에는 하나의 공간이 존재한다. 그 공간 안에는 우리의 반응을 선택할 자유가 있으며, 그 선택 속에 우리의 성장과 존엄이 놓여 있다.
+              <span class="spec-pill">Shift+Tab</span>
+            </p>
+            <p style="margin:0; text-indent:1.1em; border-left:4px solid #c25e00; background:#fff7ed; padding:8px 12px; font-family:Batang, serif;">
+              인생의 후반부가 아름다워지는 까닭은 모든 답을 다 알아서가 아니라, 무엇이 정말 소중하고 무엇을 가볍게 내려놓아도 좋은지 분별할 줄 알게 되기 때문이다. 16세기 프랑스의 사상가 미셸 드 몽테뉴가 서재에 머물며 『수상록』을 남겼듯, 오늘 내가 적어 내려가는 한 문장이 내일의 나를 단단하게 지탱해 준다.
+              <span class="spec-pill">Alt+T 첫 줄 들여쓰기 10pt</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="indentDrillDoc" style="display:none;">[인문학 필사 노트] 삶의 중심을 잡아주는 동서양 고전 명언 4선
+
+1. 세네카 (『인생의 짧음에 대하여』) : 우리에게 주어진 시간이 짧은 것이 아니다. 우리가 그중 너무 많은 시간을 허비할 뿐이다. 인생은 어떻게 쓰느냐에 따라 충분히 길고 깊어질 수 있다.
+
+2. 마르쿠스 아우렐리우스 (『명상록』) : 당신이 통제할 수 있는 것은 오직 자신의 마음뿐이며, 바깥에서 일어나는 사건 자체가 아니다. 이 단순한 진실을 깨닫는 순간 비로소 흔들리지 않는 힘을 얻게 된다.
+
+※ 다산 정약용 (『유배지에서 보낸 편지』) : 독서란 눈으로 글자만 훑고 지나가는 일이 아니라, 마음에 와닿는 구절을 직접 베껴 적고 스스로 질문을 던지며 내 생각으로 녹여 내는 치열한 대화다.
+
+- 빅터 프랭클 (『죽음의 수용소에서』) : 자극과 반응 사이에는 하나의 공간이 존재한다. 그 공간 안에는 우리의 반응을 선택할 자유가 있으며, 그 선택 속에 우리의 성장과 존엄이 놓여 있다.
+
+인생의 후반부가 아름다워지는 까닭은 모든 답을 다 알아서가 아니라, 무엇이 정말 소중하고 무엇을 가볍게 내려놓아도 좋은지 분별할 줄 알게 되기 때문이다. 16세기 프랑스의 사상가 미셸 드 몽테뉴가 서재에 머물며 『수상록』을 남겼듯, 오늘 내가 적어 내려가는 한 문장이 내일의 나를 단단하게 지탱해 준다.</div>
+    </section>
+
+    <!-- Step 3-3: 오늘 3기능 총출동! 종합 실전 문서 2종 -->
+    <section class="card">
+      <div class="card-header">
+        <span class="step-badge b3">3-3 종합실습</span>
+        <h3>오늘 3기능 총출동! 종합 실전 완성 문서 2종 (세계사 제4화 / 대항해시대·고전 명언집)</h3>
+        <span class="min-tag">26분</span>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px;">
+        <p style="margin:0; font-size:0.95rem;">
+          오늘 배운 <strong>① 이미지(어울림·바깥 여백·캡션·도장 글 앞으로) + ② 페이지 설정(F7 여백·쪽 테두리·쪽 번호) + ③ 들여쓰기·내어쓰기(Shift+Tab·Alt+T)</strong>를 모두 결합한 완성작입니다!
+          1교시에 내려받은 PNG 이미지 3장을 바로 활용해 보세요.
+        </p>
+        <button class="btn btn-purple btn-sm" id="btnToggleSpecs" onclick="toggleAllSpecs()">🏷️ 서식 설계도 숨기기 (완성본만 보기)</button>
+      </div>
+
+      <!-- 종합 문서 ①: 세계사 산책 제4화 (교양 연재 이어쓰기) -->
+      <h4 style="margin:18px 0 8px; color:#b45309; font-size:1.12rem;">
+        🏛️ 종합 문서 ① (교양 연재 제4화) · [세계사 산책 제4화 — 구텐베르크의 금속활자, 인류의 지식을 깨우다]
+      </h4>
+      <div class="doc-sheet history spec-target">
+        <div style="text-align:right; font-size:0.78rem; color:#92400e; border-bottom:1px solid #fde68a; padding-bottom:4px; margin-bottom:12px;">
+          [머리말] 컴퓨터 기초 교양 연재 · 세계사 산책 <span class="spec-pill">Ctrl+N,H 머리말 · 오른쪽 정렬</span>
+        </div>
+
+        <div style="text-align:center; font-style:italic; color:#92400e; font-weight:800; font-size:0.94rem; margin-bottom:8px;">
+          『세계사 산책 · 제4화 : 한 장의 종이가 바꾼 인류의 운명』
+          <span class="spec-pill">F7 여백: 위·아래15 / 좌·우20 / 머리·꼬리10</span>
+        </div>
+
+        <div style="text-align:center; margin-bottom:20px;">
+          <span style="font-size:1.38rem; font-weight:900; color:#ffffff; background:#9a3412; padding:6px 18px; border-radius:8px;">
+            구텐베르크의 금속활자(金屬活字), 지식의 문을 열다
+          </span>
+          <span class="spec-pill">F9(金屬活字) · 18pt · 굵게 · 가운데</span>
+        </div>
+
+        <!-- 이미지 어울림 + 본문 들여쓰기 예시 -->
+        <div style="overflow:hidden; font-family:Batang, Georgia, serif; font-size:0.96rem; line-height:1.95; color:#1e293b;">
+          <div style="float:left; width:215px; margin:4px 20px 10px 0; text-align:center;">
+            <div style="border:2px solid #b45309; border-radius:10px; overflow:hidden; background:#fef3c7;">
+              <svg viewBox="0 0 300 180" style="width:100%; height:auto; display:block;">
+                <rect width="300" height="180" fill="#fef3c7"/>
+                <rect x="14" y="14" width="272" height="152" rx="12" fill="#fffbeb" stroke="#b45309" stroke-width="3"/>
+                <rect x="44" y="42" width="110" height="96" rx="8" fill="#78350f"/>
+                <rect x="56" y="54" width="86" height="58" rx="4" fill="#fef3c7"/>
+                <line x1="68" y1="68" x2="130" y2="68" stroke="#92400e" stroke-width="4"/>
+                <line x1="68" y1="82" x2="130" y2="82" stroke="#92400e" stroke-width="4"/>
+                <line x1="68" y1="96" x2="115" y2="96" stroke="#92400e" stroke-width="4"/>
+                <text x="218" y="88" text-anchor="middle" font-size="38">📜</text>
+                <text x="218" y="122" text-anchor="middle" fill="#92400e" font-size="14" font-weight="900">1455년 혁명</text>
+              </svg>
+            </div>
+            <div style="font-family:'Malgun Gothic',sans-serif; font-size:0.78rem; font-weight:800; color:#78350f; margin-top:4px;">
+              그림 1. 01_금속활자_삽화.png
+            </div>
+            <span class="spec-pill" style="margin:3px 0 0;">P: 어울림 + 바깥여백 4mm + 캡션</span>
+          </div>
+
+          <p style="margin:0 0 12px; text-indent:1.1em;">
+            15세기 중반까지 유럽에서 책 한 권은 귀족이나 왕실만 가질 수 있는 값비싼 보물이었다. 수도사들이 양피지 위에 깃털 펜으로 한 글자씩 손으로 베껴 써야 했기 때문에, 성경 한 권을 완성하는 데 꼬박 1년 이상이 걸렸다.
+            <span class="spec-pill">Alt+T → 첫 줄 들여쓰기 10pt</span>
+          </p>
+
+          <p style="margin:0 0 14px; text-indent:1.1em;">
+            이 오랜 장벽을 단숨에 허문 사람이 바로 독일 마인츠의 금속 세공가 <strong>요하네스 구텐베르크</strong>였다. 그는 포도 압착기의 원리를 응용한 인쇄기와 단단한 납·주석 합금 금속활자를 결합해, 1455년 사상 최초로 대량 인쇄된 ‘42행 성경’을 세상에 내놓았다. 책값이 수십 분의 일로 떨어지자 지식은 소수의 특권에서 시민 모두의 재산이 되었고, 이는 곧 르네상스와 과학혁명의 불씨가 되었다.
+            <span class="spec-pill">Alt+T → 첫 줄 들여쓰기 10pt</span>
+          </p>
+        </div>
+
+        <!-- 하단 핵심 요약: 내어쓰기 + 문단 테두리 -->
+        <div style="background:#fffbeb; border:1.5px solid #fcd34d; border-radius:12px; padding:14px 18px; margin-top:12px; font-size:0.91rem;">
+          <div style="font-weight:900; color:#92400e; margin-bottom:8px;">
+            ■ 오늘의 역사 핵심 포인트 <span class="spec-pill">Alt+T [테두리/배경] 사방 실선+연한배경+테두리연결 · 아래 3줄 Shift+Tab!</span>
+          </div>
+          <p style="margin:0 0 6px; padding-left:1.5em; text-indent:-1.5em;">
+            1. <strong>고려의 직지심체요절(1377년)</strong> : 구텐베르크보다 78년 앞서 만들어진 현존 세계 최고(最古)의 금속활자본으로, 유네스코 세계기록유산에 등재되어 있다.
+          </p>
+          <p style="margin:0 0 6px; padding-left:1.5em; text-indent:-1.5em;">
+            2. <strong>정보 혁명의 시작</strong> : 금속활자 인쇄술 덕분에 과학 지식과 지도가 빠르게 퍼져 대항해시대와 현대 문명의 토대가 마련되었다.
+          </p>
+          <p style="margin:0; padding-left:1.5em; text-indent:-1.5em;">
+            ※ <strong>작성자 메모</strong> : 오늘 배운 한글 2022의 이미지·편집 용지·들여쓰기 역시 내 생각을 깔끔하게 찍어내는 ‘현대판 인쇄술’이다!
+          </p>
+        </div>
+
+        <div style="text-align:center; font-size:0.8rem; color:#64748b; font-weight:800; margin-top:16px;">
+          - 1 - <span class="spec-pill">Ctrl+N,P 쪽 번호 (아래 가운데 · 줄표 넣기)</span>
+        </div>
+
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn btn-orange btn-sm" onclick="copyById('history4Copy', '세계사 제4화 원문을 복사했습니다! 한글에 붙여넣고 F7·그림·들여쓰기·내어쓰기를 적용해 보세요!')">📋 세계사 제4화 원문 복사</button>
+        </div>
+        <div id="history4Copy" style="display:none;">『세계사 산책 · 제4화 : 한 장의 종이가 바꾼 인류의 운명』
+구텐베르크의 금속활자(金屬活字), 지식의 문을 열다
+
+15세기 중반까지 유럽에서 책 한 권은 귀족이나 왕실만 가질 수 있는 값비싼 보물이었다. 수도사들이 양피지 위에 깃털 펜으로 한 글자씩 손으로 베껴 써야 했기 때문에, 성경 한 권을 완성하는 데 꼬박 1년 이상이 걸렸다.
+
+이 오랜 장벽을 단숨에 허문 사람이 바로 독일 마인츠의 금속 세공가 요하네스 구텐베르크였다. 그는 포도 압착기의 원리를 응용한 인쇄기와 단단한 납·주석 합금 금속활자를 결합해, 1455년 사상 최초로 대량 인쇄된 ‘42행 성경’을 세상에 내놓았다. 책값이 수십 분의 일로 떨어지자 지식은 소수의 특권에서 시민 모두의 재산이 되었고, 이는 곧 르네상스와 과학혁명의 불씨가 되었다.
+
+■ 오늘의 역사 핵심 포인트
+1. 고려의 직지심체요절(1377년) : 구텐베르크보다 78년 앞서 만들어진 현존 세계 최고(最古)의 금속활자본으로, 유네스코 세계기록유산에 등재되어 있다.
+2. 정보 혁명의 시작 : 금속활자 인쇄술 덕분에 과학 지식과 지도가 빠르게 퍼져 대항해시대와 현대 문명의 토대가 마련되었다.
+※ 작성자 메모 : 오늘 배운 한글 2022의 이미지·편집 용지·들여쓰기 역시 내 생각을 깔끔하게 찍어내는 ‘현대판 인쇄술’이다!</div>
+      </div>
+
+      <!-- 종합 문서 ②: 인문학 서재 · 대항해시대 & 동서양 고전 명언집 -->
+      <h4 style="margin:24px 0 8px; color:#1e40af; font-size:1.12rem;">
+        🧭 종합 문서 ② (역사·인문 에세이 &amp; 명언집) · [미지의 바다로 나아간 용기 — 대항해시대와 고전 명언 4선]
+      </h4>
+      <div class="doc-sheet notice spec-target">
+        <div style="text-align:center; margin-bottom:14px;">
+          <span class="spec-pill" style="margin:0 0 8px; display:inline-block;">쪽 → 쪽 테두리/배경: 남색 이중 실선 [모두] · F7 여백: 위아래15 / 좌우20</span>
+          <div style="max-width:460px; margin:0 auto; border-radius:12px; overflow:hidden; border:2px solid #1e3a8a;">
+            <svg viewBox="0 0 360 115" style="width:100%; height:auto; display:block;">
+              <defs>
+                <linearGradient id="voyageDocBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f2942"/>
+                  <stop offset="100%" stop-color="#1e4e79"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="115" fill="url(#voyageDocBg)"/>
+              <rect x="8" y="8" width="344" height="99" rx="6" fill="none" stroke="#d4a359" stroke-width="1.5" stroke-dasharray="5 3"/>
+              <text x="180" y="45" text-anchor="middle" fill="#fde68a" font-size="20" font-weight="900">미지의 바다를 연 위대한 항해</text>
+              <text x="180" y="72" text-anchor="middle" fill="#e2e8f0" font-size="12.5" font-weight="800">대항해시대(大航海時代)의 통찰 &amp; 동서양 고전 명언집</text>
+              <text x="180" y="98" text-anchor="middle" fill="#fcd34d" font-size="11" font-weight="800">[02_대항해시대_배너.png · 자리 차지 + 가운데 정렬]</text>
+            </svg>
+          </div>
+        </div>
+
+        <p style="margin:0 0 14px; text-indent:1.1em; font-family:Batang, Georgia, serif; font-size:0.96rem; line-height:1.9;">
+          15세기 말까지 유럽의 옛 지도 끝에는 <strong>‘이 너머에는 용과 괴물이 산다’</strong>는 경고 문구가 적혀 있었다. 하지만 미지의 두려움을 뚫고 나침반 하나에 의지해 희망봉과 대서양을 건넌 항해사들은 세상의 경계를 완전히 넓혀 놓았다. 역사가 증명하듯, 낡은 지도를 내려놓고 새로운 길을 배우려는 태도야말로 어느 시대나 삶을 앞으로 나아가게 하는 가장 강력한 동력이다.
+          <span class="spec-pill">Alt+T → 첫 줄 들여쓰기 10pt</span>
+        </p>
+
+        <div style="font-size:0.93rem; line-height:1.9;">
+          <p style="margin:0 0 6px; padding-left:1.5em; text-indent:-1.5em;">
+            1. <strong>앙드레 지드 (프랑스 문학가)</strong> : 오랫동안 해안선을 시야에서 놓아줄 용기가 없다면, 결코 새로운 대양을 발견할 수 없다.
+            <span class="spec-pill">Shift+Tab 내어쓰기</span>
+          </p>
+          <p style="margin:0 0 6px; padding-left:1.5em; text-indent:-1.5em;">
+            2. <strong>세네카 (로마 철학자)</strong> : 어느 항구로 가야 할지 모르는 배에게는 어떤 바람도 순풍이 되지 못한다. 방향이 분명할 때 비로소 바람은 내 편이 된다.
+            <span class="spec-pill">Shift+Tab 내어쓰기</span>
+          </p>
+          <p style="margin:0 0 6px; padding-left:1.5em; text-indent:-1.5em;">
+            3. <strong>마르쿠스 아우렐리우스 (『명상록』)</strong> : 길을 가로막는 장애물이 곧 새로운 길이 된다. 오늘 마주한 낯선 배움은 내일의 가장 든든한 무기가 된다.
+            <span class="spec-pill">Shift+Tab 내어쓰기</span>
+          </p>
+          <p style="margin:0 0 16px; padding-left:1.5em; text-indent:-1.5em; color:#1e3a8a; font-weight:700;">
+            ※ <strong>다산 정약용 (조선 실학자)</strong> : 학문과 기술에는 이른 나이나 늦은 나이가 따로 없다. 오늘 깨달아 익힌 한 가지가 평생의 지혜가 된다.
+            <span class="spec-pill">Shift+Tab 내어쓰기</span>
+          </p>
+        </div>
+
+        <div style="text-align:center; margin-top:22px; position:relative; padding:10px 0;">
+          <div style="font-size:0.9rem; color:#475569; margin-bottom:6px;">2026년 12월 9일 · 인문학 서재 필사본</div>
+          <div style="font-size:1.22rem; font-weight:900; letter-spacing:0.15em; color:#0f172a; display:inline-block; position:relative; font-family:Batang, serif;">
+            서재 주인 (내 이름)
+            <span style="display:inline-flex; align-items:center; justify-content:center; width:56px; height:56px; border:3px solid #b91c1c; border-radius:6px; color:#b91c1c; font-size:0.78rem; font-weight:900; letter-spacing:0; line-height:1.15; vertical-align:middle; margin-left:-10px; background:rgba(255,255,255,0.45); transform:rotate(-3deg);">讀書<br>藏書印</span>
+          </div>
+          <span class="spec-pill">03_장서인_낙관도장.png · P: 글 앞으로!</span>
+        </div>
+
+        <div class="btn-row" style="margin-top:14px;">
+          <button class="btn btn-blue btn-sm" onclick="copyById('quoteHistoryCopy', '대항해시대·고전 명언집 원문을 복사했습니다! 한글 2022에서 액자·배너·내어쓰기·낙관을 완성해 보세요!')">📋 명언·역사 원문 복사</button>
+        </div>
+        <div id="quoteHistoryCopy" style="display:none;">미지의 바다를 연 위대한 항해 — 대항해시대와 동서양 고전 명언집
+
+15세기 말까지 유럽의 옛 지도 끝에는 ‘이 너머에는 용과 괴물이 산다’는 경고 문구가 적혀 있었다. 하지만 미지의 두려움을 뚫고 나침반 하나에 의지해 희망봉과 대서양을 건넌 항해사들은 세상의 경계를 완전히 넓혀 놓았다. 역사가 증명하듯, 낡은 지도를 내려놓고 새로운 길을 배우려는 태도야말로 어느 시대나 삶을 앞으로 나아가게 하는 가장 강력한 동력이다.
+
+1. 앙드레 지드 (프랑스 문학가) : 오랫동안 해안선을 시야에서 놓아줄 용기가 없다면, 결코 새로운 대양을 발견할 수 없다.
+2. 세네카 (로마 철학자) : 어느 항구로 가야 할지 모르는 배에게는 어떤 바람도 순풍이 되지 못한다. 방향이 분명할 때 비로소 바람은 내 편이 된다.
+3. 마르쿠스 아우렐리우스 (『명상록』) : 길을 가로막는 장애물이 곧 새로운 길이 된다. 오늘 마주한 낯선 배움은 내일의 가장 든든한 무기가 된다.
+※ 다산 정약용 (조선 실학자) : 학문과 기술에는 이른 나이나 늦은 나이가 따로 없다. 오늘 깨달아 익힌 한 가지가 평생의 지혜가 된다.
+
+2026년 12월 9일 · 인문학 서재 필사본
+서재 주인 (내 이름)</div>
+      </div>
+
+      <div class="practice-box orange">
+        <div class="practice-title">✅ 3교시 들여쓰기·내어쓰기 &amp; 종합 문서 체크리스트</div>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-id="p3_1"><span>스페이스바 대신 기호 뒤 첫 글자 앞에서 <strong><kbd>Shift</kbd>+<kbd>Tab</kbd></strong>을 눌러 고전 명언 4선을 칼정렬(내어쓰기)했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3_2"><span><strong><kbd>Alt</kbd>+<kbd>T</kbd>(문단 모양)</strong>로 본문 첫 줄에 <strong>들여쓰기 10pt</strong>를 적용하고, 상단 눈금자(▼/▲)의 움직임을 눈으로 확인했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3_3"><span>종합 문서 ①(<strong>세계사 제4화: 금속활자</strong>) 또는 ②(<strong>대항해시대·고전 명언집</strong>) 중 최소 1편을 <strong>이미지 + F7 여백 + 들여쓰기/내어쓰기</strong>를 모두 넣어 완성했다.</span></label></li>
+          <li><label><input type="checkbox" data-id="p3_4"><span>완성한 작품을 <code>03_한글종합작품_내이름.hwpx</code>와 <strong>PDF 파일</strong>로 저장(<kbd>Ctrl</kbd>+<kbd>S</kbd>)까지 완벽 마무리했다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =============================================================== -->
+    <!-- 마무리: OX 퀴즈 + 오늘 핵심 단축키 한 장 요약 -->
+    <!-- =============================================================== -->
+    <section class="card" id="summary">
+      <div class="card-header">
+        <span class="step-badge b-purple">마무리</span>
+        <h3>🏁 오늘의 핵심 OX 퀴즈 &amp; 8일차 단축키 한 장 요약</h3>
+        <span class="min-tag">총정리</span>
+      </div>
+
+      <div class="quiz-grid">
+        <div class="quiz-card">
+          <div class="quiz-q">Q1. 한글에서 사진 크기를 줄일 때 옆면(좌/우) 네모점을 당기면 사진 비율이 그대로 유지된다?</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, false, '땡! 옆면이나 위·아래 점을 당기면 얼굴이 홀쭉하거나 납작하게 찌그러집니다! 반드시 네 귀퉁이 [모서리] 점을 대각선으로 끌어 주세요!')">⭕ O</button>
+            <button onclick="checkQuiz(this, true, '정답! 비율을 지키려면 무조건 네 귀퉁이 [모서리] 네모점을 잡고 대각선으로 조절해야 합니다!')">❌ X</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q2. 도장(직인) 이미지를 글자 위에 겹쳐 찍으려면 개체 속성(P)에서 본문과의 배치를 ‘글 앞으로’로 설정한다?</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '정답! 도장이나 서명 이미지를 글자 위에 얹을 때는 [글 앞으로], 배경 워터마크로 깔 때는 [글 뒤로]를 씁니다!')">⭕ O</button>
+            <button onclick="checkQuiz(this, false, '아쉬워요! 글자 위를 덮는 스티커·도장 모드는 [글 앞으로]가 맞습니다! (어울림은 글자를 옆으로 밀어냅니다)')">❌ X</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q3. 문서가 아깝게 2쪽으로 3줄 넘어갔을 때, F7(편집 용지)에서 여백을 살짝 줄이면 1장에 딱 맞출 수 있다?</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '정답! 위·아래 15 / 좌·우 20 / 머리·꼬리 10(실무 황금 여백)으로만 바꿔도 대부분 1장에 깔끔하게 들어옵니다!')">⭕ O</button>
+            <button onclick="checkQuiz(this, false, '맞는 말이에요! F7 편집 용지에서 좌우 30mm를 20mm로만 줄여도 본문 공간이 크게 넓어져 1장에 쏙 들어갑니다!')">❌ X</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q4. ‘1. ’이나 ‘※ ’ 뒤 둘째 줄을 맞추려면 스페이스바 대신 커서를 첫 글자 앞에 두고 Shift+Tab을 누르는 것이 좋다?</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, true, '완벽해요! Shift+Tab(표 안에서는 Ctrl+Shift+Tab) 한 방이면 글자 크기를 바꿔도 줄이 절대 무너지지 않습니다!')">⭕ O</button>
+            <button onclick="checkQuiz(this, false, '스페이스바는 글자 크기만 바꿔도 지그재그로 망가져요! Shift+Tab 내어쓰기가 100배 빠르고 깔끔합니다!')">❌ X</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+
+        <div class="quiz-card">
+          <div class="quiz-q">Q5. 한글에서 쪽·문단·표 테두리를 바꿀 때는 [모두/아래] 위치를 먼저 누른 뒤 선 굵기와 색을 골라야 적용된다?</div>
+          <div class="quiz-btns">
+            <button onclick="checkQuiz(this, false, '함정에 빠졌어요! 반드시 [① 선 종류·굵기·색 먼저 선택 ➜ ② 위치(모두/아래/왼쪽) 클릭 ➜ ③ 설정] 순서여야 적용됩니다!')">⭕ O</button>
+            <button onclick="checkQuiz(this, true, '정답! 순서를 거꾸로 누르면 선이 바뀌지 않습니다. ① 선 스타일 먼저 → ② 위치 버튼 클릭 → ③ 설정을 꼭 기억하세요!')">❌ X</button>
+          </div>
+          <div class="quiz-res"></div>
+        </div>
+      </div>
+
+      <h4 style="margin:26px 0 8px; color:var(--p1); font-size:1.1rem;">📌 한글 2022 · 8일차 필수 단축키 한 장 요약표</h4>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:27%;">단축키 / 메뉴</th>
+            <th style="width:24%;">기능 이름</th>
+            <th>실무에서 언제 쓰나요?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>I</kbd></td>
+            <td><strong>그림(이미지) 넣기</strong></td>
+            <td><code>[문서에 포함]</code> 체크 필수! 크기 조절은 반드시 <strong>모서리(대각선)</strong></td>
+          </tr>
+          <tr style="background:#f0fdf4;">
+            <td>그림 선택 후 <kbd>P</kbd></td>
+            <td><strong>개체 속성 (배치·선·여백)</strong></td>
+            <td><code>어울림</code> · <code>자리 차지</code> · <code>글 뒤로</code> · <code>글 앞으로</code>(낙관) + <strong>[선] 그림 테두리</strong> &amp; 바깥 여백 4mm</td>
+          </tr>
+          <tr style="background:#eff6ff;">
+            <td><kbd>F7</kbd></td>
+            <td><strong>편집 용지 (페이지 설정)</strong></td>
+            <td>세로/가로 방향 전환 &amp; 실무 황금 여백(<code>위아래15 · 좌우20 · 머리꼬리10</code>)</td>
+          </tr>
+          <tr style="background:#eff6ff;">
+            <td><code>쪽 → 쪽 테두리/배경</code></td>
+            <td><strong>쪽 테두리 (종이 액자)</strong></td>
+            <td>종이 전체 이중선 액자! <strong>① 선 선택 ➜ ② [모두] ➜ ③ 설정</strong> (<code>첫 쪽만</code> 적용 가능)</td>
+          </tr>
+          <tr style="background:#f5f3ff;">
+            <td><kbd>Alt</kbd>+<kbd>T</kbd> → <code>테두리/배경</code></td>
+            <td><strong>문단 테두리 · 배경</strong></td>
+            <td>표 없이 <strong>제목 아래 이중선</strong> · <strong>명언 인용 박스</strong> 만들기! 여러 줄은 <strong>[테두리 연결]</strong> 체크!</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td>
+            <td><strong>강제 쪽 나누기</strong></td>
+            <td>엔터 20번 금지! 다음 페이지 맨 위에서 깔끔하게 새 장 시작</td>
+          </tr>
+          <tr>
+            <td><kbd>Ctrl</kbd>+<kbd>N</kbd>, <kbd>P</kbd> / <kbd>H</kbd></td>
+            <td><strong>쪽 번호 / 머리말·꼬리말</strong></td>
+            <td>2쪽 이상 문서의 기본 매너! (머리말 나오기는 <kbd>Shift</kbd>+<kbd>Esc</kbd>, 표지 숨기기는 <kbd>Ctrl</kbd>+<kbd>N</kbd>,<kbd>S</kbd>)</td>
+          </tr>
+          <tr style="background:#fff7ed;">
+            <td><kbd>Shift</kbd>+<kbd>Tab</kbd></td>
+            <td><strong>1초 자동 내어쓰기</strong></td>
+            <td><code>1.</code>, <code>※</code> 뒤 본문 첫 글자 앞에서 톡! (표 안에서는 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd>)</td>
+          </tr>
+          <tr>
+            <td><kbd>Alt</kbd>+<kbd>T</kbd> / <kbd>Ctrl</kbd>+<kbd>F5</kbd>·<kbd>F6</kbd></td>
+            <td><strong>문단 모양 · 들여/내어쓰기</strong></td>
+            <td>첫 줄 <strong>들여쓰기(10pt)</strong> · <strong>내어쓰기</strong> · 왼쪽 여백 · 문단 아래 간격 정확 설정</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="good-box" style="margin-top:20px; text-align:center;">
+        <div style="font-size:1.15rem; font-weight:900; color:var(--good); margin-bottom:6px;">
+          🎉 오늘 3시간 동안 한글 2022 레이아웃 핵심(이미지·페이지 설정·테두리·들여/내어쓰기) 완벽 정복!
+        </div>
+        <p style="margin:0 0 14px; font-size:0.95rem;">
+          이제 6일차(글자·정렬) → 7일차(특수문자·한자·표·찾기/바꾸기) → 8일차(이미지·페이지 설정·테두리·들여쓰기/내어쓰기)까지 모두 합쳐<br>
+          <strong>어떤 보고서·역사 칼럼·인문 문집·명언 북카드도 전문가처럼 뚝딱 완성할 수 있는 실력</strong>을 갖추셨습니다! 수고 많으셨습니다! 👏
+        </p>
+        <div class="btn-row" style="justify-content:center;">
+          <a class="btn btn-ghost" href="20261208_교재.html">⬅️ 7일차 교재 (특수문자·한자·표·찾기)</a>
+          <a class="btn btn-primary" href="링크모음.html">🔗 수업 링크 모음 열기</a>
+          <button class="btn btn-ghost" onclick="resetChecks()">🔄 체크리스트 초기화</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" role="status" aria-live="polite">알림</div>
+
+  <script>
+    // =====================================================
+    // 1. 글자 크기 조절 & 토스트 & 클립보드 복사
+    // =====================================================
+    function setFontSize(px) {
+      document.documentElement.style.setProperty('--fs', px + 'px');
+      ['fs16', 'fs18', 'fs21'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle('active', id === 'fs' + px);
+      });
+      try { localStorage.setItem('compbasic_261209_fs', String(px)); } catch (e) {}
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function copyText(text, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('✅ ' + msg)).catch(() => fallbackCopy(text, msg));
+      } else {
+        fallbackCopy(text, msg);
+      }
+    }
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('✅ ' + msg); } catch (e) { showToast('복사에 실패했습니다.'); }
+      document.body.removeChild(ta);
+    }
+    function copyById(id, msg) {
+      const el = document.getElementById(id);
+      if (el) copyText(el.textContent, msg);
+    }
+
+    // =====================================================
+    // 2. 1교시 체험 ①: 그림 배치·크기·바깥 여백 시뮬레이터
+    // =====================================================
+    let imgSimState = {
+      mode: 'square-left',
+      gap: true,
+      styled: false,
+      caption: true
+    };
+
+    const IMG_MODE_DESC = {
+      'square-left': '📌 [① 어울림 - 왼쪽] 사진 옆으로 본문 글자가 신문·잡지처럼 감싸고 있습니다. 가장 많이 쓰는 배치입니다!',
+      'square-right': '📌 [① 어울림 - 오른쪽] 사진을 오른쪽에 두고 왼쪽으로 글자가 흐릅니다. 소식지·칼럼에서 아주 세련돼 보입니다!',
+      'topbottom': '📌 [② 자리 차지] 사진 양옆은 비워두고 위·아래로만 글이 배치됩니다. 큰 배너나 보고서 도표에 딱 맞습니다!',
+      'behind': '📌 [③ 글 뒤로] 사진이 배경지(워터마크)처럼 글 뒤로 깔렸습니다! 다시 선택할 땐 Ctrl+클릭을 기억하세요!',
+      'front': '📌 [④ 글 앞으로] 사진이 글자를 덮고 위로 올라왔습니다! 평소엔 글이 가려지니 ‘투명 도장·서명’ 얹을 때만 쓰세요!'
+    };
+
+    function setImgMode(mode, btn) {
+      imgSimState.mode = mode;
+      document.querySelectorAll('.img-mode-btn').forEach(b => {
+        b.classList.remove('active-mode', 'btn-primary');
+        b.classList.add('btn-ghost');
+      });
+      if (btn) {
+        btn.classList.remove('btn-ghost');
+        btn.classList.add('active-mode');
+      }
+      updateImgSim();
+    }
+
+    function toggleImgGap() {
+      imgSimState.gap = !imgSimState.gap;
+      document.getElementById('btnImgGap').textContent = imgSimState.gap
+        ? '↔️ 바깥 여백: 4mm (켜짐)'
+        : '↔️ 바깥 여백: 0mm (딱 붙음!)';
+      updateImgSim();
+      showToast(imgSimState.gap ? '✨ 바깥 여백 4mm를 주어 숨 쉴 공간이 생겼습니다!' : '⚠️ 바깥 여백 0mm — 글자가 사진에 딱 붙어 답답해졌죠?');
+    }
+
+    function toggleImgStyle() {
+      imgSimState.styled = !imgSimState.styled;
+      document.getElementById('btnImgStyle').textContent = imgSimState.styled
+        ? '✨ 그림자 액자: 켜짐'
+        : '✨ 그림자 액자: 꺼짐';
+      updateImgSim();
+    }
+
+    function toggleImgCap() {
+      imgSimState.caption = !imgSimState.caption;
+      document.getElementById('btnImgCap').textContent = imgSimState.caption
+        ? '🏷️ 캡션 달기: 켜짐'
+        : '🏷️ 캡션 달기: 꺼짐';
+      updateImgSim();
+    }
+
+    function updateImgSim() {
+      const stage = document.getElementById('imgPaperStage');
+      const wrap = document.getElementById('simPhotoWrap');
+      const card = document.getElementById('simPhotoCard');
+      const cap = document.getElementById('simPhotoCaption');
+      const size = document.getElementById('simImgSize').value;
+
+      document.getElementById('simImgSizeVal').textContent = size + 'px';
+      wrap.style.width = size + 'px';
+      stage.className = 'img-paper-stage mode-' + imgSimState.mode;
+      stage.style.setProperty('--img-gap', imgSimState.gap ? '18px' : '2px');
+      card.classList.toggle('styled', imgSimState.styled);
+      cap.classList.toggle('show', imgSimState.caption);
+
+      let msg = IMG_MODE_DESC[imgSimState.mode] || '';
+      if (!imgSimState.gap && imgSimState.mode.startsWith('square')) {
+        msg += ' (⚠️ 지금 바깥 여백이 0mm라 글자가 사진에 너무 붙어 있어요!)';
+      }
+      document.getElementById('imgLabStatus').textContent = msg;
+    }
+
+    // =====================================================
+    // 3. 1교시 실습용 고화질 PNG 3장 즉석 생성 & 다운로드
+    // =====================================================
+    function downloadPracticePng(type) {
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      let filename = 'practice.png';
+
+      if (type === 'history') {
+        filename = '01_금속활자_삽화.png';
+        canvas.width = 720;
+        canvas.height = 440;
+        // 따뜻한 양피지 배경
+        ctx.fillStyle = '#fef3c7';
+        ctx.fillRect(0, 0, 720, 440);
+        // 이중 테두리
+        ctx.strokeStyle = '#b45309';
+        ctx.lineWidth = 10;
+        ctx.strokeRect(20, 20, 680, 400);
+        ctx.strokeStyle = '#d97706';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(34, 34, 652, 372);
+        // 인쇄기 블록
+        ctx.fillStyle = '#78350f';
+        ctx.fillRect(76, 95, 250, 220);
+        ctx.fillStyle = '#fffbeb';
+        ctx.fillRect(102, 122, 198, 134);
+        ctx.fillStyle = '#92400e';
+        for (let i = 0; i < 4; i++) {
+          ctx.fillRect(126, 146 + i * 26, i === 3 ? 115 : 150, 10);
+        }
+        ctx.fillStyle = '#fde68a';
+        ctx.font = 'bold 24px "Malgun Gothic", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('GUTENBERG 1455', 201, 294);
+        // 오른쪽 텍스트
+        ctx.fillStyle = '#9a3412';
+        ctx.font = 'bold 34px "Malgun Gothic", sans-serif';
+        ctx.fillText('금속활자 인쇄 혁명', 515, 165);
+        ctx.fillStyle = '#78350f';
+        ctx.font = 'bold 24px "Malgun Gothic", sans-serif';
+        ctx.fillText('세계사 산책 제4화 삽화', 515, 215);
+        ctx.fillStyle = '#b45309';
+        ctx.font = 'bold 20px "Malgun Gothic", sans-serif';
+        ctx.fillText('한글 2022 어울림 배치 실습용', 515, 265);
+        ctx.fillStyle = '#78350f';
+        ctx.font = 'bold 22px "Malgun Gothic", sans-serif';
+        ctx.fillText('고려 직지심체요절(1377) · 구텐베르크(1455)', 360, 368);
+      } else if (type === 'voyage') {
+        filename = '02_대항해시대_배너.png';
+        canvas.width = 840;
+        canvas.height = 360;
+        const grad = ctx.createLinearGradient(0, 0, 840, 360);
+        grad.addColorStop(0, '#0f2942');
+        grad.addColorStop(1, '#1e4e79');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 840, 360);
+        // 고지도 금색 점선 프레임
+        ctx.strokeStyle = '#d4a359';
+        ctx.lineWidth = 4;
+        ctx.setLineDash([12, 8]);
+        ctx.strokeRect(22, 22, 796, 316);
+        ctx.setLineDash([]);
+        // 항로 곡선
+        ctx.strokeStyle = '#fbbf24';
+        ctx.lineWidth = 5;
+        ctx.setLineDash([10, 8]);
+        ctx.beginPath();
+        ctx.moveTo(80, 265);
+        ctx.quadraticCurveTo(280, 195, 450, 248);
+        ctx.quadraticCurveTo(620, 295, 760, 190);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        // 출발·도착 마커
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(80, 265, 10, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(760, 190, 10, 0, Math.PI * 2); ctx.fill();
+        // 텍스트
+        ctx.fillStyle = '#fde68a';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 46px "Malgun Gothic", serif';
+        ctx.fillText('15세기 대항해시대 · 향신료 항로', 420, 118);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.font = 'bold 25px "Malgun Gothic", sans-serif';
+        ctx.fillText('후추 한 줌이 세계 지도를 다시 그리다 (1498 바스쿠 다 가마)', 420, 174);
+        ctx.fillStyle = '#fcd34d';
+        ctx.font = 'bold 24px "Malgun Gothic", sans-serif';
+        ctx.fillText('리스본(포르투갈)  ━━━  희망봉  ━━━  인도 캘리컷', 420, 306);
+      } else {
+        filename = '03_장서인_낙관도장.png';
+        canvas.width = 320;
+        canvas.height = 320;
+        // 투명 배경 유지 (clearRect)
+        ctx.clearRect(0, 0, 320, 320);
+        ctx.strokeStyle = '#b91c1c';
+        ctx.lineWidth = 14;
+        ctx.strokeRect(26, 26, 268, 268);
+        ctx.lineWidth = 4;
+        ctx.strokeRect(46, 46, 228, 228);
+        ctx.fillStyle = '#b91c1c';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = 'bold 64px Batang, "Malgun Gothic", serif';
+        ctx.fillText('讀書', 160, 118);
+        ctx.font = 'bold 56px Batang, "Malgun Gothic", serif';
+        ctx.fillText('藏書印', 160, 208);
+      }
+
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast(`⬇️ [${filename}] 저장 완료! 한글 2022에서 Ctrl+N, I로 불러오세요!`);
+    }
+
+    // =====================================================
+    // 4. 2교시 체험 ②: 편집 용지(F7) 시뮬레이터
+    // =====================================================
+    let pageSim = {
+      dir: 'portrait',
+      header: false,
+      pagenum: false,
+      frame: false
+    };
+
+    function setPageDir(dir) {
+      pageSim.dir = dir;
+      const isP = dir === 'portrait';
+      document.getElementById('btnDirPort').className = isP ? 'btn btn-blue btn-sm' : 'btn btn-ghost btn-sm';
+      document.getElementById('btnDirLand').className = isP ? 'btn btn-ghost btn-sm' : 'btn btn-blue btn-sm';
+      updatePageSim();
+    }
+
+    function togglePageOpt(opt) {
+      pageSim[opt] = !pageSim[opt];
+      document.getElementById('btnPageHeader').textContent = pageSim.header ? '📌 머리말: 켜짐' : '📌 머리말: 꺼짐';
+      document.getElementById('btnPageNum').textContent = pageSim.pagenum ? '🔢 쪽 번호: 켜짐' : '🔢 쪽 번호: 꺼짐';
+      document.getElementById('btnPageFrame').textContent = pageSim.frame ? '🖼️ 쪽 테두리: 켜짐' : '🖼️ 쪽 테두리: 꺼짐';
+      updatePageSim();
+    }
+
+    function applyPagePreset(preset) {
+      const rTop = document.getElementById('rngTop');
+      const rSide = document.getElementById('rngSide');
+      const rBot = document.getElementById('rngBot');
+
+      if (preset === 'default') {
+        pageSim = { dir: 'portrait', header: false, pagenum: false, frame: false };
+        rTop.value = 35; rSide.value = 30; rBot.value = 30;
+      } else if (preset === 'office') {
+        pageSim = { dir: 'portrait', header: true, pagenum: true, frame: false };
+        rTop.value = 25; rSide.value = 20; rBot.value = 25;
+      } else if (preset === 'tight') {
+        pageSim = { dir: 'portrait', header: false, pagenum: true, frame: false };
+        rTop.value = 18; rSide.value = 14; rBot.value = 18;
+      } else if (preset === 'award') {
+        pageSim = { dir: 'landscape', header: false, pagenum: false, frame: true };
+        rTop.value = 22; rSide.value = 22; rBot.value = 22;
+      }
+      setPageDir(pageSim.dir);
+      document.getElementById('btnPageHeader').textContent = pageSim.header ? '📌 머리말: 켜짐' : '📌 머리말: 꺼짐';
+      document.getElementById('btnPageNum').textContent = pageSim.pagenum ? '🔢 쪽 번호: 켜짐' : '🔢 쪽 번호: 꺼짐';
+      document.getElementById('btnPageFrame').textContent = pageSim.frame ? '🖼️ 쪽 테두리: 켜짐' : '🖼️ 쪽 테두리: 꺼짐';
+      updatePageSim();
+      showToast('📄 F7 편집 용지 프리셋을 적용했습니다!');
+    }
+
+    function updatePageSim() {
+      const topMm = Number(document.getElementById('rngTop').value);
+      const sideMm = Number(document.getElementById('rngSide').value);
+      const botMm = Number(document.getElementById('rngBot').value);
+
+      document.getElementById('valTopMargin').textContent = `${topMm}mm`;
+      document.getElementById('valSideMargin').textContent = `각 ${sideMm}mm`;
+      document.getElementById('valBotMargin').textContent = `${botMm}mm`;
+
+      const mock = document.getElementById('a4Mock');
+      const guide = document.getElementById('a4MarginGuide');
+      mock.className = 'a4-mock ' + pageSim.dir;
+      guide.classList.toggle('framed', pageSim.frame);
+
+      // 시각적 비율 반영
+      const scale = 1.15;
+      guide.style.top = Math.round(topMm * scale) + 'px';
+      guide.style.bottom = Math.round(botMm * scale) + 'px';
+      guide.style.left = Math.round(sideMm * scale) + 'px';
+      guide.style.right = Math.round(sideMm * scale) + 'px';
+
+      document.getElementById('a4HeaderBar').classList.toggle('show', pageSim.header);
+      document.getElementById('a4FooterBar').classList.toggle('show', pageSim.pagenum);
+
+      // 1장 안착 여부 판정
+      const totalV = topMm + botMm;
+      const isFit = (pageSim.dir === 'landscape')
+        ? (totalV <= 50 && sideMm <= 26)
+        : (totalV <= 56 && sideMm <= 24);
+
+      const badge = document.getElementById('pageFitBadge');
+      const status = document.getElementById('pageLabStatus');
+      if (isFit) {
+        badge.className = 'a4-overflow-badge fit';
+        badge.textContent = '✅ 완벽해요! 문서가 1쪽 안에 여유롭게 딱 들어왔습니다! (총 1쪽)';
+        status.textContent = `📌 현재 여백: 위+머리 ${topMm}mm / 좌·우 각 ${sideMm}mm / 아래+꼬리 ${botMm}mm (${pageSim.dir === 'portrait' ? '세로' : '가로'}) → 1쪽 완성!`;
+      } else {
+        badge.className = 'a4-overflow-badge over';
+        badge.textContent = '⚠️ 여백이 너무 넓어 마지막 3줄이 2쪽으로 넘어갔습니다! 여백을 줄여보세요!';
+        status.textContent = `📌 현재 여백: 위+머리 ${topMm}mm / 좌·우 각 ${sideMm}mm / 아래+꼬리 ${botMm}mm → 2쪽 넘침 발생! 좌·우를 20mm 이하로 줄여보세요!`;
+      }
+    }
+
+    // =====================================================
+    // 4-2. 2교시 체험 ③: 문단·쪽 테두리/배경 조합 실험실
+    // =====================================================
+    let borderSim = {
+      style: 'solid',
+      pos: 'left',
+      color: '#1b6b52',
+      bg: '#ecfdf5',
+      connect: true,
+      pageFrame: false
+    };
+
+    function applyBorderPreset(preset) {
+      if (preset === 'quote') {
+        borderSim = { style: 'solid', pos: 'left', color: '#1b6b52', bg: '#ecfdf5', connect: true, pageFrame: false };
+      } else if (preset === 'title') {
+        borderSim = { style: 'double', pos: 'bottom', color: '#1e3a8a', bg: '#ffffff', connect: true, pageFrame: false };
+      } else if (preset === 'box') {
+        borderSim = { style: 'dashed', pos: 'all', color: '#b45309', bg: '#fffbeb', connect: true, pageFrame: false };
+      } else if (preset === 'page') {
+        borderSim = { style: 'solid', pos: 'none', color: '#1e3a8a', bg: '#ffffff', connect: true, pageFrame: true };
+      }
+      renderBorderLab();
+      showToast('🖼️ 테두리·배경 프리셋을 적용했습니다!');
+    }
+
+    function setBorderStyle(st) {
+      borderSim.style = st;
+      if (borderSim.pos === 'none') borderSim.pos = 'all';
+      borderSim.pageFrame = false;
+      renderBorderLab();
+    }
+
+    function setBorderPos(pos) {
+      borderSim.pos = pos;
+      borderSim.pageFrame = false;
+      renderBorderLab();
+    }
+
+    function setBorderColor(hex) {
+      borderSim.color = hex;
+      if (borderSim.pos === 'none' && !borderSim.pageFrame) borderSim.pos = 'all';
+      renderBorderLab();
+    }
+
+    function setBorderBg(hex) {
+      borderSim.bg = hex;
+      renderBorderLab();
+    }
+
+    function toggleBorderConnect() {
+      borderSim.connect = !borderSim.connect;
+      renderBorderLab();
+      showToast(borderSim.connect ? '🔗 [테두리 연결 ON] 두 문단이 하나의 큰 상자로 합쳐졌습니다!' : '✂️ [테두리 연결 OFF] 엔터로 나뉜 문단마다 상자가 따로 갈라졌습니다!');
+    }
+
+    function renderBorderLab() {
+      const sheet = document.getElementById('borderDocSheet');
+      const wrap = document.getElementById('borderConnectedWrap');
+      const p1 = document.getElementById('borderPara1');
+      const p2 = document.getElementById('borderPara2');
+      const btnConn = document.getElementById('btnBorderConnect');
+      const status = document.getElementById('borderLabStatus');
+
+      sheet.classList.toggle('page-framed', borderSim.pageFrame);
+      btnConn.textContent = borderSim.connect ? '🔗 테두리 연결: 켜짐' : '✂️ 테두리 연결: 꺼짐 (갈라짐!)';
+
+      const width = borderSim.style === 'double' ? '6px' : (borderSim.pos === 'left' ? '7px' : '2.5px');
+      const lineSpec = `${width} ${borderSim.style} ${borderSim.color}`;
+
+      function applyBoxStyle(el, active) {
+        el.style.border = 'none';
+        el.style.background = 'transparent';
+        el.style.borderRadius = '0px';
+        if (!active || borderSim.pos === 'none') return;
+        el.style.background = borderSim.bg;
+        if (borderSim.pos === 'all') {
+          el.style.border = lineSpec;
+          el.style.borderRadius = '8px';
+        } else if (borderSim.pos === 'bottom') {
+          el.style.borderBottom = lineSpec;
+        } else if (borderSim.pos === 'left') {
+          el.style.borderLeft = lineSpec;
+        } else if (borderSim.pos === 'topbottom') {
+          el.style.borderTop = lineSpec;
+          el.style.borderBottom = lineSpec;
+        }
+      }
+
+      if (borderSim.pageFrame) {
+        applyBoxStyle(wrap, false);
+        applyBoxStyle(p1, false);
+        applyBoxStyle(p2, false);
+        p1.classList.remove('split-gap');
+        status.textContent = '📌 [④ 쪽 테두리/배경] 종이 전체 네 면에 이중 실선 액자가 둘러졌습니다! 메뉴 [쪽 → 쪽 테두리/배경]에서 ① 선 선택 ➜ ② [모두] ➜ ③ 설정!';
+      } else if (borderSim.connect) {
+        applyBoxStyle(p1, false);
+        applyBoxStyle(p2, false);
+        applyBoxStyle(wrap, true);
+        p1.classList.remove('split-gap');
+        const posLabel = { all: '사방 모두', bottom: '아래쪽만(제목 밑줄)', left: '왼쪽만(명언 포인트)', topbottom: '위·아래만' }[borderSim.pos] || '없음';
+        status.textContent = `📌 [문단 테두리 · 연결 켜짐] 위치: ${posLabel} · 선 종류: ${borderSim.style} → 두 문단이 하나의 고급 상자로 깔끔하게 이어졌습니다!`;
+      } else {
+        applyBoxStyle(wrap, false);
+        applyBoxStyle(p1, true);
+        applyBoxStyle(p2, true);
+        p1.classList.add('split-gap');
+        status.textContent = '⚠️ [테두리 연결 꺼짐] 보세요! 엔터로 나뉜 문단 2개가 상자 2개로 뚝 갈라졌습니다. 한글 Alt+T [테두리/배경]에서 [✓ 테두리 연결]을 꼭 체크하세요!';
+      }
+    }
+
+    // =====================================================
+    // 5. 3교시 체험 ④: 들여쓰기·내어쓰기 & 눈금자 실험실
+    // =====================================================
+    let indentMode = 'outdent';
+
+    function setIndentPreset(mode, btn) {
+      indentMode = mode;
+      document.querySelectorAll('.indent-mode-btn').forEach(b => {
+        b.classList.remove('active-mode');
+      });
+      if (btn) btn.classList.add('active-mode');
+      renderIndentLab();
+    }
+
+    function setIndentFont(px) {
+      document.getElementById('indentPaper').style.fontSize = px + 'px';
+      showToast(`🔍 글자 크기를 ${px}px로 변경했습니다! 줄 맞춤이 유지되는지 확인해 보세요!`);
+    }
+
+    function renderIndentLab() {
+      const p1 = document.getElementById('indentP1');
+      const p2 = document.getElementById('indentP2');
+      const triFirst = document.getElementById('triFirst');
+      const triRest = document.getElementById('triRest');
+      const status = document.getElementById('indentLabStatus');
+
+      p1.style.paddingLeft = '0px';
+      p1.style.textIndent = '0px';
+      p2.style.paddingLeft = '0px';
+      p2.style.textIndent = '0px';
+
+      if (indentMode === 'bad') {
+        triFirst.style.left = '0%';
+        triRest.style.left = '0%';
+        p1.innerHTML = '1. 세네카의 통찰 : 우리에게 주어진 시간이 짧은 것이 아니라 <span class="bad-space-mark">······</span> 우리가 그중 너무 많은 시간을 허비할 뿐이다.';
+        p2.innerHTML = '※ 다산의 독서법 : 마음에 와닿는 구절을 직접 베껴 적으며 <span class="bad-space-mark">······</span> 스스로 질문을 던질 때 비로소 내 지혜가 된다.';
+        status.textContent = '❌ [스페이스바 실수] 억지로 넣어둔 공백(······)이 글자 크기나 창 너비가 바뀌자 문장 한가운데로 밀려나 지그재그 대참사가 났습니다!';
+      } else if (indentMode === 'normal') {
+        triFirst.style.left = '0%';
+        triRest.style.left = '0%';
+        p1.textContent = '1. 세네카의 통찰 : 우리에게 주어진 시간이 짧은 것이 아니라 우리가 그중 너무 많은 시간을 허비할 뿐이다.';
+        p2.textContent = '※ 다산의 독서법 : 마음에 와닿는 구절을 직접 베껴 적으며 스스로 질문을 던질 때 비로소 내 지혜가 된다.';
+        status.textContent = '📌 [보통 정렬] 둘째 줄이 ‘1.’과 ‘※’ 바로 아래까지 들어와서 번호가 눈에 확 띄지 않고 약간 어수선해 보입니다.';
+      } else if (indentMode === 'indent') {
+        triFirst.style.left = '8%';
+        triRest.style.left = '0%';
+        p1.style.textIndent = '1.5em';
+        p2.style.textIndent = '1.5em';
+        p1.textContent = '15세기 중반까지 유럽에서 책 한 권은 귀족이나 왕실만 가질 수 있는 값비싼 보물이었다. 수도사들이 양피지 위에 깃털 펜으로 한 글자씩 베껴 써야 했기 때문이다.';
+        p2.textContent = '이 오랜 장벽을 단숨에 허문 사람이 바로 독일 마인츠의 금속 세공가 요하네스 구텐베르크였다. 금속활자 인쇄술로 인류의 지식이 폭발적으로 퍼져 나갔다.';
+        status.textContent = '📌 [▶ 들여쓰기 · Alt+T 첫 줄 들여쓰기 10pt] 빨간 삼각형(▼ 첫 줄)만 안으로 들어가 책·에세이·칼럼처럼 단정하게 읽힙니다!';
+      } else if (indentMode === 'outdent') {
+        triFirst.style.left = '0%';
+        triRest.style.left = '10%';
+        p1.style.paddingLeft = '1.65em';
+        p1.style.textIndent = '-1.65em';
+        p2.style.paddingLeft = '1.65em';
+        p2.style.textIndent = '-1.65em';
+        p1.textContent = '1. 세네카의 통찰 : 우리에게 주어진 시간이 짧은 것이 아니라 우리가 그중 너무 많은 시간을 허비할 뿐이다.';
+        p2.textContent = '※ 다산의 독서법 : 마음에 와닿는 구절을 직접 베껴 적으며 스스로 질문을 던질 때 비로소 내 지혜가 된다.';
+        status.textContent = '📌 [◀ 내어쓰기 · Shift+Tab] 빨간 삼각형(▼)은 0에, 파란 삼각형(▲)은 안쪽에! 위 [글자 크기 테스트]를 바꿔도 줄이 칼같이 맞습니다!';
+      } else if (indentMode === 'leftpad') {
+        triFirst.style.left = '14%';
+        triRest.style.left = '14%';
+        p1.style.paddingLeft = '3.2em';
+        p1.style.textIndent = '-1.2em';
+        p2.style.paddingLeft = '3.2em';
+        p2.style.textIndent = '-1.2em';
+        p1.textContent = '- 1453년 비잔틴 멸망 : 오스만 제국이 동서양 육로를 막자 유럽의 후추 가격이 황금 수준으로 치솟았다.';
+        p2.textContent = '- 1498년 희망봉 항로 : 바스쿠 다 가마가 인도 항로를 개척하며 인류 역사상 본격적인 대항해시대가 열렸다.';
+        status.textContent = '📌 [📐 왼쪽 여백 + 내어쓰기] 하위 세부 항목(-)을 안쪽으로 들여 계층 구조를 깔끔하게 표현했습니다!';
+      }
+    }
+
+    // =====================================================
+    // 6. 서식 설계도 보이기/숨기기 토글
+    // =====================================================
+    let specsVisible = true;
+    function toggleAllSpecs() {
+      specsVisible = !specsVisible;
+      document.querySelectorAll('.spec-target').forEach(el => {
+        el.classList.toggle('hide-specs', !specsVisible);
+      });
+      const mainBtn = document.getElementById('btnToggleSpecs');
+      if (mainBtn) {
+        mainBtn.textContent = specsVisible
+          ? '🏷️ 서식 설계도 숨기기 (완성본만 보기)'
+          : '🔍 서식 설계도 다시 보이기';
+      }
+      document.querySelectorAll('.spec-toggle-btn').forEach(btn => {
+        btn.textContent = specsVisible ? '🏷️ 설정값 숨기기' : '🔍 설정값 보이기';
+      });
+      showToast(specsVisible ? '🔍 설정값 배지를 다시 표시합니다.' : '📄 순수 완성 문서 모양만 깔끔하게 봅니다.');
+    }
+
+    // =====================================================
+    // 7. OX 퀴즈 & 체크리스트 진행률 (localStorage 저장)
+    // =====================================================
+    function checkQuiz(btn, isCorrect, feedback) {
+      const card = btn.closest('.quiz-card');
+      const res = card.querySelector('.quiz-res');
+      res.textContent = (isCorrect ? '🎉 ' : '💡 ') + feedback;
+      res.className = 'quiz-res ' + (isCorrect ? 'ok' : 'no');
+    }
+
+    const checkboxes = Array.from(document.querySelectorAll('.checklist input[type="checkbox"]'));
+    function updateProgress() {
+      const total = checkboxes.length;
+      const done = checkboxes.filter(cb => cb.checked).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+      document.getElementById('progressText').textContent = `${done} / ${total} 완료 (${pct}%)`;
+
+      const state = {};
+      checkboxes.forEach(cb => {
+        cb.closest('li').classList.toggle('done', cb.checked);
+        state[cb.dataset.id] = cb.checked;
+      });
+      try { localStorage.setItem('compbasic_261209_checks', JSON.stringify(state)); } catch (e) {}
+    }
+
+    function resetChecks() {
+      if (!confirm('모든 실습 체크 표시를 초기화할까요?')) return;
+      checkboxes.forEach(cb => cb.checked = false);
+      updateProgress();
+      showToast('체크리스트가 초기화되었습니다.');
+    }
+
+    (function init() {
+      updateImgSim();
+      updatePageSim();
+      renderBorderLab();
+      renderIndentLab();
+
+      try {
+        const savedFs = localStorage.getItem('compbasic_261209_fs');
+        if (savedFs) setFontSize(Number(savedFs));
+        const savedChecks = JSON.parse(localStorage.getItem('compbasic_261209_checks') || '{}');
+        checkboxes.forEach(cb => {
+          if (savedChecks[cb.dataset.id]) cb.checked = true;
+          cb.addEventListener('change', updateProgress);
+        });
+      } catch (e) {
+        checkboxes.forEach(cb => cb.addEventListener('change', updateProgress));
+      }
+      updateProgress();
+    })();
+  </script>
+</body>
+</html>

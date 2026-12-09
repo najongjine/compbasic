@@ -4,6 +4,7 @@ import queue
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import tkinter as tk
@@ -13,7 +14,7 @@ from urllib.parse import parse_qs, urlsplit
 
 
 APP_NAME = "유튜브 다운로드"
-APP_DATA = Path(os.environ["LOCALAPPDATA"]) / "YouTubeDL"
+APP_DATA = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / "AppData" / "Local")) / "YouTubeDL"
 SETTINGS = APP_DATA / "settings.json"
 DOWNLOADER = APP_DATA / "venv" / "Scripts" / "python.exe"
 DEFAULT_FOLDER = Path.home() / "Downloads" / "YouTube"
@@ -21,6 +22,47 @@ QUALITIES = ("최고 화질", "2160p (4K)", "1440p", "1080p", "720p", "480p", "3
 DEFAULT_QUALITY = "1080p"
 VIDEO_ID = re.compile(r"[A-Za-z0-9_-]{11}")
 YOUTUBE_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com"}
+
+
+def resource_dir():
+    if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+        return Path(sys._MEIPASS)
+    return Path(__file__).resolve().parent
+
+
+def resolve_tools():
+    bundled_bin = resource_dir() / "bin"
+
+    bundled_ytdlp = bundled_bin / "yt-dlp.exe"
+    if bundled_ytdlp.is_file():
+        ytdlp_cmd = [str(bundled_ytdlp)]
+    elif DOWNLOADER.is_file():
+        ytdlp_cmd = [str(DOWNLOADER), "-m", "yt_dlp"]
+    else:
+        system_ytdlp = shutil.which("yt-dlp")
+        if system_ytdlp:
+            ytdlp_cmd = [system_ytdlp]
+        else:
+            raise OSError("다운로드 구성 요소(yt-dlp)를 찾을 수 없습니다.")
+
+    bundled_ffmpeg = bundled_bin / "ffmpeg.exe"
+    ffmpeg = str(bundled_ffmpeg) if bundled_ffmpeg.is_file() else shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise OSError("영상과 음성을 합치려면 FFmpeg를 설치해야 합니다.")
+
+    bundled_qjs = bundled_bin / "qjs.exe"
+    if bundled_qjs.is_file():
+        runtime = f"quickjs:{bundled_qjs}"
+    elif shutil.which("deno"):
+        runtime = "deno"
+    elif shutil.which("node"):
+        runtime = "node"
+    elif shutil.which("qjs"):
+        runtime = "quickjs"
+    else:
+        raise OSError("유튜브 주소를 처리하려면 Node.js, Deno 또는 QuickJS를 설치해야 합니다.")
+
+    return ytdlp_cmd, ffmpeg, runtime
 
 
 def video_url(value):
@@ -66,9 +108,9 @@ def save_settings(folder, quality):
             path.unlink(missing_ok=True)
 
 
-def download_command(url, folder, quality, ffmpeg, runtime):
+def download_command(ytdlp_cmd, url, folder, quality, ffmpeg, runtime):
     command = [
-        str(DOWNLOADER), "-m", "yt_dlp",
+        *ytdlp_cmd,
         "--ignore-config", "--no-playlist", "--no-overwrites", "--windows-filenames",
         "--no-plugin-dirs", "--no-colors", "--encoding", "utf-8",
         "--ffmpeg-location", ffmpeg, "--no-js-runtimes", "--js-runtimes", runtime,
@@ -200,20 +242,18 @@ class DownloadWindow:
         try:
             url = video_url(self.url.get())
             folder = self.selected_folder()
-            ffmpeg = shutil.which("ffmpeg")
-            if not DOWNLOADER.is_file():
-                raise OSError("다운로드 구성 요소(yt-dlp)를 찾을 수 없습니다.")
-            if not ffmpeg:
-                raise OSError("영상과 음성을 합치려면 FFmpeg를 설치해야 합니다.")
-            runtime = "deno" if shutil.which("deno") else "node"
-            if not shutil.which(runtime):
-                raise OSError("유튜브 주소를 처리하려면 Node.js 또는 Deno를 설치해야 합니다.")
+            ytdlp_cmd, ffmpeg, runtime = resolve_tools()
             folder.mkdir(parents=True, exist_ok=True)
-            command = download_command(url, folder, self.quality.get(), ffmpeg, runtime)
+            command = download_command(ytdlp_cmd, url, folder, self.quality.get(), ffmpeg, runtime)
+            child_env = {
+                k: v for k, v in os.environ.items()
+                if not k.startswith(("_PYI_", "_MEIPASS"))
+            }
+            child_env["PYTHONIOENCODING"] = "utf-8"
             process = subprocess.Popen(
                 command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                 text=True, encoding="utf-8", errors="replace", creationflags=subprocess.CREATE_NO_WINDOW,
-                env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+                env=child_env,
             )
         except (OSError, ValueError) as error:
             messagebox.showerror(APP_NAME, str(error), parent=self.root)
@@ -317,5 +357,18 @@ class DownloadWindow:
 
 if __name__ == "__main__":
     window = tk.Tk()
+    icon_file = resource_dir() / "app.ico"
+    if icon_file.is_file():
+        try:
+            window.iconbitmap(str(icon_file))
+        except tk.TclError:
+            pass
     DownloadWindow(window)
+    window.update_idletasks()
+    if getattr(sys, "frozen", False):
+        try:
+            import pyi_splash
+            pyi_splash.close()
+        except Exception:
+            pass
     window.mainloop()

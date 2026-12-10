@@ -9,6 +9,7 @@ Ctrl + M
 Ctrl + Shift + M
 
 특수문자
+Win + . 
 표
 이미지
 페이지설정
@@ -16,6 +17,5 @@ Ctrl + Shift + M
 가로 세로
 페이지 번호
 쪽 테구리/배경
-
 
 

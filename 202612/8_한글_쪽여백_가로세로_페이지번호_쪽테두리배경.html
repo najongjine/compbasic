@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한글 2022 컴퓨터기초 · 큰 글씨 &amp; 화면 캡처로 따라하는 문서 꾸미기 (3시간 교재)</title>
+  <style>
+    :root {
+      --fs: 20px;
+      --bg: #f4f7f5;
+      --paper: #ffffff;
+      --ink: #16201d;
+      --muted: #465751;
+      --line: #d4e0da;
+      --p1: #146650;
+      --p1-soft: #e6f5f0;
+      --p2: #1f52a3;
+      --p2-soft: #e8f0fc;
+      --p3: #bf540d;
+      --p3-soft: #fff2e6;
+      --hwp: #1b5eb0;
+      --hwp-bar: #ebf3fc;
+      --good: #0d754a;
+      --good-bg: #e6f7ee;
+      --warn: #c42b2b;
+      --warn-bg: #fdecec;
+      --tip: #5e2cc4;
+      --tip-bg: #f2ecff;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(18, 38, 30, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--fs);
+    }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--ink);
+      background: var(--bg);
+      word-break: keep-all;
+    }
+
+    /* 상단 고정 바 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--line);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+    }
+    .topbar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--p1);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+    .brand-tag {
+      background: var(--hwp);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eaf1ed;
+      transition: 0.15s;
+    }
+    .nav a:hover { color: #fff; background: var(--p1); }
+    .nav a.n2:hover { background: var(--p2); }
+    .nav a.n3:hover { background: var(--p3); }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tbtn {
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tbtn:hover { border-color: var(--p1); background: var(--p1-soft); }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      background: #e6f2ed;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--p1);
+    }
+
+    /* 본문 컨테이너 */
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* 히어로 */
+    .hero {
+      background: linear-gradient(135deg, #135a47 0%, #1a4e94 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 30px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.75rem;
+      line-height: 1.32;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      opacity: 0.96;
+      font-size: 1.02rem;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .hero-card .hc-title {
+      font-size: 1.08rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+    .hero-card .hc-desc {
+      font-size: 0.92rem;
+      opacity: 0.96;
+      line-height: 1.5;
+    }
+
+    /* 3시간 타임라인 */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .tl-item {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-top: 6px solid var(--p1);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .tl-item.t2 { border-top-color: var(--p2); }
+    .tl-item.t3 { border-top-color: var(--p3); }
+    .tl-badge {
+      display: inline-block;
+      font-size: 0.86rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--p1-soft);
+      color: var(--p1);
+      margin-bottom: 6px;
+    }
+    .tl-item.t2 .tl-badge { background: var(--p2-soft); color: var(--p2); }
+    .tl-item.t3 .tl-badge { background: var(--p3-soft); color: var(--p3); }
+    .tl-item h3 { margin: 0 0 6px; font-size: 1.08rem; }
+    .tl-item p { margin: 0; font-size: 0.92rem; color: var(--muted); }
+
+    /* 교시 배너 */
+    .period-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 18px 24px;
+      border-radius: 18px;
+      color: #fff;
+      margin: 36px 0 20px;
+      background: var(--p1);
+      box-shadow: var(--shadow);
+    }
+    .period-banner.p2 { background: var(--p2); }
+    .period-banner.p3 { background: var(--p3); }
+    .period-banner h2 { margin: 0; font-size: 1.35rem; }
+    .period-banner .pb-sub { font-size: 0.95rem; opacity: 0.95; margin-top: 4px; }
+    .pb-time {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* 일반 카드 */
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed var(--line);
+    }
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: 1.24rem;
+    }
+    .num-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--p1);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+    .num-dot.p2 { background: var(--p2); }
+    .num-dot.p3 { background: var(--p3); }
+
+    /* 메뉴 찾아가기 알약 (마우스 클릭 경로 강조) */
+    .menu-path {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--hwp-bar);
+      color: var(--hwp);
+      border: 2px solid #9ec2ef;
+      padding: 3px 12px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.96rem;
+    }
+
+    /* 한 줄 핵심 배너 */
+    .one-liner {
+      background: var(--p1-soft);
+      border-left: 6px solid var(--p1);
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      font-size: 1.02rem;
+    }
+    .one-liner.p2 { background: var(--p2-soft); border-left-color: var(--p2); }
+    .one-liner.p3 { background: var(--p3-soft); border-left-color: var(--p3); }
+
+    /* 그리드 */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* 캡처 이미지 박스 */
+    .shot-box {
+      background: #f8faf9;
+      border: 2px solid #cbd9d3;
+      border-radius: 16px;
+      padding: 14px;
+      margin: 14px 0;
+      text-align: center;
+    }
+    .shot-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1.5px solid #b8c7c1;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      cursor: zoom-in;
+      transition: transform 0.15s;
+    }
+    .shot-box img:hover { transform: scale(1.01); }
+    .shot-cap {
+      margin-top: 10px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #263832;
+      line-height: 1.55;
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid #dce6e1;
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .shot-hint {
+      display: inline-block;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      font-weight: 700;
+    }
+    .cnum {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #e11d48;
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 900;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    .cnum.blue { background: #2563eb; }
+    .cnum.green { background: #16a34a; }
+    .cnum.purple { background: #9333ea; }
+
+    /* Before / After 비교 */
+    .ba-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .ba-card {
+      border-radius: 14px;
+      padding: 16px 18px;
+      border: 2px solid var(--line);
+      background: #fff;
+    }
+    .ba-card.bad { border-color: #f0bcbc; background: #fff9f9; }
+    .ba-card.good { border-color: #aedec7; background: #f4fcf8; }
+    .ba-tag {
+      display: inline-block;
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 3px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .ba-card.bad .ba-tag { background: var(--warn-bg); color: var(--warn); }
+    .ba-card.good .ba-tag { background: var(--good-bg); color: var(--good); }
+
+    /* 팁 / 주의 박스 */
+    .tip-box, .warn-box {
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      font-size: 0.96rem;
+    }
+    .tip-box { background: var(--tip-bg); border-left: 6px solid var(--tip); }
+    .warn-box { background: var(--warn-bg); border-left: 6px solid var(--warn); }
+
+    /* 실습 박스 */
+    .lab {
+      background: #ffffff;
+      border: 2.5px solid var(--p1);
+      border-radius: 18px;
+      overflow: hidden;
+      margin: 22px 0;
+      box-shadow: var(--shadow);
+    }
+    .lab.p2 { border-color: var(--p2); }
+    .lab.p3 { border-color: var(--p3); }
+    .lab-head {
+      background: var(--p1-soft);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid #c5e3d8;
+    }
+    .lab.p2 .lab-head { background: var(--p2-soft); border-bottom-color: #c2d7f6; }
+    .lab.p3 .lab-head { background: var(--p3-soft); border-bottom-color: #f4cfa9; }
+    .lab-title {
+      font-weight: 900;
+      font-size: 1.12rem;
+      color: var(--p1);
+    }
+    .lab.p2 .lab-title { color: var(--p2); }
+    .lab.p3 .lab-title { color: var(--p3); }
+    .lab-meta {
+      font-size: 0.88rem;
+      font-weight: 800;
+      background: #fff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--line);
+      color: var(--muted);
+    }
+    .lab-body { padding: 20px 22px; }
+
+    /* 단계별 체크리스트 */
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+    }
+    .steps li {
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      background: #f8faf9;
+      border: 1.5px solid #e1ebe6;
+    }
+    .steps li label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .steps input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 4px;
+      accent-color: var(--p1);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .steps li.done {
+      background: var(--good-bg);
+      border-color: #a8dfc3;
+      color: #24503f;
+    }
+    .steps li.done span { text-decoration: line-through; opacity: 0.85; }
+
+    /* 복사 가능한 실습 텍스트 박스 */
+    .sample-box {
+      background: #fcfdfd;
+      border: 2px dashed #7ea597;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+    .sample-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .copy-btn {
+      background: var(--p1);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 7px 15px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .copy-btn:hover { filter: brightness(1.08); }
+    .copy-btn.copied { background: var(--good); }
+    .sample-text {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: "Malgun Gothic", sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      color: #1f2b27;
+    }
+
+    /* 요약 표 */
+    table.clean {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.95rem;
+    }
+    table.clean th, table.clean td {
+      border: 1.5px solid var(--line);
+      padding: 11px 13px;
+      text-align: left;
+    }
+    table.clean th {
+      background: #e9f2ee;
+      font-weight: 900;
+    }
+
+    /* 문서 완성품 미리보기 */
+    .doc-preview {
+      background: #fff;
+      border: 1.5px solid #cfd8dc;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      border-radius: 8px;
+      padding: 18px;
+      margin: 10px auto;
+    }
+
+    /* 퀴즈 */
+    .quiz-item {
+      background: #f9fbfa;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .quiz-q { font-weight: 900; margin-bottom: 10px; font-size: 1.02rem; }
+    .quiz-opts { display: flex; flex-wrap: wrap; gap: 10px; }
+    .q-btn {
+      border: 2px solid #bed0c7;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .q-btn:hover { background: var(--p1-soft); border-color: var(--p1); }
+    .q-btn.correct { background: var(--good); color: #fff; border-color: var(--good); }
+    .q-btn.wrong { background: var(--warn); color: #fff; border-color: var(--warn); }
+    .q-exp {
+      display: none;
+      margin-top: 10px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      background: #e9f6ef;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #144d3c;
+    }
+
+    /* 이미지 확대 라이트박스 */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(15, 23, 20, 0.85);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 12px;
+      background: #fff;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .timeline, .grid-2, .ba-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.45rem; }
+    }
+    @media print {
+      .topbar, .copy-btn, .tools, .shot-hint { display: none !important; }
+      body { background: #fff; }
+      .card, .lab, .hero { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 내비게이션 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-tag">한글 2022</span>
+        <span>화면 보고 따라하는 문서 꾸미기</span>
+      </a>
+      <nav class="nav">
+        <a href="#p1">1교시 여백·가로세로</a>
+        <a href="#p2" class="n2">2교시 번호·테두리배경</a>
+        <a href="#p3" class="n3">3교시 종합실습</a>
+        <a href="#quiz" class="n3">퀴즈·요약</a>
+      </nav>
+      <div class="tools">
+        <span class="progress-pill" id="progPill">실습 0%</span>
+        <button class="tbtn" onclick="changeFont(-2)" title="글자 작게">글자 작게</button>
+        <button class="tbtn" onclick="resetFont()" title="기본 크기 20px">20px</button>
+        <button class="tbtn" onclick="changeFont(2)" title="글자 크게">글자 크게</button>
+        <button class="tbtn" onclick="window.print()">인쇄</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- 히어로 배너 -->
+    <section class="hero">
+      <div class="hero-eyebrow">컴퓨터기초 실습 교재 · 총 3시간 · 단축키 외울 필요 없이 마우스로 클릭!</div>
+      <h1>한글 2022 종이 다루기 &amp; 문서 꾸미기</h1>
+      <p>오늘 배울 기능 4가지는 <strong>전부 한글 맨 위 [쪽] 메뉴 하나에 다 모여 있습니다!</strong><br>
+      어려운 단축키는 외우지 마세요. <strong>빨간 번호 ① → ② → ③</strong>만 보고 마우스로 클릭하면 끝납니다.</p>
+      <div class="hero-grid">
+        <div class="hero-card">
+          <div class="hc-title">① 쪽 여백</div>
+          <div class="hc-desc">종이 가장자리 빈 공간 조절<br>→ 2장으로 넘친 글 <strong>딱 1장에 쏙!</strong></div>
+        </div>
+        <div class="hero-card">
+          <div class="hc-title">② 가로 / 세로</div>
+          <div class="hc-desc">종이를 세우거나 눕히기<br>→ <strong>세계사 비교표·전시 카드</strong>는 가로로!</div>
+        </div>
+        <div class="hero-card">
+          <div class="hc-title">③ 페이지 번호</div>
+          <div class="hc-desc">쪽마다 숫자 자동 붙이기<br>→ 여러 장 <strong>미니북·자료집</strong> 정리!</div>
+        </div>
+        <div class="hero-card">
+          <div class="hc-title">④ 쪽 테두리 / 배경</div>
+          <div class="hc-desc">종이 테두리선·배경색·사진<br>→ <strong>꿀팁 카드·소책자 표지</strong> 완성!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3시간 수업 로드맵 -->
+    <section class="timeline">
+      <div class="tl-item">
+        <span class="tl-badge">1교시 · 50분</span>
+        <h3>종이 판짜기 (여백 + 가로/세로)</h3>
+        <p><strong>[쪽]</strong> 메뉴에서 여백 줄이기 &amp; 가로로 눕히기! 실습 3개 따라하기</p>
+      </div>
+      <div class="tl-item t2">
+        <span class="tl-badge">2교시 · 50분</span>
+        <h3>문서 꾸미기 (번호 + 테두리/배경)</h3>
+        <p><strong>[쪽]</strong> 메뉴로 생활과학 미니북 번호 붙이기 &amp; 주방 꿀팁 카드 꾸미기</p>
+      </div>
+      <div class="tl-item t3">
+        <span class="tl-badge">3교시 · 50분</span>
+        <h3>실전 종합 작품 만들기</h3>
+        <p>① 세계사 전시 해설 카드 ② 대항해시대 2장 소책자 완성 + 복습 퀴즈</p>
+      </div>
+    </section>
+
+    <!-- 먼저 알아두기: 저장하기 & 미리 보기 아이콘 위치 -->
+    <section class="card" style="padding:18px 22px;">
+      <div style="font-weight:900; font-size:1.08rem; margin-bottom:8px; color:var(--p1);">👀 실습할 때 자주 쓰는 아이콘 2개 먼저 보고 가기! (화면 왼쪽 위)</div>
+      <div class="shot-box" style="margin:6px 0 0;">
+        <img src="imgs_hwp8/ann_00_toolbar.png" alt="한글 저장하기 및 미리 보기 아이콘 위치" onclick="openLightbox(this)" />
+        <div class="shot-cap">
+          <span class="cnum blue">1</span> <strong>저장하기 (디스켓 모양):</strong> 만든 문서를 내 컴퓨터에 저장할 때 클릭!<br>
+          <span class="cnum">2</span> <strong>미리 보기 (종이+프린터 모양):</strong> 인쇄하면 어떻게 나올지 한눈에 확인할 때 클릭! (닫기는 오른쪽 위 <strong>[닫기]</strong>)
+        </div>
+        <div class="shot-hint">※ 모든 그림은 마우스로 클릭하면 크게 확대됩니다!</div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 1교시: 쪽 여백 & 가로/세로 -->
+    <!-- ========================================================= -->
+    <div class="period-banner" id="p1">
+      <div>
+        <h2>1교시 · 종이 판짜기 : 쪽 여백 &amp; 가로/세로</h2>
+        <div class="pb-sub">한글 맨 위 [쪽] 메뉴를 누르면 바로 보입니다!</div>
+      </div>
+      <span class="pb-time">50분</span>
+    </div>
+
+    <!-- 기능 1: 쪽 여백 -->
+    <section class="card">
+      <div class="card-head">
+        <h3 class="card-title"><span class="num-dot">1</span> 쪽 여백 — 종이 가장자리 빈 공간 조절하기</h3>
+        <span class="menu-path">쪽 ▶ 쪽 여백 (또는 편집 용지)</span>
+      </div>
+
+      <div class="one-liner">
+        💡 한 줄 요약: <strong>여백을 줄이면</strong> 한 장에 글이 더 많이 들어가고, <strong>여백을 늘리면</strong> 편지처럼 여유 있고 예뻐집니다!
+      </div>
+
+      <!-- 실제 메뉴 찾아가기 캡처 -->
+      <div class="shot-box">
+        <img src="imgs_hwp8/ann_01_jjok_margin.png" alt="한글 쪽 메뉴에서 편집 용지와 쪽 여백 찾기" onclick="openLightbox(this)" />
+        <div class="shot-cap">
+          <span class="cnum">1</span> 한글 맨 위 글자 메뉴에서 <strong>[쪽]</strong>을 클릭합니다.<br>
+          <span class="cnum blue">2'</span> <strong>가장 쉬운 방법:</strong> <strong>[쪽 여백 ▾]</strong>을 누르고 <strong>[좁게1]</strong>만 클릭하면 끝!<br>
+          <span class="cnum">2</span> <strong>숫자로 직접 정하기:</strong> 맨 왼쪽 <strong>[편집 용지]</strong>를 클릭합니다.
+        </div>
+        <div class="shot-hint">🔍 그림을 클릭하면 크게 볼 수 있어요</div>
+      </div>
+
+      <!-- 두 가지 방법 나란히 캡처 -->
+      <div class="grid-2">
+        <div class="shot-box" style="margin:0;">
+          <img src="imgs_hwp8/01b_margin_quick.png" alt="쪽 여백 빠른 선택 메뉴" onclick="openLightbox(this)" style="max-height:420px;" />
+          <div class="shot-cap">
+            <strong>⭐ 초간단 방법 ([쪽 여백 ▾] 클릭):</strong><br>
+            숫자 치기 귀찮을 때 <strong>[좁게1]</strong>을 클릭하면 한 번에 여백이 줄어듭니다!
+          </div>
+        </div>
+
+        <div class="shot-box" style="margin:0;">
+          <img src="imgs_hwp8/ann_02_edit_paper.png" alt="편집 용지 대화상자" onclick="openLightbox(this)" style="max-height:420px;" />
+          <div class="shot-cap">
+            <strong>📏 숫자 직접 입력 ([편집 용지] 클릭):</strong><br>
+            <span class="cnum">2</span> 위쪽·아래쪽·왼쪽·오른쪽 숫자를 고치고<br>
+            <span class="cnum green">3</span> 오른쪽 위 <strong>[설정]</strong> 버튼 클릭!
+          </div>
+        </div>
+      </div>
+
+      <div class="ba-grid">
+        <div class="ba-card bad">
+          <span class="ba-tag">😫 이럴 때 써먹어요</span>
+          <p style="margin:0;">안내문을 다 썼는데 <strong>딱 2~3줄만 2쪽으로 넘어가서</strong> 종이가 2장이나 나올 때!</p>
+        </div>
+        <div class="ba-card good">
+          <span class="ba-tag">😎 마우스로 3초 해결!</span>
+          <p style="margin:0;"><strong>[쪽] ▶ [쪽 여백] ▶ [좁게1]</strong>만 클릭하면 <strong>딱 1장에 깔끔하게</strong> 쏙 들어갑니다!</p>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ 프린터 주의!</strong> 여백을 <code>0mm</code>나 <code>5mm</code>처럼 너무 좁게 하면 인쇄할 때 글자가 잘릴 수 있어요. <strong>[좁게1] (15~20mm)</strong> 정도가 가장 안전합니다!
+      </div>
+    </section>
+
+    <!-- 실습 1-1 -->
+    <section class="lab">
+      <div class="lab-head">
+        <div class="lab-title">🧪 실습 1-1 · 2장으로 넘친 '생활과학 꿀팁 5가지', 여백 조절로 딱 1장 만들기!</div>
+        <span class="lab-meta">12분 · 생활과학 + 꿀팁</span>
+      </div>
+      <div class="lab-body">
+        <p style="margin-top:0;">아래 생활과학 꿀팁 글을 한글에 붙여넣고 글자를 키우면 2쪽으로 넘칩니다. <strong>내용을 지우지 말고 여백만 줄여서 딱 1장짜리 요약집</strong>으로 만들어 보세요!</p>
+
+        <div class="sample-box">
+          <div class="sample-head">
+            <span>📋 실습용 텍스트 (오른쪽 버튼 눌러서 복사하세요!)</span>
+            <button class="copy-btn" onclick="copySample('s11', this)">텍스트 복사</button>
+          </div>
+          <pre class="sample-text" id="s11">[생활과학 꿀팁] 알아두면 평생 써먹는 주방 속 과학 원리 5가지
+
+일상 속 주방에는 알고 보면 재미있는 과학 원리가 숨어 있습니다.
+원리만 알면 요리도 쉬워지고 식재료 낭비도 확 줄어듭니다.
+
+1. 양파 썰 때 눈물이 덜 나는 이유 — 차갑게 보관하기
+양파를 자르면 눈을 자극하는 휘발성 가스(황 화합물)가 퍼집니다.
+썰기 전 15분만 냉장고에 넣어 차갑게 만들면 가스 분자의 움직임이 느려져 눈물이 훨씬 덜 납니다.
+
+2. 눅눅해진 김을 바삭하게 — 전자레인지 15초의 마법
+김이 눅눅해지는 이유는 공기 중 수분을 흡수했기 때문입니다.
+접시에 펼쳐 전자레인지에 15~20초만 돌리면 물 분자만 빠르게 증발해 갓 구운 듯 바삭해집니다.
+
+3. 사과와 다른 과일을 따로 보관해야 하는 이유
+사과에서는 과일을 빨리 익게 만드는 '에틸렌 가스'가 많이 나옵니다.
+바나나나 복숭아와 같이 두면 금방 물러지므로, 사과는 꼭 비닐에 밀봉해 따로 보관하세요.
+
+4. 냄비 탄 자국 쉽게 없애기 — 베이킹소다 + 물 끓이기
+탄 냄비에 물과 베이킹소다 2스푼을 넣고 10분간 끓이면, 약알칼리성 성분이 탄 기름때를 부드럽게 불려 수세미로 문지르지 않아도 쏙 떨어집니다.
+
+5. 달걀 신선도 3초 확인법 — 소금물 띄우기
+오래된 달걀은 껍질 속 공기 주머니(기실)가 커져 부력이 생깁니다.
+찬물에 넣었을 때 바닥에 가라앉으면 신선한 달걀, 둥둥 뜨면 오래된 달걀입니다.</pre>
+        </div>
+
+        <ul class="steps">
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>1단계:</strong> 위 <strong>[텍스트 복사]</strong> 버튼을 누른 뒤, 한글 빈 문서에서 마우스 오른쪽 버튼 → <strong>[붙이기]</strong>를 누릅니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>2단계:</strong> 마우스로 글 전체를 드래그해서 선택한 뒤, 위쪽 글자 크기를 <strong>14pt</strong>로 키워 보세요. → 종이가 <strong>2쪽</strong>으로 넘친 것을 확인!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>3단계:</strong> 맨 위 메뉴 <span class="menu-path">쪽 ▶ 쪽 여백 ▶ 좁게1</span>을 클릭합니다!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>4단계:</strong> 2쪽으로 넘쳤던 5번 항목이 <strong>딱 1쪽 안에 깔끔하게</strong> 들어왔는지 확인합니다! 🎉</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>5단계 (더 해보기):</strong> <span class="menu-path">쪽 ▶ 편집 용지</span>를 눌러서 위쪽·아래쪽·왼쪽·오른쪽 숫자가 어떻게 바뀌었는지 확인해 보고 <strong>[취소]</strong>를 누릅니다.</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 실습 1-2 -->
+    <section class="lab">
+      <div class="lab-head">
+        <div class="lab-title">🧪 실습 1-2 · 반대로! 여백을 넓혀서 '세계사 명언 엽서' 느낌 내기</div>
+        <span class="lab-meta">8분 · 여백의 미</span>
+      </div>
+      <div class="lab-body">
+        <p style="margin-top:0;">짧은 명언이나 전시 문구는 <strong>여백을 넓히면</strong> 종이 한가운데 집중되어 미술관 엽서처럼 세련돼집니다.</p>
+        <ul class="steps">
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>1단계:</strong> 맨 위 <span class="menu-path">파일 ▶ 새 문서</span>를 열고, 아래 문장을 입력해 보세요.<br>
+          <em>"단순함은 궁극의 정교함이다. — 레오나르도 다빈치"</em><br>
+          <em>"상상력은 지식보다 중요하다. — 알베르트 아인슈타인"</em></span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>2단계:</strong> <span class="menu-path">쪽 ▶ 편집 용지</span>를 눌러서 <strong>위쪽 60, 왼쪽 45, 오른쪽 45</strong>로 숫자를 바꾸고 <strong>[설정]</strong> 클릭!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>3단계:</strong> 왼쪽 위 <strong>[미리 보기]</strong> 아이콘을 눌러 여백이 주는 고급스러운 느낌을 감상해 보세요!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 기능 2: 가로 / 세로 -->
+    <section class="card">
+      <div class="card-head">
+        <h3 class="card-title"><span class="num-dot">2</span> 가로 / 세로 — 종이를 세울까? 눕힐까?</h3>
+        <span class="menu-path">쪽 ▶ 세로 / 가로</span>
+      </div>
+
+      <div class="one-liner">
+        💡 한 줄 요약: 글이 위아래로 길면 <strong>[세로]</strong>, 시간표·상장·안내판처럼 옆으로 넓어야 하면 <strong>[가로]</strong>를 클릭하세요!
+      </div>
+
+      <!-- 실제 메뉴 캡처 -->
+      <div class="shot-box">
+        <img src="imgs_hwp8/ann_01_jjok_orient.png" alt="한글 쪽 메뉴에서 세로 가로 버튼 찾기" onclick="openLightbox(this)" />
+        <div class="shot-cap">
+          <span class="cnum">1</span> 맨 위 <strong>[쪽]</strong> 메뉴 클릭!<br>
+          <span class="cnum">2</span> <strong>[세로]</strong> 또는 <strong>[가로]</strong> 그림 버튼을 딱 한 번만 클릭하면 종이가 바로 돌아갑니다!
+        </div>
+        <div class="shot-hint">🔍 그림을 클릭하면 크게 볼 수 있어요</div>
+      </div>
+
+      <table class="clean">
+        <thead>
+          <tr>
+            <th style="width:28%;">종이 방향</th>
+            <th>언제 써먹으면 좋을까요?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>📄 세로 (기본)</strong></td>
+            <td>안내문, 편지, 보고서, 신청서, 일기</td>
+          </tr>
+          <tr>
+            <td><strong>🖼️ 가로 (눕히기)</strong></td>
+            <td><strong>주간 시간표</strong>, 칸이 많은 표, <strong>상장·수료증</strong>, 매장 안내판 ("잠시 외출 중")</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="tip-box">
+        <strong>✨ 꼭 기억할 습관:</strong> 글을 다 쓴 뒤에 가로로 바꾸면 줄이 어긋날 수 있어요. <strong>글을 쓰기 전에 맨 먼저 [쪽] ▶ [가로]를 눌러 종이 방향부터 정하세요!</strong>
+      </div>
+    </section>
+
+    <!-- 실습 1-3 -->
+    <section class="lab">
+      <div class="lab-head">
+        <div class="lab-title">🧪 실습 1-3 · 가로 용지로 '세계사를 바꾼 4대 발명품 비교표' 만들기</div>
+        <span class="lab-meta">15분 · 세계사 + 가로 + 표</span>
+      </div>
+      <div class="lab-body">
+        <p style="margin-top:0;">항목이 4~5칸씩 옆으로 긴 비교표는 세로 용지에서는 칸이 좁아 답답합니다. <strong>가로 용지</strong>로 한눈에 보기 좋은 교양 자료를 만들어 봅시다!</p>
+        <ul class="steps">
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>1단계:</strong> <span class="menu-path">파일 ▶ 새 문서</span>를 연 뒤, 맨 위 <span class="menu-path">쪽 ▶ 가로</span>를 클릭해 종이를 눕힙니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>2단계:</strong> 바로 옆 <span class="menu-path">쪽 ▶ 쪽 여백 ▶ 좁게1</span>을 클릭해 종이를 넓게 씁니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>3단계:</strong> 제목으로 <strong>[ 인류 역사를 바꾼 세계사 4대 발명품 ]</strong>을 입력하고 가운데 정렬, 글자 크기 <strong>22pt, 진하게</strong> 꾸밉니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>4단계:</strong> 엔터 2번 후 맨 위 <span class="menu-path">입력 ▶ 표</span>를 클릭해 <strong>5줄 × 4칸</strong> 표를 만듭니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>5단계:</strong> 첫 줄에 <code>발명품 | 발명 시기 | 세상을 바꾼 이유 | 오늘날 쓰임</code>을 쓰고, 아래 4줄에 <strong>종이, 나침반, 화약, 인쇄술</strong> 내용을 채운 뒤 <strong>[미리 보기]</strong>로 확인합니다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2교시: 페이지 번호 & 쪽 테두리/배경 -->
+    <!-- ========================================================= -->
+    <div class="period-banner p2" id="p2">
+      <div>
+        <h2>2교시 · 문서 꾸미기 : 페이지 번호 &amp; 쪽 테두리/배경</h2>
+        <div class="pb-sub">역시 전부 [쪽] 메뉴에 있습니다! 빨간 번호만 따라 클릭해 보세요.</div>
+      </div>
+      <span class="pb-time">50분</span>
+    </div>
+
+    <!-- 기능 3: 페이지 번호 -->
+    <section class="card">
+      <div class="card-head">
+        <h3 class="card-title"><span class="num-dot p2">3</span> 페이지 번호 (쪽 번호 매기기) — 자동으로 번호 붙이기!</h3>
+        <span class="menu-path">쪽 ▶ 쪽 번호 매기기</span>
+      </div>
+
+      <div class="one-liner p2">
+        💡 한 줄 요약: 키보드로 직접 <code>1</code>, <code>2</code> 치지 마세요! <strong>[쪽 번호 매기기]</strong>를 누르면 몇 장이 되든 번호가 자동으로 붙습니다.
+      </div>
+
+      <!-- 메뉴 찾아가기 캡처 -->
+      <div class="shot-box">
+        <img src="imgs_hwp8/ann_01_jjok_pagenum.png" alt="한글 쪽 메뉴에서 쪽 번호 매기기, 현재 쪽만 감추기, 쪽 나누기 찾기" onclick="openLightbox(this)" />
+        <div class="shot-cap">
+          <span class="cnum">1</span> 맨 위 <strong>[쪽]</strong> 메뉴 클릭!<br>
+          <span class="cnum">2</span> <strong>[쪽 번호 매기기]</strong> : 페이지마다 자동으로 번호 붙이기<br>
+          <span class="cnum blue">3</span> <strong>[현재 쪽만 감추기]</strong> : 1쪽(표지)에만 번호 숨기기<br>
+          <span class="cnum green">4</span> <strong>[쪽 나누기]</strong> : 엔터 여러 번 치지 않고 한 번에 다음 쪽으로 넘기기!
+        </div>
+        <div class="shot-hint">🔍 그림을 클릭하면 크게 볼 수 있어요</div>
+      </div>
+
+      <!-- 대화상자 2개 나란히 -->
+      <div class="grid-2">
+        <div class="shot-box" style="margin:0;">
+          <img src="imgs_hwp8/ann_03_page_num.png" alt="쪽 번호 매기기 창" onclick="openLightbox(this)" />
+          <div class="shot-cap">
+            <strong>🔢 번호 넣는 순서:</strong><br>
+            <span class="cnum">1</span> 아래 가운데 동그라미(<code>-1-</code>) 클릭<br>
+            <span class="cnum blue">2</span> <code>1,2,3</code>과 <strong>☑ 줄표 넣기</strong> 확인<br>
+            <span class="cnum green">3</span> 오른쪽 위 <strong>[넣기]</strong> 버튼 클릭!
+          </div>
+        </div>
+
+        <div class="shot-box" style="margin:0;">
+          <img src="imgs_hwp8/ann_04_hide_num.png" alt="현재 쪽만 감추기 창" onclick="openLightbox(this)" />
+          <div class="shot-cap">
+            <strong>🙈 1쪽(표지)만 번호 숨기는 순서:</strong><br>
+            먼저 마우스로 <strong>1쪽 본문</strong>을 클릭한 뒤,<br>
+            <strong>[쪽] ▶ [현재 쪽만 감추기]</strong> 클릭!<br>
+            <span class="cnum">1</span> <strong>[☑ 쪽 번호]</strong> 체크 → <span class="cnum green">2</span> <strong>[설정]</strong> 클릭!
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>🗑️ 페이지 번호를 없애고 싶을 때는?</strong><br>
+        <span class="menu-path">쪽 ▶ 쪽 번호 매기기</span>를 다시 열어서 왼쪽 아래 <strong>[○ 쪽 번호 없음]</strong>을 클릭하고 <strong>[넣기]</strong>를 누르면 깔끔하게 사라집니다!
+      </div>
+    </section>
+
+    <!-- 실습 2-1 -->
+    <section class="lab p2">
+      <div class="lab-head">
+        <div class="lab-title">🧪 실습 2-1 · 3장짜리 '일상 속 신기한 생활과학 미니북' 만들고 페이지 번호 넣기</div>
+        <span class="lab-meta">10분 · 생활과학 + 자동 번호</span>
+      </div>
+      <div class="lab-body">
+        <p style="margin-top:0;"><strong>[쪽 나누기]</strong> 버튼으로 3장짜리 과학 미니북을 만든 뒤, 아래 가운데 자동 번호를 붙여 봅시다!</p>
+        <ul class="steps">
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>1단계:</strong> <span class="menu-path">파일 ▶ 새 문서</span>를 열고 1쪽(표지)에 <strong>[ 일상 속 신기한 생활과학 미니북 ]</strong>을 크게(28pt, 가운데 정렬) 입력합니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>2단계:</strong> <span class="menu-path">쪽 ▶ 쪽 나누기</span>를 클릭해 <strong>2쪽</strong>으로 넘어간 뒤, <strong>1장. 전자레인지는 왜 불 없이 음식을 데울까?</strong> (내용: 마이크로파가 음식 속 물 분자를 초당 24억 번 흔들어 마찰열을 만듭니다.)를 씁니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>3단계:</strong> 다시 <span class="menu-path">쪽 ▶ 쪽 나누기</span>를 클릭해 <strong>3쪽</strong>으로 넘어간 뒤, <strong>2장. 겨울 도로에 염화칼슘을 뿌리면 눈이 녹는 이유</strong> (내용: 물이 어는 온도를 영하로 낮춰 얼음이 다시 물로 녹게 만듭니다.)를 씁니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>4단계:</strong> <span class="menu-path">쪽 ▶ 쪽 번호 매기기</span> 클릭 → <strong>아래 가운데</strong> 동그라미 선택, <strong>☑ 줄표 넣기</strong> 확인 → <strong>[넣기]</strong> 클릭!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>5단계:</strong> 화면을 위아래로 내려서 <code>- 1 -</code>, <code>- 2 -</code>, <code>- 3 -</code>이 자동으로 찍혔는지 확인합니다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 실습 2-2 -->
+    <section class="lab p2">
+      <div class="lab-head">
+        <div class="lab-title">🧪 실습 2-2 · 진짜 책처럼! 1쪽(표지)만 페이지 번호 숨기기</div>
+        <span class="lab-meta">6분 · 표지 번호 감추기</span>
+      </div>
+      <div class="lab-body">
+        <p style="margin-top:0;">방금 만든 3장짜리 <strong>생활과학 미니북</strong>의 <strong>1쪽(표지)에만 번호가 안 보이게</strong> 숨겨 봅시다!</p>
+        <ul class="steps">
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>1단계:</strong> 마우스로 <strong>1쪽(표지)</strong> 글자 아무 곳이나 클릭합니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>2단계:</strong> <span class="menu-path">쪽 ▶ 현재 쪽만 감추기</span>를 클릭합니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>3단계:</strong> <strong>[☑ 쪽 번호]</strong>에 체크하고 오른쪽 위 <strong>[설정]</strong> 클릭! → 1쪽 번호는 사라지고 2쪽(<code>- 2 -</code>), 3쪽(<code>- 3 -</code>)만 남는지 확인! 👏</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 기능 4: 쪽 테두리 / 배경 -->
+    <section class="card">
+      <div class="card-head">
+        <h3 class="card-title"><span class="num-dot p2">4</span> 쪽 테두리 / 배경 — 하얀 A4를 액자·포스터로 변신!</h3>
+        <span class="menu-path">쪽 ▶ 쪽 테두리/배경</span>
+      </div>
+
+      <div class="one-liner p2">
+        💡 한 줄 요약: <strong>[테두리]</strong> 탭에서는 종이 사방에 액자 선을, <strong>[배경]</strong> 탭에서는 종이 바탕 색이나 사진을 넣습니다!
+      </div>
+
+      <!-- 메뉴 찾아가기 캡처 -->
+      <div class="shot-box">
+        <img src="imgs_hwp8/ann_01_jjok_border.png" alt="한글 쪽 메뉴에서 쪽 테두리/배경 찾기" onclick="openLightbox(this)" />
+        <div class="shot-cap">
+          <span class="cnum">1</span> 맨 위 <strong>[쪽]</strong> 메뉴 클릭! → <span class="cnum">2</span> 노란 꽃 액자 그림 <strong>[쪽 테두리/배경]</strong> 클릭!
+        </div>
+        <div class="shot-hint">🔍 그림을 클릭하면 크게 볼 수 있어요</div>
+      </div>
+
+      <!-- 테두리 탭 & 배경 탭 실제 캡처 나란히 -->
+      <div class="grid-2">
+        <div class="shot-box" style="margin:0;">
+          <img src="imgs_hwp8/ann_05_border_tab.png" alt="쪽 테두리 탭 화면" onclick="openLightbox(this)" />
+          <div class="shot-cap">
+            <strong>🖼️ [테두리] 탭 따라하기:</strong><br>
+            <span class="cnum blue">1</span> <strong>종류 · 굵기 · 색</strong>을 먼저 고릅니다.<br>
+            <span class="cnum">2</span> <strong>★필수!★</strong> 오른쪽 아래 <strong>파란 네모 [모두] 버튼</strong>을 꼭 누르세요! (안 누르면 선이 안 생겨요!)<br>
+            <span class="cnum purple">3</span> <strong>적용 쪽:</strong> 전체는 <code>모두</code>, 표지만 넣을 땐 <code>첫 쪽만</code>!<br>
+            <span class="cnum green">4</span> 오른쪽 위 <strong>[설정]</strong> 클릭!
+          </div>
+        </div>
+
+        <div class="shot-box" style="margin:0;">
+          <img src="imgs_hwp8/ann_06_bg_tab.png" alt="쪽 배경 탭 화면" onclick="openLightbox(this)" />
+          <div class="shot-cap">
+            <strong>🎨 [배경] 탭 따라하기:</strong><br>
+            <span class="cnum">1</span> 위쪽 <strong>[배경]</strong> 탭을 클릭합니다.<br>
+            <span class="cnum blue">2</span> <strong>색</strong> 동그라미를 누르고 <strong>면 색</strong>에서 아주 연한 파스텔 색을 고릅니다.<br>
+            <span class="cnum purple">3</span> 사진을 넣을 땐 <strong>☑ 그림</strong> 체크 → 파일 고르고 <strong>☑ 워터마크 효과</strong> 체크!<br>
+            <span class="cnum green">4</span> 오른쪽 위 <strong>[설정]</strong> 클릭!
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>⚠️ 가장 많이 실수하는 부분!</strong><br>
+        테두리에서 종류·굵기·색을 골랐는데 [설정]을 눌러도 테두리가 안 보인다면? <strong>빨간 ②번 [모두] 버튼</strong>을 안 눌러서 그렇습니다! 네모 상자 4면에 선이 그려졌는지 꼭 눈으로 확인하세요!
+      </div>
+    </section>
+
+    <!-- 실습 2-3 -->
+    <section class="lab p2">
+      <div class="lab-head">
+        <div class="lab-title">🧪 실습 2-3 · 냉장고에 붙여두는 '식재료 실온 보관 꿀팁 카드' 꾸미기</div>
+        <span class="lab-meta">12분 · 생활 꿀팁 + 테두리 + 배경</span>
+      </div>
+      <div class="lab-body">
+        <p style="margin-top:0;">하얀 종이에 <strong>파란 이중선 테두리 + 연한 하늘색 배경</strong>을 입혀서 냉장고 문에 붙여두고 보는 스마트한 꿀팁 카드를 만들어 봅시다!</p>
+
+        <div class="sample-box">
+          <div class="sample-head">
+            <span>📋 실습용 텍스트</span>
+            <button class="copy-btn" onclick="copySample('s23', this)">텍스트 복사</button>
+          </div>
+          <pre class="sample-text" id="s23">🧊 냉장고에 넣으면 오히려 맛없어지는 식재료 5가지
+
+• 감자 : 차가우면 전분이 당으로 변해 색이 검어지고 텁텁해집니다. (서늘한 실온 보관)
+• 토마토 : 냉장 보관 시 세포막이 손상돼 풍미가 사라집니다. (꼭지 아래로 실온 보관)
+• 바나나 : 10℃ 이하에서 껍질이 까맣게 변하는 저온 장해가 생깁니다.
+• 커피 원두 : 냉장고 냄새를 빨아들이고 습기로 산패가 빨라집니다. (밀폐 용기 실온 보관)
+• 꿀 : 차가우면 하얗게 굳는 결정 현상이 생깁니다. (직사광선 피해 실온 보관)</pre>
+        </div>
+
+        <ul class="steps">
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>1단계:</strong> <span class="menu-path">파일 ▶ 새 문서</span>에 위 텍스트를 붙여넣고, 제목은 <strong>24pt·진하게·가운데</strong>, 본문은 <strong>15pt·줄간격 180%</strong>로 꾸밉니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>2단계:</strong> <span class="menu-path">쪽 ▶ 쪽 테두리/배경</span> 클릭 → <strong>[테두리]</strong> 탭에서 <strong>종류: 이중선</strong>, <strong>굵기: 1.0mm</strong>, <strong>색: 파랑(또는 남색)</strong> 선택!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>3단계:</strong> 빨간 ②번 <strong>[모두]</strong> 버튼을 꼭 눌러서 네모 4면에 파란 이중선이 생겼는지 확인합니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>4단계:</strong> 위쪽 <strong>[배경]</strong> 탭 클릭 → <strong>[○ 색]</strong> 선택 → <strong>면 색: 아주 연한 하늘색</strong> 선택 → <strong>[설정]</strong> 클릭!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>5단계:</strong> 왼쪽 위 <strong>[미리 보기]</strong> 아이콘을 눌러 완성된 꿀팁 카드를 감상합니다! ✨</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 실습 2-4 -->
+    <section class="lab p2">
+      <div class="lab-head">
+        <div class="lab-title">🧪 실습 2-4 · 보너스! '첫 쪽(표지)에만' 테두리 넣기</div>
+        <span class="lab-meta">7분 · 적용 쪽 옵션</span>
+      </div>
+      <div class="lab-body">
+        <p style="margin-top:0;">아까 만든 3장짜리 <strong>생활과학 미니북</strong>에서 <strong>표지(1쪽)에만 액자를 넣고, 2~3쪽은 깨끗한 흰 종이</strong>로 두는 방법입니다!</p>
+        <ul class="steps">
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>1단계:</strong> 2장 이상인 문서에서 <span class="menu-path">쪽 ▶ 쪽 테두리/배경</span>을 클릭합니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>2단계:</strong> 마음에 드는 테두리 선을 고르고 <strong>[모두]</strong> 버튼 클릭!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>3단계:</strong> 아래쪽 <strong>적용 쪽</strong>에서 <strong>[○ 첫 쪽만]</strong>을 클릭하고 <strong>[설정]</strong>!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>4단계:</strong> 1쪽에만 액자가 생기고 2~3쪽은 깨끗하게 비어 있는지 확인합니다!</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3교시: 실전 종합 실습 & 마무리 -->
+    <!-- ========================================================= -->
+    <div class="period-banner p3" id="p3">
+      <div>
+        <h2>3교시 · 실전 종합 실습 : 배운 4가지 한 번에 써먹기!</h2>
+        <div class="pb-sub">박물관 전시 카드와 세계사 소책자, 멋진 교양 작품 2개를 완성해 봅니다.</div>
+      </div>
+      <span class="pb-time">50분</span>
+    </div>
+
+    <!-- 종합 프로젝트 A: 가로형 세계사 전시 해설 카드 -->
+    <section class="lab p3">
+      <div class="lab-head">
+        <div class="lab-title">🏛️ 종합 프로젝트 A · 가로형 세계사 전시 카드 [나폴레옹과 통조림의 탄생]</div>
+        <span class="lab-meta">20분 · 세계사 + 가로 + 여백 + 테두리 + 배경</span>
+      </div>
+      <div class="lab-body">
+        <div class="grid-2" style="align-items:center;">
+          <!-- 완성품 미리보기 -->
+          <div class="doc-preview" style="width:100%; background:linear-gradient(180deg,#fffef7 0%,#f9f3e1 100%); border:7px double #7c5a1e; padding:22px 20px; text-align:center;">
+            <div style="font-size:0.82rem; color:#8a6823; font-weight:800; letter-spacing:0.12em;">WORLD HISTORY GALLERY · 1809</div>
+            <div style="font-size:1.38rem; font-weight:900; color:#3d2b0c; margin:8px 0 12px;">나폴레옹과 통조림의 탄생</div>
+            <div style="font-size:0.9rem; line-height:1.72; color:#332a18; text-align:left; margin-bottom:14px;">
+              유럽 전역을 누비던 나폴레옹 군대의 가장 큰 적은 총알이 아니라 <strong>'상한 음식'</strong>이었습니다.
+              1795년 프랑스 정부가 거액의 상금을 내걸자, 제과사 <strong>니콜라 아페르</strong>가 14년 연구 끝에
+              유리병에 음식을 밀봉해 끓이는 <strong>병조림(통조림의 시초)</strong>을 발명했습니다.
+            </div>
+            <div style="font-size:0.84rem; color:#6b542a; font-weight:800; border-top:1px dashed #c9b383; padding-top:8px;">
+              💡 흥미로운 사실: 깡통 통조림(1810)보다 통조림 따개(1858)가 48년이나 늦게 발명되었습니다!
+            </div>
+          </div>
+
+          <!-- 복사 텍스트 -->
+          <div>
+            <p style="margin-top:0;"><strong>사용할 기능 4종 세트:</strong><br>
+              ✅ 방향: <strong>[쪽] ▶ [가로]</strong><br>
+              ✅ 여백: <strong>[쪽] ▶ [편집 용지]</strong> 사방 20mm<br>
+              ✅ 테두리: <strong>고동색/금색 이중선</strong><br>
+              ✅ 배경: <strong>은은한 크림/연노랑</strong>
+            </p>
+            <div class="sample-box" style="margin:0;">
+              <div class="sample-head">
+                <span>📋 전시 해설 문구 복사</span>
+                <button class="copy-btn" style="background:var(--p3);" onclick="copySample('s3a', this)">텍스트 복사</button>
+              </div>
+              <pre class="sample-text" id="s3a">WORLD HISTORY GALLERY · 1809
+
+나폴레옹과 통조림의 탄생
+
+유럽 전역을 누비던 나폴레옹 군대의 가장 큰 적은 총알이 아니라 '상한 음식'이었습니다.
+1795년 프랑스 정부가 음식을 오래 보관할 기술에 거액의 상금을 내걸자,
+파리의 제과사 니콜라 아페르가 14년 연구 끝에 유리병에 음식을 밀봉해 끓이는 '병조림'을 발명했습니다.
+이 기술이 곧 영국에서 양철 깡통으로 발전해 오늘날의 통조림이 되었습니다.
+
+※ 재미있는 뒷이야기 : 깡통 통조림은 1810년에 발명됐지만, 정작 통조림 따개는 48년 뒤인 1858년에야 등장해 그동안 군인들은 칼과 망치로 깡통을 뜯어 먹었습니다.</pre>
+            </div>
+          </div>
+        </div>
+
+        <ul class="steps" style="margin-top:16px;">
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>1단계 (종이 눕히기 &amp; 여백):</strong> <span class="menu-path">파일 ▶ 새 문서</span> → <span class="menu-path">쪽 ▶ 가로</span> 클릭 → <span class="menu-path">쪽 ▶ 편집 용지</span>에서 위·아래·왼·오른 <strong>20mm</strong> 입력 후 <strong>[설정]</strong>.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>2단계 (테두리):</strong> <span class="menu-path">쪽 ▶ 쪽 테두리/배경</span> → [테두리] 탭 → <strong>이중선, 1.5mm, 진한 갈색/금색</strong> → <strong>[모두]</strong> 버튼 꼭 클릭! → 위치에서 <strong>[○ 종이 기준]</strong>(10mm).</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>3단계 (배경):</strong> [배경] 탭 → <strong>[○ 색]</strong> → <strong>아주 연한 노랑(크림색)</strong> 선택 → <strong>[설정]</strong>!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>4단계 (글 꾸미기):</strong> 문구를 붙여넣고, 제목은 <strong>30pt·진하게·가운데</strong>, 본문은 <strong>16pt·줄간격 180%</strong>로 박물관 안내판처럼 멋지게 정돈합니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>5단계 (확인 &amp; 저장):</strong> 왼쪽 위 <strong>[미리 보기]</strong>로 감상한 뒤, <strong>[저장하기(디스켓)]</strong>을 눌러 <code>통조림의_탄생</code>으로 저장합니다! 🎉</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 종합 프로젝트 B: 2장짜리 세계사 단편 소책자 -->
+    <section class="lab p3">
+      <div class="lab-head">
+        <div class="lab-title">⛵ 종합 프로젝트 B · 2장짜리 세계사 단편 소책자 [후추 한 줌이 바꾼 세계사]</div>
+        <span class="lab-meta">20분 · 오늘 배운 기능 총출동!</span>
+      </div>
+      <div class="lab-body">
+        <p style="margin-top:0;">1쪽은 <strong>테두리·배경이 멋진 소책자 표지(번호 숨김)</strong>, 2쪽은 <strong>깔끔한 본문(아래 <code>- 2 -</code> 번호 표시)</strong>으로 세련된 2장짜리 세계사 단편집을 완성해 봅시다!</p>
+
+        <div class="grid-2" style="margin-bottom:14px;">
+          <div class="doc-preview" style="width:100%; background:#eef5f2; border:5px double #146650; text-align:center; padding:22px 14px;">
+            <div style="font-size:0.84rem; font-weight:900; color:#146650; margin-bottom:10px;">1쪽 (표지 · 첫 쪽만 테두리/배경 · 번호 감춤!)</div>
+            <div style="font-size:1.28rem; font-weight:900; color:#124d3d; margin:16px 0 8px;">⛵ 후추 한 줌이<br>세상을 바꿨다</div>
+            <div style="font-size:0.9rem; color:#3d5a50; margin-bottom:20px;">향신료와 대항해시대의 비밀</div>
+            <div style="font-size:0.86rem; color:#4f665e;">세계사 한 입 읽기 시리즈 · 제1편</div>
+          </div>
+          <div class="doc-preview" style="width:100%; background:#ffffff; border:2px solid #cbd5e1; padding:18px 16px; display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="font-size:0.84rem; font-weight:900; color:#1f52a3; margin-bottom:8px;">2쪽 (본문 · 테두리 없음 · 쪽 번호 표시!)</div>
+              <div style="font-weight:900; margin-bottom:6px;">🌶️ 왜 유럽인은 후추에 열광했을까?</div>
+              <div style="font-size:0.88rem; color:#3b4944; line-height:1.65;">
+                • 중세 유럽에서 후추는 금과 같은 무게로 거래될 만큼 귀했습니다.<br>
+                • 육로가 막히자 바닷길을 찾아 떠났고, 콜럼버스와 바스쿠 다가마의 항해가 시작됐습니다.
+              </div>
+            </div>
+            <div style="text-align:center; font-weight:900; color:#1f52a3; margin-top:16px; font-size:0.94rem;">- 2 -</div>
+          </div>
+        </div>
+
+        <div class="sample-box">
+          <div class="sample-head">
+            <span>📋 1쪽(표지) + 2쪽(본문) 텍스트 복사</span>
+            <button class="copy-btn" style="background:var(--p3);" onclick="copySample('s3b', this)">텍스트 복사</button>
+          </div>
+          <pre class="sample-text" id="s3b">⛵ 후추 한 줌이 세상을 바꿨다
+향신료와 대항해시대의 비밀
+
+세계사 한 입 읽기 시리즈 · 제1편
+
+--- (이 줄을 지우고 [쪽] → [쪽 나누기]를 누르세요!) ---
+
+1. 금보다 비쌌던 검은 보석, 후추
+중세 유럽에는 냉장고가 없어 겨울철 고기를 오래 보관하고 잡내를 잡기 위해 인도산 후추가 꼭 필요했습니다.
+당시 후추는 같은 무게의 금과 맞바꿀 정도로 비싸서, 세금이나 집세를 후추로 내기도 했습니다.
+
+2. 막혀버린 실크로드, 바다로 눈을 돌리다
+1453년 오스만 제국이 동서양 무역의 요충지인 콘스탄티노플을 점령하면서 육로 가격이 폭등했습니다.
+이에 포르투갈과 스페인은 중간 상인을 거치지 않고 인도로 직접 가는 바닷길을 찾기 시작했습니다.
+
+3. 세계 지도를 바꾼 세 번의 항해
+• 1492년 콜럼버스 : 서쪽으로 가면 인도가 나올 줄 알고 떠났다가 아메리카 대륙 발견
+• 1498년 바스쿠 다가마 : 아프리카 희망봉을 돌아 마침내 인도 항로 개척 성공
+• 1519년 마젤란 탐험대 : 사상 최초로 지구가 둥글다는 사실을 증명한 세계 일주 시작</pre>
+        </div>
+
+        <ul class="steps">
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>1단계 (여백):</strong> <span class="menu-path">파일 ▶ 새 문서</span>(세로) → <span class="menu-path">쪽 ▶ 쪽 여백 ▶ 좁게1</span> 클릭!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>2단계 (2쪽 나누기):</strong> 위 텍스트를 붙여넣고, 중간 안내 줄(<code>--- ... ---</code>)을 지운 뒤 그 자리에서 <span class="menu-path">쪽 ▶ 쪽 나누기</span>를 클릭해 2쪽으로 넘깁니다.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>3단계 (첫 쪽만 테두리/배경):</strong> <span class="menu-path">쪽 ▶ 쪽 테두리/배경</span> → 초록 이중선 + <strong>[모두]</strong> + 연초록 배경 → 아래쪽 <strong>적용 쪽: [○ 첫 쪽만]</strong> 선택 → <strong>[설정]</strong>!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>4단계 (페이지 번호):</strong> <span class="menu-path">쪽 ▶ 쪽 번호 매기기</span> → <strong>아래 가운데</strong>, <strong>☑ 줄표 넣기</strong> → <strong>[넣기]</strong>.</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>5단계 (표지 번호 숨기기):</strong> 마우스로 <strong>1쪽(표지)</strong>을 클릭한 뒤 <span class="menu-path">쪽 ▶ 현재 쪽만 감추기</span> → <strong>[☑ 쪽 번호]</strong> 체크 → <strong>[설정]</strong>!</span></label></li>
+          <li><label><input type="checkbox" onchange="toggleStep(this)"><span><strong>6단계 (최종 확인 &amp; 저장):</strong> 왼쪽 위 <strong>[미리 보기]</strong>로 1쪽과 2쪽을 확인하고 <strong>[저장하기]</strong>로 저장합니다! 🥳</span></label></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 자유 도전 미션 -->
+    <section class="card">
+      <div class="card-head">
+        <h3 class="card-title"><span class="num-dot p3">★</span> 시간이 남는 분을 위한 자유 도전 미션 (택 1)</h3>
+        <span class="lab-meta">보너스 10분</span>
+      </div>
+      <div class="grid-2">
+        <div class="ba-card" style="background:#fffdf7; border-color:#f0d29c;">
+          <span class="ba-tag" style="background:var(--p3-soft); color:var(--p3);">도전 1 · 생활 꿀팁 가로 카드</span>
+          <p style="margin:0;"><strong>"스마트폰 배터리 수명 2배 늘리는 3가지 습관"</strong><br>
+          (① 20~80% 충전 유지 ② 충전 중 고열 앱 피하기 ③ 정품 충전기 사용)<br>
+          <strong>[쪽] ▶ [가로]</strong> + 진한 주황 테두리 + 연노랑 배경으로 깔끔한 인포그래픽 카드 만들기!</p>
+        </div>
+        <div class="ba-card" style="background:#f5f9ff; border-color:#bdd4f5;">
+          <span class="ba-tag" style="background:var(--p2-soft); color:var(--p2);">도전 2 · 3장짜리 생활과학 노트</span>
+          <p style="margin:0;"><strong>"왜 하늘은 파랗고 노을은 붉을까?"</strong><br>
+          1쪽 표지(첫 쪽만 테두리/배경, 번호 숨김) + 2쪽 낮에 파란 이유(<code>- 2 -</code>) + 3쪽 저녁에 붉은 이유(<code>- 3 -</code>)로 미니 과학책 만들기!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 마무리 퀴즈 & 한 장 요약표 -->
+    <!-- ========================================================= -->
+    <section class="card" id="quiz">
+      <div class="card-head">
+        <h3 class="card-title"><span class="num-dot">Q</span> 3분 복습! 눌러서 맞히는 메뉴 찾아가기 퀴즈</h3>
+        <span class="lab-meta">단축키 없는 쉬운 퀴즈</span>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">Q1. 오늘 배운 [쪽 여백], [가로/세로], [쪽 번호], [쪽 테두리/배경]은 한글 맨 위 어느 메뉴에 다 모여 있나요?</div>
+        <div class="quiz-opts">
+          <button class="q-btn" onclick="checkQuiz(this, false)">[보안] 메뉴</button>
+          <button class="q-btn" onclick="checkQuiz(this, true)">[쪽] 메뉴</button>
+          <button class="q-btn" onclick="checkQuiz(this, false)">[검토] 메뉴</button>
+        </div>
+        <div class="q-exp">✅ 정답: [쪽] 메뉴! 종이와 관련된 모든 기능은 맨 위 [쪽]만 누르면 다 나옵니다.</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">Q2. 쪽 테두리에서 선 종류와 색을 골랐는데 [설정]을 눌러도 테두리가 안 나와요! 뭘 안 눌렀을까요?</div>
+        <div class="quiz-opts">
+          <button class="q-btn" onclick="checkQuiz(this, true)">파란 네모 [모두] 버튼</button>
+          <button class="q-btn" onclick="checkQuiz(this, false)">[취소] 버튼</button>
+          <button class="q-btn" onclick="checkQuiz(this, false)">[새 문서] 버튼</button>
+        </div>
+        <div class="q-exp">✅ 정답: [모두] 버튼! 선 스타일을 고른 뒤 반드시 [모두]를 눌러 네모 4면에 선을 그려야 합니다.</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">Q3. 1쪽(표지)에만 페이지 번호를 숨기려면 1쪽을 클릭한 뒤 어디를 눌러야 할까요?</div>
+        <div class="quiz-opts">
+          <button class="q-btn" onclick="checkQuiz(this, false)">[쪽] ▶ [세로]</button>
+          <button class="q-btn" onclick="checkQuiz(this, true)">[쪽] ▶ [현재 쪽만 감추기] ▶ 쪽 번호 체크</button>
+          <button class="q-btn" onclick="checkQuiz(this, false)">[파일] ▶ [불러오기]</button>
+        </div>
+        <div class="q-exp">✅ 정답: [쪽] ▶ [현재 쪽만 감추기] ▶ [쪽 번호] 체크! 1쪽만 숨고 2쪽부터는 그대로 나옵니다.</div>
+      </div>
+
+      <div class="quiz-item">
+        <div class="quiz-q">Q4. 다음 페이지로 깔끔하게 넘어갈 때 엔터를 30번 치는 대신 누르는 버튼은?</div>
+        <div class="quiz-opts">
+          <button class="q-btn" onclick="checkQuiz(this, false)">[쪽] ▶ [가로]</button>
+          <button class="q-btn" onclick="checkQuiz(this, true)">[쪽] ▶ [쪽 나누기]</button>
+          <button class="q-btn" onclick="checkQuiz(this, false)">[쪽] ▶ [쪽 여백]</button>
+        </div>
+        <div class="q-exp">✅ 정답: [쪽] ▶ [쪽 나누기]! 앞쪽 글을 고쳐도 다음 쪽 제목이 밀리지 않습니다.</div>
+      </div>
+
+      <div class="quiz-item" style="margin-bottom:0;">
+        <div class="quiz-q">Q5. 쪽 배경에 사진을 넣었을 때, 사진이 너무 진해서 검은 글씨가 안 보이면 무엇을 체크할까요?</div>
+        <div class="quiz-opts">
+          <button class="q-btn" onclick="checkQuiz(this, true)">워터마크 효과</button>
+          <button class="q-btn" onclick="checkQuiz(this, false)">가로 방향</button>
+          <button class="q-btn" onclick="checkQuiz(this, false)">줄표 넣기</button>
+        </div>
+        <div class="q-exp">✅ 정답: 워터마크 효과! 사진이 은은하게 흐려져서 위쪽 글씨가 또렷하게 잘 보입니다.</div>
+      </div>
+    </section>
+
+    <!-- 한 장 요약표 -->
+    <section class="card">
+      <div class="card-head">
+        <h3 class="card-title"><span class="num-dot p2">📌</span> 오늘 배운 메뉴 찾아가기 한 장 요약</h3>
+        <span class="lab-meta">프린트해서 책상 옆에!</span>
+      </div>
+      <table class="clean">
+        <thead>
+          <tr>
+            <th style="width:20%;">하고 싶은 일</th>
+            <th style="width:32%;">마우스로 찾아가는 길</th>
+            <th style="width:48%;">꼭 기억할 포인트</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 여백 줄이기</strong></td>
+            <td><span class="menu-path">쪽 ▶ 쪽 여백 ▶ 좁게1</span><br><small>(직접 입력: 쪽 ▶ 편집 용지)</small></td>
+            <td>2장으로 넘친 글을 1장에 쏙! (인쇄 잘림 방지: 좁게1 추천)</td>
+          </tr>
+          <tr>
+            <td><strong>② 가로 / 세로</strong></td>
+            <td><span class="menu-path">쪽 ▶ 가로 / 세로</span></td>
+            <td>시간표·상장·안내판은 <strong>글 쓰기 전에 먼저 [가로]</strong> 클릭!</td>
+          </tr>
+          <tr>
+            <td><strong>③ 다음 쪽 넘기기</strong></td>
+            <td><span class="menu-path">쪽 ▶ 쪽 나누기</span></td>
+            <td>엔터 여러 번 치지 말고 클릭 한 번으로 다음 쪽 이동!</td>
+          </tr>
+          <tr>
+            <td><strong>④ 페이지 번호</strong></td>
+            <td><span class="menu-path">쪽 ▶ 쪽 번호 매기기</span></td>
+            <td>아래 가운데 + 줄표 넣기 → <strong>[넣기]</strong></td>
+          </tr>
+          <tr>
+            <td><strong>⑤ 1쪽 번호 숨기기</strong></td>
+            <td><span class="menu-path">쪽 ▶ 현재 쪽만 감추기</span></td>
+            <td>1쪽 클릭 후 <strong>[☑ 쪽 번호]</strong> 체크 → <strong>[설정]</strong></td>
+          </tr>
+          <tr>
+            <td><strong>⑥ 쪽 테두리/배경</strong></td>
+            <td><span class="menu-path">쪽 ▶ 쪽 테두리/배경</span></td>
+            <td>선 고른 뒤 <strong>[모두]</strong> 버튼 필수 클릭! 표지만 넣을 땐 <strong>[첫 쪽만]</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- 이미지 확대 라이트박스 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="확대 이미지" />
+  </div>
+
+  <script>
+    // 1. 기본 글자 크기 20px 조절 (14px ~ 28px)
+    let currentFs = 20;
+    function applyFont() {
+      document.documentElement.style.setProperty('--fs', currentFs + 'px');
+    }
+    function changeFont(delta) {
+      currentFs = Math.min(28, Math.max(14, currentFs + delta));
+      applyFont();
+    }
+    function resetFont() {
+      currentFs = 20;
+      applyFont();
+    }
+
+    // 2. 캡처 이미지 클릭 시 확대 보기
+    function openLightbox(img) {
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // 3. 실습 텍스트 원클릭 복사
+    function copySample(id, btn) {
+      const text = document.getElementById(id).innerText;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => markCopied(btn));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        markCopied(btn);
+      }
+    }
+    function markCopied(btn) {
+      const orig = btn.innerText;
+      btn.innerText = '복사 완료! ✓';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerText = orig;
+        btn.classList.remove('copied');
+      }, 1600);
+    }
+
+    // 4. 실습 체크리스트 & 진행률 저장
+    const STORAGE_KEY = 'hwp2022_day8_checks_v2';
+    function toggleStep(cb) {
+      const li = cb.closest('li');
+      li.classList.toggle('done', cb.checked);
+      saveChecks();
+      updateProgress();
+    }
+    function updateProgress() {
+      const boxes = document.querySelectorAll('.steps input[type="checkbox"]');
+      const checked = Array.from(boxes).filter(b => b.checked).length;
+      const pct = boxes.length ? Math.round((checked / boxes.length) * 100) : 0;
+      document.getElementById('progPill').innerText = `실습 ${checked}/${boxes.length} (${pct}%)`;
+    }
+    function saveChecks() {
+      const boxes = document.querySelectorAll('.steps input[type="checkbox"]');
+      const state = Array.from(boxes).map(b => b.checked);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function loadChecks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        const boxes = document.querySelectorAll('.steps input[type="checkbox"]');
+        boxes.forEach((b, i) => {
+          if (saved[i]) {
+            b.checked = true;
+            b.closest('li').classList.add('done');
+          }
+        });
+      } catch (e) {}
+      updateProgress();
+    }
+
+    // 5. 퀴즈 정답 확인
+    function checkQuiz(btn, isCorrect) {
+      const box = btn.closest('.quiz-item');
+      box.querySelectorAll('.q-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      box.querySelector('.q-exp').style.display = 'block';
+    }
+
+    loadChecks();
+  </script>
+</body>
+</html>

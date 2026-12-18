@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>음악 몰라도 30분 만에 끝내는 Suno 무료 작곡 실전 교재</title>
+<style>
+:root {
+  --fs: 20px;
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --ink: #161c2d;
+  --muted: #4b5563;
+  --line: #dbe2ee;
+  --brand: #4f46e5;
+  --brand-dark: #3730a3;
+  --brand-soft: #eef2ff;
+  --accent: #e11d48;
+  --accent-soft: #fff1f2;
+  --ok: #047857;
+  --ok-soft: #ecfdf5;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --yt: #dc2626;
+  --radius: 20px;
+  --shadow: 0 10px 30px rgba(22, 28, 45, 0.08);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: var(--fs); }
+body {
+  margin: 0;
+  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.72;
+}
+
+button, input, select, textarea { font: inherit; }
+a { color: var(--brand); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* 상단 고정 도구바 */
+.sticky-bar {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: rgba(17, 24, 39, 0.96);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  padding: 12px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.sticky-brand {
+  font-weight: 800;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sticky-badge {
+  background: #4f46e5;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.tb-btn {
+  border: 1px solid rgba(255,255,255,0.28);
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  padding: 7px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: 0.15s;
+}
+.tb-btn:hover { background: rgba(255,255,255,0.22); }
+.tb-btn.active { background: #6366f1; border-color: #818cf8; }
+.tb-btn.stop-all { background: #dc2626; border-color: #f87171; }
+.tb-btn.stop-all:hover { background: #b91c1c; }
+
+/* 전체 레이아웃 */
+.layout {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  max-width: 1460px;
+  margin: 0 auto;
+  gap: 24px;
+  padding: 24px 20px 80px;
+}
+
+/* 왼쪽 목차 */
+aside.toc {
+  position: sticky;
+  top: 78px;
+  align-self: start;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 16px;
+  box-shadow: var(--shadow);
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+}
+.toc-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--brand);
+  margin: 0 0 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--brand-soft);
+}
+.toc a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.toc a:hover { background: var(--brand-soft); color: var(--brand-dark); text-decoration: none; }
+.toc-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+  font-size: 0.78rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+/* 메인 */
+main { min-width: 0; }
+
+/* 히어로 */
+.hero {
+  background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 55%, #7c3aed 100%);
+  color: #fff;
+  border-radius: 26px;
+  padding: 38px 36px;
+  box-shadow: var(--shadow);
+  margin-bottom: 26px;
+}
+.hero-tag {
+  display: inline-block;
+  background: rgba(255,255,255,0.18);
+  border: 1px solid rgba(255,255,255,0.28);
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  margin: 0 0 12px;
+  font-size: 1.95rem;
+  line-height: 1.28;
+}
+.hero p {
+  margin: 0;
+  font-size: 1rem;
+  color: rgba(255,255,255,0.92);
+  max-width: 780px;
+}
+.hero-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-top: 26px;
+}
+.hero-card {
+  background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+.hero-card strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
+.hero-card span { font-size: 0.85rem; color: rgba(255,255,255,0.88); }
+
+/* 섹션 카드 */
+section.chapter {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+  margin-bottom: 26px;
+  box-shadow: var(--shadow);
+}
+.ch-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.ch-badge {
+  background: var(--brand);
+  color: #fff;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+h2 {
+  margin: 0;
+  font-size: 1.45rem;
+  line-height: 1.3;
+}
+h3 {
+  margin: 26px 0 12px;
+  font-size: 1.12rem;
+  color: var(--brand-dark);
+}
+.oneliner {
+  background: var(--brand-soft);
+  border-left: 6px solid var(--brand);
+  padding: 16px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+  margin: 14px 0 22px;
+}
+
+/* 그리드 & 카드 */
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card {
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+  background: #fff;
+}
+.card h4 { margin: 0 0 8px; font-size: 1.02rem; }
+.card p { margin: 6px 0; color: var(--muted); font-size: 0.92rem; }
+
+/* 소리 체험 박스 */
+.sound-lab {
+  background: linear-gradient(180deg, #f5f7ff 0%, #eef2ff 100%);
+  border: 2px solid #c7d2fe;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 20px 0;
+}
+.lab-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.lab-title {
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: var(--brand-dark);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.lab-status {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ok);
+  background: #fff;
+  border: 1px solid #a7f3d0;
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 2px solid #818cf8;
+  background: #fff;
+  color: var(--brand-dark);
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.play-btn:hover { background: #e0e7ff; transform: translateY(-1px); }
+.play-btn.playing {
+  background: var(--brand);
+  color: #fff;
+  border-color: var(--brand-dark);
+  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.35);
+}
+.stop-btn {
+  border: 2px solid #fca5a5;
+  background: #fff1f2;
+  color: #b91c1c;
+  padding: 12px 18px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.stop-btn:hover { background: #ffe4e6; }
+
+/* 시각 비트 표시기 */
+.beat-strip {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+.beat-dot {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid #c7d2fe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--muted);
+  transition: 0.08s;
+}
+.beat-dot.strong { border-color: var(--brand); color: var(--brand-dark); }
+.beat-dot.lit {
+  background: var(--brand);
+  color: #fff;
+  transform: scale(1.1);
+  border-color: var(--brand-dark);
+}
+
+/* 유튜브 레퍼런스 박스 */
+.yt-box {
+  background: #fff5f5;
+  border: 1.5px solid #fecaca;
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin: 18px 0;
+}
+.yt-title {
+  font-weight: 800;
+  color: #991b1b;
+  margin-bottom: 10px;
+  font-size: 0.96rem;
+}
+.yt-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.yt-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  border: 1.5px solid #f87171;
+  color: #b91c1c;
+  padding: 10px 15px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: 0.15s;
+}
+.yt-link:hover { background: #dc2626; color: #fff; text-decoration: none; }
+
+/* Suno UI 목업 (마우스 클릭 경로 시각 안내) */
+.ui-mockup {
+  background: #111827;
+  color: #f3f4f6;
+  border-radius: 18px;
+  padding: 22px;
+  margin: 18px 0;
+  border: 2px solid #374151;
+  cursor: zoom-in;
+  position: relative;
+}
+.ui-mockup-hint {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: rgba(255,255,255,0.14);
+  color: #e5e7eb;
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.suno-shell {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 16px;
+  margin-top: 10px;
+}
+.suno-side {
+  background: #1f2937;
+  border-radius: 12px;
+  padding: 14px;
+  font-size: 0.84rem;
+}
+.suno-nav-item {
+  padding: 8px 10px;
+  border-radius: 8px;
+  margin-bottom: 6px;
+  color: #9ca3af;
+}
+.suno-nav-item.hi {
+  background: #4f46e5;
+  color: #fff;
+  font-weight: 800;
+}
+.suno-main {
+  background: #1f2937;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 0.86rem;
+}
+.suno-field {
+  background: #111827;
+  border: 1.5px solid #4b5563;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 10px 0;
+  color: #d1d5db;
+}
+.step-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f43f5e;
+  color: #fff;
+  font-weight: 900;
+  font-size: 0.85rem;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+/* 알림 박스 */
+.tip-box {
+  background: var(--ok-soft);
+  border: 1.5px solid #6ee7b7;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+.warn-box {
+  background: var(--warn-soft);
+  border: 1.5px solid #fcd34d;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin: 16px 0;
+}
+
+/* 표 */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 0.92rem;
+}
+th, td {
+  border: 1.5px solid var(--line);
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #f1f5f9; font-weight: 800; }
+
+/* 노래 구조 에너지 바 */
+.form-bars {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  align-items: end;
+  min-height: 200px;
+  background: #fff;
+  border: 1.5px solid #c7d2fe;
+  border-radius: 16px;
+  padding: 18px 14px 14px;
+  margin-top: 14px;
+}
+.form-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.form-bar {
+  width: 100%;
+  border-radius: 12px 12px 6px 6px;
+  background: linear-gradient(180deg, #6366f1, #4338ca);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.82rem;
+  transition: 0.15s;
+}
+.form-col:hover .form-bar { filter: brightness(1.12); transform: translateY(-3px); }
+.form-col.active .form-bar { background: linear-gradient(180deg, #f43f5e, #be123c); }
+.form-label { font-size: 0.8rem; font-weight: 800; text-align: center; }
+
+/* 프롬프트 박스 & 복사 버튼 */
+.prompt-box {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin: 10px 0;
+}
+.copy-btn {
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.copy-btn:hover { background: var(--brand-dark); }
+
+/* 프롬프트 조립기 */
+.builder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 16px 0;
+}
+.builder-group {
+  background: #f8fafc;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+.builder-group label {
+  display: block;
+  font-weight: 800;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  color: var(--brand-dark);
+}
+.builder-group select, .builder-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #fff;
+  font-size: 0.92rem;
+}
+
+/* 체크리스트 */
+.checklist label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.checklist label:hover { background: #f8fafc; }
+.checklist input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--brand); }
+
+/* 라이트박스 */
+.lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.88);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lightbox.open { display: flex; }
+.lightbox-inner {
+  max-width: 960px;
+  width: 100%;
+  background: #111827;
+  border-radius: 20px;
+  padding: 24px;
+  color: #fff;
+  position: relative;
+  max-height: 90vh;
+  overflow: auto;
+}
+.lightbox-close {
+  position: sticky;
+  top: 0;
+  float: right;
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* 로컬 mp3 참고 플레이어 */
+.sample-audio {
+  background: #f8fafc;
+  border: 1.5px solid var(--line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+.sample-audio audio { width: 100%; margin-top: 8px; }
+
+@media (max-width: 980px) {
+  .layout { grid-template-columns: 1fr; }
+  aside.toc { position: static; max-height: none; }
+  .hero-cards, .grid2, .grid3, .builder-grid, .suno-shell { grid-template-columns: 1fr; }
+  .form-bars { grid-template-columns: repeat(3, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- 상단 고정 도구바 -->
+<div class="sticky-bar">
+  <div class="sticky-brand">
+    <span class="sticky-badge">Suno 무료 기준</span>
+    <span>음악 몰라도 바로 만드는 AI 작곡 실전 교재</span>
+  </div>
+  <div class="toolbar">
+    <button class="tb-btn" id="fs-sm" onclick="setFontSize(18, 'fs-sm')">작게</button>
+    <button class="tb-btn active" id="fs-md" onclick="setFontSize(20, 'fs-md')">기본(20px)</button>
+    <button class="tb-btn" id="fs-lg" onclick="setFontSize(24, 'fs-lg')">크게</button>
+    <button class="tb-btn stop-all" onclick="stopAllAudio()">■ 소리 정지</button>
+  </div>
+</div>
+
+<div class="layout">
+  <!-- 왼쪽 목차 -->
+  <aside class="toc">
+    <div class="toc-title">목차 (클릭해서 이동)</div>
+    <a href="#ch0"><span class="toc-num">0</span>Suno 무료 사용법 &amp; 규칙</a>
+    <a href="#ch1"><span class="toc-num">1</span>빠르기 (BPM) 귀로 익히기</a>
+    <a href="#ch2"><span class="toc-num">2</span>분위기 (장조 vs 단조)</a>
+    <a href="#ch3"><span class="toc-num">3</span>박자와 리듬 (느낌 결정타)</a>
+    <a href="#ch4"><span class="toc-num">4</span>악기 &amp; 보컬 조합 공식</a>
+    <a href="#ch5"><span class="toc-num">5</span>노래 구조 (설계도 태그)</a>
+    <a href="#ch6"><span class="toc-num">6</span>나만의 프롬프트 조립기</a>
+    <a href="#ch7"><span class="toc-num">7</span>무료 크레딧 실전 3곡 실습</a>
+  </aside>
+
+  <main>
+    <!-- 히어로 -->
+    <header class="hero">
+      <div class="hero-tag">이론 암기 0% · 소리 버튼 클릭 + 유튜브 비교 + 바로 복붙</div>
+      <h1>음악을 전혀 몰라도<br>내 머릿속 노래를 Suno로 만드는 법</h1>
+      <p>
+        “누구누구 스타일로 만들어줘”는 매번 복불복입니다.<br>
+        음악 공부할 시간 없는 분들을 위해 <strong>딱 5가지 소리 감각</strong>만 버튼으로 눌러 귀로 익히고,
+        그 감각을 <strong>Suno 무료 계정</strong>에 그대로 입력해 원하는 곡을 뽑는 실전 교재입니다.
+      </p>
+      <div class="hero-cards">
+        <div class="hero-card">
+          <strong>1. 진짜 소리 재생</strong>
+          <span>이 페이지의 버튼을 누르면 BPM·화음·리듬·악기 소리가 바로 나옵니다.</span>
+        </div>
+        <div class="hero-card">
+          <strong>2. 유튜브 레퍼런스</strong>
+          <span>설명 대신 실제 유명 곡 유튜브 링크로 10초 만에 감을 잡습니다.</span>
+        </div>
+        <div class="hero-card">
+          <strong>3. 무료 크레딧 최적화</strong>
+          <span>하루 50크레딧(약 10곡)을 낭비 없이 쓰는 Custom 모드 실전 공식!</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHAPTER 0: Suno 무료 사용자 기준 -->
+    <section class="chapter" id="ch0">
+      <div class="ch-head">
+        <span class="ch-badge">STEP 0</span>
+        <h2>Suno 무료 사용자, 딱 이것만 알고 시작하세요</h2>
+      </div>
+      <div class="oneliner">
+        무료 계정도 매일 50크레딧(약 10곡)이 충전되며, 핵심 기능인 <strong>Custom 모드(가사+스타일 직접 입력)</strong>를 그대로 쓸 수 있습니다!
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>항목</th>
+            <th>Suno 무료 플랜 기준</th>
+            <th>초보자 실전 꿀팁</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>매일 무료 크레딧</strong></td>
+            <td>매일 <strong>50크레딧</strong> 자동 리셋 (이월 안 됨)</td>
+            <td>1번 생성 = 10크레딧(2곡 나옴) → 하루 5번(10곡) 실험 가능</td>
+          </tr>
+          <tr>
+            <td><strong>사용 모델</strong></td>
+            <td>무료 전용 기본 모델 (v6-mini 등 무료 티어)</td>
+            <td>유료 모델보다 <strong>프롬프트를 짧고 명확하게</strong> 쓸수록 퀄리티가 좋습니다.</td>
+          </tr>
+          <tr>
+            <td><strong>저작권 / 수익화</strong></td>
+            <td>개인 감상·연습용만 가능 (상업적 이용 불가)</td>
+            <td>유튜브 수익 창출이나 음원 발매는 유료 플랜 생성 곡만 가능합니다.</td>
+          </tr>
+          <tr>
+            <td><strong>다운로드</strong></td>
+            <td>무료는 다운로드 횟수 제한 있음</td>
+            <td>마음에 드는 곡만 골라서 아껴 쓰거나 Suno 웹에서 공유 링크로 들으세요.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>마우스로 따라하는 Suno 무료 화면 클릭 순서</h3>
+      <p>아래 그림을 클릭하면 크게 확대해서 볼 수 있습니다. <strong>① → ② → ③ → ④ → ⑤</strong> 순서대로만 클릭하세요.</p>
+
+      <div class="ui-mockup" onclick="openLightbox(this)" title="클릭하면 크게 확대됩니다">
+        <span class="ui-mockup-hint">클릭해서 확대</span>
+        <div style="font-weight:800; font-size:0.95rem; margin-bottom:8px;">
+          Suno 웹사이트 (suno.com) 로그인 후 Custom 모드 화면
+        </div>
+        <div class="suno-shell">
+          <div class="suno-side">
+            <div style="font-weight:900; font-size:1.1rem; margin-bottom:12px; color:#fff;">SUNO</div>
+            <div class="suno-nav-item">Home</div>
+            <div class="suno-nav-item hi"><span class="step-num">1</span>Create (만들기)</div>
+            <div class="suno-nav-item">Library (내 곡)</div>
+          </div>
+          <div class="suno-main">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+              <div><span class="step-num">2</span><strong>Custom</strong> 스위치 켜기 (ON)</div>
+              <span style="background:#4f46e5; padding:4px 12px; border-radius:999px; font-weight:800; font-size:0.8rem;">Custom ON</span>
+            </div>
+            <div class="suno-field">
+              <span class="step-num">3</span><strong>Lyrics (가사 칸)</strong><br>
+              여기에 <code>[Verse]</code>, <code>[Chorus]</code> 태그와 한국어 가사를 붙여넣습니다. (반주만 원하면 <code>Instrumental</code> 스위치 ON)
+            </div>
+            <div class="suno-field">
+              <span class="step-num">4</span><strong>Style of Music (음악 스타일 칸)</strong><br>
+              이 교재에서 배운 <strong>장르 + BPM + 분위기 + 악기 + 보컬</strong> 영어 키워드 5~7개를 쉼표로 넣어줍니다.
+            </div>
+            <div style="margin-top:12px; text-align:right;">
+              <span style="display:inline-block; background:#f43f5e; color:#fff; padding:10px 24px; border-radius:12px; font-weight:900;">
+                <span class="step-num" style="background:#111827;">5</span>Create 클릭! (10크레딧 → 2곡 생성)
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="warn-box">
+        <strong>무료 50크레딧 안 날리는 핵심 규칙:</strong>
+        Simple 모드(한 줄 입력)에 “비 오는 날 감성 노래 만들어줘”라고 쓰면 AI가 제멋대로 뽑습니다.
+        반드시 <strong>Custom 모드</strong>를 켜고, 아래 5가지 음악 기초 레버를 직접 지정해 주세요!
+      </div>
+    </section>
+
+    <!-- CHAPTER 1: 빠르기 (BPM) -->
+    <section class="chapter" id="ch1">
+      <div class="ch-head">
+        <span class="ch-badge">기초 1 / 5</span>
+        <h2>빠르기 (BPM) — 노래의 심장 박동</h2>
+      </div>
+      <div class="oneliner">
+        BPM은 “1분에 비트가 몇 번 뛰는가”입니다. 숫자만 바꿔도 발라드가 댄스곡으로 변합니다!
+      </div>
+
+      <div class="sound-lab">
+        <div class="lab-header">
+          <div class="lab-title">🔊 지금 바로 눌러서 속도 비교해보기 (드럼 비트 재생)</div>
+          <div class="lab-status" id="bpm-status">대기 중</div>
+        </div>
+        <div class="btn-row">
+          <button class="play-btn" onclick="playBpmDemo(68, '68 BPM · 느린 발라드 (심장 박동)', this)">▶ 68 BPM (느린 발라드)</button>
+          <button class="play-btn" onclick="playBpmDemo(92, '92 BPM · 카페 어쿠스틱 / 힙합', this)">▶ 92 BPM (산책 · 로파이)</button>
+          <button class="play-btn" onclick="playBpmDemo(115, '115 BPM · 신나는 팝 / 시티팝', this)">▶ 115 BPM (드라이브 팝)</button>
+          <button class="play-btn" onclick="playBpmDemo(132, '132 BPM · 달리는 댄스 / 록', this)">▶ 132 BPM (신나는 댄스)</button>
+          <button class="stop-btn" onclick="stopAllAudio()">■ 정지</button>
+        </div>
+        <div class="beat-strip" id="bpm-dots">
+          <div class="beat-dot strong">1</div>
+          <div class="beat-dot">2</div>
+          <div class="beat-dot">3</div>
+          <div class="beat-dot">4</div>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>BPM 구간</th>
+            <th>몸으로 느끼는 속도</th>
+            <th>어울리는 장르</th>
+            <th>Suno에 넣을 영어 키워드</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>60 ~ 78</strong></td>
+            <td>천천히 숨 쉴 때</td>
+            <td>발라드, 피아노 독주, 자장가</td>
+            <td><code>slow tempo, 70 bpm</code></td>
+          </tr>
+          <tr>
+            <td><strong>80 ~ 100</strong></td>
+            <td>여유롭게 걸을 때</td>
+            <td>카페 어쿠스틱, R&amp;B, 로파이, 힙합</td>
+            <td><code>mid-tempo, 90 bpm, chill groove</code></td>
+          </tr>
+          <tr>
+            <td><strong>105 ~ 122</strong></td>
+            <td>경쾌하게 고개 끄덕일 때</td>
+            <td>K-Pop, 시티팝, 펑크, 디스코</td>
+            <td><code>upbeat, 115 bpm, bouncy rhythm</code></td>
+          </tr>
+          <tr>
+            <td><strong>125 ~ 145</strong></td>
+            <td>뛰거나 운동할 때</td>
+            <td>EDM, 신나는 록, 댄스, 애니메이션 주제가</td>
+            <td><code>fast tempo, 132 bpm, driving beat</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="yt-box">
+        <div class="yt-title">▶ 유튜브로 실제 속도 감 잡기 (클릭하면 새 탭에서 열립니다)</div>
+        <div class="yt-links">
+          <a class="yt-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Adele+Someone+Like+You+official">🎵 느림 (68 BPM) · Adele - Someone Like You</a>
+          <a class="yt-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=IU+Through+the+Night+밤편지+official">🎵 느림 (72 BPM) · 아이유 - 밤편지</a>
+          <a class="yt-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Bruno+Mars+Uptown+Funk+official">🎵 경쾌함 (115 BPM) · Uptown Funk</a>
+          <a class="yt-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Daft+Punk+One+More+Time+official">🎵 빠름 (123 BPM) · Daft Punk - One More Time</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2: 분위기 (장조 vs 단조 & 코드) -->
+    <section class="chapter" id="ch2">
+      <div class="ch-head">
+        <span class="ch-badge">기초 2 / 5</span>
+        <h2>분위기 (장조 vs 단조) — 밝음과 슬픔의 스위치</h2>
+      </div>
+      <div class="oneliner">
+        화음(코드)에서 가운데 음 딱 반 칸만 내려도, 해맑던 노래가 순식간에 아련하고 진지해집니다!
+      </div>
+
+      <div class="sound-lab">
+        <div class="lab-header">
+          <div class="lab-title">🎹 1초 만에 비교하는 장조(Major) vs 단조(Minor) 화음</div>
+          <div class="lab-status" id="mood-status">버튼을 눌러보세요</div>
+        </div>
+        <div class="btn-row">
+          <button class="play-btn" onclick="playChordCompare('major', this)">☀️ 장조 (Major) 듣기 — 밝고 희망참</button>
+          <button class="play-btn" onclick="playChordCompare('minor', this)">🌧️ 단조 (Minor) 듣기 — 아련하고 진지함</button>
+          <button class="play-btn" onclick="playChordCompare('maj7', this)">☕ 메이저7 (Jazz/CityPop) — 세련되고 몽환적</button>
+          <button class="stop-btn" onclick="stopAllAudio()">■ 정지</button>
+        </div>
+
+        <h3 style="margin-top:20px;">🔥 히트곡 90%가 쓰는 마법의 4코드 진행 들어보기</h3>
+        <div class="btn-row">
+          <button class="play-btn" onclick="playProgression('pop', this)">▶ 밝은 히트곡 진행 (C - G - Am - F)</button>
+          <button class="play-btn" onclick="playProgression('sad', this)">▶ 감성 이별/영화 진행 (Am - F - C - G)</button>
+          <button class="play-btn" onclick="playProgression('city', this)">▶ 세련된 카페/시티팝 진행 (Fmaj7 - Em7 - Dm7 - Cmaj7)</button>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h4>☀️ 밝고 긍정적인 노래를 원할 때</h4>
+          <p>아침 출근길, 여행, 생활 꿀팁, 유쾌한 이야기</p>
+          <div class="prompt-box">major key, bright, uplifting, warm, hopeful</div>
+        </div>
+        <div class="card">
+          <h4>🌙 감성적·진지한 노래를 원할 때</h4>
+          <p>밤하늘, 역사 이야기, 웅장한 드라마, 그리움</p>
+          <div class="prompt-box">minor key, emotional, cinematic, bittersweet, nostalgic</div>
+        </div>
+      </div>
+
+      <div class="yt-box">
+        <div class="yt-title">▶ 유튜브로 장조 vs 단조 느낌 비교해보기</div>
+        <div class="yt-links">
+          <a class="yt-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Pharrell+Williams+Happy+official">☀️ 밝은 장조 · Pharrell Williams - Happy</a>
+          <a class="yt-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Billie+Eilish+Bad+Guy+official">🌙 어두운 단조 · Billie Eilish - bad guy</a>
+          <a class="yt-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Mariya+Takeuchi+Plastic+Love">☕ 세련된 7th 코드 · Plastic Love (시티팝)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: 박자와 리듬 -->
+    <section class="chapter" id="ch3">
+      <div class="ch-head">
+        <span class="ch-badge">기초 3 / 5</span>
+        <h2>박자와 리듬 — 어깨를 들썩이게 만드는 비밀</h2>
+      </div>
+      <div class="oneliner">
+        같은 빠르기라도 <strong>4박자(똑딱똑딱)</strong>, <strong>3박자(왈츠)</strong>, <strong>셔플/보사노바(찰랑찰랑)</strong>에 따라 장르가 완전히 바뀝니다.
+      </div>
+
+      <div class="sound-lab">
+        <div class="lab-header">
+          <div class="lab-title">🥁 대표 리듬 4가지 직접 들어보기</div>
+          <div class="lab-status" id="rhythm-status">대기 중</div>
+        </div>
+        <div class="btn-row">
+          <button class="play-btn" onclick="playRhythmDemo('pop4', this)">▶ 4/4 기본 팝 (쿵-치-딱-치)</button>
+          <button class="play-btn" onclick="playRhythmDemo('waltz3', this)">▶ 3/4 왈츠 (쿵-짝-짝)</button>
+          <button class="play-btn" onclick="playRhythmDemo('fourfloor', this)">▶ 4-on-the-floor 댄스 (쿵-쿵-쿵-쿵)</button>
+          <button class="play-btn" onclick="playRhythmDemo('lofi', this)">▶ 느긋한 로파이/힙합 (쿵..치-딱)</button>
+          <button class="stop-btn" onclick="stopAllAudio()">■ 정지</button>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>리듬 이름</th>
+            <th>느낌</th>
+            <th>Suno 영어 키워드</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>4/4 기본 팝/록</strong></td>
+            <td>가장 익숙하고 안정적인 대중가요 리듬</td>
+            <td><code>steady 4/4 beat, crisp snare</code></td>
+          </tr>
+          <tr>
+            <td><strong>3/4 왈츠</strong></td>
+            <td>동화, 회전목마, 우아하고 서정적인 느낌</td>
+            <td><code>waltz, 3/4 time signature, swaying rhythm</code></td>
+          </tr>
+          <tr>
+            <td><strong>포온더플로어 (댄스)</strong></td>
+            <td>발을 계속 구르게 만드는 신나는 클럽/디스코 리듬</td>
+            <td><code>four-on-the-floor, punchy kick, danceable</code></td>
+          </tr>
+          <tr>
+            <td><strong>보사노바 / 스윙</strong></td>
+            <td>카페에서 커피 마실 때 나오는 세련된 그루브</td>
+            <td><code>bossa nova rhythm, jazzy swing, brushed drums</code></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="yt-box">
+        <div class="yt-title">▶ 유튜브로 리듬 차이 귀로 확인하기</div>
+        <div class="yt-links">
+          <a class="yt-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Joe+Hisaishi+Merry+Go+Round+of+Life">🎠 3/4 왈츠 · 하울의 움직이는 성 OST</a>
+          <a class="yt-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Astrud+Gilberto+Girl+from+Ipanema">☕ 보사노바 · The Girl from Ipanema</a>
+          <a class="yt-link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Lofi+Girl+beats+to+relax+study">🎧 로파이 비트 · Lofi Girl Chill Beats</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: 악기와 보컬 조합 -->
+    <section class="chapter" id="ch4">
+      <div class="ch-head">
+        <span class="ch-badge">기초 4 / 5</span>
+        <h2>악기 &amp; 보컬 — 곡의 색깔을 칠하는 물감</h2>
+      </div>
+      <div class="oneliner">
+        악기를 10개씩 쓰면 소리가 지저분해집니다. <strong>“주인공 악기 1개 + 받쳐주는 악기 1~2개 + 보컬 스타일”</strong>만 딱 고르세요!
+      </div>
+
+      <div class="sound-lab">
+        <div class="lab-header">
+          <div class="lab-title">🎸 대표 악기 음색(Timbre) 귀로 들어보기</div>
+          <div class="lab-status" id="inst-status">버튼을 눌러 음색을 비교하세요</div>
+        </div>
+        <div class="btn-row">
+          <button class="play-btn" onclick="playInstrument('piano', this)">🎹 따뜻한 피아노 (Warm Piano)</button>
+          <button class="play-btn" onclick="playInstrument('guitar', this)">🎸 통기타 아르페지오 (Acoustic Guitar)</button>
+          <button class="play-btn" onclick="playInstrument('synth', this)">🎛️ 레트로 신스 (80s Synth Pad)</button>
+          <button class="play-btn" onclick="playInstrument('bass', this)">🎸 펑키 베이스 (Funky Bassline)</button>
+          <button class="play-btn" onclick="playInstrument('strings', this)">🎻 웅장한 현악기 (Cinematic Strings)</button>
+          <button class="stop-btn" onclick="stopAllAudio()">■ 정지</button>
+        </div>
+
+        <div class="sample-audio">
+          <strong>🎧 실제 Suno 생성 오디오 참고 (현악기 + 피아노 조합 예시)</strong>
+          <div style="font-size:0.86rem; color:var(--muted);">같은 폴더에 있는 실제 AI 생성 트랙입니다. 현악기와 피아노가 어떻게 어우러지는지 들어보세요.</div>
+          <audio controls src="./piano_n_violin_inspired.mp3"></audio>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card">
+          <h4>☕ 카페 감성 조합</h4>
+          <p>통기타 + 일렉 피아노 + 부드러운 여성 보컬</p>
+          <div class="prompt-box">acoustic guitar, warm electric piano, soft female vocal</div>
+        </div>
+        <div class="card">
+          <h4>🌃 시티팝 / 드라이브 조합</h4>
+          <p>펑키 베이스 + 레트로 신스 + 맑은 보컬</p>
+          <div class="prompt-box">funky bassline, retro 80s synth, crisp drums, bright vocal</div>
+        </div>
+        <div class="card">
+          <h4>🎬 영화 OST / 웅장함 조합</h4>
+          <p>그랜드 피아노 + 현악 오케스트라 + 힘 있는 보컬</p>
+          <div class="prompt-box">grand piano, lush strings, orchestral build-up, powerful male vocal</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>보컬이 필요 없는 BGM을 만들고 싶다면?</strong><br>
+        Suno 화면에서 <strong>Instrumental</strong> 스위치를 켜기만 하면 됩니다. 가사 없이 배경음악만 깔끔하게 나옵니다.
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: 노래 구조 (Song Form) -->
+    <section class="chapter" id="ch5">
+      <div class="ch-head">
+        <span class="ch-badge">기초 5 / 5</span>
+        <h2>노래의 구조 — AI에게 주는 설계도 태그</h2>
+      </div>
+      <div class="oneliner">
+        가사 칸에 대괄호 <code>[Intro]</code>, <code>[Verse]</code>, <code>[Chorus]</code>만 써줘도 노래가 기승전결을 갖추고 후렴에서 시원하게 터집니다!
+      </div>
+
+      <div class="sound-lab">
+        <div class="lab-header">
+          <div class="lab-title">📈 노래 에너지 곡선 — 각 막대를 눌러 분위기를 들어보세요</div>
+          <div class="lab-status" id="form-status">막대를 클릭하세요</div>
+        </div>
+        <div class="form-bars" id="form-bars">
+          <div class="form-col" onclick="playFormPart('intro', this)">
+            <div class="form-bar" style="height:55px;">25%</div>
+            <div class="form-label">[Intro]<br>도입부</div>
+          </div>
+          <div class="form-col" onclick="playFormPart('verse', this)">
+            <div class="form-bar" style="height:90px;">50%</div>
+            <div class="form-label">[Verse]<br>1절 이야기</div>
+          </div>
+          <div class="form-col" onclick="playFormPart('pre', this)">
+            <div class="form-bar" style="height:125px;">75%</div>
+            <div class="form-label">[Pre-Chorus]<br>고조됨</div>
+          </div>
+          <div class="form-col" onclick="playFormPart('chorus', this)">
+            <div class="form-bar" style="height:165px;">100%</div>
+            <div class="form-label">[Chorus]<br>하이라이트!</div>
+          </div>
+          <div class="form-col" onclick="playFormPart('bridge', this)">
+            <div class="form-bar" style="height:110px;">65%</div>
+            <div class="form-label">[Bridge]<br>분위기 반전</div>
+          </div>
+          <div class="form-col" onclick="playFormPart('outro', this)">
+            <div class="form-bar" style="height:48px;">20%</div>
+            <div class="form-label">[Outro]<br>여운 마무리</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <strong>초보자 황금 규칙:</strong>
+        한 줄에 글자 수는 <strong>8~14글자 정도</strong>로 리듬감 있게 맞추고, 각 파트(<code>[Verse]</code>, <code>[Chorus]</code>)는 <strong>4줄씩</strong> 쓰면 Suno가 가장 자연스럽게 부릅니다.
+      </div>
+    </section>
+
+    <!-- CHAPTER 6: 나만의 Suno 프롬프트 조립기 -->
+    <section class="chapter" id="ch6">
+      <div class="ch-head">
+        <span class="ch-badge">핵심 도구</span>
+        <h2>방금 배운 기초로 만드는 Suno 프롬프트 조립기</h2>
+      </div>
+      <div class="oneliner">
+        아래 6가지만 내 취향대로 고르면, Suno 무료 버전 <code>Style of Music</code> 칸에 바로 붙여넣을 영어 프롬프트가 완성됩니다!
+      </div>
+
+      <div class="builder-grid">
+        <div class="builder-group">
+          <label for="b-genre">1. 장르 (Genre)</label>
+          <select id="b-genre" onchange="updateBuilder()">
+            <option value="K-pop acoustic ballad">어쿠스틱 발라드 (Acoustic Ballad)</option>
+            <option value="City pop, funk">시티팝 · 펑크 (City Pop / Funk)</option>
+            <option value="Lo-fi chill jazz">카페 로파이 · 재즈 (Lo-fi Jazz)</option>
+            <option value="Emotional pop rock">감성 팝 록 (Pop Rock)</option>
+            <option value="Bossa nova cafe">보사노바 카페 (Bossa Nova)</option>
+            <option value="Cinematic orchestral pop">영화 OST · 시네마틱 (Cinematic)</option>
+          </select>
+        </div>
+        <div class="builder-group">
+          <label for="b-bpm">2. 빠르기 (BPM)</label>
+          <select id="b-bpm" onchange="updateBuilder()">
+            <option value="slow tempo, 72 bpm">느리게 (72 BPM · 발라드)</option>
+            <option value="mid-tempo, 92 bpm" selected>보통 산책 속도 (92 BPM)</option>
+            <option value="upbeat, 115 bpm">경쾌하게 (115 BPM · 드라이브)</option>
+            <option value="fast tempo, 130 bpm">빠르고 신나게 (130 BPM · 댄스/록)</option>
+          </select>
+        </div>
+        <div class="builder-group">
+          <label for="b-mood">3. 분위기 (장조/단조)</label>
+          <select id="b-mood" onchange="updateBuilder()">
+            <option value="major key, warm, uplifting">☀️ 밝고 따뜻함 (Major)</option>
+            <option value="minor key, emotional, nostalgic">🌙 아련하고 감성적 (Minor)</option>
+            <option value="dreamy, cozy, sophisticated">☕ 몽환적이고 세련됨 (7th Jazz)</option>
+            <option value="energetic, joyful, bright">⚡ 에너지 넘치고 유쾌함</option>
+          </select>
+        </div>
+        <div class="builder-group">
+          <label for="b-rhythm">4. 박자 · 리듬</label>
+          <select id="b-rhythm" onchange="updateBuilder()">
+            <option value="steady 4/4 beat">4/4 기본 안정적 비트</option>
+            <option value="bouncy funky groove">어깨 들썩이는 펑키 그루브</option>
+            <option value="waltz 3/4 swaying rhythm">3/4 우아한 왈츠</option>
+            <option value="relaxed lofi drums">느긋한 로파이 드럼</option>
+          </select>
+        </div>
+        <div class="builder-group">
+          <label for="b-inst">5. 핵심 악기 조합</label>
+          <select id="b-inst" onchange="updateBuilder()">
+            <option value="acoustic guitar, warm piano">통기타 + 따뜻한 피아노</option>
+            <option value="funky bassline, retro 80s synth">펑키 베이스 + 레트로 신스</option>
+            <option value="electric piano, brushed drums, soft bass">일렉 피아노 + 재즈 드럼</option>
+            <option value="grand piano, lush strings">그랜드 피아노 + 웅장한 현악기</option>
+            <option value="clean electric guitar, punchy drums">일렉 기타 + 시원한 밴드 드럼</option>
+          </select>
+        </div>
+        <div class="builder-group">
+          <label for="b-vocal">6. 보컬 스타일</label>
+          <select id="b-vocal" onchange="updateBuilder()">
+            <option value="clear female Korean vocal">맑은 여성 한국어 보컬</option>
+            <option value="warm male Korean vocal">따뜻한 남성 한국어 보컬</option>
+            <option value="soft breathy female vocal">속삭이듯 부드러운 여성 보컬</option>
+            <option value="powerful emotional vocal">힘 있고 호소력 있는 보컬</option>
+            <option value="instrumental only, no vocals">반주만 (보컬 없음)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <strong>완성된 Suno <code>Style of Music</code> 프롬프트:</strong>
+        <div class="prompt-box" id="builder-output"></div>
+        <div class="btn-row">
+          <button class="copy-btn" onclick="copyText('builder-output', this)">📋 스타일 프롬프트 복사하기</button>
+          <button class="play-btn" onclick="previewBuilderSound()">🔊 선택한 속도로 미리 들어보기</button>
+          <a class="play-btn" href="https://suno.com/create" target="_blank" rel="noopener" style="text-decoration:none;">🚀 Suno Create 바로 열기</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7: 실전 따라하기 3곡 -->
+    <section class="chapter" id="ch7">
+      <div class="ch-head">
+        <span class="ch-badge">실전 실습</span>
+        <h2>오늘의 무료 50크레딧으로 바로 만드는 실전 3곡</h2>
+      </div>
+      <div class="oneliner">
+        복사 버튼 2번만 눌러 Suno Custom 모드에 붙여넣어 보세요. 음악 기초 5요소가 실제 노래로 어떻게 변하는지 바로 체감할 수 있습니다!
+      </div>
+
+      <!-- 실습 1 -->
+      <div class="card" style="margin-bottom:20px;">
+        <h4>☕ 실습 1. 세계사 단편 — 〈에티오피아 목동 칼디와 첫 커피〉</h4>
+        <p><strong>적용한 기초:</strong> 88 BPM(여유로운 산책) · Major(따뜻한 밝음) · 보사노바 리듬 · 통기타+피아노</p>
+        <strong>① Style of Music 복사:</strong>
+        <div class="prompt-box" id="ex1-style">Bossa nova acoustic pop, 88 bpm, major key, warm and cozy, acoustic guitar, soft electric piano, brushed drums, clear female Korean vocal</div>
+        <button class="copy-btn" onclick="copyText('ex1-style', this)">📋 실습 1 스타일 복사</button>
+
+        <div style="margin-top:14px;"><strong>② Lyrics (가사) 복사:</strong></div>
+        <div class="prompt-box" id="ex1-lyrics">[Intro]
+(Warm acoustic guitar strumming gently)
+
+[Verse]
+천 년 전 에티오피아 푸른 언덕 위
+붉은 열매 먹은 염소들이 춤을 추네
+목동 칼디는 궁금해 한 알 맛보았지
+피곤하던 두 눈이 번쩍 뜨이던 아침
+
+[Chorus]
+향긋한 커피 한 잔, 세상이 깨어나네
+사막을 건너고 바다를 지나 내 컵 속에
+작은 붉은 열매가 선물한 오늘의 여유
+따뜻한 향기 따라 하루를 시작해
+
+[Outro]
+(Soft humming and fading acoustic guitar)</div>
+        <button class="copy-btn" onclick="copyText('ex1-lyrics', this)">📋 실습 1 가사 복사</button>
+      </div>
+
+      <!-- 실습 2 -->
+      <div class="card" style="margin-bottom:20px;">
+        <h4>🍳 실습 2. 생활과학 — 〈140도의 마법, 마이야르 반응〉</h4>
+        <p><strong>적용한 기초:</strong> 116 BPM(경쾌함) · 펑키 그루브 · 베이스+레트로 신스 · 신나는 에너지</p>
+        <strong>① Style of Music 복사:</strong>
+        <div class="prompt-box" id="ex2-style">Upbeat city pop, funk, 116 bpm, major key, energetic and playful, funky bassline, retro 80s synth, crisp drums, bright Korean vocal</div>
+        <button class="copy-btn" onclick="copyText('ex2-style', this)">📋 실습 2 스타일 복사</button>
+
+        <div style="margin-top:14px;"><strong>② Lyrics (가사) 복사:</strong></div>
+        <div class="prompt-box" id="ex2-lyrics">[Intro]
+(Funky slap bass and bright synth groove)
+
+[Verse]
+달궈진 프라이팬 온도 백사십 도
+단백질과 당분이 만나는 순간
+치이익 소리와 함께 피어나는 향기
+하얗던 빵도 고기도 황금빛으로 변해
+
+[Chorus]
+이게 바로 주방의 마법, 마이야르 반응
+노릇노릇 고소한 과학의 맛
+기다림이 만들어낸 최고의 한 입
+오늘 저녁 주방은 작은 실험실
+
+[Outro]
+(Playful synth riff and crisp drum stop)</div>
+        <button class="copy-btn" onclick="copyText('ex2-lyrics', this)">📋 실습 2 가사 복사</button>
+      </div>
+
+      <!-- 실습 3 -->
+      <div class="card" style="margin-bottom:20px;">
+        <h4>🔭 실습 3. 세계사·과학 감성 — 〈1610년, 갈릴레오의 밤하늘〉</h4>
+        <p><strong>적용한 기초:</strong> 74 BPM(느린 감성) · Minor→웅장한 후렴 · 그랜드 피아노+현악기</p>
+        <strong>① Style of Music 복사:</strong>
+        <div class="prompt-box" id="ex3-style">Cinematic ballad, 74 bpm, minor key shifting to uplifting chorus, grand piano, lush orchestral strings, emotional male Korean vocal</div>
+        <button class="copy-btn" onclick="copyText('ex3-style', this)">📋 실습 3 스타일 복사</button>
+
+        <div style="margin-top:14px;"><strong>② Lyrics (가사) 복사:</strong></div>
+        <div class="prompt-box" id="ex3-lyrics">[Intro]
+(Quiet solo grand piano in the dark night)
+
+[Verse]
+천육백십 년 겨울 이탈리아의 밤
+손수 깎은 렌즈를 밤하늘로 향했지
+모두가 당연하다 믿었던 하늘 너머
+목성 곁을 맴도는 작은 별 네 개
+
+[Chorus]
+우주는 생각보다 훨씬 넓었어
+두려움보다 커진 경이로운 빛
+망원경 끝에 담긴 새로운 세상
+오늘 밤 인류의 눈이 처음 열렸네
+
+[Outro]
+(Swelling strings gently fading into a single piano note)</div>
+        <button class="copy-btn" onclick="copyText('ex3-lyrics', this)">📋 실습 3 가사 복사</button>
+      </div>
+
+      <!-- 체크리스트 -->
+      <h3>✅ 오늘 수업 완료 체크리스트</h3>
+      <div class="checklist">
+        <label><input type="checkbox"> 68 BPM과 132 BPM 소리 버튼을 눌러 속도 차이를 귀로 구분했다.</label>
+        <label><input type="checkbox"> 장조(Major)와 단조(Minor) 화음 소리를 직접 비교해 보았다.</label>
+        <label><input type="checkbox"> Suno 무료 계정에서 Custom 스위치를 켜고 실습 곡 중 1곡 이상 만들어 보았다.</label>
+        <label><input type="checkbox"> 프롬프트 조립기에서 내 취향대로 옵션을 바꿔 나만의 곡을 1곡 만들어 보았다.</label>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 확대 라이트박스 -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <div class="lightbox-inner">
+    <button class="lightbox-close" onclick="closeLightbox(null, true)">✕ 닫기</button>
+    <div id="lightbox-body" style="margin-top:12px;"></div>
+  </div>
+</div>
+
+<script>
+// ==========================================
+// 1. 글자 크기 조절 & 라이트박스 & 복사 기능
+// ==========================================
+function setFontSize(px, btnId) {
+  document.documentElement.style.setProperty('--fs', px + 'px');
+  ['fs-sm', 'fs-md', 'fs-lg'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('active', id === btnId);
+  });
+}
+
+function openLightbox(el) {
+  const lb = document.getElementById('lightbox');
+  const body = document.getElementById('lightbox-body');
+  const clone = el.cloneNode(true);
+  clone.onclick = null;
+  clone.style.cursor = 'default';
+  const hint = clone.querySelector('.ui-mockup-hint');
+  if (hint) hint.remove();
+  body.innerHTML = '';
+  body.appendChild(clone);
+  lb.classList.add('open');
+}
+
+function closeLightbox(e, force) {
+  if (force || (e && e.target.id === 'lightbox')) {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+}
+
+function copyText(id, btn) {
+  const text = document.getElementById(id).textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const old = btn.textContent;
+    btn.textContent = '✅ 복사 완료! Suno에 붙여넣으세요';
+    setTimeout(() => { btn.textContent = old; }, 1800);
+  }).catch(() => {
+    alert('복사에 실패했습니다. 텍스트를 직접 드래그해서 복사해 주세요.');
+  });
+}
+
+// ==========================================
+// 2. Web Audio API 실시간 음악 기초 사운드 엔진
+// ==========================================
+let audioCtx = null;
+let activeTimers = [];
+let activeNodes = [];
+
+function getCtx() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function stopAllAudio() {
+  activeTimers.forEach(t => clearInterval(t));
+  activeTimers.forEach(t => clearTimeout(t));
+  activeTimers = [];
+  activeNodes.forEach(n => {
+    try { n.stop(); } catch (e) {}
+    try { n.disconnect(); } catch (e) {}
+  });
+  activeNodes = [];
+  document.querySelectorAll('.play-btn.playing').forEach(b => b.classList.remove('playing'));
+  document.querySelectorAll('.form-col.active').forEach(c => c.classList.remove('active'));
+  document.querySelectorAll('.beat-dot.lit').forEach(d => d.classList.remove('lit'));
+  setStatus('bpm-status', '정지됨');
+  setStatus('mood-status', '정지됨');
+  setStatus('rhythm-status', '정지됨');
+  setStatus('inst-status', '정지됨');
+  setStatus('form-status', '정지됨');
+}
+
+function setStatus(id, text) {
+  const el = document.getElementById(id);
+  if (el) el.textContent = text;
+}
+
+function playKick(ctx, time, gainVal = 0.8) {
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.frequency.setValueAtTime(145, time);
+  osc.frequency.exponentialRampToValueAtTime(42, time + 0.12);
+  gain.gain.setValueAtTime(gainVal, time);
+  gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(time); osc.stop(time + 0.24);
+  activeNodes.push(osc);
+}
+
+function playSnare(ctx, time, gainVal = 0.35) {
+  const bufSize = ctx.sampleRate * 0.14;
+  const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.35));
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'highpass';
+  filter.frequency.value = 900;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(gainVal, time);
+  gain.gain.exponentialRampToValueAtTime(0.001, time + 0.14);
+  noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  noise.start(time);
+  activeNodes.push(noise);
+}
+
+function playHat(ctx, time, gainVal = 0.14) {
+  const bufSize = ctx.sampleRate * 0.05;
+  const buffer = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.22));
+  const noise = ctx.createBufferSource();
+  noise.buffer = buffer;
+  const filter = ctx.createBiquadFilter();
+  filter.type = 'highpass';
+  filter.frequency.value = 6000;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(gainVal, time);
+  gain.gain.exponentialRampToValueAtTime(0.001, time + 0.05);
+  noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  noise.start(time);
+  activeNodes.push(noise);
+}
+
+function playTone(ctx, freq, time, dur, type = 'triangle', vol = 0.2, cutoff = 2800) {
+  const osc = ctx.createOscillator();
+  const filter = ctx.createBiquadFilter();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, time);
+  filter.type = 'lowpass';
+  filter.frequency.setValueAtTime(cutoff, time);
+  gain.gain.setValueAtTime(0.001, time);
+  gain.gain.linearRampToValueAtTime(vol, time + 0.025);
+  gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+  osc.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  osc.start(time); osc.stop(time + dur + 0.03);
+  activeNodes.push(osc);
+}
+
+// 1) BPM 체험기
+function playBpmDemo(bpm, label, btn) {
+  stopAllAudio();
+  if (btn) btn.classList.add('playing');
+  setStatus('bpm-status', '재생 중: ' + label);
+  const ctx = getCtx();
+  const intervalMs = (60 / bpm) * 1000;
+  const dots = document.querySelectorAll('#bpm-dots .beat-dot');
+  let step = 0;
+
+  function tick() {
+    const now = ctx.currentTime;
+    const beat = step % 4;
+    dots.forEach((d, idx) => d.classList.toggle('lit', idx === beat));
+    if (beat === 0) playKick(ctx, now, 0.85);
+    else if (beat === 2) playSnare(ctx, now, 0.36);
+    else playHat(ctx, now, 0.18);
+    if (beat === 0 || beat === 2) playHat(ctx, now, 0.12);
+    step++;
+  }
+  tick();
+  const timer = setInterval(tick, intervalMs);
+  activeTimers.push(timer);
+}
+
+// 2) 장조 / 단조 / 메이저7 비교
+function playChordCompare(mode, btn) {
+  stopAllAudio();
+  if (btn) btn.classList.add('playing');
+  const ctx = getCtx();
+  const now = ctx.currentTime;
+  const chords = {
+    major: { freqs: [261.63, 329.63, 392.00, 523.25], label: '☀️ C Major (도-미-솔) — 밝고 긍정적' },
+    minor: { freqs: [261.63, 311.13, 392.00, 523.25], label: '🌧️ C Minor (도-미♭-솔) — 아련하고 진지함' },
+    maj7:  { freqs: [261.63, 329.63, 392.00, 493.88], label: '☕ Cmaj7 (도-미-솔-시) — 세련된 카페 느낌' }
+  };
+  const target = chords[mode];
+  setStatus('mood-status', target.label);
+
+  // 아르페지오 후 전체 화음
+  target.freqs.forEach((f, i) => {
+    playTone(ctx, f, now + i * 0.14, 1.3, 'triangle', 0.22, 2400);
+  });
+  target.freqs.forEach(f => {
+    playTone(ctx, f, now + 0.75, 1.8, 'sine', 0.16, 2000);
+  });
+
+  const t = setTimeout(() => { if (btn) btn.classList.remove('playing'); }, 2600);
+  activeTimers.push(t);
+}
+
+// 2-2) 4코드 진행
+function playProgression(type, btn) {
+  stopAllAudio();
+  if (btn) btn.classList.add('playing');
+  const ctx = getCtx();
+  const progs = {
+    pop:  { name: 'C - G - Am - F (밝은 히트곡)', seq: [[261.6,329.6,392],[196,246.9,392],[220,261.6,329.6],[174.6,220,261.6]] },
+    sad:  { name: 'Am - F - C - G (감성 발라드)', seq: [[220,261.6,329.6],[174.6,220,261.6],[261.6,329.6,392],[196,246.9,392]] },
+    city: { name: 'Fmaj7 - Em7 - Dm7 - Cmaj7 (시티팝)', seq: [[174.6,220,261.6,329.6],[164.8,196,246.9,293.7],[146.8,174.6,220,261.6],[130.8,164.8,196,246.9]] }
+  };
+  const p = progs[type];
+  setStatus('mood-status', '재생 중: ' + p.name);
+  let idx = 0;
+
+  function playBar() {
+    const now = ctx.currentTime;
+    const notes = p.seq[idx % p.seq.length];
+    notes.forEach((f, i) => {
+      playTone(ctx, f, now + i * 0.04, 1.35, 'triangle', 0.18, 2200);
+    });
+    playTone(ctx, notes[0] / 2, now, 1.35, 'sine', 0.22, 800);
+    idx++;
+  }
+  playBar();
+  const timer = setInterval(playBar, 1450);
+  activeTimers.push(timer);
+}
+
+// 3) 박자 & 리듬 체험기
+function playRhythmDemo(kind, btn) {
+  stopAllAudio();
+  if (btn) btn.classList.add('playing');
+  const ctx = getCtx();
+  let step = 0;
+
+  if (kind === 'pop4') {
+    setStatus('rhythm-status', '4/4 기본 팝 (105 BPM)');
+    const ms = (60 / 105 / 2) * 1000;
+    const run = () => {
+      const now = ctx.currentTime;
+      const s = step % 8;
+      if (s === 0 || s === 5) playKick(ctx, now, 0.8);
+      if (s === 2 || s === 6) playSnare(ctx, now, 0.35);
+      playHat(ctx, now, 0.13);
+      step++;
+    };
+    run();
+    activeTimers.push(setInterval(run, ms));
+  } else if (kind === 'waltz3') {
+    setStatus('rhythm-status', '3/4 왈츠 (쿵-짝-짝 · 110 BPM)');
+    const ms = (60 / 110) * 1000;
+    const run = () => {
+      const now = ctx.currentTime;
+      const s = step % 3;
+      if (s === 0) {
+        playKick(ctx, now, 0.65);
+        playTone(ctx, 196, now, 0.45, 'triangle', 0.22, 1600);
+      } else {
+        playHat(ctx, now, 0.12);
+        [293.66, 392, 493.88].forEach(f => playTone(ctx, f, now, 0.3, 'sine', 0.11, 2000));
+      }
+      step++;
+    };
+    run();
+    activeTimers.push(setInterval(run, ms));
+  } else if (kind === 'fourfloor') {
+    setStatus('rhythm-status', '4-on-the-floor 댄스 (124 BPM)');
+    const ms = (60 / 124 / 2) * 1000;
+    const run = () => {
+      const now = ctx.currentTime;
+      const s = step % 8;
+      if (s % 2 === 0) playKick(ctx, now, 0.85);
+      if (s === 2 || s === 6) playSnare(ctx, now, 0.3);
+      if (s % 2 === 1) playHat(ctx, now, 0.2);
+      step++;
+    };
+    run();
+    activeTimers.push(setInterval(run, ms));
+  } else if (kind === 'lofi') {
+    setStatus('rhythm-status', '느긋한 로파이 비트 (82 BPM)');
+    const ms = (60 / 82 / 2) * 1000;
+    const run = () => {
+      const now = ctx.currentTime;
+      const s = step % 8;
+      if (s === 0 || s === 3) playKick(ctx, now, 0.7);
+      if (s === 2 || s === 6) playSnare(ctx, now, 0.25);
+      if (s % 2 === 0) playHat(ctx, now, 0.09);
+      if (s === 0) [261.6, 329.6, 392, 493.9].forEach(f => playTone(ctx, f, now, 1.4, 'sine', 0.08, 1200));
+      step++;
+    };
+    run();
+    activeTimers.push(setInterval(run, ms));
+  }
+}
+
+// 4) 악기 음색 체험
+function playInstrument(inst, btn) {
+  stopAllAudio();
+  if (btn) btn.classList.add('playing');
+  const ctx = getCtx();
+  const now = ctx.currentTime;
+  const melody = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00];
+
+  if (inst === 'piano') {
+    setStatus('inst-status', '🎹 따뜻한 피아노 (Warm Piano)');
+    melody.forEach((f, i) => playTone(ctx, f, now + i * 0.28, 0.9, 'triangle', 0.25, 2200));
+  } else if (inst === 'guitar') {
+    setStatus('inst-status', '🎸 통기타 아르페지오 (Acoustic Guitar)');
+    melody.forEach((f, i) => playTone(ctx, f, now + i * 0.2, 0.55, 'sawtooth', 0.12, 1600));
+  } else if (inst === 'synth') {
+    setStatus('inst-status', '🎛️ 레트로 80s 신스 패드 (Retro Synth)');
+    [261.63, 329.63, 392.00, 493.88].forEach(f => {
+      playTone(ctx, f, now, 2.2, 'sawtooth', 0.09, 1300);
+      playTone(ctx, f * 1.005, now, 2.2, 'sawtooth', 0.08, 1300);
+    });
+  } else if (inst === 'bass') {
+    setStatus('inst-status', '🎸 펑키 베이스라인 (Funky Bass)');
+    const bass = [98, 98, 130.8, 110, 146.8, 130.8, 98];
+    bass.forEach((f, i) => playTone(ctx, f, now + i * 0.22, 0.25, 'sawtooth', 0.3, 650));
+  } else if (inst === 'strings') {
+    setStatus('inst-status', '🎻 웅장한 현악기 (Cinematic Strings)');
+    [196, 246.94, 293.66, 392, 493.88].forEach(f => {
+      playTone(ctx, f, now, 2.5, 'sawtooth', 0.07, 1700);
+    });
+  }
+
+  activeTimers.push(setTimeout(() => { if (btn) btn.classList.remove('playing'); }, 2400));
+}
+
+// 5) 노래 구조별 에너지 미리듣기
+function playFormPart(part, col) {
+  stopAllAudio();
+  if (col) col.classList.add('active');
+  const ctx = getCtx();
+  const now = ctx.currentTime;
+
+  const info = {
+    intro:  'Intro: 악기 1~2개로 조용히 문을 여는 구간 (에너지 25%)',
+    verse:  'Verse: 이야기를 담담하게 풀어내는 1절 (에너지 50%)',
+    pre:    'Pre-Chorus: 후렴 직전 긴장감이 올라가는 구간 (에너지 75%)',
+    chorus: 'Chorus: 모든 악기와 보컬이 터지는 하이라이트! (에너지 100%)',
+    bridge: 'Bridge: 잠시 분위기를 바꿔 귀를 환기시키는 구간 (에너지 65%)',
+    outro:  'Outro: 악기를 하나씩 빼며 여운을 남기는 마무리 (에너지 20%)'
+  };
+  setStatus('form-status', info[part]);
+
+  if (part === 'intro' || part === 'outro') {
+    [261.6, 329.6, 392].forEach((f, i) => playTone(ctx, f, now + i * 0.35, 1.1, 'sine', 0.16, 1500));
+  } else if (part === 'verse') {
+    for (let i = 0; i < 4; i++) {
+      if (i % 2 === 0) playKick(ctx, now + i * 0.45, 0.45);
+      playTone(ctx, [261.6, 329.6, 392, 329.6][i], now + i * 0.45, 0.4, 'triangle', 0.18, 2000);
+    }
+  } else if (part === 'pre') {
+    for (let i = 0; i < 6; i++) {
+      playSnare(ctx, now + i * 0.25, 0.15 + i * 0.05);
+      playTone(ctx, 293.6 + i * 35, now + i * 0.25, 0.35, 'triangle', 0.16 + i * 0.02, 2400);
+    }
+  } else if (part === 'chorus') {
+    for (let i = 0; i < 4; i++) {
+      playKick(ctx, now + i * 0.38, 0.85);
+      if (i === 1 || i === 3) playSnare(ctx, now + i * 0.38, 0.4);
+      [261.6, 329.6, 392, 523.2].forEach(f => playTone(ctx, f, now + i * 0.38, 0.42, 'sawtooth', 0.11, 2800));
+    }
+  } else if (part === 'bridge') {
+    [220, 261.6, 329.6, 440].forEach((f, i) => playTone(ctx, f, now + i * 0.2, 1.5, 'triangle', 0.18, 1800));
+  }
+
+  activeTimers.push(setTimeout(() => { if (col) col.classList.remove('active'); }, 1900));
+}
+
+// 6) 프롬프트 조립기
+function updateBuilder() {
+  const parts = [
+    document.getElementById('b-genre').value,
+    document.getElementById('b-bpm').value,
+    document.getElementById('b-mood').value,
+    document.getElementById('b-rhythm').value,
+    document.getElementById('b-inst').value,
+    document.getElementById('b-vocal').value
+  ];
+  document.getElementById('builder-output').textContent = parts.join(', ');
+}
+
+function previewBuilderSound() {
+  const bpmVal = document.getElementById('b-bpm').value;
+  let bpm = 92;
+  if (bpmVal.includes('72')) bpm = 72;
+  else if (bpmVal.includes('115')) bpm = 115;
+  else if (bpmVal.includes('130')) bpm = 130;
+  playBpmDemo(bpm, bpm + ' BPM (선택한 프롬프트 속도 미리듣기)', null);
+}
+
+// 초기화
+updateBuilder();
+</script>
+</body>
+</html>

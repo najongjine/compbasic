@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>엑셀 컴퓨터기초 · 셀 서식·자동 필터·조건부 서식 (3시간 실습 교재)</title>
+  <style>
+    :root {
+      --fs: 20px;
+      --bg: #f2f6f3;
+      --paper: #ffffff;
+      --ink: #14201b;
+      --muted: #46574f;
+      --line: #cfe0d6;
+      --excel: #107c41;
+      --excel-dark: #0a542c;
+      --excel-soft: #e6f5ec;
+      --p1: #107c41;
+      --p1-soft: #e6f5ec;
+      --p2: #1d5b9b;
+      --p2-soft: #e8f1fc;
+      --p3: #c2590c;
+      --p3-soft: #fff2e6;
+      --p4: #6d28d9;
+      --p4-soft: #f3edff;
+      --good: #0d754a;
+      --good-bg: #e6f7ee;
+      --warn: #c42b2b;
+      --warn-bg: #fdecec;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(10, 56, 32, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--fs);
+    }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--ink);
+      background: var(--bg);
+      word-break: keep-all;
+    }
+
+    /* 상단 고정 바 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--excel);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--excel-dark);
+      font-weight: 900;
+      font-size: 0.98rem;
+    }
+    .brand-tag {
+      background: var(--excel);
+      color: #fff;
+      font-size: 0.82rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e9f2ec;
+      transition: 0.15s;
+    }
+    .nav a:hover { color: #fff; background: var(--p1); }
+    .nav a.n2:hover { background: var(--p2); }
+    .nav a.n3:hover { background: var(--p3); }
+    .nav a.n4:hover { background: var(--p4); }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tbtn {
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tbtn:hover { border-color: var(--excel); background: var(--excel-soft); }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--excel-soft);
+      border: 1.5px solid #a7d7bc;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--excel-dark);
+    }
+
+    /* 본문 컨테이너 */
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* 히어로 */
+    .hero {
+      background: linear-gradient(135deg, #0b5a2f 0%, #107c41 55%, #1d5b9b 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      font-size: 1.02rem;
+      opacity: 0.96;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .hero-card .time {
+      display: inline-block;
+      background: #fff;
+      color: var(--excel-dark);
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .hero-card h3 { margin: 4px 0 6px; font-size: 1.12rem; }
+    .hero-card p { margin: 0; font-size: 0.9rem; opacity: 0.94; }
+
+    /* 실습 파일 안내 배너 */
+    .file-banner {
+      background: #fff;
+      border: 2.5px solid var(--excel);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .file-banner strong { color: var(--excel-dark); }
+    .file-chip {
+      display: inline-block;
+      background: var(--excel-soft);
+      color: var(--excel-dark);
+      border: 1.5px solid #9bd2b3;
+      padding: 5px 14px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.94rem;
+    }
+
+    /* 교시 배너 */
+    .period-banner {
+      margin: 42px 0 20px;
+      border-radius: 20px;
+      padding: 22px 26px;
+      color: #fff;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 86px;
+    }
+    .period-banner.p1 { background: linear-gradient(135deg, #0b5a2f, #107c41); }
+    .period-banner.p2 { background: linear-gradient(135deg, #134273, #1d5b9b); }
+    .period-banner.p3 { background: linear-gradient(135deg, #9a4006, #c2590c); }
+    .period-banner.p4 { background: linear-gradient(135deg, #4c1d95, #6d28d9); }
+    .period-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .period-banner h2 { margin: 0 0 6px; font-size: 1.55rem; }
+    .period-banner p { margin: 0; font-size: 0.96rem; opacity: 0.95; }
+
+    /* 일반 카드 */
+    .card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid #edf3ef;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .card-head h3 {
+      margin: 0;
+      font-size: 1.24rem;
+      color: var(--ink);
+    }
+    .menu-path {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--excel-soft);
+      color: var(--excel-dark);
+      border: 1.5px solid #a8d9bd;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+    .menu-path.b2 { background: var(--p2-soft); color: var(--p2); border-color: #aac9ec; }
+    .menu-path.b3 { background: var(--p3-soft); color: var(--p3); border-color: #f3c49d; }
+    .menu-path.b4 { background: var(--p4-soft); color: var(--p4); border-color: #ccb3fa; }
+
+    /* 비교 박스 (O vs X) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin: 14px 0 18px;
+    }
+    .cmp-box {
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 2.5px solid;
+    }
+    .cmp-box.bad { background: var(--warn-bg); border-color: #f0aaaa; }
+    .cmp-box.good { background: var(--good-bg); border-color: #93d6b4; }
+    .cmp-title {
+      font-weight: 900;
+      font-size: 1.06rem;
+      margin-bottom: 8px;
+    }
+    .cmp-box.bad .cmp-title { color: var(--warn); }
+    .cmp-box.good .cmp-title { color: var(--good); }
+    .mini-excel {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+      font-size: 0.9rem;
+    }
+    .mini-excel table { width: 100%; border-collapse: collapse; }
+    .mini-excel th, .mini-excel td {
+      border: 1px solid #d7e0ea;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    .mini-excel th { background: #f1f5f9; font-weight: 800; }
+
+    /* 캡처 그림 영역 */
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    .fig-box {
+      background: #f8fbf9;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .fig-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1.5px solid #c5d6cc;
+      cursor: zoom-in;
+      transition: transform 0.15s;
+      display: block;
+      margin: 0 auto;
+    }
+    .fig-box img:hover { transform: scale(1.015); }
+    .fig-cap {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .zoom-hint {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--excel);
+      font-weight: 800;
+    }
+
+    /* 알림 / 팁 박스 */
+    .callout {
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin: 16px 0;
+      font-size: 0.96rem;
+      border-left: 6px solid;
+    }
+    .callout.tip { background: var(--excel-soft); border-color: var(--excel); }
+    .callout.info { background: var(--p2-soft); border-color: var(--p2); }
+    .callout.warn { background: var(--warn-bg); border-color: var(--warn); }
+    .callout strong { font-weight: 900; }
+
+    /* 코드/서식 기호 칩 */
+    .code-chip {
+      display: inline-block;
+      background: #1e293b;
+      color: #fef08a;
+      font-family: "Consolas", "Malgun Gothic", monospace;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 0.94rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* 깔끔한 표 */
+    table.clean {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--line);
+    }
+    table.clean th {
+      background: #e9f4ee;
+      color: var(--excel-dark);
+      font-weight: 900;
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 2px solid var(--line);
+    }
+    table.clean.t2 th { background: var(--p2-soft); color: var(--p2); }
+    table.clean.t3 th { background: var(--p3-soft); color: var(--p3); }
+    table.clean.t4 th { background: var(--p4-soft); color: var(--p4); }
+    table.clean td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e5eee9;
+      vertical-align: middle;
+    }
+    table.clean tr:last-child td { border-bottom: none; }
+
+    /* 실습 카드 */
+    .practice {
+      background: #fcfffd;
+      border: 2.5px solid #9cd0b3;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .practice.pr2 { border-color: #9ec0e6; background: #fbfdff; }
+    .practice.pr3 { border-color: #f0bc93; background: #fffdfb; }
+    .practice.pr4 { border-color: #c4a7fa; background: #fdfbff; }
+
+    .practice-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pr-tag {
+      display: inline-block;
+      background: var(--p1);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+    .pr-tag.t2 { background: var(--p2); }
+    .pr-tag.t3 { background: var(--p3); }
+    .pr-tag.t4 { background: var(--p4); }
+
+    .sheet-pill {
+      display: inline-block;
+      background: #eef4f0;
+      border: 1.5px solid #b8d6c4;
+      color: var(--excel-dark);
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    /* 체크리스트 스텝 */
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+    .steps li {
+      background: #fff;
+      border: 2px solid #dce8e1;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: 0.15s;
+    }
+    .steps li.done {
+      background: var(--good-bg);
+      border-color: #8fd4b2;
+      color: #20523c;
+    }
+    .steps li.done .step-txt { text-decoration: line-through; opacity: 0.82; }
+    .steps input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 4px;
+      accent-color: var(--excel);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .num-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--excel);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .num-dot.d2 { background: var(--p2); }
+    .num-dot.d3 { background: var(--p3); }
+    .num-dot.d4 { background: var(--p4); }
+
+    /* 복사 버튼 + 숨김 TSV 데이터 */
+    .copy-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f1f7f4;
+      border: 1.5px dashed #99c9ae;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+    }
+    .copy-btn {
+      background: var(--excel);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--excel-dark); }
+    .copy-btn.copied { background: #1d5b9b; }
+    .tsv-hidden { display: none; }
+
+    /* 퀴즈 카드 */
+    .quiz {
+      background: #f8f6ff;
+      border: 2px solid #d5c6f7;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin: 18px 0 26px;
+    }
+    .quiz h4 { margin: 0 0 12px; font-size: 1.08rem; color: #4c1d95; }
+    .quiz-opts {
+      display: grid;
+      gap: 9px;
+    }
+    .q-btn {
+      text-align: left;
+      background: #fff;
+      border: 2px solid #d8d0ec;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .q-btn:hover { border-color: #6d28d9; background: #f4f0ff; }
+    .q-btn.correct { background: var(--good-bg); border-color: var(--good); color: var(--good); font-weight: 900; }
+    .q-btn.wrong { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+    .q-exp {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 15px;
+      background: #fff;
+      border-left: 5px solid #6d28d9;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* 라이트박스 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 15, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+      background: #fff;
+    }
+
+    @media (max-width: 720px) {
+      .fig-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.45rem; }
+      .card, .practice { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 바 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-tag">EXCEL</span>
+        <span>컴퓨터기초 3시간 교재</span>
+      </a>
+      <nav class="nav">
+        <a href="#p1">1교시 셀 서식</a>
+        <a class="n2" href="#p2">2교시 자동 필터</a>
+        <a class="n3" href="#p3">3교시 조건부 서식</a>
+        <a class="n4" href="#p4">종합 미션</a>
+      </nav>
+      <div class="tools">
+        <button class="tbtn" onclick="changeFont(-2)">글자 작게</button>
+        <button class="tbtn" onclick="resetFont()">기본(20px)</button>
+        <button class="tbtn" onclick="changeFont(2)">글자 크게</button>
+        <span class="progress-pill" id="progPill">실습 0%</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- 히어로 -->
+    <section class="hero">
+      <span class="hero-eyebrow">컴퓨터기초 · 하루 3시간(180분) 실전 따라하기</span>
+      <h1>엑셀 핵심 3총사 완전 정복!<br />셀 서식 · 자동 필터 · 조건부 서식</h1>
+      <p>어려운 단축키 암기 없이, <strong>마우스 클릭만으로</strong> 표를 프로처럼 꾸미고 원하는 데이터만 쏙쏙 골라내는 3시간 실습 교재입니다.</p>
+      <div class="hero-grid">
+        <div class="hero-card">
+          <span class="time">1교시 · 60분</span>
+          <h3>① 셀 서식 (보기용 글자)</h3>
+          <p>숫자는 그대로 두고 <strong>원 · 개 · ℃ · 일</strong> 같은 글자 옷만 입혀 계산까지 완벽하게!</p>
+        </div>
+        <div class="hero-card">
+          <span class="time">2교시 · 60분</span>
+          <h3>② 자동 필터 (쏙쏙 골라보기)</h3>
+          <p>긴 표에서 <strong>내가 원하는 조건만</strong> 깔때기 버튼으로 1초 만에 추려내기!</p>
+        </div>
+        <div class="hero-card">
+          <span class="time">3교시 · 60분</span>
+          <h3>③ 조건부 서식 + 종합 미션</h3>
+          <p>기준 넘으면 <strong>자동 빨강, 막대그래프, 신호등</strong>까지 엑셀이 알아서 색칠!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 실습 파일 안내 -->
+    <section class="file-banner">
+      <div>
+        <strong>📂 오늘 실습 파일:</strong> <span class="file-chip">엑셀12_실습예제.xlsx</span><br />
+        <span style="font-size:0.9rem; color:var(--muted);">엑셀로 위 파일을 열면 아래쪽에 <strong>7개의 실습 시트</strong>가 순서대로 준비되어 있습니다. (파일이 없다면 각 실습의 <strong>[표 복사]</strong> 버튼을 눌러 빈 엑셀에 바로 붙여넣으셔도 됩니다!)</span>
+      </div>
+      <div style="font-size:0.88rem; color:var(--excel-dark); font-weight:800;">
+        💡 모든 캡처 화면은 <strong>클릭하면 크게 확대</strong>됩니다!
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 1교시: 셀 서식 (사용자 지정) -->
+    <!-- ===================================================== -->
+    <section class="period-banner p1" id="p1">
+      <span class="period-badge">1교시 · 60분</span>
+      <h2>셀 서식 — 숫자에 보기용 글자(옷) 입히기</h2>
+      <p>계산은 숫자로, 화면은 보기 좋게! "1500원", "21일", "4℃"를 제대로 넣는 엑셀 기본기</p>
+    </section>
+
+    <!-- 1교시 개념 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>💡 왜 직접 "원", "개"를 치면 안 될까요?</h3>
+        <span class="menu-path">핵심 원리 30초 이해</span>
+      </div>
+      <p>엑셀 칸에 <strong>숫자와 한글을 같이 쳐 버리면</strong>, 엑셀은 그걸 숫자가 아니라 <strong>'글자'</strong>로 착각해 더하기(SUM)를 못 합니다!</p>
+      <div class="compare-grid">
+        <div class="cmp-box bad">
+          <div class="cmp-title">❌ 직접 "15개", "2개"라고 친 경우</div>
+          <div>엑셀이 글자로 인식 → <strong>합계가 0으로 고장!</strong></div>
+          <div class="mini-excel">
+            <table>
+              <tr><th>식재료</th><th>보관개수</th></tr>
+              <tr><td>달걀</td><td>15개 (직접 입력)</td></tr>
+              <tr><td>우유</td><td>2개 (직접 입력)</td></tr>
+              <tr style="background:#fdecec; font-weight:900;"><td>합계 (=SUM)</td><td style="color:#c42b2b;">0 (계산 불가!)</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="cmp-box good">
+          <div class="cmp-title">⭕ 숫자만 치고 '셀 서식' 옷을 입힌 경우</div>
+          <div>속은 순수 숫자, 겉만 "개" → <strong>합계 17개 성공!</strong></div>
+          <div class="mini-excel">
+            <table>
+              <tr><th>식재료</th><th>보관개수 (입력: 15, 2)</th></tr>
+              <tr><td>달걀</td><td>15개 (서식: 0"개")</td></tr>
+              <tr><td>우유</td><td>2개 (서식: 0"개")</td></tr>
+              <tr style="background:#e6f7ee; font-weight:900;"><td>합계 (=SUM)</td><td style="color:#0d754a;">17개 (완벽 계산!)</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout tip">
+        <strong>🧥 딱 한 줄 정리:</strong> 셀 서식은 숫자에게 입혀주는 <strong>'보기용 옷'</strong>입니다. 숫자는 <code>21</code> 그대로 입력하고, 서식으로 <code>0"일"</code> 옷만 입히면 화면엔 <strong>21일</strong>로 보이고 계산도 됩니다!
+      </div>
+    </section>
+
+    <!-- 1교시 메뉴 경로 + 캡처 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>🖱️ 마우스로 셀 서식 여는 2가지 방법 (편한 걸 쓰세요!)</h3>
+        <span class="menu-path">우클릭 → 셀 서식 → 사용자 지정</span>
+      </div>
+      <div class="fig-grid">
+        <div class="fig-box">
+          <img src="imgs_excel12/ann_01_home_format.png" alt="홈 탭에서 표시 형식 화살표 클릭" onclick="openLightbox(this)" />
+          <div class="fig-cap">[방법 A] ① 숫자 칸 드래그 → ② 홈 탭 → ③ 표시 형식 작은 화살표(↘) 클릭</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+        <div class="fig-box">
+          <img src="imgs_excel12/ann_02_right_click.png" alt="마우스 우클릭 후 셀 서식 클릭" onclick="openLightbox(this)" />
+          <div class="fig-cap">[방법 B · 추천!] ① 숫자 칸 드래그 후 마우스 우클릭 → ② 셀 서식(F) 클릭</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-box">
+          <img src="imgs_excel12/ann_03_format_custom.png" alt="셀 서식 사용자 지정 입력 방법" onclick="openLightbox(this)" />
+          <div class="fig-cap">① [사용자 지정] 클릭 → ② [형식] 칸에 0"일" 입력 → ③ [보기] 미리보기 확인 → ④ [확인]</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+        <div class="fig-box">
+          <img src="imgs_excel12/ann_04_format_result.png" alt="셀 서식 적용 완료 및 합계 확인" onclick="openLightbox(this)" />
+          <div class="fig-cap">완성! ① 수식 입력줄엔 순수 숫자 21 / ② 화면엔 21일·4℃·15개 / ③ 아래 합계 45개 완벽 작동!</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+      </div>
+
+      <h4 style="margin:22px 0 8px;">📌 딱 3가지 기호만 알면 모든 단위를 다 붙입니다!</h4>
+      <table class="clean">
+        <thead>
+          <tr>
+            <th style="width:24%;">형식 칸에 입력할 글자</th>
+            <th style="width:20%;">원래 숫자</th>
+            <th style="width:20%;">화면에 보이는 모습</th>
+            <th style="width:36%;">언제 쓸까요?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="code-chip">0"개"</span></td>
+            <td>15</td>
+            <td><strong>15개</strong></td>
+            <td>쉼표가 필요 없는 짧은 숫자 (개, 일, 층, ℃, 시간)</td>
+          </tr>
+          <tr>
+            <td><span class="code-chip">#,##0"원"</span></td>
+            <td>42500</td>
+            <td><strong>42,500원</strong></td>
+            <td>천 단위 쉼표(,)가 필요한 큰 숫자 (원, W, km, kcal)</td>
+          </tr>
+          <tr>
+            <td><span class="code-chip">"서기 "0"년"</span></td>
+            <td>1450</td>
+            <td><strong>서기 1450년</strong></td>
+            <td>숫자 <strong>앞과 뒤</strong>에 모두 글자를 붙이고 싶을 때!</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="callout warn">
+        <strong>⚠️ 꼭 기억하세요!</strong> 한글이나 기호(원, 개, ℃ 등)는 반드시 <strong>큰따옴표 <code>" "</code></strong> 안에 감싸서 입력해야 합니다! (예: <code>0"일"</code>)
+      </div>
+    </section>
+
+    <!-- 실습 1-1 -->
+    <section class="practice">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag">실습 1-1 · 생활 꿀팁</span>
+          <strong style="font-size:1.18rem;">냉장고 식재료 신선 보관 가이드</strong>
+        </div>
+        <span class="sheet-pill">시트: 1-1_식재료보관(셀서식)</span>
+      </div>
+      <p style="margin-top:0;">숫자만 적힌 냉장고 보관표에 <strong>일 · ℃ · 개</strong> 옷을 입히고, 아래 합계가 정상 계산되는지 확인해 봅시다!</p>
+
+      <div class="copy-bar">
+        <span>📋 파일이 없다면 오른쪽 버튼을 눌러 엑셀 <strong>A4</strong> 칸에 붙여넣기 하세요.</span>
+        <button class="copy-btn" onclick="copyText('tsv1_1', this)">표 데이터 복사</button>
+      </div>
+      <pre class="tsv-hidden" id="tsv1_1">식재료	보관위치	보관일수	적정온도	보관개수
+달걀	냉장실 안쪽	21	4	15
+우유(개봉)	냉장실 안쪽	5	3	2
+사과	야채칸(지퍼백)	30	2	6
+바나나	실온(걸이 보관)	5	15	5
+두부(개봉)	밀폐용기+물	3	4	2
+대파(손질)	냉동실	60	-18	4
+양파	서늘한 실온	30	12	8
+시금치	야채칸(키친타월)	4	2	3
+합계				=SUM(E5:E12)</pre>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">1</span>
+          <div class="step-txt"><strong>보관일수(C5:C12)</strong>를 마우스로 드래그 → 마우스 <strong>오른쪽 클릭 → 셀 서식</strong> → <strong>사용자 지정</strong> 클릭!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">2</span>
+          <div class="step-txt">형식 칸의 <code>G/표준</code>을 지우고 <span class="code-chip">0"일"</span> 입력 → 위쪽 [보기]에 <strong>21일</strong> 뜨는지 확인 후 <strong>[확인]</strong> 클릭!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">3</span>
+          <div class="step-txt"><strong>적정온도(D5:D12)</strong> 드래그 → 셀 서식 → 사용자 지정 → <span class="code-chip">0"℃"</span> 입력 후 확인! (꿀팁: <code>℃</code>는 <strong>ㅇ</strong> 치고 <strong>한자</strong> 키로 넣거나 복사해서 넣으세요!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">4</span>
+          <div class="step-txt"><strong>보관개수(E5:E13, 합계 칸 포함!)</strong> 드래그 → 셀 서식 → 사용자 지정 → <span class="code-chip">0"개"</span> 입력 후 확인!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">5</span>
+          <div class="step-txt"><strong>마법 확인!</strong> 달걀 보관개수(E5)를 <code>15</code>에서 <code>30</code>으로 고치고 엔터를 쳐보세요. 아래 합계가 <strong>45개 → 60개</strong>로 자동 바뀌면 대성공!</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 실습 1-2 -->
+    <section class="practice">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag">실습 1-2 · 생활과학</span>
+          <strong style="font-size:1.18rem;">우리 집 가전제품 월간 전기요금표</strong>
+        </div>
+        <span class="sheet-pill">시트: 1-2_가전전기요금(셀서식)</span>
+      </div>
+      <p style="margin-top:0;">이번에는 천 단위 <strong>쉼표(,)</strong>까지 들어가는 <span class="code-chip">#,##0"원"</span>과 <span class="code-chip">#,##0"W"</span>를 연습해 봅시다!</p>
+
+      <div class="copy-bar">
+        <span>📋 표만 따로 연습할 때 복사하세요 (엑셀 A4에 붙여넣기).</span>
+        <button class="copy-btn" onclick="copyText('tsv1_2', this)">표 데이터 복사</button>
+      </div>
+      <pre class="tsv-hidden" id="tsv1_2">가전제품	소비전력	하루사용	월전기요금
+양문형 냉장고	85	24	9800
+스탠드 에어컨	1800	4	42500
+드럼 세탁기	2000	1	5400
+전기밥솥(보온)	110	12	7600
+전자레인지	1050	1	2800
+공기청정기	45	16	3900
+LED TV (65인치)	160	5	4300
+에어프라이어	1400	1	3700
+월 합계			=SUM(D5:D12)</pre>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">1</span>
+          <div class="step-txt"><strong>소비전력(B5:B12)</strong> 드래그 → 우클릭 → 셀 서식 → 사용자 지정 → <span class="code-chip">#,##0"W"</span> 입력 후 확인! (<code>1,800W</code>처럼 쉼표가 생깁니다!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">2</span>
+          <div class="step-txt"><strong>하루사용(C5:C12)</strong> 드래그 → 셀 서식 → 사용자 지정 → <span class="code-chip">0"시간"</span> 입력 후 확인!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">3</span>
+          <div class="step-txt"><strong>월전기요금(D5:D13, 월 합계 포함)</strong> 드래그 → 셀 서식 → 사용자 지정 → <span class="code-chip">#,##0"원"</span> 입력 후 확인! 월 합계가 <strong>80,000원</strong>으로 깔끔하게 나오면 성공!</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 실습 1-3 -->
+    <section class="practice">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag">실습 1-3 · 세계사 단편</span>
+          <strong style="font-size:1.18rem;">세상을 바꾼 위대한 발명품 연대기</strong>
+        </div>
+        <span class="sheet-pill">시트: 1-3_발명품연대기(셀서식)</span>
+      </div>
+      <p style="margin-top:0;">숫자 <strong>앞과 뒤</strong>에 모두 글자를 붙여서 <code>1377</code>을 <strong>서기 1377년</strong>으로 변신시켜 봅시다!</p>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">1</span>
+          <div class="step-txt"><strong>발명연도(C5:C12)</strong> 드래그 → 우클릭 → 셀 서식 → 사용자 지정 → <span class="code-chip">"서기 "0"년"</span> 입력 후 확인! (<code>서기</code> 뒤에 띄어쓰기 1칸 넣으면 더 예뻐요!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">2</span>
+          <div class="step-txt"><strong>경과세월(D5:D12)</strong> 드래그 → 셀 서식 → 사용자 지정 → <span class="code-chip">#,##0"년 전"</span> 입력 후 확인! (고려 금속활자 직지가 <strong>649년 전</strong>으로 표시됩니다!)</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 1교시 미니 퀴즈 -->
+    <section class="quiz">
+      <h4>🧠 1교시 확인 퀴즈 — 숫자 <code>15000</code>을 <strong>15,000원</strong>으로 보이게 하면서 더하기 계산도 되게 하려면?</h4>
+      <div class="quiz-opts">
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp1')">① 칸에 직접 "15,000원"이라고 키보드로 친다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, true, 'exp1')">② 숫자 15000만 치고, 셀 서식 [사용자 지정]에서 #,##0"원"을 입력한다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp1')">③ 숫자 15000을 치고, 옆 칸에 따로 "원"이라고 적는다.</button>
+      </div>
+      <div class="q-exp" id="exp1">
+        <strong>정답: ②번!</strong> 칸에 숫자 <code>15000</code>만 넣고 셀 서식으로 <code>#,##0"원"</code> 옷을 입혀야 화면엔 <strong>15,000원</strong>으로 보이고, 합계(SUM)와 평균 계산도 정상 작동합니다!
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 2교시: 자동 필터 -->
+    <!-- ===================================================== -->
+    <section class="period-banner p2" id="p2">
+      <span class="period-badge">2교시 · 60분</span>
+      <h2>자동 필터 — 원하는 데이터만 쏙쏙 골라 보기</h2>
+      <p>표가 50줄, 100줄로 길어져도 걱정 끝! 깔때기(▼) 버튼으로 내가 보고 싶은 줄만 1초 만에 추려내기</p>
+    </section>
+
+    <!-- 2교시 개념 + 캡처 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>💡 자동 필터가 뭔가요? (30초 핵심 이해)</h3>
+        <span class="menu-path b2">데이터 탭 → 필터 (깔때기)</span>
+      </div>
+      <p>자동 필터는 표의 제목 줄마다 <strong>작은 화살표(▼)</strong>를 달아, 내가 고른 조건에 맞는 줄만 보여주고 <strong>나머지는 잠깐 숨겨주는 기능</strong>입니다.</p>
+      <div class="callout info">
+        <strong>😌 안심하세요! 데이터가 지워지는 게 아닙니다!</strong><br />
+        필터를 걸어 줄이 줄어들어도 원래 데이터는 그대로 살아 있습니다. 위쪽 <strong>[데이터] → [지우기]</strong>를 누르거나 <strong>[필터] 버튼</strong>을 한 번 더 누르면 언제든 전부 다시 나타납니다!
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-box">
+          <img src="imgs_excel12/ann_05_data_filter.png" alt="데이터 탭에서 필터 버튼 클릭" onclick="openLightbox(this)" />
+          <div class="fig-cap">[필터 켜기] ① 표 안 아무 칸 1번 클릭 → ② 데이터 탭 → ③ 필터(깔때기) 클릭!</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+        <div class="fig-box">
+          <img src="imgs_excel12/ann_06_filter_dropdown.png" alt="필터 체크박스로 원하는 항목 선택" onclick="openLightbox(this)" />
+          <div class="fig-cap">[항목 고르기] ① 제목 칸 ▼ 클릭 → ② (모두 선택) 끄고 원하는 것만 체크 → ③ 확인!</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-box" style="max-width:740px; margin:0 auto;">
+          <img src="imgs_excel12/ann_07_filter_number.png" alt="숫자 필터 메뉴 사용 방법" onclick="openLightbox(this)" />
+          <div class="fig-cap">[숫자 조건] ① 가격·점수 등 숫자 열 ▼ 클릭 → ② [숫자 필터] → 보다 작거나 같음 / 상위 10 선택!</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+      </div>
+
+      <table class="clean t2">
+        <thead>
+          <tr>
+            <th style="width:26%;">하고 싶은 일</th>
+            <th style="width:44%;">마우스 클릭 순서</th>
+            <th style="width:30%;">예시</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>딱 정해진 항목만 보기</strong></td>
+            <td>제목 <strong>▼</strong> → <strong>(모두 선택)</strong> 해제 → 원하는 항목 체크 → 확인</td>
+            <td>아프리카 원두만 보기</td>
+          </tr>
+          <tr>
+            <td><strong>숫자 기준(이상·이하·TOP)</strong></td>
+            <td>제목 <strong>▼</strong> → <strong>숫자 필터</strong> → 보다 작거나 같음 / 상위 10</td>
+            <td>15,000원 이하 / 상위 5개</td>
+          </tr>
+          <tr>
+            <td><strong>특정 글자 들어간 것만</strong></td>
+            <td>제목 <strong>▼</strong> → <strong>텍스트 필터</strong> → 포함</td>
+            <td>용도에 "요리"가 들어간 품목</td>
+          </tr>
+          <tr>
+            <td><strong>필터 풀고 전체 다시 보기</strong></td>
+            <td><strong>데이터</strong> 탭 → <strong>지우기</strong> (또는 필터 버튼 한 번 더 클릭)</td>
+            <td>숨겼던 모든 줄 복원!</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 실습 2-1 -->
+    <section class="practice pr2">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag t2">실습 2-1 · 생활 꿀팁</span>
+          <strong style="font-size:1.18rem;">세계 대표 커피 원두 가이드 (16종)</strong>
+        </div>
+        <span class="sheet-pill">시트: 2-1_세계커피원두(필터)</span>
+      </div>
+      <p style="margin-top:0;">16개국 커피 원두 표에서 <strong>원하는 대륙, 추출법, 가격대</strong>의 원두만 쏙쏙 골라내 봅시다!</p>
+
+      <div class="copy-bar">
+        <span>📋 파일이 없다면 복사 후 엑셀 <strong>A4</strong> 칸에 붙여넣기 하세요.</span>
+        <button class="copy-btn" onclick="copyText('tsv2_1', this)">표 데이터 복사</button>
+      </div>
+      <pre class="tsv-hidden" id="tsv2_1">원두명	대륙	산미	가격(200g)	카페인(mg)	추천추출법
+에티오피아 예가체프	아프리카	높음	16000	110	핸드드립
+케냐 AA	아프리카	높음	17500	125	핸드드립
+탄자니아 킬리만자로	아프리카	중간	15000	115	핸드드립
+브라질 산토스	남아메리카	낮음	12000	130	에스프레소
+콜롬비아 수프리모	남아메리카	중간	13500	120	핸드드립
+페루 찬차마요	남아메리카	중간	14000	105	핸드드립
+과테말라 안티구아	중앙아메리카	중간	14500	120	에스프레소
+코스타리카 따라주	중앙아메리카	높음	16500	115	핸드드립
+파나마 게이샤	중앙아메리카	높음	38000	95	핸드드립
+인도네시아 만델링	아시아	낮음	14000	140	콜드브루
+베트남 로부스타	아시아	낮음	9500	210	에스프레소
+인도 몬순 말라바르	아시아	낮음	13000	135	에스프레소
+예멘 모카 마타리	중동	중간	24000	115	핸드드립
+하와이 코나	오세아니아	중간	32000	105	핸드드립
+자메이카 블루마운틴	중앙아메리카	중간	45000	100	핸드드립
+멕시코 치아파스	중앙아메리카	낮음	12500	110	콜드브루</pre>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">1</span>
+          <div class="step-txt"><strong>필터 켜기:</strong> 표 안의 아무 칸(예: A4) 한 번 클릭 → <strong>데이터</strong> 탭 → <strong>필터</strong> 클릭! 제목 칸마다 <strong>▼</strong>가 생기면 성공!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">2</span>
+          <div class="step-txt"><strong>미션 A (1가지 조건):</strong> <strong>대륙 ▼</strong> 클릭 → <strong>(모두 선택)</strong> 체크 해제 → <strong>아프리카</strong>만 체크 → 확인! (몇 개가 남나요? 정답: <strong>3개</strong>!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">3</span>
+          <div class="step-txt"><strong>필터 풀기 연습:</strong> <strong>데이터</strong> 탭 → <strong>지우기</strong> 클릭해서 16개 원두가 전부 돌아오는지 확인하세요!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">4</span>
+          <div class="step-txt"><strong>미션 B (2가지 조건 동시!):</strong> <strong>대륙 ▼</strong>에서 <strong>남아메리카</strong>만 체크 → 이어서 <strong>추천추출법 ▼</strong>에서 <strong>핸드드립</strong>만 체크! (정답: 콜롬비아 수프리모, 페루 찬차마요 <strong>2개</strong>!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">5</span>
+          <div class="step-txt"><strong>미션 C (숫자 필터):</strong> 먼저 <strong>데이터 → 지우기</strong>로 초기화한 뒤, <strong>가격(200g) ▼ → 숫자 필터 → 보다 작거나 같음</strong> 클릭 → <code>15000</code> 입력 → 확인! (15,000원 이하 가성비 원두만 쏙!)</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 실습 2-2 -->
+    <section class="practice pr2">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag t2">실습 2-2 · 세계사 단편</span>
+          <strong style="font-size:1.18rem;">대항해시대 동서 교류 향신료·교역품 목록</strong>
+        </div>
+        <span class="sheet-pill">시트: 2-2_대항해교역품(필터)</span>
+      </div>
+      <p style="margin-top:0;">옛날 유럽 왕실이 열광하던 동서양 교역품 중에서 <strong>텍스트 필터("요리" 포함)</strong>와 <strong>상위 5개 보물 찾기</strong>에 도전해 보세요!</p>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">1</span>
+          <div class="step-txt">표 안 아무 칸 클릭 → <strong>데이터</strong> 탭 → <strong>필터</strong> 클릭해서 제목 줄에 ▼ 켜기!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">2</span>
+          <div class="step-txt"><strong>텍스트 필터:</strong> <strong>주요용도 ▼ → 텍스트 필터 → 포함</strong> 클릭 → 칸에 <code>요리</code> 입력 → 확인! (요리에 쓰이던 품목만 쏙 추려집니다!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">3</span>
+          <div class="step-txt"><strong>데이터 → 지우기</strong> 클릭 후, <strong>당시가치(은화) ▼ → 숫자 필터 → 상위 10</strong> 클릭 → 숫자 <code>10</code>을 <code>5</code>로 바꾸고 확인! (당시 가장 비쌌던 보물 TOP 5: 사프란, 비단, 청화백자, 육두구, 정향!)</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 2교시 미니 퀴즈 -->
+    <section class="quiz">
+      <h4>🧠 2교시 확인 퀴즈 — 필터를 걸었더니 표가 3줄만 남았습니다! 원래 전체 표를 다시 보려면?</h4>
+      <div class="quiz-opts">
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp2')">① 지워졌으니 처음부터 다시 입력한다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, true, 'exp2')">② [데이터] 탭 → [지우기]를 누르거나, [필터] 버튼을 한 번 더 누른다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp2')">③ 엑셀을 저장하지 않고 강제로 끈다.</button>
+      </div>
+      <div class="q-exp" id="exp2">
+        <strong>정답: ②번!</strong> 자동 필터는 데이터를 지우는 게 아니라 잠깐 숨길 뿐입니다. <strong>[데이터] → [지우기]</strong> 한 번이면 언제든 전체가 다시 보입니다!
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 3교시: 조건부 서식 -->
+    <!-- ===================================================== -->
+    <section class="period-banner p3" id="p3">
+      <span class="period-badge">3교시 · 60분</span>
+      <h2>조건부 서식 — 조건에 맞으면 엑셀이 자동으로 색칠!</h2>
+      <p>눈으로 찾아서 하나씩 색칠하지 마세요! 규칙만 걸어두면 숫자가 바뀔 때마다 색깔·막대·신호등이 실시간으로 따라 바뀝니다</p>
+    </section>
+
+    <!-- 3교시 개념 + 캡처 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>💡 조건부 서식 3대 핵심 무기만 알면 끝!</h3>
+        <span class="menu-path b3">홈 탭 → 조건부 서식</span>
+      </div>
+      <p>색칠할 숫자 칸을 드래그한 뒤, <strong>[홈] 탭 → [조건부 서식]</strong>을 누르면 딱 3가지만 기억하시면 실무에서 평생 써먹습니다!</p>
+
+      <div class="fig-grid">
+        <div class="fig-box">
+          <img src="imgs_excel12/ann_08_cond_menu.png" alt="홈 탭 조건부 서식 드롭다운 메뉴" onclick="openLightbox(this)" />
+          <div class="fig-cap">① 숫자 칸 드래그 → ② [홈] → [조건부 서식] → ③ 3가지 메뉴 중 선택! (지울 땐 [규칙 지우기])</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+        <div class="fig-box">
+          <img src="imgs_excel12/ann_09_cond_result.png" alt="조건부 서식 완성 예시 화면" onclick="openLightbox(this)" />
+          <div class="fig-cap">완성! ① 300초과 자동 빨강 / ② 숫자만큼 주황 데이터 막대 / ③ 수분 많으면 🟢·중간 🟡·적으면 🔴!</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+      </div>
+
+      <table class="clean t3">
+        <thead>
+          <tr>
+            <th style="width:24%;">핵심 무기</th>
+            <th style="width:40%;">마우스 클릭 경로</th>
+            <th style="width:36%;">어디에 쓰면 좋을까요?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>① 셀 강조 규칙</strong></td>
+            <td>홈 → 조건부 서식 → <strong>셀 강조 규칙</strong> → 보다 큼 / 보다 작음</td>
+            <td>300kcal 초과 음식 빨간 경고, 90점 이상 녹색 칭찬!</td>
+          </tr>
+          <tr>
+            <td><strong>② 데이터 막대</strong></td>
+            <td>홈 → 조건부 서식 → <strong>데이터 막대</strong> → 원하는 색 클릭</td>
+            <td>지출 금액, 당류, 경비 크기를 막대 길이로 한눈에 비교!</td>
+          </tr>
+          <tr>
+            <td><strong>③ 아이콘 집합</strong></td>
+            <td>홈 → 조건부 서식 → <strong>아이콘 집합</strong> → 신호등(🔴🟡🟢) 클릭</td>
+            <td>수분 함량, 건강 점수, 달성률을 신호등·화살표로 표시!</td>
+          </tr>
+          <tr>
+            <td><strong>🧹 잘못 넣었을 때</strong></td>
+            <td>홈 → 조건부 서식 → <strong>규칙 지우기</strong> → 시트 전체에서 규칙 지우기</td>
+            <td>마음에 안 들면 1초 만에 깔끔하게 원상 복구!</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 실습 3-1 -->
+    <section class="practice pr3">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag t3">실습 3-1 · 생활과학</span>
+          <strong style="font-size:1.18rem;">주방 속 식재료 열량·당류·수분 건강 신호등표</strong>
+        </div>
+        <span class="sheet-pill">시트: 3-1_식재료건강표(조건부서식)</span>
+      </div>
+      <p style="margin-top:0;">위 완성 사진처럼 한 표에 <strong>빨강 강조 + 주황 막대 + 신호등 아이콘</strong> 3가지를 모두 입혀봅시다!</p>
+
+      <div class="copy-bar">
+        <span>📋 파일이 없다면 복사 후 엑셀 <strong>A4</strong> 칸에 붙여넣기 하세요.</span>
+        <button class="copy-btn" onclick="copyText('tsv3_1', this)">표 데이터 복사</button>
+      </div>
+      <pre class="tsv-hidden" id="tsv3_1">식품명	분류	열량(100g)	당류(g)	수분(%)
+방울토마토	채소	16	3	94
+오이	채소	12	2	96
+사과	과일	57	11	85
+바나나	과일	89	12	75
+고구마(찐 것)	곡류·구근	130	6	68
+백미밥	곡류·구근	145	0	63
+닭가슴살	단백질	109	0	74
+달걀(삶은 것)	단백질	155	1	75
+두부	단백질	84	1	83
+아몬드	견과류	597	4	4
+호두	견과류	654	3	4
+식빵	빵·과자	265	5	36
+크루아상	빵·과자	406	11	23
+밀크초콜릿	빵·과자	535	52	2</pre>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">1</span>
+          <div class="step-txt"><strong>셀 강조 규칙 (고열량 경고!):</strong> <strong>열량(C5:C18)</strong> 드래그 → <strong>홈 → 조건부 서식 → 셀 강조 규칙 → 보다 큼</strong> 클릭 → 숫자 <code>300</code> 입력 → 확인! (아몬드·호두·크루아상·초콜릿 4칸이 자동으로 빨개집니다!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">2</span>
+          <div class="step-txt"><strong>데이터 막대 (당류 비교!):</strong> <strong>당류(D5:D18)</strong> 드래그 → <strong>홈 → 조건부 서식 → 데이터 막대</strong> → <strong>주황 데이터 막대</strong> 클릭! (밀크초콜릿 52g 막대가 길~게 뻗는 걸 확인!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">3</span>
+          <div class="step-txt"><strong>아이콘 집합 (수분 신호등!):</strong> <strong>수분(E5:E18)</strong> 드래그 → <strong>홈 → 조건부 서식 → 아이콘 집합</strong> → <strong>3색 신호등</strong> 클릭! (오이·토마토는 초록🟢, 백미밥은 노랑🟡, 아몬드·초콜릿은 빨강🔴!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">4</span>
+          <div class="step-txt"><strong>실시간 마법 체험!</strong> 방울토마토 열량(C5)을 <code>16</code>에서 <code>450</code>으로 고치고 엔터를 쳐보세요! 칸이 <strong>즉시 빨간색으로 변하는 걸</strong> 확인한 뒤, 다시 <code>16</code>으로 돌려놓으세요!</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 종합 실전 미션 (3가지 총동원!) -->
+    <!-- ===================================================== -->
+    <section class="period-banner p4" id="p4">
+      <span class="period-badge">마무리 종합 실전 미션 · 25분</span>
+      <h2>오늘 배운 3총사 총동원! 사계절 여행 경비 &amp; 만족도 기록부</h2>
+      <p>셀 서식 + 조건부 서식 + 자동 필터를 한 표에 전부 적용하면 진짜 실무 엑셀 완성!</p>
+    </section>
+
+    <section class="practice pr4">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag t4">종합 미션 · 3기능 통합</span>
+          <strong style="font-size:1.18rem;">사계절 국내·해외 여행 경비 &amp; 만족도 기록부</strong>
+        </div>
+        <span class="sheet-pill">시트: 3-2_종합미션_여행기록부</span>
+      </div>
+      <p style="margin-top:0;">아래 순서대로 체크박스를 하나씩 지워나가며 완성해 보세요! 막히면 위 교시 캡처를 다시 클릭해 보셔도 좋습니다.</p>
+
+      <div class="copy-bar">
+        <span>📋 파일이 없다면 복사 후 엑셀 <strong>A4</strong> 칸에 붙여넣기 하세요.</span>
+        <button class="copy-btn" onclick="copyText('tsv3_2', this)">표 데이터 복사</button>
+      </div>
+      <pre class="tsv-hidden" id="tsv3_2">여행지	구분	계절	일정	이동시간	1인경비	만족도
+경주 황리단길	국내	봄	2	3	280000	92
+강릉 안목해변	국내	여름	2	2	240000	88
+제주 올레길	국내	가을	3	1	450000	95
+여수 밤바다	국내	여름	2	4	310000	86
+전주 한옥마을	국내	가을	1	2	160000	84
+평창 대관령	국내	겨울	2	2	260000	90
+일본 교토	해외	봄	3	2	890000	94
+일본 삿포로	해외	겨울	4	3	1150000	96
+대만 타이베이	해외	가을	3	3	780000	91
+베트남 다낭	해외	겨울	4	5	850000	89
+태국 방콕	해외	겨울	4	6	920000	87
+싱가포르	해외	봄	4	6	1350000	93
+이탈리아 로마	해외	가을	7	12	2850000	97
+스위스 인터라켄	해외	여름	6	12	3200000	98
+포르투갈 리스본	해외	봄	6	14	2400000	92</pre>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d4">1</span>
+          <div class="step-txt"><strong>[1단계 · 셀 서식]</strong> 우클릭 → 셀 서식 → 사용자 지정으로 4개 열에 보기용 옷 입히기!<br />
+            · 일정(D5:D19) → <span class="code-chip">0"박"</span> &nbsp;
+            · 이동시간(E5:E19) → <span class="code-chip">0"시간"</span> &nbsp;
+            · 1인경비(F5:F19) → <span class="code-chip">#,##0"원"</span> &nbsp;
+            · 만족도(G5:G19) → <span class="code-chip">0"점"</span>
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d4">2</span>
+          <div class="step-txt"><strong>[2단계 · 조건부 서식 ①]</strong> <strong>1인경비(F5:F19)</strong> 드래그 → <strong>홈 → 조건부 서식 → 데이터 막대</strong> → 파랑 데이터 막대 적용!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d4">3</span>
+          <div class="step-txt"><strong>[2단계 · 조건부 서식 ②]</strong> <strong>만족도(G5:G19)</strong> 드래그 → <strong>홈 → 조건부 서식 → 셀 강조 규칙 → 보다 큼</strong> → <code>89</code> 입력 → 오른쪽 서식을 <strong>[진한 녹색 텍스트가 있는 녹색 채우기]</strong>로 바꿔 확인! (90점 이상 명품 여행지가 초록색으로 반짝!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d4">4</span>
+          <div class="step-txt"><strong>[3단계 · 자동 필터]</strong> 표 안 아무 칸 클릭 → <strong>데이터 → 필터</strong> 켜기! 그다음 <strong>구분 ▼</strong>에서 <strong>해외</strong>만 체크하고, <strong>1인경비 ▼ → 숫자 필터 → 보다 작거나 같음</strong>에 <code>1000000</code> 입력!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d4">5</span>
+          <div class="step-txt"><strong>[최종 정답 확인!]</strong> 100만 원 이하 해외 여행지 4곳(일본 교토, 대만 타이베이, 베트남 다낭, 태국 방콕) 중에서 <strong>초록색(90점 이상)</strong>으로 빛나는 가성비 최고 해외 여행지 2곳은 어디인가요? (정답: <strong>일본 교토 94점, 대만 타이베이 91점</strong>!)</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 3교시 미니 퀴즈 -->
+    <section class="quiz">
+      <h4>🧠 3교시 확인 퀴즈 — 조건부 서식을 걸어둔 칸의 숫자를 나중에 바꿨습니다. 색깔은 어떻게 될까요?</h4>
+      <div class="quiz-opts">
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp3')">① 처음 칠해진 색깔이 그대로 고정되어 바뀌지 않는다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, true, 'exp3')">② 바뀐 숫자에 맞춰 색깔·막대 길이·신호등이 자동으로 즉시 바뀐다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp3')">③ 조건부 서식이 풀리면서 오류가 난다.</button>
+      </div>
+      <div class="q-exp" id="exp3">
+        <strong>정답: ②번!</strong> 조건부 서식의 가장 큰 장점은 <strong>실시간 자동 반영</strong>입니다. 숫자를 수정하면 엑셀이 알아서 색깔과 막대 길이를 바로 바꿔줍니다!
+      </div>
+    </section>
+
+    <!-- 오늘 배운 내용 한눈에 요약 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>🏆 오늘 배운 엑셀 3총사 · 마우스 경로 한눈에 요약</h3>
+        <span class="menu-path">단축키 없이 마우스만 기억하세요!</span>
+      </div>
+      <table class="clean">
+        <thead>
+          <tr>
+            <th style="width:22%;">기능</th>
+            <th style="width:42%;">마우스 클릭 경로</th>
+            <th style="width:36%;">언제 써먹을까?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>셀 서식<br />(보기용 글자)</strong></td>
+            <td>숫자 칸 드래그 → <strong>마우스 우클릭</strong> → <strong>셀 서식</strong> → <strong>사용자 지정</strong> → <code>#,##0"원"</code></td>
+            <td>합계·평균 계산은 유지하면서 숫자 뒤에 원·개·℃·일 붙이기</td>
+          </tr>
+          <tr>
+            <td><strong>자동 필터<br />(골라 보기)</strong></td>
+            <td>표 안 클릭 → <strong>데이터</strong> 탭 → <strong>필터</strong> → 제목 <strong>▼</strong> 클릭<br />(풀기: <strong>데이터 → 지우기</strong>)</td>
+            <td>긴 표에서 원하는 조건·가격대·상위 TOP 항목만 쏙 추려내기</td>
+          </tr>
+          <tr>
+            <td><strong>조건부 서식<br />(자동 색칠)</strong></td>
+            <td>숫자 칸 드래그 → <strong>홈</strong> 탭 → <strong>조건부 서식</strong> → 셀 강조 / 데이터 막대 / 아이콘 집합</td>
+            <td>기준 초과 경고, 막대그래프 비교, 신호등으로 한눈에 파악하기</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- 이미지 확대 라이트박스 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="확대 화면" />
+  </div>
+
+  <script>
+    // 글자 크기 조절 (기본 20px, 최소 18px ~ 최대 28px)
+    let currentFs = 20;
+    function changeFont(delta) {
+      currentFs = Math.min(28, Math.max(18, currentFs + delta));
+      document.documentElement.style.setProperty('--fs', currentFs + 'px');
+    }
+    function resetFont() {
+      currentFs = 20;
+      document.documentElement.style.setProperty('--fs', '20px');
+    }
+
+    // 실습 표 데이터 복사 (엑셀에 바로 붙여넣기 가능)
+    function copyText(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '복사 완료! 엑셀 A4에 붙여넣기';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = orig;
+          btn.classList.remove('copied');
+        }, 2200);
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.innerText = '복사 완료!';
+      });
+    }
+
+    // 실습 체크리스트 진행률
+    function updateProg() {
+      const boxes = document.querySelectorAll('.steps input[type="checkbox"]');
+      let done = 0;
+      boxes.forEach(cb => {
+        const li = cb.closest('li');
+        if (cb.checked) {
+          done++;
+          li.classList.add('done');
+        } else {
+          li.classList.remove('done');
+        }
+      });
+      const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+      document.getElementById('progPill').innerText = '실습 ' + pct + '%';
+    }
+
+    // 퀴즈 정답 확인
+    function checkQuiz(btn, isCorrect, expId) {
+      const wrap = btn.closest('.quiz-opts');
+      wrap.querySelectorAll('.q-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      document.getElementById(expId).style.display = 'block';
+    }
+
+    // 라이트박스 열기/닫기
+    function openLightbox(img) {
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>

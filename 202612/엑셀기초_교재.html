@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>엑셀 기초 완전정복 · 따라하기 교재 (총 8강 · 단일 파일)</title>
+  <title>엑셀 기초 완전정복 · 따라하기 교재 (총 9강 · 단일 파일)</title>
   <style>
     :root {
       /* 18pt = 24px (어르신 가독성 최적 기본 크기) */
@@ -539,7 +539,7 @@
     <div class="topbar-inner">
       <a class="brand" href="#top">
         <span class="brand-badge">EXCEL</span>
-        <span>엑셀 기초 8강</span>
+        <span>엑셀 기초 9강</span>
       </a>
 
       <nav class="nav" aria-label="목차 바로가기">
@@ -547,10 +547,11 @@
         <a href="#ch2">2강 꾸미기</a>
         <a href="#ch3">3강 계산</a>
         <a href="#ch4">4강 함수</a>
-        <a href="#ch5">5강 정렬·필터</a>
-        <a href="#ch6">6강 차트</a>
-        <a href="#ch7">7강 피벗</a>
-        <a href="#ch8">8강 인쇄</a>
+        <a href="#ch5">5강 참조($)</a>
+        <a href="#ch6">6강 정렬·필터</a>
+        <a href="#ch7">7강 차트</a>
+        <a href="#ch8">8강 피벗</a>
+        <a href="#ch9">9강 인쇄</a>
       </nav>
 
       <div class="tools">
@@ -567,7 +568,7 @@
     <!-- 표지 -->
     <section class="hero">
       <div class="hero-tag">컴퓨터기초반 · 파일 1개만 열면 바로 보는 교재</div>
-      <h1>엑셀 기초 완전정복 (총 8강)</h1>
+      <h1>엑셀 기초 완전정복 (총 9강)</h1>
       <p>긴 설명 없이 <strong>화면 그림과 1·2·3 순서</strong>만 보고 따라 합니다. 그림을 클릭하면 크게 확대됩니다.</p>
     </section>
 
@@ -1065,6 +1066,130 @@
     <section class="lesson-page" id="ch5">
       <div class="lesson-header">
         <span class="lesson-num">5강</span>
+        <h2 class="lesson-title">상대참조 &amp; 절대참조 ($)</h2>
+        <span class="lesson-goal">따라 변하는 주소 · $로 합계 칸 고정하기</span>
+      </div>
+
+      <div class="step-grid">
+        <article class="step-card">
+          <div class="step-head"><span class="step-badge">1</span><h3 class="step-title">상대참조 (따라 내려가는 주소)</h3></div>
+          <ul class="action-list">
+            <li><span class="dot">①</span> 3강처럼 <code class="formula">=C2*D2</code>를 채우기 핸들로 아래 드래그</li>
+            <li><span class="dot">②</span> 아래 칸은 <code class="formula">=C3*D3</code>, <code class="formula">=C4*D4</code>로 자동 변경</li>
+            <li><span class="dot">③</span> 줄을 내리면 주소도 <strong>함께 이동</strong> = <strong>상대참조</strong></li>
+          </ul>
+          <figure class="shot" data-slot="05_01_relative_ref.png">
+            <div class="shot-media" onclick="openLightbox(this)">
+              <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
+                <rect width="420" height="220" fill="#ffffff"/>
+                <rect width="420" height="30" fill="#107c41"/>
+                <text x="14" y="20" fill="#fff" font-size="14" font-weight="bold">상대참조 · 아래로 내리면 주소도 함께 이동</text>
+                <!-- Row labels -->
+                <rect x="16" y="46" width="34" height="44" fill="#e5e7eb" stroke="#cbd5e1"/><text x="33" y="73" text-anchor="middle" font-size="14" font-weight="bold">2</text>
+                <rect x="16" y="90" width="34" height="44" fill="#e5e7eb" stroke="#cbd5e1"/><text x="33" y="117" text-anchor="middle" font-size="14" font-weight="bold">3</text>
+                <rect x="16" y="134" width="34" height="44" fill="#e5e7eb" stroke="#cbd5e1"/><text x="33" y="161" text-anchor="middle" font-size="14" font-weight="bold">4</text>
+                <!-- Formulas -->
+                <rect x="50" y="46" width="144" height="44" fill="#e7f5ed" stroke="#107c41" stroke-width="3"/>
+                <text x="122" y="75" text-anchor="middle" font-size="18" font-weight="bold" fill="#0b5a2f">=C2*D2</text>
+                <rect x="50" y="90" width="144" height="44" fill="#fff" stroke="#cbd5e1"/>
+                <text x="122" y="119" text-anchor="middle" font-size="18" font-weight="bold" fill="#2563eb">=C3*D3</text>
+                <rect x="50" y="134" width="144" height="44" fill="#fff" stroke="#cbd5e1"/>
+                <text x="122" y="163" text-anchor="middle" font-size="18" font-weight="bold" fill="#2563eb">=C4*D4</text>
+                <!-- Drag handle & arrow -->
+                <rect x="188" y="84" width="12" height="12" fill="#107c41" stroke="#fff" stroke-width="2"/>
+                <line x1="210" y1="74" x2="210" y2="162" stroke="#2563eb" stroke-width="4"/>
+                <polygon points="210,174 201,158 219,158" fill="#2563eb"/>
+                <!-- Explanation box -->
+                <rect x="234" y="54" width="170" height="114" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+                <text x="319" y="88" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d4ed8">상대참조 (기본)</text>
+                <text x="319" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">줄이 내려가면</text>
+                <text x="319" y="142" text-anchor="middle" font-size="14" font-weight="bold" fill="#111827">번호도 2→3→4</text>
+                <text x="319" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#107c41">보통 계산은 이 방식이 편리합니다</text>
+              </svg>
+            </div>
+            <figcaption>엑셀의 기본 방식! 보통 계산은 상대참조로 편하게 복사</figcaption>
+          </figure>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head"><span class="step-badge">2</span><h3 class="step-title">고정 안 하면 생기는 오류 (#DIV/0!)</h3></div>
+          <ul class="action-list">
+            <li><span class="dot">①</span> 비중(%) 칸(<strong>F2</strong>)에 <code class="formula">=E2/E8</code> 입력 (요금 ÷ 합계)</li>
+            <li><span class="dot">②</span> 그냥 아래로 내리면 <code class="formula">=E3/E9</code> → <strong>#DIV/0! 오류</strong></li>
+            <li><span class="dot">③</span> 합계 칸(<strong>E8</strong>)까지 빈 칸(E9)으로 밀려났기 때문!</li>
+          </ul>
+          <figure class="shot" data-slot="05_02_ref_error.png">
+            <div class="shot-media" onclick="openLightbox(this)">
+              <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
+                <rect width="420" height="220" fill="#ffffff"/>
+                <rect width="420" height="30" fill="#107c41"/>
+                <text x="14" y="20" fill="#fff" font-size="14" font-weight="bold">그냥 드래그하면 합계(E8)까지 내려가서 오류!</text>
+                <!-- Left table E & F -->
+                <rect x="14" y="42" width="96" height="28" fill="#e5e7eb" stroke="#cbd5e1"/><text x="62" y="61" text-anchor="middle" font-size="13" font-weight="bold">E (전기요금)</text>
+                <rect x="110" y="42" width="124" height="28" fill="#e5e7eb" stroke="#cbd5e1"/><text x="172" y="61" text-anchor="middle" font-size="13" font-weight="bold">F (비중 %)</text>
+                <!-- Row 2 -->
+                <rect x="14" y="70" width="96" height="34" fill="#fff" stroke="#cbd5e1"/><text x="62" y="92" text-anchor="middle" font-size="14">32,400</text>
+                <rect x="110" y="70" width="124" height="34" fill="#e7f5ed" stroke="#107c41" stroke-width="2"/><text x="172" y="92" text-anchor="middle" font-size="14" font-weight="bold" fill="#0b5a2f">=E2/E8 (46%)</text>
+                <!-- Row 3 -->
+                <rect x="14" y="104" width="96" height="34" fill="#fff" stroke="#cbd5e1"/><text x="62" y="126" text-anchor="middle" font-size="14">16,200</text>
+                <rect x="110" y="104" width="124" height="34" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/><text x="172" y="126" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626">=E3/E9 오류!</text>
+                <!-- Row 8 & 9 -->
+                <rect x="14" y="148" width="96" height="30" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/><text x="62" y="168" text-anchor="middle" font-size="13" font-weight="bold" fill="#1d4ed8">E8: 69,975</text>
+                <rect x="14" y="178" width="96" height="30" fill="#fef2f2" stroke="#dc2626" stroke-dasharray="5,3"/><text x="62" y="198" text-anchor="middle" font-size="13" font-weight="bold" fill="#b91c1c">E9: (빈 칸)</text>
+                <!-- Warning callout -->
+                <rect x="248" y="56" width="158" height="136" rx="12" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="327" y="90" text-anchor="middle" font-size="18" font-weight="bold" fill="#dc2626">#DIV/0!</text>
+                <text x="327" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d">합계 칸(E8)이</text>
+                <text x="327" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d">빈 칸(E9)으로</text>
+                <text x="327" y="162" text-anchor="middle" font-size="14" font-weight="bold" fill="#7f1d1d">내려가서 오류!</text>
+              </svg>
+            </div>
+            <figcaption>분모(합계 E8)가 빈 칸으로 밀려나면 #DIV/0! 오류가 납니다</figcaption>
+          </figure>
+        </article>
+
+        <article class="step-card">
+          <div class="step-head"><span class="step-badge">3</span><h3 class="step-title">절대참조($)로 합계 칸 고정하기</h3></div>
+          <ul class="action-list">
+            <li><span class="dot">①</span> <strong>F2</strong>에 <code class="formula">=E2/</code> 입력 후 합계 칸(<strong>E8</strong>) 클릭</li>
+            <li><span class="dot">②</span> <kbd>F4</kbd> 한 번(또는 <code class="formula">$</code> 직접 입력) → <code class="formula">=E2/$E$8</code></li>
+            <li><span class="dot">③</span> 아래로 드래그 후 <span class="menu">홈</span> → <span class="menu">백분율(%)</span> 클릭!</li>
+          </ul>
+          <figure class="shot" data-slot="05_03_absolute_ref.png">
+            <div class="shot-media" onclick="openLightbox(this)">
+              <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
+                <rect width="420" height="220" fill="#ffffff"/>
+                <rect width="420" height="30" fill="#107c41"/>
+                <text x="14" y="20" fill="#fff" font-size="14" font-weight="bold">절대참조 ($) · 자물쇠처럼 합계 칸 고정!</text>
+                <!-- Formula bar -->
+                <rect x="14" y="40" width="392" height="36" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+                <text x="28" y="64" font-size="16" font-weight="bold" fill="#111827">fx   = E2 /</text>
+                <rect x="130" y="45" width="84" height="26" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2.5"/>
+                <text x="172" y="64" text-anchor="middle" font-size="17" font-weight="bold" fill="#dc2626">$E$8</text>
+                <text x="228" y="63" font-size="14" font-weight="bold" fill="#b91c1c">← $ = 고정 자물쇠!</text>
+                <!-- Result table -->
+                <rect x="18" y="90" width="166" height="34" fill="#e7f5ed" stroke="#107c41" stroke-width="2.5"/><text x="101" y="113" text-anchor="middle" font-size="15" font-weight="bold">=E2/<tspan fill="#dc2626">$E$8</tspan> → 46%</text>
+                <rect x="18" y="124" width="166" height="34" fill="#fff" stroke="#cbd5e1"/><text x="101" y="147" text-anchor="middle" font-size="15" font-weight="bold">=E3/<tspan fill="#dc2626">$E$8</tspan> → 23%</text>
+                <rect x="18" y="158" width="166" height="34" fill="#fff" stroke="#cbd5e1"/><text x="101" y="181" text-anchor="middle" font-size="15" font-weight="bold">=E4/<tspan fill="#dc2626">$E$8</tspan> → 13%</text>
+                <!-- Right summary -->
+                <rect x="204" y="92" width="198" height="100" rx="12" fill="#e7f5ed" stroke="#107c41" stroke-width="2.5"/>
+                <text x="303" y="122" text-anchor="middle" font-size="15" font-weight="bold" fill="#0b5a2f">앞(E2)은 따라 내려가고</text>
+                <text x="303" y="148" text-anchor="middle" font-size="15" font-weight="bold" fill="#dc2626">뒤($E$8)는 딱 고정!</text>
+                <text x="303" y="176" text-anchor="middle" font-size="13" font-weight="bold" fill="#4b5563">홈 → % 버튼으로 마무리</text>
+              </svg>
+            </div>
+            <figcaption>노트북에서 F4가 안 되면 수식 입력줄에서 $를 직접 입력해도 똑같습니다</figcaption>
+          </figure>
+        </article>
+      </div>
+
+      <div class="mini-tip">핵심: 따라 움직이면 상대참조(E8), 달러($)로 못 박아 고정하면 절대참조($E$8)! 비중(%)·할인율 계산에 필수입니다.</div>
+    </section>
+
+    <!-- ==================== 6강 ==================== -->
+    <section class="lesson-page" id="ch6">
+      <div class="lesson-header">
+        <span class="lesson-num">6강</span>
         <h2 class="lesson-title">정렬 &amp; 필터</h2>
         <span class="lesson-goal">큰 숫자부터 줄 세우기 · 원하는 항목만 골라 보기</span>
       </div>
@@ -1077,7 +1202,7 @@
             <li><span class="dot">②</span> <span class="menu">데이터</span> 탭 클릭</li>
             <li><span class="dot">③</span> <span class="menu">내림차순 (ㅎ→ㄱ)</span> 클릭 → 큰 금액이 맨 위로!</li>
           </ul>
-          <figure class="shot" data-slot="05_01_sort_desc.png">
+          <figure class="shot" data-slot="06_01_sort_desc.png">
             <div class="shot-media" onclick="openLightbox(this)">
               <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
                 <rect width="420" height="220" fill="#ffffff"/>
@@ -1104,7 +1229,7 @@
             <li><span class="dot">②</span> <span class="menu">데이터</span> → <span class="menu">필터(깔때기)</span> 클릭</li>
             <li><span class="dot">③</span> 제목 줄마다 <strong>화살표(▼)</strong> 생성 확인</li>
           </ul>
-          <figure class="shot" data-slot="05_02_filter_on.png">
+          <figure class="shot" data-slot="06_02_filter_on.png">
             <div class="shot-media" onclick="openLightbox(this)">
               <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
                 <rect width="420" height="220" fill="#ffffff"/>
@@ -1134,7 +1259,7 @@
             <li><span class="dot">②</span> <strong>[모두 선택]</strong> 체크 해제 → <strong>[주방가전]</strong>만 체크</li>
             <li><span class="dot">③</span> <span class="menu">확인</span> 클릭 → 주방가전만 표시!</li>
           </ul>
-          <figure class="shot" data-slot="05_03_filter_select.png">
+          <figure class="shot" data-slot="06_03_filter_select.png">
             <div class="shot-media" onclick="openLightbox(this)">
               <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
                 <rect width="420" height="220" fill="#ffffff"/>
@@ -1162,10 +1287,10 @@
       <div class="mini-tip">핵심: 정렬과 필터는 모두 [데이터] 탭에 있습니다.</div>
     </section>
 
-    <!-- ==================== 6강 ==================== -->
-    <section class="lesson-page" id="ch6">
+    <!-- ==================== 7강 ==================== -->
+    <section class="lesson-page" id="ch7">
       <div class="lesson-header">
-        <span class="lesson-num">6강</span>
+        <span class="lesson-num">7강</span>
         <h2 class="lesson-title">차트 만들기</h2>
         <span class="lesson-goal">표 드래그 → 삽입 → 묶은 세로 막대형</span>
       </div>
@@ -1178,7 +1303,7 @@
             <li><span class="dot">②</span> 떨어진 열 추가: <kbd>Ctrl</kbd> 누른 채 <strong>월 전기요금</strong>(E1~E7) 드래그</li>
             <li><span class="dot">③</span> <strong>합계·평균 줄은 빼고</strong> 선택!</li>
           </ul>
-          <figure class="shot" data-slot="06_01_chart_select.png">
+          <figure class="shot" data-slot="07_01_chart_select.png">
             <div class="shot-media" onclick="openLightbox(this)">
               <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
                 <rect width="420" height="220" fill="#ffffff"/>
@@ -1211,7 +1336,7 @@
             <li><span class="dot">②</span> <span class="menu">세로 막대형 차트</span> 아이콘 클릭</li>
             <li><span class="dot">③</span> 맨 첫 번째 <span class="menu">묶은 세로 막대형</span> 클릭!</li>
           </ul>
-          <figure class="shot" data-slot="06_02_chart_insert.png">
+          <figure class="shot" data-slot="07_02_chart_insert.png">
             <div class="shot-media" onclick="openLightbox(this)">
               <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
                 <rect width="420" height="220" fill="#ffffff"/>
@@ -1241,7 +1366,7 @@
             <li><span class="dot">②</span> 상단 <strong>차트 제목</strong> 클릭 후 원하는 제목 입력</li>
             <li><span class="dot">③</span> 예: <strong>우리 집 가전별 월 전기요금</strong></li>
           </ul>
-          <figure class="shot" data-slot="06_03_chart_done.png">
+          <figure class="shot" data-slot="07_03_chart_done.png">
             <div class="shot-media" onclick="openLightbox(this)">
               <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
                 <rect width="420" height="220" fill="#ffffff"/>
@@ -1265,10 +1390,10 @@
       <div class="mini-tip">핵심: 차트에 '합계'까지 넣으면 합계 막대만 너무 커지니, 합계 줄은 꼭 빼고 선택하세요!</div>
     </section>
 
-    <!-- ==================== 7강 ==================== -->
-    <section class="lesson-page" id="ch7">
+    <!-- ==================== 8강 ==================== -->
+    <section class="lesson-page" id="ch8">
       <div class="lesson-header">
-        <span class="lesson-num">7강</span>
+        <span class="lesson-num">8강</span>
         <h2 class="lesson-title">피벗테이블 맛보기</h2>
         <span class="lesson-goal">항목별 합계를 마우스 끌어다 놓기로 10초 완성</span>
       </div>
@@ -1281,7 +1406,7 @@
             <li><span class="dot">②</span> <span class="menu">삽입</span> 탭 맨 왼쪽 <span class="menu">피벗 테이블</span> 클릭</li>
             <li><span class="dot">③</span> 창이 뜨면 그대로 <span class="menu">확인</span> 클릭</li>
           </ul>
-          <figure class="shot" data-slot="07_01_pivot_insert.png">
+          <figure class="shot" data-slot="08_01_pivot_insert.png">
             <div class="shot-media" onclick="openLightbox(this)">
               <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
                 <rect width="420" height="220" fill="#ffffff"/>
@@ -1310,7 +1435,7 @@
             <li><span class="dot">②</span> <strong>월 전기요금</strong> → 아래 <span class="menu">값</span> 칸으로 드래그</li>
             <li><span class="dot">③</span> 딱 2개만 끌어다 놓으면 끝!</li>
           </ul>
-          <figure class="shot" data-slot="07_02_pivot_drag.png">
+          <figure class="shot" data-slot="08_02_pivot_drag.png">
             <div class="shot-media" onclick="openLightbox(this)">
               <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
                 <rect width="420" height="220" fill="#ffffff"/>
@@ -1344,7 +1469,7 @@
             <li><span class="dot">②</span> 숫자 열 선택 → <span class="menu">홈</span> → <span class="menu">쉼표(,)</span>로 마무리</li>
             <li><span class="dot">③</span> 잘못 넣었으면 바깥으로 끌어내면 삭제됨</li>
           </ul>
-          <figure class="shot" data-slot="07_03_pivot_done.png">
+          <figure class="shot" data-slot="08_03_pivot_done.png">
             <div class="shot-media" onclick="openLightbox(this)">
               <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
                 <rect width="420" height="220" fill="#ffffff"/>
@@ -1370,10 +1495,10 @@
       <div class="mini-tip">핵심: 피벗테이블은 [글자 → 행], [숫자 → 값] 딱 2번 드래그만 기억하세요!</div>
     </section>
 
-    <!-- ==================== 8강 ==================== -->
-    <section class="lesson-page" id="ch8">
+    <!-- ==================== 9강 ==================== -->
+    <section class="lesson-page" id="ch9">
       <div class="lesson-header">
-        <span class="lesson-num">8강</span>
+        <span class="lesson-num">9강</span>
         <h2 class="lesson-title">한 장에 딱 맞게 인쇄 &amp; PDF 저장</h2>
         <span class="lesson-goal">표가 두 장으로 잘리는 문제 한 번에 해결</span>
       </div>
@@ -1386,7 +1511,7 @@
             <li><span class="dot">②</span> 표가 넓으면 <span class="menu">세로 방향</span> → <span class="menu">가로 방향</span> 변경</li>
             <li><span class="dot">③</span> 맨 아래 <span class="menu">현재 설정대로 인쇄</span> → <span class="menu">한 페이지에 시트 맞추기</span> 클릭!</li>
           </ul>
-          <figure class="shot" data-slot="08_01_print_fit.png">
+          <figure class="shot" data-slot="09_01_print_fit.png">
             <div class="shot-media" onclick="openLightbox(this)">
               <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
                 <rect width="420" height="220" fill="#ffffff"/>
@@ -1415,7 +1540,7 @@
             <li><span class="dot">②</span> 파일 형식을 <span class="menu">PDF(*.pdf)</span>로 변경</li>
             <li><span class="dot">③</span> <span class="menu">저장</span> 클릭 → 스마트폰에서도 안 깨지는 파일 완성!</li>
           </ul>
-          <figure class="shot" data-slot="08_02_save_pdf.png">
+          <figure class="shot" data-slot="09_02_save_pdf.png">
             <div class="shot-media" onclick="openLightbox(this)">
               <svg viewBox="0 0 420 220" xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif">
                 <rect width="420" height="220" fill="#ffffff"/>

@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>엑셀 컴퓨터기초 · 정렬 · 부분합 · 데이터 통합 (3시간 실습 교재)</title>
+  <style>
+    :root {
+      --fs: 20px;
+      --bg: #f2f6f3;
+      --paper: #ffffff;
+      --ink: #14201b;
+      --muted: #46574f;
+      --line: #cfe0d6;
+      --excel: #107c41;
+      --excel-dark: #0a542c;
+      --excel-soft: #e6f5ec;
+      --p1: #107c41;
+      --p1-soft: #e6f5ec;
+      --p2: #1d5b9b;
+      --p2-soft: #e8f1fc;
+      --p3: #c2590c;
+      --p3-soft: #fff2e6;
+      --p4: #6d28d9;
+      --p4-soft: #f3edff;
+      --good: #0d754a;
+      --good-bg: #e6f7ee;
+      --warn: #c42b2b;
+      --warn-bg: #fdecec;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(10, 56, 32, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-size: var(--fs);
+    }
+    body {
+      margin: 0;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.72;
+      color: var(--ink);
+      background: var(--bg);
+      word-break: keep-all;
+    }
+
+    /* 상단 고정 바 */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--excel);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+    }
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--excel-dark);
+      font-weight: 900;
+      font-size: 0.98rem;
+    }
+    .brand-tag {
+      background: var(--excel);
+      color: #fff;
+      font-size: 0.82rem;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-weight: 900;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .nav a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #e9f2ec;
+      transition: 0.15s;
+    }
+    .nav a:hover { color: #fff; background: var(--p1); }
+    .nav a.n2:hover { background: var(--p2); }
+    .nav a.n3:hover { background: var(--p3); }
+    .nav a.n4:hover { background: var(--p4); }
+
+    .tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tbtn {
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .tbtn:hover { border-color: var(--excel); background: var(--excel-soft); }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--excel-soft);
+      border: 1.5px solid #a7d7bc;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 900;
+      color: var(--excel-dark);
+    }
+
+    /* 본문 컨테이너 */
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 24px 18px 80px;
+    }
+
+    /* 히어로 */
+    .hero {
+      background: linear-gradient(135deg, #0b5a2f 0%, #107c41 48%, #1d5b9b 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 32px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.85rem;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0 0 20px;
+      font-size: 1.02rem;
+      opacity: 0.96;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .hero-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 16px;
+      padding: 16px 18px;
+    }
+    .hero-card .time {
+      display: inline-block;
+      background: #fff;
+      color: var(--excel-dark);
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .hero-card h3 { margin: 4px 0 6px; font-size: 1.12rem; }
+    .hero-card p { margin: 0; font-size: 0.9rem; opacity: 0.94; }
+
+    /* 실습 파일 안내 배너 */
+    .file-banner {
+      background: #fff;
+      border: 2.5px solid var(--excel);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+    .file-banner strong { color: var(--excel-dark); }
+    .file-chip {
+      display: inline-block;
+      background: var(--excel-soft);
+      color: var(--excel-dark);
+      border: 1.5px solid #9bd2b3;
+      padding: 5px 14px;
+      border-radius: 10px;
+      font-weight: 900;
+      font-size: 0.94rem;
+    }
+
+    /* 교시 배너 */
+    .period-banner {
+      margin: 42px 0 20px;
+      border-radius: 20px;
+      padding: 22px 26px;
+      color: #fff;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 86px;
+    }
+    .period-banner.p1 { background: linear-gradient(135deg, #0b5a2f, #107c41); }
+    .period-banner.p2 { background: linear-gradient(135deg, #134273, #1d5b9b); }
+    .period-banner.p3 { background: linear-gradient(135deg, #9a4006, #c2590c); }
+    .period-banner.p4 { background: linear-gradient(135deg, #4c1d95, #6d28d9); }
+    .period-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 3px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .period-banner h2 { margin: 0 0 6px; font-size: 1.55rem; }
+    .period-banner p { margin: 0; font-size: 0.96rem; opacity: 0.95; }
+
+    /* 일반 카드 */
+    .card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid #edf3ef;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .card-head h3 {
+      margin: 0;
+      font-size: 1.24rem;
+      color: var(--ink);
+    }
+    .menu-path {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--excel-soft);
+      color: var(--excel-dark);
+      border: 1.5px solid #a8d9bd;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 900;
+    }
+    .menu-path.b2 { background: var(--p2-soft); color: var(--p2); border-color: #aac9ec; }
+    .menu-path.b3 { background: var(--p3-soft); color: var(--p3); border-color: #f3c49d; }
+    .menu-path.b4 { background: var(--p4-soft); color: var(--p4); border-color: #ccb3fa; }
+
+    /* 비교 박스 (O vs X) */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+      margin: 14px 0 18px;
+    }
+    .cmp-box {
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 2.5px solid;
+    }
+    .cmp-box.bad { background: var(--warn-bg); border-color: #f0aaaa; }
+    .cmp-box.good { background: var(--good-bg); border-color: #93d6b4; }
+    .cmp-title {
+      font-weight: 900;
+      font-size: 1.06rem;
+      margin-bottom: 8px;
+    }
+    .cmp-box.bad .cmp-title { color: var(--warn); }
+    .cmp-box.good .cmp-title { color: var(--good); }
+    .mini-excel {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    .mini-excel table { width: 100%; border-collapse: collapse; }
+    .mini-excel th, .mini-excel td {
+      border: 1px solid #d7e0ea;
+      padding: 6px 8px;
+      text-align: center;
+    }
+    .mini-excel th { background: #f1f5f9; font-weight: 800; }
+
+    /* 3단 흐름 카드 */
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin: 14px 0 18px;
+    }
+    .flow-box {
+      background: #f8fbf9;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 18px;
+      text-align: center;
+    }
+    .flow-step {
+      display: inline-block;
+      background: var(--excel);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .flow-step.f2 { background: var(--p2); }
+    .flow-step.f3 { background: var(--p3); }
+    .flow-box h4 { margin: 4px 0 6px; font-size: 1.06rem; }
+    .flow-box p { margin: 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* 캡처 그림 영역 */
+    .fig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 18px;
+      margin: 16px 0;
+    }
+    .fig-box {
+      background: #f8fbf9;
+      border: 2px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+    }
+    .fig-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1.5px solid #c5d6cc;
+      cursor: zoom-in;
+      transition: transform 0.15s;
+      display: block;
+      margin: 0 auto;
+    }
+    .fig-box img:hover { transform: scale(1.015); }
+    .fig-cap {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .zoom-hint {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--excel);
+      font-weight: 800;
+    }
+
+    /* 알림 / 팁 박스 */
+    .callout {
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin: 16px 0;
+      font-size: 0.96rem;
+      border-left: 6px solid;
+    }
+    .callout.tip { background: var(--excel-soft); border-color: var(--excel); }
+    .callout.info { background: var(--p2-soft); border-color: var(--p2); }
+    .callout.orange { background: var(--p3-soft); border-color: var(--p3); }
+    .callout.warn { background: var(--warn-bg); border-color: var(--warn); }
+    .callout strong { font-weight: 900; }
+
+    /* 강조 칩 */
+    .code-chip {
+      display: inline-block;
+      background: #1e293b;
+      color: #fef08a;
+      font-family: "Consolas", "Malgun Gothic", monospace;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+
+    /* 깔끔한 표 */
+    table.clean {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0;
+      font-size: 0.94rem;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--line);
+    }
+    table.clean th {
+      background: #e9f4ee;
+      color: var(--excel-dark);
+      font-weight: 900;
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 2px solid var(--line);
+    }
+    table.clean.t2 th { background: var(--p2-soft); color: var(--p2); }
+    table.clean.t3 th { background: var(--p3-soft); color: var(--p3); }
+    table.clean td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e5eee9;
+      vertical-align: middle;
+    }
+    table.clean tr:last-child td { border-bottom: none; }
+
+    /* 실습 카드 */
+    .practice {
+      background: #fcfffd;
+      border: 2.5px solid #9cd0b3;
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow);
+    }
+    .practice.pr2 { border-color: #9ec0e6; background: #fbfdff; }
+    .practice.pr3 { border-color: #f0bc93; background: #fffdfb; }
+    .practice.pr4 { border-color: #c4a7fa; background: #fdfbff; }
+
+    .practice-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .pr-tag {
+      display: inline-block;
+      background: var(--p1);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 900;
+      padding: 4px 13px;
+      border-radius: 999px;
+      margin-right: 8px;
+    }
+    .pr-tag.t2 { background: var(--p2); }
+    .pr-tag.t3 { background: var(--p3); }
+    .pr-tag.t4 { background: var(--p4); }
+
+    .sheet-pill {
+      display: inline-block;
+      background: #eef4f0;
+      border: 1.5px solid #b8d6c4;
+      color: var(--excel-dark);
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    /* 체크리스트 스텝 */
+    .steps {
+      list-style: none;
+      padding: 0;
+      margin: 14px 0 0;
+      display: grid;
+      gap: 10px;
+    }
+    .steps li {
+      background: #fff;
+      border: 2px solid #dce8e1;
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: 0.15s;
+    }
+    .steps li.done {
+      background: var(--good-bg);
+      border-color: #8fd4b2;
+      color: #20523c;
+    }
+    .steps li.done .step-txt { text-decoration: line-through; opacity: 0.82; }
+    .steps input[type="checkbox"] {
+      width: 24px;
+      height: 24px;
+      margin-top: 4px;
+      accent-color: var(--excel);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .num-dot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--excel);
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.86rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .num-dot.d2 { background: var(--p2); }
+    .num-dot.d3 { background: var(--p3); }
+    .num-dot.d4 { background: var(--p4); }
+
+    /* 복사 버튼 + 숨김 TSV 데이터 */
+    .copy-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f1f7f4;
+      border: 1.5px dashed #99c9ae;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+    }
+    .copy-btn {
+      background: var(--excel);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 900;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .copy-btn:hover { background: var(--excel-dark); }
+    .copy-btn.copied { background: #1d5b9b; }
+    .tsv-hidden { display: none; }
+
+    /* 퀴즈 카드 */
+    .quiz {
+      background: #f8f6ff;
+      border: 2px solid #d5c6f7;
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin: 18px 0 26px;
+    }
+    .quiz h4 { margin: 0 0 12px; font-size: 1.08rem; color: #4c1d95; }
+    .quiz-opts { display: grid; gap: 9px; }
+    .q-btn {
+      text-align: left;
+      background: #fff;
+      border: 2px solid #d8d0ec;
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .q-btn:hover { border-color: #6d28d9; background: #f4f0ff; }
+    .q-btn.correct { background: var(--good-bg); border-color: var(--good); color: var(--good); font-weight: 900; }
+    .q-btn.wrong { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+    .q-exp {
+      display: none;
+      margin-top: 12px;
+      padding: 12px 15px;
+      background: #fff;
+      border-left: 5px solid #6d28d9;
+      border-radius: 10px;
+      font-size: 0.92rem;
+    }
+
+    /* 라이트박스 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 18, 15, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 12px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+      background: #fff;
+    }
+
+    @media (max-width: 720px) {
+      .fig-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.45rem; }
+      .card, .practice { padding: 18px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 바 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-tag">EXCEL 14</span>
+        <span>컴퓨터기초 3시간 교재</span>
+      </a>
+      <nav class="nav">
+        <a href="#p1">1교시 정렬</a>
+        <a class="n2" href="#p2">2교시 부분합</a>
+        <a class="n3" href="#p3">3교시 데이터 통합</a>
+        <a class="n4" href="#p4">종합 미션</a>
+      </nav>
+      <div class="tools">
+        <button class="tbtn" onclick="changeFont(-2)">글자 작게</button>
+        <button class="tbtn" onclick="resetFont()">기본(20px)</button>
+        <button class="tbtn" onclick="changeFont(2)">글자 크게</button>
+        <span class="progress-pill" id="progPill">실습 0%</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+
+    <!-- 히어로 -->
+    <section class="hero">
+      <span class="hero-eyebrow">컴퓨터기초 · 하루 3시간(180분) 실전 따라하기</span>
+      <h1>엑셀 데이터 정리 3대장 완전 정복!<br />정렬 · 부분합 · 데이터 통합</h1>
+      <p>복잡한 함수나 단축키 없이, <strong>[데이터] 탭 마우스 클릭만으로</strong> 뒤죽박죽 표를 깔끔하게 줄 세우고, 그룹별 합계를 자동 계산하고, 흩어진 여러 표를 하나로 합치는 3시간 실습 교재입니다.</p>
+      <div class="hero-grid">
+        <div class="hero-card">
+          <span class="time">1교시 · 55분</span>
+          <h3>① 정렬 (깔끔하게 줄 세우기)</h3>
+          <p>1클릭 가나다순·높은순부터 <strong>2단계·3단계 기준 추가 정렬</strong>까지 마스터!</p>
+        </div>
+        <div class="hero-card">
+          <span class="time">2교시 · 65분</span>
+          <h3>② 부분합 (그룹별 자동 계산)</h3>
+          <p>정렬한 표에 <strong>그룹별 합계·평균</strong>을 3초 만에 쏙쏙 끼워 넣고 요약하기!</p>
+        </div>
+        <div class="hero-card">
+          <span class="time">3교시 · 60분</span>
+          <h3>③ 데이터 통합 + 종합 미션</h3>
+          <p>여기저기 흩어진 <strong>여러 표·여러 시트</strong>를 이름 맞춰 한 표로 자동 합산!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 실습 파일 안내 -->
+    <section class="file-banner">
+      <div>
+        <strong>📂 오늘 실습 파일:</strong> <span class="file-chip">엑셀14_실습예제.xlsx</span><br />
+        <span style="font-size:0.9rem; color:var(--muted);">엑셀로 위 파일을 열면 아래쪽에 <strong>실습 시트</strong>가 순서대로 준비되어 있습니다. (파일이 없다면 각 실습의 <strong>[표 데이터 복사]</strong> 버튼을 눌러 빈 엑셀에 바로 붙여넣으셔도 됩니다!)</span>
+      </div>
+      <div style="font-size:0.88rem; color:var(--excel-dark); font-weight:800;">
+        💡 모든 캡처 화면은 <strong>클릭하면 크게 확대</strong>됩니다!
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 1교시: 정렬 (1클릭 정렬 + 다중 기준 정렬) -->
+    <!-- ===================================================== -->
+    <section class="period-banner p1" id="p1">
+      <span class="period-badge">1교시 · 55분</span>
+      <h2>정렬 — 뒤죽박죽 표를 내 입맛대로 줄 세우기</h2>
+      <p>옛날순, 비싼순, 분야별+연도순까지! 정렬은 다음 교시 [부분합]의 필수 준비 단계이기도 합니다.</p>
+    </section>
+
+    <!-- 1교시 핵심 원리 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>💡 정렬, 딱 2가지만 기억하면 끝!</h3>
+        <span class="menu-path">데이터 탭 → 오름차순 / 내림차순 / 정렬</span>
+      </div>
+
+      <div class="flow-grid">
+        <div class="flow-box">
+          <span class="flow-step">오름차순 (ㄱ→ㅎ)</span>
+          <h4>작은 것 → 큰 것</h4>
+          <p>가나다순, 1→100,<br />옛날 날짜 → 최근 날짜</p>
+        </div>
+        <div class="flow-box">
+          <span class="flow-step f2">내림차순 (ㅎ→ㄱ)</span>
+          <h4>큰 것 → 작은 것</h4>
+          <p>높은 점수·비싼 가격 1등부터,<br />최근 날짜 → 옛날 날짜</p>
+        </div>
+        <div class="flow-box">
+          <span class="flow-step f3">다중 기준 [정렬]</span>
+          <h4>1차 묶고 → 2차 줄 세우기</h4>
+          <p>예: [분야]별로 먼저 묶고,<br />같은 분야 안에서 [연도순]!</p>
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div class="cmp-box bad">
+          <div class="cmp-title">❌ 한 열만 드래그하고 정렬하면 대참사!</div>
+          <div>한 열만 블록 잡으면 <strong>옆 줄의 발명품·국가가 엉켜버립니다!</strong></div>
+          <div class="mini-excel">
+            <table>
+              <tr><th>발명품</th><th>발명연도 (여기만 드래그❌)</th></tr>
+              <tr><td>나침반</td><td style="background:#fdecec; color:#c42b2b; font-weight:900;">105년 (종이 연도가 섞임!)</td></tr>
+              <tr><td>인쇄술</td><td style="background:#fdecec; color:#c42b2b; font-weight:900;">1044년 (뒤죽박죽!)</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="cmp-box good">
+          <div class="cmp-title">⭕ 표 안의 아무 칸이나 딱 1칸만 클릭!</div>
+          <div>1칸만 클릭하고 정렬하면 <strong>한 줄 전체가 세트로 함께 이동</strong>합니다!</div>
+          <div class="mini-excel">
+            <table>
+              <tr><th>발명품</th><th>발명연도 (1칸만 클릭⭕)</th></tr>
+              <tr><td>종이</td><td style="background:#e6f7ee; color:#0d754a; font-weight:900;">105년 (세트 이동!)</td></tr>
+              <tr><td>나침반</td><td style="background:#e6f7ee; color:#0d754a; font-weight:900;">1044년 (완벽!)</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1교시 메뉴 경로 + 캡처 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>🖱️ 마우스로 정렬하는 순서 (캡처 보고 그대로 클릭!)</h3>
+        <span class="menu-path">표 안 1칸 클릭 → 데이터 → 정렬</span>
+      </div>
+      <div class="fig-grid">
+        <div class="fig-box">
+          <img src="imgs_excel14/ann_01_data_sort_ribbon.png" alt="데이터 탭에서 오름차순, 내림차순, 정렬 버튼 위치" onclick="openLightbox(this)" />
+          <div class="fig-cap">① 정렬할 열 아무 칸 1번 클릭 → ② [데이터] 탭 → ③ 1클릭 정렬(ㄱ→ㅎ / ㅎ→ㄱ) 또는 ④ [정렬] 클릭</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+        <div class="fig-box">
+          <img src="imgs_excel14/ann_02_sort_dialog.png" alt="정렬 대화상자에서 기준 추가하는 화면" onclick="openLightbox(this)" />
+          <div class="fig-cap">[2단계 정렬] ① 첫 기준(분야) 선택 → ② [기준 추가] 클릭 → ③ 다음 기준(발명연도) 선택 → ④ [확인]</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+      </div>
+      <div class="fig-grid">
+        <div class="fig-box">
+          <img src="imgs_excel14/ann_03_sort_result.png" alt="2단계 정렬 완성 결과 화면" onclick="openLightbox(this)" />
+          <div class="fig-cap">완성! [분야]별로 과학→생활→이동→통신이 묶이고, 같은 분야 안에서 [발명연도] 오름차순 정렬!</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+      </div>
+      <div class="callout tip">
+        <strong>💡 확인 포인트:</strong> 정렬 대화상자 오른쪽 위의 <strong>[☑ 내 데이터에 머리글 표시]</strong>가 체크되어 있어야 맨 윗줄 제목(발명품, 분야...)이 아래로 섞여 내려가지 않습니다!
+      </div>
+    </section>
+
+    <!-- 실습 1-1 -->
+    <section class="practice">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag">실습 1-1 · 1클릭 &amp; 2단계 정렬</span>
+          <strong style="font-size:1.15rem;">세상을 바꾼 역사 속 위대한 발명품 연대기</strong>
+        </div>
+        <span class="sheet-pill">시트: 1-1_정렬_세계발명품</span>
+      </div>
+      <p style="margin-top:0;">역사 속 발명품 14개를 옛날순·영향력순·분야별 연대기순으로 척척 줄 세워 봅시다!</p>
+
+      <div class="copy-bar">
+        <span>📋 파일이 없다면 복사 후 엑셀 <strong>A4</strong> 칸에 붙여넣기 하세요.</span>
+        <button class="copy-btn" onclick="copyText('tsv1_1', this)">표 데이터 복사</button>
+      </div>
+      <pre class="tsv-hidden" id="tsv1_1">발명품	분야	발명국가	발명연도	영향력점수
+나침반	이동	중국	1044	95
+인쇄술	통신	독일	1450	99
+증기기관	이동	영국	1769	98
+전화기	통신	미국	1876	94
+전구	생활	미국	1879	97
+비행기	이동	미국	1903	96
+페니실린	과학	영국	1928	98
+냉장고	생활	미국	1913	91
+종이	통신	중국	105	99
+망원경	과학	네덜란드	1608	90
+안경	생활	이탈리아	1286	89
+인터넷	통신	미국	1969	100
+자동차	이동	독일	1886	95
+전자레인지	생활	미국	1945	88</pre>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">1</span>
+          <div class="step-txt"><strong>[1클릭 옛날순 정렬]</strong> <strong>발명연도</strong> 열 아무 칸(예: D5)을 <strong>1번만 클릭</strong> → 상단 <strong>[데이터]</strong> 탭 → <strong>오름차순(ㄱ→ㅎ / 작은 값부터)</strong> 클릭! 맨 위에 가장 오래된 발명품 <strong>종이(105년)</strong>가 올라왔나요?</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">2</span>
+          <div class="step-txt"><strong>[1클릭 1등부터 정렬]</strong> <strong>영향력점수</strong> 열 아무 칸(예: E5)을 클릭 → <strong>[데이터]</strong> 탭 → <strong>내림차순(ㅎ→ㄱ / 큰 값부터)</strong> 클릭! 맨 위 1등은 <strong>인터넷(100점)</strong>인가요?</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">3</span>
+          <div class="step-txt"><strong>[2단계 기준 추가 정렬]</strong> 표 안 아무 칸 클릭 → <strong>[데이터]</strong> 탭 → 큰 <strong>[정렬]</strong> 버튼 클릭!
+            <br />· 첫 번째 <strong>정렬 기준</strong>: <code>분야</code> / <code>오름차순</code>
+            <br />· 왼쪽 위 <strong>[+ 기준 추가]</strong> 클릭 → <strong>다음 기준</strong>: <code>발명연도</code> / <code>오름차순</code> → <strong>[확인]</strong>!
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">4</span>
+          <div class="step-txt"><strong>[결과 확인]</strong> 과학(망원경→페니실린), 생활(안경→전구→냉장고→전자레인지), 이동(나침반→증기기관→자동차→비행기), 통신(종이→인쇄술→전화기→인터넷) 순으로 예쁘게 정리되었다면 성공!</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 실습 1-2 -->
+    <section class="practice">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag">실습 1-2 · 3단계 정렬 도전</span>
+          <strong style="font-size:1.15rem;">우리 집 가전제품 소비전력 &amp; 월간 전기요금 점검표</strong>
+        </div>
+        <span class="sheet-pill">시트: 1-2_정렬_가전전기요금</span>
+      </div>
+      <p style="margin-top:0;">우리 집 전기 먹는 하마는 누구일까요? 설치공간별·에너지등급별로 한눈에 줄 세워 봅시다!</p>
+
+      <div class="copy-bar">
+        <span>📋 파일이 없다면 복사 후 엑셀 <strong>A4</strong> 칸에 붙여넣기 하세요.</span>
+        <button class="copy-btn" onclick="copyText('tsv1_2', this)">표 데이터 복사</button>
+      </div>
+      <pre class="tsv-hidden" id="tsv1_2">가전제품	설치공간	에너지등급	소비전력(W)	월간전기요금
+양문형 냉장고	주방	1등급	45	9200
+스탠드 에어컨	거실	2등급	1850	48500
+전기밥솥	주방	1등급	1100	12400
+드럼세탁기	베란다	1등급	2100	6800
+공기청정기	거실	1등급	55	3900
+의류건조기	베란다	2등급	1400	14200
+전자레인지	주방	3등급	1000	3100
+65인치 TV	거실	2등급	180	7600
+에어프라이어	주방	3등급	1500	5400
+제습기	방	1등급	290	11800
+전기온수매트	방	2등급	350	15600
+김치냉장고	주방	1등급	35	5800
+로봇청소기	거실	1등급	60	1900
+식기세척기	주방	2등급	1750	8900</pre>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">1</span>
+          <div class="step-txt"><strong>[전기 먹는 하마 찾기]</strong> <strong>월간전기요금</strong> 열 1칸 클릭 → <strong>데이터 → 내림차순</strong> 클릭! 1등(<strong>스탠드 에어컨 48,500원</strong>)과 2등(<strong>전기온수매트 15,600원</strong>)을 확인해 보세요!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">2</span>
+          <div class="step-txt"><strong>[2단계 정렬]</strong> <strong>데이터 → 정렬</strong> 클릭 → ① <code>설치공간</code> 오름차순 → <strong>[+ 기준 추가]</strong> → ② <code>월간전기요금</code> <strong>내림차순</strong> → 확인! 주방에서 전기요금 1등 가전은 무엇인가요? (정답: <strong>전기밥솥 12,400원</strong>!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot">3</span>
+          <div class="step-txt"><strong>[3단계 정렬 도전!]</strong> 다시 <strong>데이터 → 정렬</strong> 클릭 → 기준을 총 3개로 만들어 보세요!
+            <br />· 1차: <code>에너지등급</code> 오름차순 &nbsp;· 2차: <code>설치공간</code> 오름차순 &nbsp;· 3차: <code>소비전력(W)</code> 내림차순 → 확인!
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 1교시 미니 퀴즈 -->
+    <section class="quiz">
+      <h4>🧠 1교시 확인 퀴즈 — 표를 정렬할 때 가장 안전하고 올바른 선택 방법은?</h4>
+      <div class="quiz-opts">
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp1')">① 정렬할 숫자 열 하나만 마우스로 길게 드래그한 뒤 정렬한다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, true, 'exp1')">② 표 안의 정렬할 열에서 아무 칸이나 딱 1칸만 클릭한 뒤 정렬한다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp1')">③ 표 바깥의 빈 칸을 클릭한 뒤 정렬한다.</button>
+      </div>
+      <div class="q-exp" id="exp1">
+        <strong>정답: ②번!</strong> 표 안의 1칸만 클릭하면 엑셀이 표 전체를 자동으로 인식해 <strong>한 줄 전체를 세트로 이동</strong>시켜 줍니다. 한 열만 드래그하면 옆 데이터가 엉켜버리니 조심하세요!
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 2교시: 부분합 (그룹별 합계·평균 자동 계산) -->
+    <!-- ===================================================== -->
+    <section class="period-banner p2" id="p2">
+      <span class="period-badge">2교시 · 65분</span>
+      <h2>부분합 — 그룹별 합계·평균을 버튼 몇 번으로 자동 계산!</h2>
+      <p>SUM, AVERAGE 함수를 하나하나 칠 필요 없이! 같은 그룹끼리 묶어 소계와 총합계를 3초 만에 뚝딱 만들어 줍니다.</p>
+    </section>
+
+    <!-- 2교시 핵심 원리 + 황금 법칙 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>⭐ 부분합의 절대 황금 법칙: [정렬 먼저 → 부분합 나중!]</h3>
+        <span class="menu-path b2">① 기준 열 정렬 → ② 데이터 → 개요 → 부분합</span>
+      </div>
+      <p>부분합은 위에서 아래로 내려오다가 <strong>글자가 바뀔 때마다 중간 합계 줄을 끼워 넣는 기능</strong>입니다. 그래서 정렬을 안 하고 누르면 대참사가 납니다!</p>
+
+      <div class="compare-grid">
+        <div class="cmp-box bad">
+          <div class="cmp-title">❌ 정렬 안 하고 부분합을 누른 경우</div>
+          <div>냉장·실온·냉동이 섞여 있어서 <strong>한 줄마다 요약이 쪼개져 엉망!</strong></div>
+          <div class="mini-excel">
+            <table>
+              <tr><th>식재료</th><th>보관방법</th><th>구매금액</th></tr>
+              <tr><td>달걀</td><td>냉장</td><td>7,900원</td></tr>
+              <tr style="background:#fdecec; font-weight:900;"><td colspan="2" style="color:#c42b2b;">냉장 요약 (1개뿐!)</td><td>7,900원</td></tr>
+              <tr><td>양파</td><td>실온</td><td>6,400원</td></tr>
+              <tr style="background:#fdecec; font-weight:900;"><td colspan="2" style="color:#c42b2b;">실온 요약 (또 1개!)</td><td>6,400원</td></tr>
+            </table>
+          </div>
+        </div>
+        <div class="cmp-box good">
+          <div class="cmp-title">⭕ 먼저 [보관방법] 정렬 후 부분합을 누른 경우</div>
+          <div>냉동끼리·냉장끼리·실온끼리 뭉쳐서 <strong>완벽한 그룹 요약 완성!</strong></div>
+          <div class="mini-excel">
+            <table>
+              <tr><th>식재료</th><th>보관방법</th><th>구매금액</th></tr>
+              <tr><td>블루베리 외 4개</td><td>냉동</td><td>...</td></tr>
+              <tr style="background:#e6f7ee; font-weight:900;"><td colspan="2" style="color:#0d754a;">냉동 요약 (5개 합계!)</td><td>73,400원</td></tr>
+              <tr style="background:#e6f7ee; font-weight:900;"><td colspan="2" style="color:#0d754a;">냉장 요약 (5개 합계!)</td><td>29,600원</td></tr>
+              <tr style="background:#e6f7ee; font-weight:900;"><td colspan="2" style="color:#0d754a;">실온 요약 (5개 합계!)</td><td>31,100원</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <strong>💡 딱 2줄 암기!</strong><br />
+        1) <strong>부분합을 넣기 전</strong>에는 무조건 묶을 열을 <strong>먼저 정렬</strong>한다!<br />
+        2) <strong>합계 + 평균을 둘 다(중첩)</strong> 넣고 싶을 땐, 두 번째 부분합 창에서 <strong>[☐ 새로운 값으로 대치] 체크를 꼭 푼다!</strong>
+      </div>
+    </section>
+
+    <!-- 2교시 메뉴 경로 + 캡처 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>🖱️ 마우스로 부분합 만들기 &amp; 개요 단추 [1 · 2 · 3] 활용</h3>
+        <span class="menu-path b2">데이터 → 맨 오른쪽 개요 → 부분합</span>
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-box">
+          <img src="imgs_excel14/ann_04_subtotal_ribbon.png" alt="보관방법 정렬 후 데이터 탭 맨 오른쪽 개요 부분합 버튼 클릭" onclick="openLightbox(this)" />
+          <div class="fig-cap">① [보관방법] 먼저 오름차순 정렬 → ② [데이터] 탭 → ③ 맨 오른쪽 [개요 → 부분합] 클릭!</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+        <div class="fig-box">
+          <img src="imgs_excel14/ann_05_subtotal_dialog.png" alt="부분합 대화상자 설정 화면" onclick="openLightbox(this)" />
+          <div class="fig-cap">① 그룹화할 항목(보관방법) → ② 함수(합계) → ③ 계산할 열 체크 → ④ [확인]! (지울 땐 [모두 제거])</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-box">
+          <img src="imgs_excel14/ann_06_subtotal_result.png" alt="부분합 완료 후 왼쪽 1 2 3 개요 단추와 요약 줄" onclick="openLightbox(this)" />
+          <div class="fig-cap">부분합 완성! 그룹마다 요약 줄이 자동 삽입되고, 맨 왼쪽에 <strong>[1] [2] [3]</strong> 개요 단추가 생깁니다.</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+        <div class="fig-box">
+          <img src="imgs_excel14/ann_07_subtotal_level2.png" alt="개요 단추 2번을 눌러 그룹별 요약만 깔끔하게 접은 화면" onclick="openLightbox(this)" />
+          <div class="fig-cap">왼쪽 <strong>[2]번</strong> 클릭! 잡다한 상세 내역은 싹 접히고 <strong>냉동·냉장·실온 요약 + 총합계</strong>만 딱 보입니다!</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+      </div>
+
+      <table class="clean t2">
+        <thead>
+          <tr>
+            <th style="width:18%;">왼쪽 단추</th>
+            <th style="width:40%;">무엇이 보이나요?</th>
+            <th style="width:42%;">언제 누르면 좋을까?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>[1]번 단추</strong></td>
+            <td>맨 아래 <strong>총합계 1줄</strong>만 보임</td>
+            <td>전체 합계 금액만 딱 확인하고 싶을 때</td>
+          </tr>
+          <tr>
+            <td><strong>[2]번 단추</strong></td>
+            <td><strong>그룹별 요약 + 총합계</strong>만 보임</td>
+            <td>보고서·회의 자료처럼 깔끔하게 요약해서 볼 때 (가장 많이 씀!)</td>
+          </tr>
+          <tr>
+            <td><strong>[3]번 단추</strong></td>
+            <td><strong>전체 상세 데이터</strong>가 모두 펼쳐짐</td>
+            <td>개별 항목을 다시 자세히 확인·수정하고 싶을 때</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 실습 2-1 -->
+    <section class="practice pr2">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag t2">실습 2-1 · 기본 부분합 &amp; 개요 단추</span>
+          <strong style="font-size:1.15rem;">냉장·냉동·실온 식재료 장보기 가계부</strong>
+        </div>
+        <span class="sheet-pill">시트: 2-1_부분합_식재료보관</span>
+      </div>
+      <p style="margin-top:0;">마트에서 장 본 식재료 15가지를 보관방법(냉동·냉장·실온)별로 얼마나 샀는지 부분합으로 3초 만에 계산해 봅시다!</p>
+
+      <div class="copy-bar">
+        <span>📋 파일이 없다면 복사 후 엑셀 <strong>A4</strong> 칸에 붙여넣기 하세요.</span>
+        <button class="copy-btn" onclick="copyText('tsv2_1', this)">표 데이터 복사</button>
+      </div>
+      <pre class="tsv-hidden" id="tsv2_1">식재료	보관방법	보관기간	구매수량	구매금액
+달걀 30구	냉장	21	1	7900
+양파 망	실온	30	2	6400
+냉동 블루베리	냉동	180	2	15800
+서울우유 1L	냉장	10	3	8700
+감자 2kg	실온	25	1	5500
+냉동 새우살	냉동	120	1	12900
+두부 1모	냉장	7	2	4200
+고구마 1.5kg	실온	20	1	7800
+냉동 만두	냉동	150	3	16500
+애호박	냉장	7	2	3600
+마늘 1봉	실온	40	1	6900
+냉동 닭가슴살	냉동	180	2	13400
+시금치 1단	냉장	5	2	5200
+바나나 1송이	실온	6	1	4500
+냉동 고등어	냉동	90	2	14800</pre>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">1</span>
+          <div class="step-txt"><strong>[1단계 · 필수 정렬!]</strong> <strong>보관방법</strong> 열 아무 칸(예: B5) 클릭 → <strong>데이터 → 오름차순(ㄱ→ㅎ)</strong> 클릭! (냉동→냉장→실온 순으로 뭉쳤나요?)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">2</span>
+          <div class="step-txt"><strong>[2단계 · 부분합 실행]</strong> 표 안 아무 칸 클릭 → <strong>데이터</strong> 탭 맨 오른쪽 <strong>개요 → 부분합</strong> 클릭!
+            <br />· 그룹화할 항목: <code>보관방법</code>
+            <br />· 사용할 함수: <code>합계</code>
+            <br />· 부분합 계산 항목: <strong>☑ 구매수량</strong>, <strong>☑ 구매금액</strong> 2개만 체크 → <strong>[확인]</strong>!
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">3</span>
+          <div class="step-txt"><strong>[3단계 · 요약 접기 체험]</strong> 화면 맨 왼쪽 위의 <strong>[2]</strong> 단추를 클릭해 보세요!
+            <br />· 냉동 요약: <strong>10개 / 73,400원</strong> &nbsp;· 냉장 요약: <strong>10개 / 29,600원</strong> &nbsp;· 실온 요약: <strong>6개 / 31,100원</strong> &nbsp;· 총합계: <strong>26개 / 134,100원</strong>이면 완벽!
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">4</span>
+          <div class="step-txt"><strong>[4단계 · 다시 펼치기]</strong> 왼쪽 위의 <strong>[3]</strong> 단추를 눌러 전체 표가 다시 깔끔하게 펼쳐지는 것도 확인해 보세요!</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 실습 2-2 -->
+    <section class="practice pr2">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag t2">실습 2-2 · 부분합 중첩 (합계+평균) &amp; 모두 제거</span>
+          <strong style="font-size:1.15rem;">대항해시대 세계 향신료·차 교역 장부</strong>
+        </div>
+        <span class="sheet-pill">시트: 2-2_부분합_세계향신료</span>
+      </div>
+      <p style="margin-top:0;">대항해시대 원산지별 교역량·총교역액 <strong>합계</strong>와 거래단가 <strong>평균</strong>을 한 표에 동시에 넣고, 마지막엔 깔끔하게 제거하는 연습까지 해봅시다!</p>
+
+      <div class="copy-bar">
+        <span>📋 파일이 없다면 복사 후 엑셀 <strong>A4</strong> 칸에 붙여넣기 하세요.</span>
+        <button class="copy-btn" onclick="copyText('tsv2_2', this)">표 데이터 복사</button>
+      </div>
+      <pre class="tsv-hidden" id="tsv2_2">교역품목	원산지	교역량(kg)	거래단가	총교역액
+후추	인도	120	45	5400
+정향(클로브)	인도네시아	80	95	7600
+보이차	중국	150	40	6000
+모카 커피	아라비아	110	65	7150
+육두구(넛메그)	인도네시아	60	110	6600
+카다몸	인도	70	80	5600
+비단	중국	90	120	10800
+유향	아라비아	50	90	4500
+계피(시나몬)	인도	100	55	5500
+우롱차	중국	130	50	6500
+메이스	인도네시아	45	105	4725
+몰약	아라비아	65	85	5525
+생강 건조품	인도	140	35	4900
+도자기 차세트	중국	75	115	8625</pre>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">1</span>
+          <div class="step-txt"><strong>[1단계 · 원산지 정렬]</strong> <strong>원산지</strong> 열 1칸 클릭 → <strong>데이터 → 오름차순(ㄱ→ㅎ)</strong>! (아라비아→인도→인도네시아→중국 순으로 정렬!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">2</span>
+          <div class="step-txt"><strong>[2단계 · 첫 번째 부분합(합계)]</strong> <strong>데이터 → 개요 → 부분합</strong> 클릭!
+            <br />· 그룹화할 항목: <code>원산지</code> / 사용할 함수: <code>합계</code> / 계산 항목: <strong>☑ 교역량(kg)</strong>, <strong>☑ 총교역액</strong> → <strong>[확인]</strong>!
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">3</span>
+          <div class="step-txt"><strong>[3단계 · 두 번째 부분합 중첩(평균)!]</strong> 다시 <strong>데이터 → 개요 → 부분합</strong> 클릭!
+            <br />· 그룹화할 항목: <code>원산지</code> / 사용할 함수: <strong><code>평균</code></strong> / 계산 항목: 기존 체크는 풀고 <strong>☑ 거래단가</strong>만 체크!
+            <br />· ⭐ 아래 <strong>[☐ 새로운 값으로 대치] 체크를 반드시 해제</strong>한 뒤 <strong>[확인]</strong>!
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">4</span>
+          <div class="step-txt"><strong>[정답 확인!]</strong> 합계와 평균이 나란히 들어갔나요? 평균 거래단가가 가장 비싼 원산지는 <strong>인도네시아(103.3은화)</strong>, 총교역액 합계 1등은 <strong>중국(31,925은화)</strong>입니다!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d2">5</span>
+          <div class="step-txt"><strong>[5단계 · 부분합 깔끔하게 지우기]</strong> 다시 <strong>데이터 → 개요 → 부분합</strong> 클릭 → 왼쪽 아래 <strong>[모두 제거]</strong> 클릭! 원래 표로 싹 돌아오는 걸 확인해 보세요!</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 2교시 미니 퀴즈 -->
+    <section class="quiz">
+      <h4>🧠 2교시 확인 퀴즈 — 부분합으로 [합계]를 구한 뒤, 기존 합계는 유지하면서 [평균]을 하나 더 추가하려면?</h4>
+      <div class="quiz-opts">
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp2')">① [새로운 값으로 대치]에 체크를 유지한 채 확인을 누른다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, true, 'exp2')">② [새로운 값으로 대치]의 체크를 해제(☐)한 뒤 확인을 누른다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp2')">③ [모두 제거] 버튼을 누른 뒤 평균을 다시 구한다.</button>
+      </div>
+      <div class="q-exp" id="exp2">
+        <strong>정답: ②번!</strong> [새로운 값으로 대치]에 체크가 되어 있으면 기존 합계가 지워지고 평균으로 덮어씌워집니다. 2개 이상의 부분합을 겹쳐 넣을 땐 반드시 체크를 푸세요!
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 3교시: 데이터 통합 (여러 표·시트를 하나로 합치기) -->
+    <!-- ===================================================== -->
+    <section class="period-banner p3" id="p3">
+      <span class="period-badge">3교시 · 60분</span>
+      <h2>데이터 통합 — 흩어진 여러 표를 이름 맞춰 하나로 합치기!</h2>
+      <p>1분기·2분기·3분기 표나 여러 시트에 흩어진 자료를, 항목 순서가 달라도 엑셀이 알아서 똑똑하게 합산·평균 내줍니다.</p>
+    </section>
+
+    <!-- 3교시 핵심 원리 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>💡 데이터 통합, 뭐가 그렇게 대단할까요?</h3>
+        <span class="menu-path b3">빈 칸 클릭 → 데이터 → 데이터 도구 → 통합</span>
+      </div>
+      <p>여러 달이나 여러 지점의 표를 합칠 때, <strong>항목 순서가 서로 뒤섞여 있어도</strong> 걱정 끝! <strong>[☑ 첫 행]</strong>과 <strong>[☑ 왼쪽 열]</strong>만 체크하면 엑셀이 <strong>이름을 찾아서 알아서 맞춰 더해줍니다!</strong></p>
+
+      <div class="flow-grid">
+        <div class="flow-box">
+          <span class="flow-step f3">1분기 표</span>
+          <h4>전기 → 수도 → 가스</h4>
+          <p>항목 순서가 제각각이어도 OK!</p>
+        </div>
+        <div class="flow-box">
+          <span class="flow-step f3">2분기 · 3분기 표</span>
+          <h4>수도 → 전기 → 가스</h4>
+          <p>순서가 바뀌어 있거나<br />다른 시트에 있어도 OK!</p>
+        </div>
+        <div class="flow-box" style="background:var(--good-bg); border-color:#93d6b4;">
+          <span class="flow-step">통합 결과표</span>
+          <h4>이름 맞춰 자동 합계!</h4>
+          <p>전기는 전기끼리, 수도는 수도끼리<br /><strong>100% 정확하게 자동 계산!</strong></p>
+        </div>
+      </div>
+
+      <div class="callout orange">
+        <strong>🔑 데이터 통합 성공 3대 체크포인트:</strong><br />
+        ① 시작 전에 반드시 <strong>결과가 나올 빈 칸 1칸</strong>을 먼저 클릭하고 시작!<br />
+        ② 표를 드래그할 때마다 반드시 오른쪽 <strong>[추가]</strong> 버튼을 눌러 아래 목록에 쌓기!<br />
+        ③ 맨 아래 <strong>[☑ 첫 행]</strong>, <strong>[☑ 왼쪽 열]</strong> 2개 다 체크해야 이름에 맞춰 합쳐집니다!
+      </div>
+    </section>
+
+    <!-- 3교시 메뉴 경로 + 캡처 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>🖱️ 마우스로 데이터 통합하는 순서 (캡처 보고 그대로 클릭!)</h3>
+        <span class="menu-path b3">빈 칸 클릭 → 데이터 → 통합 → 추가 → 첫 행·왼쪽 열 체크</span>
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-box">
+          <img src="imgs_excel14/ann_08_consolidate_ribbon.png" alt="빈 칸 F5 클릭 후 데이터 탭 데이터 도구 통합 아이콘 클릭" onclick="openLightbox(this)" />
+          <div class="fig-cap">① 결과가 나올 빈 칸(F5) 클릭 → ② [데이터] 탭 → ③ [데이터 도구 → 통합] 아이콘 클릭!</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+        <div class="fig-box">
+          <img src="imgs_excel14/ann_09_consolidate_dialog.png" alt="통합 대화상자에서 참조 추가 및 첫 행 왼쪽 열 체크" onclick="openLightbox(this)" />
+          <div class="fig-cap">① 함수(합계/평균) → ② 참조 칸 클릭 후 표 드래그 → [추가] 반복 → ③ [첫 행·왼쪽 열] 체크 → ④ [확인]!</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+      </div>
+
+      <div class="fig-grid">
+        <div class="fig-box">
+          <img src="imgs_excel14/ann_10_consolidate_result.png" alt="1~3분기 공과금 통합 완료 결과 화면" onclick="openLightbox(this)" />
+          <div class="fig-cap">완성! 1·2·3분기 표의 항목 순서가 달랐는데도 전기·수도·가스·통신비 이름이 딱 맞춰 합산되었습니다!</div>
+          <span class="zoom-hint">🔍 클릭해서 크게 보기</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 실습 3-1 -->
+    <section class="practice pr3">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag t3">실습 3-1 · 한 시트 안에서 여러 표 통합</span>
+          <strong style="font-size:1.15rem;">우리 집 1~3분기 생활 공과금 합계 &amp; 평균 통합하기</strong>
+        </div>
+        <span class="sheet-pill">시트: 3-1_통합_분기별공과금</span>
+      </div>
+      <p style="margin-top:0;">1분기·2분기·3분기 공과금 표가 아래로 흩어져 있고, 항목 순서도 일부러 뒤섞여 있습니다! 오른쪽 빈 칸에 <strong>합계</strong>와 <strong>평균</strong>을 각각 통합해 봅시다!</p>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">1</span>
+          <div class="step-txt"><strong>[합계 통합 준비]</strong> 시트 <code>3-1_통합_분기별공과금</code>에서 노란 테두리 빈 칸 <strong>F5</strong>를 클릭 → <strong>데이터 → 데이터 도구 → 통합</strong> 클릭!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">2</span>
+          <div class="step-txt"><strong>[3개 표 추가하기]</strong> 함수는 <code>합계</code> 확인 → <strong>[참조]</strong> 입력 칸 클릭 후 아래 3개 표를 차례로 드래그해서 <strong>[추가]</strong> 클릭!
+            <br />· 1분기 표: <code>A5:D9</code> 드래그 → <strong>[추가]</strong>
+            <br />· 2분기 표: <code>A12:D16</code> 드래그 → <strong>[추가]</strong>
+            <br />· 3분기 표: <code>A19:D23</code> 드래그 → <strong>[추가]</strong>
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">3</span>
+          <div class="step-txt"><strong>[레이블 체크 &amp; 완성!]</strong> 아래 <strong>[☑ 첫 행]</strong>과 <strong>[☑ 왼쪽 열]</strong> 둘 다 체크 → <strong>[확인]</strong> 클릭!
+            <br />· 전기요금 첫째달 <strong>148,000원</strong>, 수도요금 첫째달 <strong>61,000원</strong>, 통신비 매달 <strong>165,000원</strong>이 나왔다면 대성공!
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">4</span>
+          <div class="step-txt"><strong>[평균 통합 한 번 더!]</strong> 아래 노란 빈 칸 <strong>F13</strong>을 클릭 → <strong>데이터 → 통합</strong> 클릭! 이번엔 함수를 <strong><code>평균</code></strong>으로 바꾸고(이미 들어있는 참조 3개와 첫 행·왼쪽 열 체크는 그대로!) <strong>[확인]</strong> 클릭! 3개 분기 평균 공과금이 1초 만에 뚝딱!</div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 실습 3-2 -->
+    <section class="practice pr3">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag t3">실습 3-2 · 여러 시트를 한 시트로 통합 (실무 핵심!)</span>
+          <strong style="font-size:1.15rem;">주방 속 생활과학 용액 실험 — 1·2·3차 시트 평균 통합</strong>
+        </div>
+        <span class="sheet-pill">시트: 3-2_실험통합결과</span>
+      </div>
+      <p style="margin-top:0;">실무에서는 대부분 <strong>시트가 따로 나뉘어</strong> 있습니다! <code>3-2_실험1차</code>, <code>3-2_실험2차</code>, <code>3-2_실험3차</code> 3개 시트의 실험 기록을 <code>3-2_실험통합결과</code> 시트로 모아 <strong>평균</strong>을 내봅시다!</p>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">1</span>
+          <div class="step-txt"><strong>[결과 시트에서 시작]</strong> 아래 시트 탭에서 <strong><code>3-2_실험통합결과</code></strong> 시트 클릭 → 노란 빈 칸 <strong>A5</strong> 클릭 → <strong>데이터 → 통합</strong> 클릭!</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">2</span>
+          <div class="step-txt"><strong>[함수 선택]</strong> 함수를 <strong><code>평균</code></strong>으로 선택! (혹시 아까 3-1의 참조가 남아있다면 클릭해서 <strong>[삭제]</strong>로 비워주세요!)</div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">3</span>
+          <div class="step-txt"><strong>[3개 시트 차례로 추가!]</strong> <strong>[참조]</strong> 칸을 클릭한 상태에서 아래 시트 탭을 직접 클릭해 드래그합니다!
+            <br />· <code>3-2_실험1차</code> 탭 클릭 → <code>A4:C8</code> 드래그 → <strong>[추가]</strong>
+            <br />· <code>3-2_실험2차</code> 탭 클릭 → <code>A4:C8</code> 드래그 → <strong>[추가]</strong>
+            <br />· <code>3-2_실험3차</code> 탭 클릭 → <code>A4:C8</code> 드래그 → <strong>[추가]</strong>
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d3">4</span>
+          <div class="step-txt"><strong>[완성 및 정답 확인!]</strong> <strong>[☑ 첫 행]</strong>, <strong>[☑ 왼쪽 열]</strong> 둘 다 체크 → <strong>[확인]</strong>!
+            <br />· 생수(증발량 <strong>49</strong> / 용해시간 <strong>34</strong>), 소금물(<strong>40</strong> / <strong>47</strong>), 설탕물(<strong>44</strong> / <strong>60</strong>), 식초물(<strong>53.7</strong> / <strong>28</strong>) — 소금물·설탕물이 생수보다 덜 증발하는 과학 원리까지 한눈에!
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 3교시 미니 퀴즈 -->
+    <section class="quiz">
+      <h4>🧠 3교시 확인 퀴즈 — 항목 순서가 서로 다른 여러 표를 [데이터 통합]으로 정확히 합치려면 반드시 체크해야 할 옵션은?</h4>
+      <div class="quiz-opts">
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp3')">① [원본 데이터에 연결]만 체크한다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, true, 'exp3')">② [첫 행]과 [왼쪽 열] 둘 다 체크한다.</button>
+        <button class="q-btn" onclick="checkQuiz(this, false, 'exp3')">③ 아무것도 체크하지 않고 확인을 누른다.</button>
+      </div>
+      <div class="q-exp" id="exp3">
+        <strong>정답: ②번!</strong> [첫 행]과 [왼쪽 열]을 체크해야 엑셀이 위쪽 제목과 왼쪽 항목 이름을 읽어서 순서가 달라도 정확히 같은 이름끼리 합산해 줍니다!
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 마무리 종합 실전 미션 -->
+    <!-- ===================================================== -->
+    <section class="period-banner p4" id="p4">
+      <span class="period-badge">마무리 종합 실전 미션 · 20분</span>
+      <h2>오늘 배운 실력 총동원! 세계 커피 원두 수입 기록부</h2>
+      <p>2단계 정렬 + 부분합(합계) + 부분합 중첩(평균) + 개요 단추 요약까지 혼자 힘으로 끝내보세요!</p>
+    </section>
+
+    <section class="practice pr4">
+      <div class="practice-top">
+        <div>
+          <span class="pr-tag t4">종합 미션 · 정렬 + 부분합 중첩</span>
+          <strong style="font-size:1.18rem;">세계 커피 원두 수입 기록부 분석 보고서 만들기</strong>
+        </div>
+        <span class="sheet-pill">시트: 3-3_종합미션_세계커피</span>
+      </div>
+      <p style="margin-top:0;">막히면 위 교시 캡처 그림을 클릭해서 다시 보셔도 좋습니다. 체크박스를 하나씩 채워 100%를 달성해 보세요!</p>
+
+      <div class="copy-bar">
+        <span>📋 파일이 없다면 복사 후 엑셀 <strong>A4</strong> 칸에 붙여넣기 하세요.</span>
+        <button class="copy-btn" onclick="copyText('tsv3_3', this)">표 데이터 복사</button>
+      </div>
+      <pre class="tsv-hidden" id="tsv3_3">원두명	대륙	로스팅	수입량(kg)	수입금액(만원)	향미점수
+에티오피아 예가체프	아프리카	약배전	180	540	95
+브라질 산토스	남아메리카	중배전	320	640	88
+인도네시아 만델링	아시아	강배전	210	525	90
+케냐 AA	아프리카	약배전	150	495	94
+콜롬비아 수프리모	남아메리카	중배전	280	700	92
+베트남 로부스타	아시아	강배전	400	600	82
+탄자니아 킬리만자로	아프리카	중배전	130	390	91
+페루 찬차마요	남아메리카	약배전	160	416	89
+인도 몬순 말라바르	아시아	강배전	140	350	86
+르완다 버번	아프리카	약배전	110	352	93
+에콰도르 갈라파고스	남아메리카	중배전	90	315	91
+예멘 모카 마타리	아시아	중배전	80	360	96
+우간다 부기수	아프리카	중배전	140	364	87
+볼리비아 카라나비	남아메리카	약배전	100	290	90
+파푸아뉴기니 시그리	아시아	중배전	120	348	92</pre>
+
+      <ol class="steps">
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d4">1</span>
+          <div class="step-txt"><strong>[1단계 · 2단계 정렬]</strong> 표 안 아무 칸 클릭 → <strong>데이터 → 정렬</strong> 클릭!
+            <br />· 1차 기준: <code>대륙</code> 오름차순 &nbsp;· <strong>[+ 기준 추가]</strong> → 2차 기준: <code>수입금액(만원)</code> <strong>내림차순</strong> → 확인!
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d4">2</span>
+          <div class="step-txt"><strong>[2단계 · 대륙별 합계 부분합]</strong> <strong>데이터 → 개요 → 부분합</strong> 클릭!
+            <br />· 그룹화할 항목: <code>대륙</code> / 사용할 함수: <code>합계</code> / 계산 항목: <strong>☑ 수입량(kg)</strong>, <strong>☑ 수입금액(만원)</strong> → 확인!
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d4">3</span>
+          <div class="step-txt"><strong>[3단계 · 대륙별 향미점수 평균 중첩!]</strong> 다시 <strong>데이터 → 개요 → 부분합</strong> 클릭!
+            <br />· 그룹화할 항목: <code>대륙</code> / 사용할 함수: <strong><code>평균</code></strong> / 계산 항목: <strong>☑ 향미점수</strong>만 체크!
+            <br />· ⭐ <strong>[☐ 새로운 값으로 대치] 체크 해제</strong> → 확인!
+          </div>
+        </li>
+        <li>
+          <input type="checkbox" onchange="updateProg()" />
+          <span class="num-dot d4">4</span>
+          <div class="step-txt"><strong>[4단계 · 최종 보고서 정답 확인!]</strong> 왼쪽 개요 단추 <strong>[2]</strong>를 눌러 대륙별 요약만 확인해 보세요!
+            <br />· 수입금액 합계 1등 대륙은? → <strong>남아메리카 (2,361만원)</strong>
+            <br />· 평균 향미점수 1등 대륙은? → <strong>아프리카 (92.0점)</strong> (남아메리카 90.0점, 아시아 89.2점)
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 오늘 배운 내용 한눈에 요약 -->
+    <section class="card">
+      <div class="card-head">
+        <h3>🏆 오늘 배운 엑셀 데이터 정리 3대장 · 마우스 경로 요약</h3>
+        <span class="menu-path">모두 [데이터] 탭 안에 모여 있습니다!</span>
+      </div>
+      <table class="clean">
+        <thead>
+          <tr>
+            <th style="width:20%;">기능</th>
+            <th style="width:44%;">마우스 클릭 경로</th>
+            <th style="width:36%;">언제 써먹을까?</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>정렬<br />(줄 세우기)</strong></td>
+            <td>표 안 <strong>1칸 클릭</strong> → <strong>데이터</strong> 탭 → <strong>오름차순/내림차순</strong> 또는 <strong>정렬 → [+ 기준 추가]</strong></td>
+            <td>가나다순·높은순·연도순, 그리고 2~3단계 조건으로 깔끔하게 정리할 때</td>
+          </tr>
+          <tr>
+            <td><strong>부분합<br />(그룹별 계산)</strong></td>
+            <td><strong>① 기준 열 먼저 정렬!</strong> → <strong>데이터</strong> 탭 맨 오른쪽 <strong>개요 → 부분합</strong><br />(중첩 시 <strong>새로운 값으로 대치 해제</strong> / 삭제는 <strong>모두 제거</strong>)</td>
+            <td>긴 표에서 부서·종류·지역별 합계·평균을 함수 없이 3초 만에 뽑을 때</td>
+          </tr>
+          <tr>
+            <td><strong>데이터 통합<br />(여러 표 합치기)</strong></td>
+            <td><strong>빈 칸 1칸 클릭</strong> → <strong>데이터</strong> 탭 → <strong>데이터 도구 → 통합</strong> → 표 드래그 후 <strong>[추가]</strong> 반복 → <strong>[☑ 첫 행·왼쪽 열]</strong> 체크</td>
+            <td>월별·분기별·지점별처럼 여러 표나 여러 시트에 흩어진 자료를 하나로 합산할 때</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <!-- 이미지 확대 라이트박스 -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="확대 화면" />
+  </div>
+
+  <script>
+    // 글자 크기 조절 (기본 20px, 최소 18px ~ 최대 28px)
+    let currentFs = 20;
+    function changeFont(delta) {
+      currentFs = Math.min(28, Math.max(18, currentFs + delta));
+      document.documentElement.style.setProperty('--fs', currentFs + 'px');
+    }
+    function resetFont() {
+      currentFs = 20;
+      document.documentElement.style.setProperty('--fs', '20px');
+    }
+
+    // 실습 표 데이터 복사 (엑셀에 바로 붙여넣기 가능)
+    function copyText(id, btn) {
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerText;
+        btn.innerText = '복사 완료! 엑셀 A4에 붙여넣기';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.innerText = orig;
+          btn.classList.remove('copied');
+        }, 2200);
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.innerText = '복사 완료!';
+      });
+    }
+
+    // 실습 체크리스트 진행률
+    function updateProg() {
+      const boxes = document.querySelectorAll('.steps input[type="checkbox"]');
+      let done = 0;
+      boxes.forEach(cb => {
+        const li = cb.closest('li');
+        if (cb.checked) {
+          done++;
+          li.classList.add('done');
+        } else {
+          li.classList.remove('done');
+        }
+      });
+      const pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+      document.getElementById('progPill').innerText = '실습 ' + pct + '%';
+    }
+
+    // 퀴즈 정답 확인
+    function checkQuiz(btn, isCorrect, expId) {
+      const wrap = btn.closest('.quiz-opts');
+      wrap.querySelectorAll('.q-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      btn.classList.add(isCorrect ? 'correct' : 'wrong');
+      document.getElementById(expId).style.display = 'block';
+    }
+
+    // 라이트박스 열기/닫기
+    function openLightbox(img) {
+      document.getElementById('lightboxImg').src = img.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>

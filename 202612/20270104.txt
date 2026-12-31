@@ -1,8 +1,9 @@
 엑셀 기초
 
 
-if, count, ifcount, counta
-복습
+if, ifcount, sumif 복습
+
+함수 교제 진행
 
 실전예제
 
